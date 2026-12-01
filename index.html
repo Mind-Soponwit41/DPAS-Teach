@@ -130,28 +130,29 @@
       <div id="sidebarProfileCard" class="p-2 rounded-2xl bg-slate-50/90 border border-slate-200/70 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="relative group shrink-0">
-            <div id="teacherPhotoContainer" class="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center overflow-hidden">
-              <img id="navTeacherPhotoImg" src="" class="w-full h-full object-cover hidden" alt="รูปถ่ายครู">
+            <div id="teacherPhotoContainer" class="w-10 h-10 rounded-xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center overflow-hidden">
+              <img id="navTeacherPhotoImg" src="" class="w-full h-full object-cover object-top hidden" alt="รูปถ่ายผู้รับการประเมิน">
               <div id="navTeacherPhotoPlaceholder" class="w-full h-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs">
                 <i class="fa-solid fa-user-tie"></i>
               </div>
             </div>
-            <button type="button" onclick="openProfileEditModal('teacher')" title="เปลี่ยนรูปครู"
-                    class="edit-control hidden absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[7px] shadow-sm border border-white transition">
-              <i class="fa-solid fa-pen"></i>
+            <button type="button" onclick="openProfileEditModal('teacher')" title="เปลี่ยนรูปผู้รับการประเมิน"
+                    class="edit-control hidden absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[8px] shadow-sm border border-white transition">
+              <i class="fa-solid fa-camera"></i>
             </button>
           </div>
 
           <div id="sidebarProfileDetails" class="min-w-0">
             <div class="font-bold text-slate-800 text-xs font-display truncate" id="navTeacherName">นายโสภณวิชญ์ จันทร์แก้ว</div>
-            <span id="navTeacherPositionBadge" class="bg-amber-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md inline-block mt-0.5">
+            <span id="navTeacherPositionBadge" class="bg-amber-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-md inline-flex items-center gap-1 mt-0.5">
+              <i class="fa-solid fa-seedling text-[8px]"></i>
               <span id="navTeacherPositionText">ครูผู้ช่วย</span>
             </span>
           </div>
         </div>
 
         <button type="button" id="btnEditProfileModal" onclick="openProfileEditModal('all')"
-                class="edit-control hidden w-7 h-7 rounded-lg bg-white hover:bg-indigo-50 text-indigo-600 border border-slate-200 flex items-center justify-center text-[10px] transition shadow-2xs shrink-0 sidebar-text" title="แก้ไขข้อมูลครู">
+                class="edit-control hidden w-7 h-7 rounded-lg bg-white hover:bg-indigo-50 text-indigo-600 border border-slate-200 flex items-center justify-center text-[10px] transition shadow-2xs shrink-0 sidebar-text" title="แก้ไขข้อมูลและตำแหน่งครู">
           <i class="fa-solid fa-user-pen"></i>
         </button>
       </div>
@@ -236,9 +237,8 @@
       </div>
     </div>
 
-    <!-- ส่วนท้าย Sidebar (ตัดการพิมพ์ออก -> ใส่โหมดแก้ไขล็อก PIN + สำรอง/กู้คืนข้อมูล) -->
+    <!-- ส่วนท้าย Sidebar (โหมดแก้ไขล็อก PIN + สำรอง/กู้คืนข้อมูล JSON) -->
     <div class="p-3 border-t border-slate-100 bg-slate-50/70 shrink-0">
-      <!-- โหมดเต็ม -->
       <div id="sidebarFooterExpanded" class="space-y-2">
         <div class="bg-white p-0.5 rounded-xl flex items-center border border-slate-200 shadow-2xs">
           <button type="button" id="btnModePreview" onclick="setAppEditMode(false)"
@@ -286,16 +286,14 @@
   <!-- ================= 2. MAIN CONTENT ================= -->
   <div id="mainContentArea" class="flex-1 flex flex-col h-full min-w-0 overflow-y-auto overflow-x-hidden custom-scrollbar bg-[#f8fafc]">
 
-    <!-- Topbar โฉมใหม่พร้อมเครื่องมือช่วยนำเสนอ -->
+    <!-- Topbar พร้อมเครื่องมือช่วยนำเสนอ -->
     <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 shrink-0">
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- ปุ่มเปิด Sidebar มือถือ -->
         <button type="button" onclick="toggleMobileSidebar(true)"
                 class="lg:hidden w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition shrink-0">
           <i class="fa-solid fa-bars"></i>
         </button>
 
-        <!-- ปุ่มย่อ-ขยาย Sidebar บนคอมฯ -->
         <button type="button" onclick="toggleDesktopSidebar()" title="ย่อ/ขยายแถบเมนู"
                 class="hidden lg:flex w-8 h-8 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-brand-600 text-slate-600 items-center justify-center transition shrink-0">
           <i id="desktopSidebarIcon" class="fa-solid fa-bars-staggered text-xs"></i>
@@ -309,7 +307,6 @@
 
       <!-- แถบเครื่องมือด้านขวา Topbar -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- ปุ่มค้นหาด่วน (Ctrl + K) -->
         <button type="button" onclick="openGlobalSearchModal()" title="ค้นหาหลักฐานด่วนข้ามทุกแท็บ (Ctrl+K)"
                 class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-brand-700 border border-slate-200/80 text-xs font-medium flex items-center gap-2 transition">
           <i class="fa-solid fa-magnifying-glass text-[11px]"></i>
@@ -317,7 +314,6 @@
           <kbd class="hidden xl:inline-block px-1.5 py-0.5 text-[9px] font-bold bg-white border border-slate-200 rounded text-slate-400">Ctrl K</kbd>
         </button>
 
-        <!-- ปุ่มความเห็นกรรมการ -->
         <button type="button" onclick="openFeedbackModal()" title="บันทึกความเห็นและข้อเสนอแนะจากคณะกรรมการ"
                 class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 text-xs font-bold flex items-center gap-1.5 transition">
           <i class="fa-solid fa-comment-dots text-amber-600"></i>
@@ -325,7 +321,6 @@
           <span id="feedbackCountBadge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[9px]">0</span>
         </button>
 
-        <!-- ปุ่มปรับขนาดฟอนต์ -->
         <div class="hidden sm:flex items-center bg-slate-100 rounded-xl p-0.5 border border-slate-200/80">
           <button type="button" onclick="adjustAppFontSize(-1)" title="ลดขนาดตัวอักษร"
                   class="w-7 h-7 rounded-lg hover:bg-white text-slate-600 text-[11px] font-bold transition">ก-</button>
@@ -333,19 +328,16 @@
                   class="w-7 h-7 rounded-lg hover:bg-white text-slate-600 text-xs font-bold transition">ก+</button>
         </div>
 
-        <!-- ปุ่ม QR Code -->
         <button type="button" onclick="openQrModal()" title="แสดง QR Code ลิงก์หน้านี้"
                 class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-brand-600 border border-slate-200/80 flex items-center justify-center text-xs transition">
           <i class="fa-solid fa-qrcode"></i>
         </button>
 
-        <!-- ปุ่มโหมดนำเสนอเต็มจอ -->
         <button type="button" onclick="togglePresentationMode()" id="btnPresentationMode" title="โหมดนำเสนอเต็มจอ"
                 class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-brand-600 border border-slate-200/80 flex items-center justify-center text-xs transition">
           <i id="presentationModeIcon" class="fa-solid fa-expand"></i>
         </button>
 
-        <!-- สถานะ Cloud + เวลาซิงก์ -->
         <span id="cloudStatusBadge" title="เชื่อมต่อ Firebase Firestore และ Google Drive API"
               class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -370,7 +362,7 @@
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200/80 py-3 px-6 text-center text-xs text-slate-500 shrink-0 mt-auto">
       <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px]">
-        <p class="font-medium text-slate-600">ระบบประเมินผลการปฏิบัติงานดิจิทัลและสมรรถนะครูผู้ช่วย (เตรียมความพร้อมและพัฒนาอย่างเข้ม)</p>
+        <p class="font-medium text-slate-600">ระบบประเมินผลการปฏิบัติงานดิจิทัลและสมรรถนะข้าราชการครู</p>
         <p class="text-slate-400">
           <span id="footerSchoolName">โรงเรียนวัดควนเนียง</span> - <span id="footerSchoolArea">สพป.สงขลา เขต 2</span>
         </p>
@@ -392,7 +384,7 @@
     </button>
   </div>
 
-  <!-- ================= MODAL 1: จัดการโปรไฟล์ครูและโลโก้ ================= -->
+  <!-- ================= MODAL 1: จัดการโปรไฟล์ครู โลโก้ และวิทยฐานะ 6 ระดับ ================= -->
   <div id="profileEditModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="closeProfileEditModal()">
     <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
       <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
@@ -401,7 +393,7 @@
             <i class="fa-solid fa-sliders"></i>
           </div>
           <div>
-            <h4 class="text-sm font-bold text-slate-900 font-display">จัดการข้อมูลครู & ตราสัญลักษณ์สถานศึกษา</h4>
+            <h4 class="text-sm font-bold text-slate-900 font-display">จัดการข้อมูลผู้รับการประเมิน & ตราสัญลักษณ์สถานศึกษา</h4>
             <p class="text-[10px] text-slate-500">บันทึกขึ้น Firebase และจัดเก็บรูปภาพลง Google Drive อัตโนมัติ</p>
           </div>
         </div>
@@ -412,13 +404,14 @@
 
       <div class="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs custom-scrollbar">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200/80">
+          <!-- ตราโรงเรียน -->
           <div class="space-y-2 text-center sm:text-left">
             <label class="block font-bold text-slate-800 flex items-center gap-1.5 justify-center sm:justify-start">
               <i class="fa-solid fa-school text-indigo-600"></i>
               <span>โลโก้โรงเรียน (Favicon)</span>
             </label>
             <div class="flex items-center gap-3">
-              <div class="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-1 shadow-2xs shrink-0">
+              <div class="w-16 h-16 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-1 shadow-2xs shrink-0">
                 <img id="modalSchoolLogoPreview" src="" class="w-full h-full object-contain hidden" alt="พรีวิวโลโก้">
                 <span id="modalSchoolLogoEmpty" class="text-xs text-slate-400 font-bold">WK</span>
               </div>
@@ -434,19 +427,20 @@
             </div>
           </div>
 
+          <!-- รูปถ่ายผู้รับการประเมิน (แนวตั้ง 3:4) -->
           <div class="space-y-2 text-center sm:text-left border-t sm:border-t-0 sm:border-l border-slate-200 pt-3 sm:pt-0 sm:pl-4">
             <label class="block font-bold text-slate-800 flex items-center gap-1.5 justify-center sm:justify-start">
-              <i class="fa-solid fa-user text-indigo-600"></i>
-              <span>ภาพถ่ายครูผู้รับการประเมิน</span>
+              <i class="fa-solid fa-user-tie text-indigo-600"></i>
+              <span>รูปถ่ายผู้รับการประเมิน (แนวตั้ง)</span>
             </label>
             <div class="flex items-center gap-3">
-              <div class="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shadow-2xs shrink-0">
-                <img id="modalTeacherPhotoPreview" src="" class="w-full h-full object-cover hidden" alt="พรีวิวภาพครู">
+              <div class="w-14 h-18 h-[72px] rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shadow-2xs shrink-0">
+                <img id="modalTeacherPhotoPreview" src="" class="w-full h-full object-cover object-top hidden" alt="พรีวิวภาพครู">
                 <span id="modalTeacherPhotoEmpty" class="text-lg text-slate-400"><i class="fa-solid fa-user-tie"></i></span>
               </div>
               <div class="space-y-1 flex-1">
                 <label class="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white hover:bg-slate-100 text-slate-700 rounded-lg text-[11px] font-semibold border border-slate-200 cursor-pointer shadow-2xs transition">
-                  <i class="fa-solid fa-arrow-up-from-bracket text-indigo-600"></i> เลือกภาพถ่ายครู
+                  <i class="fa-solid fa-arrow-up-from-bracket text-indigo-600"></i> อัปโหลดรูปถ่าย
                   <input type="file" id="inputUploadTeacherPhoto" accept="image/*" class="hidden" onchange="processTeacherPhotoFile(this)">
                 </label>
                 <button type="button" onclick="resetTeacherPhotoDefault()" class="block text-[10px] text-rose-500 hover:underline">
@@ -459,12 +453,19 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-bold text-slate-700 mb-1">ชื่อ-สกุล ข้าราชการครู:</label>
+            <label class="block font-bold text-slate-700 mb-1">ชื่อ-สกุล ผู้รับการประเมิน:</label>
             <input type="text" id="inputTeacherName" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500 font-semibold text-xs">
           </div>
           <div>
-            <label class="block font-bold text-slate-700 mb-1">ตำแหน่ง / วิทยฐานะ:</label>
-            <input type="text" id="inputTeacherPosition" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500 font-semibold text-xs">
+            <label class="block font-bold text-slate-700 mb-1">ตำแหน่ง / วิทยฐานะ (ก.ค.ศ.):</label>
+            <select id="inputTeacherPosition" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500 font-semibold text-xs text-slate-800 cursor-pointer">
+              <option value="ครูผู้ช่วย">ครูผู้ช่วย</option>
+              <option value="ครู (ค.ศ. 1)">ครู (ค.ศ. 1)</option>
+              <option value="ครูชำนาญการ (ค.ศ. 2)">ครูชำนาญการ (ค.ศ. 2)</option>
+              <option value="ครูชำนาญการพิเศษ (ค.ศ. 3)">ครูชำนาญการพิเศษ (ค.ศ. 3)</option>
+              <option value="ครูเชี่ยวชาญ (ค.ศ. 4)">ครูเชี่ยวชาญ (ค.ศ. 4)</option>
+              <option value="ครูเชี่ยวชาญพิเศษ (ค.ศ. 5)">ครูเชี่ยวชาญพิเศษ (ค.ศ. 5)</option>
+            </select>
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">สถานศึกษา / โรงเรียน:</label>
@@ -502,9 +503,7 @@
                class="flex-1 bg-transparent outline-none text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400">
         <button type="button" onclick="closeGlobalSearchModal()" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-600 text-[10px] font-bold hover:bg-slate-300">ESC</button>
       </div>
-      <div id="globalSearchResults" class="max-h-[55vh] overflow-y-auto p-3 space-y-1.5 text-xs custom-scrollbar">
-        <!-- ผลลัพธ์แสดงที่นี่ -->
-      </div>
+      <div id="globalSearchResults" class="max-h-[55vh] overflow-y-auto p-3 space-y-1.5 text-xs custom-scrollbar"></div>
     </div>
   </div>
 
@@ -527,7 +526,6 @@
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs custom-scrollbar">
-        <!-- ฟอร์มลงความเห็น -->
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
@@ -550,15 +548,12 @@
           </div>
         </div>
 
-        <!-- รายการความเห็นทั้งหมด -->
         <div class="space-y-2">
           <div class="font-bold text-slate-700 flex items-center justify-between">
             <span>รายการข้อเสนอแนะทั้งหมด</span>
             <span id="fbListCount" class="text-[11px] text-slate-400 font-normal">0 รายการ</span>
           </div>
-          <div id="feedbackListContainer" class="space-y-2.5">
-            <!-- แสดงรายการที่นี่ -->
-          </div>
+          <div id="feedbackListContainer" class="space-y-2.5"></div>
         </div>
       </div>
     </div>
@@ -593,6 +588,22 @@
     // ตั้งรหัสผ่านสำหรับเข้าโหมดแก้ไข (เปลี่ยนเป็นรหัสของคุณเองได้ตรงนี้)
     const ADMIN_PIN = "1234";
 
+    // ตารางตำแหน่งและวิทยฐานะข้าราชการครู 6 ระดับ (ครูผู้ช่วย -> ครูเชี่ยวชาญพิเศษ)
+    window.TEACHER_RANKS = [
+      { value: "ครูผู้ช่วย", short: "ครูผู้ช่วย", icon: "fa-seedling", badgeClass: "bg-amber-500 text-white" },
+      { value: "ครู (ค.ศ. 1)", short: "ค.ศ. 1", icon: "fa-chalkboard-user", badgeClass: "bg-sky-500 text-white" },
+      { value: "ครูชำนาญการ (ค.ศ. 2)", short: "ชำนาญการ", icon: "fa-award", badgeClass: "bg-emerald-600 text-white" },
+      { value: "ครูชำนาญการพิเศษ (ค.ศ. 3)", short: "ชำนาญการพิเศษ", icon: "fa-medal", badgeClass: "bg-indigo-600 text-white" },
+      { value: "ครูเชี่ยวชาญ (ค.ศ. 4)", short: "เชี่ยวชาญ", icon: "fa-gem", badgeClass: "bg-purple-600 text-white" },
+      { value: "ครูเชี่ยวชาญพิเศษ (ค.ศ. 5)", short: "เชี่ยวชาญพิเศษ", icon: "fa-crown", badgeClass: "bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 shadow-sm" }
+    ];
+
+    window.getTeacherRankInfo = function(posName) {
+      const idx = window.TEACHER_RANKS.findIndex(r => r.value === posName);
+      if (idx >= 0) return { ...window.TEACHER_RANKS[idx], index: idx };
+      return { value: posName || "ครูผู้ช่วย", short: posName || "ครูผู้ช่วย", icon: "fa-user-tie", badgeClass: "bg-amber-500 text-white", index: 0 };
+    };
+
     const DEFAULT_PROFILE = {
       teacherName: "นายโสภณวิชญ์ จันทร์แก้ว",
       teacherPosition: "ครูผู้ช่วย",
@@ -612,7 +623,7 @@
     let tempSchoolLogo = "";
     let tempTeacherPhoto = "";
     let currentActiveTabId = "tab-dashboard";
-    let currentFontLevel = 0; // 0 = 100%, 1 = 108%, 2 = 116%
+    let currentFontLevel = 0;
     let committeeFeedbacks = [];
     const loadedTabs = new Set();
 
@@ -666,7 +677,7 @@
       }
     }
 
-    // 2. ย่อ-ขยาย Sidebar (มือถือ / เดสก์ท็อป)
+    // 2. ย่อ-ขยาย Sidebar
     function toggleMobileSidebar(show) {
       const sidebar = document.getElementById("mainSidebar");
       const backdrop = document.getElementById("sidebarBackdrop");
@@ -681,7 +692,7 @@
       icon.className = isCollapsed ? "fa-solid fa-angles-right text-xs" : "fa-solid fa-bars-staggered text-xs";
       setTimeout(() => {
         if (currentActiveTabId === "tab-dashboard" && typeof drawEvaluationGraph === "function") {
-          drawEvaluationGraph();
+          drawEvaluationGraph(-1);
         }
       }, 320);
     }
@@ -706,7 +717,7 @@
       }
       setTimeout(() => {
         if (currentActiveTabId === "tab-dashboard" && typeof drawEvaluationGraph === "function") {
-          drawEvaluationGraph();
+          drawEvaluationGraph(-1);
         }
       }, 250);
     }
@@ -748,7 +759,7 @@
       localStorage.setItem("dpas_font_level", String(currentFontLevel));
     }
 
-    // 5. จัดการโปรไฟล์ครูและโลโก้
+    // 5. จัดการโปรไฟล์ครู โลโก้ และวิทยฐานะ 6 ระดับ
     function updateFavicon(iconUrl) {
       const favicon = document.getElementById("appFavicon");
       if (favicon) favicon.href = iconUrl || "https://img.icons8.com/color/96/school.png";
@@ -756,13 +767,20 @@
 
     function applyProfileToUI() {
       const p = window.AppState.profile;
+      const rank = window.getTeacherRankInfo(p.teacherPosition);
+
       document.getElementById("navTeacherName").innerText = p.teacherName;
-      document.getElementById("navTeacherPositionText").innerText = p.teacherPosition;
       document.getElementById("navSchoolName").innerText = p.schoolName;
       document.getElementById("navSchoolArea").innerText = p.schoolArea;
       document.getElementById("footerSchoolName").innerText = p.schoolName;
       document.getElementById("footerSchoolArea").innerText = p.schoolArea;
-      document.getElementById("pageTitle").innerText = `${p.schoolName} - ${p.teacherName} (${p.teacherPosition})`;
+      document.getElementById("pageTitle").innerText = `${p.schoolName} - ${p.teacherName} (${rank.value})`;
+
+      const posBadge = document.getElementById("navTeacherPositionBadge");
+      if (posBadge) {
+        posBadge.className = `${rank.badgeClass} text-[9px] font-bold px-2 py-0.5 rounded-md inline-flex items-center gap-1 mt-0.5`;
+        posBadge.innerHTML = `<i class="fa-solid ${rank.icon} text-[8px]"></i> <span id="navTeacherPositionText">${rank.value}</span>`;
+      }
 
       const navLogoImg = document.getElementById("navSchoolLogoImg");
       const navLogoPlaceholder = document.getElementById("navSchoolLogoPlaceholder");
@@ -789,12 +807,23 @@
         navTeacherImg.classList.add("hidden");
         navTeacherPlaceholder.classList.remove("hidden");
       }
+
+      // ซิงก์รูปถ่ายและวิทยฐานะไปยัง Hero Banner ของ Tab 1 ทันที
+      if (typeof syncHeroProfileDisplay === "function") {
+        syncHeroProfileDisplay();
+      }
     }
 
     function openProfileEditModal() {
       const p = window.AppState.profile;
       document.getElementById("inputTeacherName").value = p.teacherName;
-      document.getElementById("inputTeacherPosition").value = p.teacherPosition;
+
+      const posSelect = document.getElementById("inputTeacherPosition");
+      if (posSelect) {
+        const exists = Array.from(posSelect.options).some(opt => opt.value === p.teacherPosition);
+        posSelect.value = exists ? p.teacherPosition : "ครูผู้ช่วย";
+      }
+
       document.getElementById("inputSchoolName").value = p.schoolName;
       document.getElementById("inputSchoolArea").value = p.schoolArea;
       tempSchoolLogo = p.schoolLogo || "";
@@ -843,7 +872,7 @@
     function resetTeacherPhotoDefault() { tempTeacherPhoto = ""; renderModalImagePreviews(); }
 
     async function resetAllProfileToDefaults() {
-      if (!confirm("ต้องการคืนค่าเริ่มต้นของข้อมูลครูและตราโรงเรียนใช่หรือไม่?")) return;
+      if (!confirm("ต้องการคืนค่าเริ่มต้นของข้อมูลผู้รับการประเมินและตราโรงเรียนใช่หรือไม่?")) return;
       window.AppState.profile = { ...DEFAULT_PROFILE };
       await window.DPAS.saveDoc("profile", window.AppState.profile);
       applyProfileToUI();
@@ -853,7 +882,7 @@
     async function saveProfileDataModal() {
       const p = window.AppState.profile;
       p.teacherName = document.getElementById("inputTeacherName").value.trim() || DEFAULT_PROFILE.teacherName;
-      p.teacherPosition = document.getElementById("inputTeacherPosition").value.trim() || DEFAULT_PROFILE.teacherPosition;
+      p.teacherPosition = document.getElementById("inputTeacherPosition").value || DEFAULT_PROFILE.teacherPosition;
       p.schoolName = document.getElementById("inputSchoolName").value.trim() || DEFAULT_PROFILE.schoolName;
       p.schoolArea = document.getElementById("inputSchoolArea").value.trim() || DEFAULT_PROFILE.schoolArea;
       p.schoolLogo = tempSchoolLogo;
@@ -902,7 +931,6 @@
         if (tabTitle) document.getElementById("currentTabHeading").innerText = tabTitle;
       }
 
-      // อัปเดต URL Hash เพื่อจำหน้าล่าสุด
       if (window.location.hash !== "#" + targetTabId) {
         history.replaceState(null, "", "#" + targetTabId);
       }
@@ -1012,7 +1040,7 @@
 
     // 8. ค้นหาด่วนข้ามทุกแท็บ (Global Search Ctrl+K)
     const QUICK_SEARCH_INDEX = [
-      { title: "ภาพรวม & กราฟพัฒนาการ 4 รอบ", desc: "สรุปคะแนน องค์ประกอบ 1-2 และเส้นทางสู่ คศ.1", tab: "tab-dashboard", icon: "fa-chart-pie", keywords: "ภาพรวม กราฟ คะแนน สรุป roadmap" },
+      { title: "ภาพรวม & กราฟพัฒนาการ 4 รอบ", desc: "สรุปคะแนน องค์ประกอบ 1-2 และเส้นทางวิทยฐานะ", tab: "tab-dashboard", icon: "fa-chart-pie", keywords: "ภาพรวม กราฟ คะแนน สรุป roadmap วิทยฐานะ" },
       { title: "ประวัติการรับราชการ & วุฒิการศึกษา", desc: "ก.พ.7 ใบอนุญาตวิชาชีพ ปริญญาบัตร ค.บ. คอมพิวเตอร์", tab: "tab-teaching", icon: "fa-id-card", keywords: "ประวัติ บรรจุ วุฒิ ใบอนุญาต เงินเดือน วันลา" },
       { title: "ตารางสอน & ภาระงาน 4 ฝ่าย", desc: "ตารางสอน 18-19 คาบ/สัปดาห์ วิชาการ งบประมาณ บุคคล บริหารทั่วไป", tab: "tab-teaching", icon: "fa-calendar-week", keywords: "ตารางสอน คาบ 4 ฝ่าย พัสดุ เวร วิชาการ" },
       { title: "ประเมินการปฏิบัติตน (37 ตัวชี้วัด)", desc: "วินัย คุณธรรม จรรยาบรรณ พอเพียง จิตวิญญาณครู ความรับผิดชอบ", tab: "tab-evaluation", icon: "fa-user-shield", keywords: "ปฏิบัติตน 37 วินัย คุณธรรม จรรยาบรรณ พอเพียง 1.1 1.2 1.3 1.4 1.5 1.6" },
@@ -1073,7 +1101,6 @@
       switchTab(tabId);
     }
 
-    // คีย์ลัด Ctrl+K และ ESC
     window.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -1098,6 +1125,8 @@
       if (!badge) return;
       badge.innerText = committeeFeedbacks.length;
       badge.classList.toggle("hidden", committeeFeedbacks.length === 0);
+      const tab1Fb = document.getElementById("liveFeedbackCount");
+      if (tab1Fb) tab1Fb.innerText = `${committeeFeedbacks.length} รายการ`;
     }
 
     function openFeedbackModal() {
@@ -1191,7 +1220,7 @@
 
     // 11. สำรองและกู้คืนข้อมูลทั้งระบบ (Export / Import JSON)
     const ALL_BACKUP_KEYS = [
-      "profile", "tab1_scores", "tab2_teaching", "tab3_evaluation",
+      "profile", "tab1_scores", "tab1_philosophy", "tab2_teaching", "tab3_evaluation",
       "tab4_wpa", "tab5_activities", "tab6_development", "tab7_awards",
       "tab8_dissemination", "committee_feedback"
     ];
@@ -1265,7 +1294,6 @@
       applyProfileToUI();
       loadCommitteeFeedbacks();
 
-      // เปิดแท็บตาม URL Hash (ถ้ามี)
       const hashTab = window.location.hash ? window.location.hash.replace("#", "") : "tab-dashboard";
       if (hashTab === "tab-wpa") syncPATabState(true);
       await switchTab(hashTab);
