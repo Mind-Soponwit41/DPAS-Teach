@@ -1,123 +1,194 @@
-<!-- ================= TAB 3: การประเมินผลการปฏิบัติงานดิจิทัล (ว26/2561) [FIREBASE + DRIVE API] ================= -->
-<div id="tab-evaluation-master" class="space-y-4 font-sans">
+<!-- ================= TAB 3: คลังร่องรอยและหลักฐานการปฏิบัติงาน (ว26/2561) [VIEW-ONLY & FULL IMAGE] ================= -->
+<div id="tab-evaluation-master" class="space-y-5 font-sans">
 
-  <!-- 1. Master Sub-Tab Switcher -->
-  <div class="bg-white p-2 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
-    <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl">
-      <button onclick="evalSwitchMainTab('comp1')" id="evalTabBtn-comp1" 
-              class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs">
-        <i class="fa-solid fa-user-shield text-sm"></i>
-        <span>องค์ประกอบที่ 1: การปฏิบัติตน (37)</span>
-      </button>
-      <button onclick="evalSwitchMainTab('comp2')" id="evalTabBtn-comp2" 
-              class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
-        <i class="fa-solid fa-chalkboard-user text-sm"></i>
-        <span>องค์ประกอบที่ 2: การปฏิบัติงาน (18)</span>
-      </button>
-    </div>
-
-    <div class="flex items-center justify-between sm:justify-end gap-2 px-1">
-      <div class="relative flex-1 sm:w-56">
-        <input type="text" id="evalSearchInput" onkeyup="evalFilterSearch()" placeholder="ค้นหาตัวชี้วัด/หลักฐาน..." 
-               class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-[11px]"></i>
+  <!-- 1. TOP MASTER BAR: สลับองค์ประกอบ 1 / 2 + ค้นหา + สลับมุมมอง -->
+  <div class="bg-white p-3 rounded-3xl border border-slate-200/90 shadow-xs space-y-3">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <!-- Switcher องค์ประกอบ 1 & 2 -->
+      <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl">
+        <button type="button" onclick="evalSwitchMainTab('comp1')" id="evalTabBtn-comp1"
+                class="flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs">
+          <i class="fa-solid fa-user-shield text-sm"></i>
+          <span>องค์ประกอบที่ 1: การปฏิบัติตน (37)</span>
+        </button>
+        <button type="button" onclick="evalSwitchMainTab('comp2')" id="evalTabBtn-comp2"
+                class="flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-chalkboard-user text-sm"></i>
+          <span>องค์ประกอบที่ 2: การปฏิบัติงาน (18)</span>
+        </button>
       </div>
-      <button onclick="evalResetCurrentData()" title="รีเซ็ตข้อมูลชุดปัจจุบันกลับเป็นค่าเริ่มต้น" 
-              class="px-3 py-1.5 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded-xl text-xs font-semibold transition border border-slate-200 flex items-center gap-1.5 shrink-0">
-        <i class="fa-solid fa-rotate-left text-[11px]"></i> คืนค่าเริ่มต้น
-      </button>
-    </div>
-  </div>
 
-  <!-- 2. Header & Dynamic Evaluation Status -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-slate-200 gap-2">
-    <div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <h3 id="evalHeaderTitle" class="text-base font-bold text-slate-900">
-          องค์ประกอบที่ 1: การประเมินผลการปฏิบัติตน (6 ด้าน 37 ตัวชี้วัด)
+      <!-- Search + View Switcher + Reset (Edit Mode Only) -->
+      <div class="flex items-center flex-wrap gap-2">
+        <div class="relative flex-1 sm:w-64">
+          <input type="text" id="evalSearchInput" oninput="evalRenderItems()" placeholder="ค้นหารหัส, ชื่อตัวชี้วัด, เอกสาร..."
+                 class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-[11px]"></i>
+        </div>
+
+        <!-- View Mode Switcher: Grid / List -->
+        <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
+          <button type="button" id="evalViewBtn-grid" onclick="evalSetViewMode('grid')" title="มุมมองการ์ด (2 คอลัมน์)"
+                  class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1">
+            <i class="fa-solid fa-grip"></i><span class="hidden sm:inline text-[11px]">การ์ด</span>
+          </button>
+          <button type="button" id="evalViewBtn-list" onclick="evalSetViewMode('list')" title="มุมมองรายการ"
+                  class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1">
+            <i class="fa-solid fa-list"></i><span class="hidden sm:inline text-[11px]">รายการ</span>
+          </button>
+        </div>
+
+        <!-- ปุ่มคืนค่าเริ่มต้น (แสดงเฉพาะโหมดแก้ไข) -->
+        <button type="button" onclick="evalResetCurrentData()" title="รีเซ็ตข้อมูลชุดปัจจุบันกลับเป็นค่าเริ่มต้น"
+                class="edit-control hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition border border-rose-200 flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-rotate-left text-[11px]"></i> คืนค่าเริ่มต้น
+        </button>
+      </div>
+    </div>
+
+    <!-- Header Summary Strip -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100">
+      <div>
+        <h3 id="evalHeaderTitle" class="text-sm sm:text-base font-bold text-slate-900 font-display">
+          องค์ประกอบที่ 1: ร่องรอยการปฏิบัติตน (6 ด้าน 37 ตัวชี้วัด)
         </h3>
-        <span id="evalHeaderStatusBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 shadow-xs">
-          <i class="fa-solid fa-hourglass-half mr-1 text-amber-600"></i> รอการประเมิน
+        <p id="evalHeaderSubtitle" class="text-[11px] text-slate-500">
+          เอกสารและภาพถ่ายร่องรอยหลักฐานประกอบการประเมินการเตรียมความพร้อมและพัฒนาอย่างเข้ม (ว26/2561)
+        </p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap shrink-0 text-[11px]">
+        <span id="evalSummaryImgBadge" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 flex items-center gap-1">
+          <i class="fa-solid fa-image"></i> แนบภาพแล้ว 0/37
         </span>
-        <span class="text-xs bg-indigo-50 text-indigo-700 font-bold px-2.5 py-0.5 rounded-full border border-indigo-200">
-          รอบที่ 3 (เข้มข้น)
+        <span id="evalSummaryDriveBadge" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 flex items-center gap-1">
+          <i class="fa-brands fa-google-drive"></i> ลิงก์ Drive 0/37
         </span>
-      </div>
-      <p id="evalHeaderSubtitle" class="text-xs text-slate-500 mt-0.5">
-        เกณฑ์การเตรียมความพร้อมและพัฒนาอย่างเข้ม ตำแหน่งครูผู้ช่วย ครั้งที่ 3 (ว26/2561)
-      </p>
-    </div>
-  </div>
-
-  <!-- 3. Summary Statistics Cards -->
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm shrink-0 border border-indigo-100">
-        <i class="fa-solid fa-list-check"></i>
-      </div>
-      <div>
-        <div class="text-[11px] text-slate-400 font-medium">ตัวชี้วัดทั้งหมด</div>
-        <div id="evalStatTotalIndicators" class="font-bold text-slate-800 text-sm">37 ตัวชี้วัด</div>
-      </div>
-    </div>
-
-    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm shrink-0 border border-emerald-100">
-        <i class="fa-solid fa-award"></i>
-      </div>
-      <div>
-        <div class="text-[11px] text-slate-400 font-medium">ความคืบหน้าการประเมิน</div>
-        <div id="evalStatSelfScore" class="font-bold text-slate-700 text-sm">รอประเมิน (0/37)</div>
-      </div>
-    </div>
-
-    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-sm shrink-0 border border-purple-100">
-        <i class="fa-solid fa-layer-group"></i>
-      </div>
-      <div>
-        <div class="text-[11px] text-slate-400 font-medium">ขอบเขตด้าน</div>
-        <div id="evalStatDomainCount" class="font-bold text-slate-800 text-sm">6 ด้านหลัก</div>
-      </div>
-    </div>
-
-    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm shrink-0 border border-amber-100">
-        <i class="fa-solid fa-clock-rotate-left"></i>
-      </div>
-      <div>
-        <div class="text-[11px] text-slate-400 font-medium">รอบการประเมิน</div>
-        <div class="font-bold text-slate-800 text-sm">ครั้งที่ 3 (ว26/2561)</div>
       </div>
     </div>
   </div>
 
-  <!-- 4. Domain Filter Pills & Accordion Controls -->
-  <div class="flex items-center justify-between flex-wrap gap-2 pt-1">
-    <div id="evalDomainFilterPills" class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs max-w-full">
-      <!-- Generated dynamically -->
-    </div>
+  <!-- 2. DOMAIN PROGRESS CARDS (6 การ์ดสรุปด้าน คลิกกรองได้ทันที) -->
+  <div id="evalDomainCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+    <!-- Rendered dynamically -->
+  </div>
 
-    <div class="flex items-center gap-2 text-xs ml-auto shrink-0">
-      <button onclick="evalToggleAllAccordions(true)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold transition text-[11px] flex items-center gap-1">
-        <i class="fa-solid fa-angles-down text-[10px]"></i> ขยายทั้งหมด
+  <!-- 3. SMART EVIDENCE FILTER CHIPS -->
+  <div class="flex items-center justify-between flex-wrap gap-2">
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs max-w-full">
+      <button type="button" onclick="evalSetEvidenceFilter('all')" id="evalEvFilter-all"
+              class="eval-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-xs shrink-0">
+        ทั้งหมด
       </button>
-      <button onclick="evalToggleAllAccordions(false)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold transition text-[11px] flex items-center gap-1">
-        <i class="fa-solid fa-angles-up text-[10px]"></i> ยุบทั้งหมด
+      <button type="button" onclick="evalSetEvidenceFilter('has-image')" id="evalEvFilter-has-image"
+              class="eval-ev-chip px-3 py-1.5 rounded-xl font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shrink-0">
+        <i class="fa-solid fa-image text-indigo-500 mr-1"></i> มีรูปภาพแล้ว
+      </button>
+      <button type="button" onclick="evalSetEvidenceFilter('has-drive')" id="evalEvFilter-has-drive"
+              class="eval-ev-chip px-3 py-1.5 rounded-xl font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shrink-0">
+        <i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> มีไฟล์ Drive
+      </button>
+      <button type="button" onclick="evalSetEvidenceFilter('missing-image')" id="evalEvFilter-missing-image"
+              class="eval-ev-chip px-3 py-1.5 rounded-xl font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shrink-0">
+        <i class="fa-regular fa-image text-amber-500 mr-1"></i> ยังไม่มีรูปแนบ
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2 text-[11px] text-slate-500 font-medium ml-auto">
+      <span id="evalVisibleCountText">แสดง 0 รายการ</span>
+      <button type="button" id="evalClearDomainBtn" onclick="evalFilterDomain('all')"
+              class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold hover:bg-indigo-100 transition">
+        <i class="fa-solid fa-xmark mr-1"></i> แสดงทุกด้าน
       </button>
     </div>
   </div>
 
-  <!-- 5. Dynamic Container (Accordion List with Inline Edit) -->
-  <div id="evalDynamicContainer" class="space-y-3.5 text-xs">
-    <!-- Generated dynamically via JS -->
+  <!-- 4. EVIDENCE CARDS / LIST CONTAINER -->
+  <div id="evalDynamicContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+    <!-- Rendered dynamically -->
   </div>
 
-  <!-- 6. Lightbox Modal -->
-  <div id="evalImageModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="evalCloseImageModal()">
-    <div class="relative max-w-4xl max-h-[90vh] flex items-center justify-center" onclick="event.stopPropagation()">
-      <img id="evalModalImg" src="" class="max-w-full max-h-[85vh] rounded-2xl object-contain shadow-2xl" alt="Enlarged view">
-      <button onclick="evalCloseImageModal()" class="absolute -top-3 -right-3 w-9 h-9 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-sm backdrop-blur-md transition shadow-lg">
+  <!-- 5. SLIDE-OVER EDIT DRAWER (เฉพาะโหมดแก้ไขเท่านั้น ไม่มีปุ่มให้คะแนน) -->
+  <div id="evalEditDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end transition-opacity" onclick="evalCloseDrawer()">
+    <div id="evalEditDrawerPanel" class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Drawer Header -->
+      <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-start justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <span id="drawerIndCodeBadge" class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[10px] font-bold"></span>
+          <h4 id="drawerIndTitle" class="text-sm font-bold text-slate-900 font-display mt-1 leading-snug"></h4>
+        </div>
+        <button type="button" onclick="evalCloseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
+        <input type="hidden" id="drawerEditCode">
+
+        <div>
+          <label id="drawerResultLabel" class="block font-bold text-slate-700 mb-1.5">ผลการปฏิบัติงาน / พฤติกรรมที่แสดงออก:</label>
+          <textarea id="drawerResultInput" rows="4" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none text-xs focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed" placeholder="บรรยายรายละเอียดการปฏิบัติงานจริง..."></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1.5">รายการเอกสารหลักฐานอ้างอิง:</label>
+          <input type="text" id="drawerEvidenceInput" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500 focus:bg-white" placeholder="เช่น แผนการสอน, สมุดลงเวลา, บันทึกข้อความ">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1.5">
+            <i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> ลิงก์ไฟล์หลักฐาน (Google Drive URL หรืออัปโหลดไฟล์ PDF/เอกสาร):
+          </label>
+          <div class="flex items-center gap-2">
+            <input type="url" id="drawerLinkInput" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500 focus:bg-white" placeholder="https://drive.google.com/...">
+            <label class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold cursor-pointer transition shrink-0 flex items-center gap-1">
+              <i class="fa-solid fa-file-arrow-up"></i> อัปโหลดเอกสาร
+              <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" class="hidden" onchange="evalHandleDocFile(this)">
+            </label>
+          </div>
+        </div>
+
+        <!-- อัปโหลดภาพถ่ายหลักฐาน (แสดงเต็มสัดส่วนไม่ตัดภาพ) -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-slate-700"><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพถ่ายร่องรอยหลักฐาน:</label>
+            <span class="text-[10px] text-slate-400">อัปโหลดเก็บลง Google Drive อัตโนมัติ</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-from-bracket"></i> เลือกรูปภาพ
+              <input type="file" id="drawerFileInput" accept="image/*" class="hidden" onchange="evalHandleImageFile(this)">
+            </label>
+            <button type="button" onclick="evalRemoveDrawerImage()" id="drawerRemoveImgBtn" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
+              <i class="fa-regular fa-trash-can mr-1"></i> ลบรูปภาพ
+            </button>
+          </div>
+
+          <div id="drawerImgPreviewBox" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-2">
+            <img id="drawerImgPreview" src="" class="w-full h-auto max-h-72 object-contain mx-auto rounded-xl" alt="ภาพตัวอย่างหลักฐาน">
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2 shrink-0">
+        <button type="button" onclick="evalCloseDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">
+          ยกเลิก
+        </button>
+        <button type="button" onclick="evalSaveDrawer()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกข้อมูล
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. LIGHTBOX MODAL (ขยายดูภาพเต็มจอความละเอียดสูง) -->
+  <div id="evalImageModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="evalCloseImageModal()">
+    <div class="relative max-w-5xl max-h-[92vh] flex flex-col items-center justify-center gap-2" onclick="event.stopPropagation()">
+      <img id="evalModalImg" src="" class="max-w-full max-h-[84vh] rounded-2xl object-contain shadow-2xl bg-black/30" alt="ภาพขยายหลักฐาน">
+      <div id="evalModalCaption" class="text-xs text-slate-200 font-medium bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-md"></div>
+      <button type="button" onclick="evalCloseImageModal()" class="absolute -top-3 -right-3 w-9 h-9 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-sm backdrop-blur-md transition shadow-lg">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -125,123 +196,140 @@
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 3 LOGIC ENGINE (FIREBASE + DRIVE API) ================= -->
+<!-- ================= JAVASCRIPT: TAB 3 EVIDENCE GALLERY ENGINE ================= -->
 <script>
 var EVAL_DEFAULT_DATA = {
   comp1: {
-    title: "องค์ประกอบที่ 1: การประเมินผลการปฏิบัติตน (6 ด้าน 37 ตัวชี้วัด)",
-    subtitle: "เกณฑ์การเตรียมความพร้อมและพัฒนาอย่างเข้ม ตำแหน่งครูผู้ช่วย ครั้งที่ 3 (ว26/2561)",
+    title: "องค์ประกอบที่ 1: ร่องรอยการปฏิบัติตน (6 ด้าน 37 ตัวชี้วัด)",
+    subtitle: "เอกสารและภาพถ่ายหลักฐานการปฏิบัติตนตามมาตรฐานตำแหน่งครูผู้ช่วย (ว26/2561)",
     domains: [
-      { id: "domain1", name: "ด้าน 1 วินัย", count: 6 },
-      { id: "domain2", name: "ด้าน 2 คุณธรรม", count: 3 },
-      { id: "domain3", name: "ด้าน 3 จรรยาบรรณ", count: 10 },
-      { id: "domain4", name: "ด้าน 4 พอเพียง", count: 5 },
-      { id: "domain5", name: "ด้าน 5 จิตวิญญาณครู", count: 6 },
-      { id: "domain6", name: "ด้าน 6 ความรับผิดชอบ", count: 7 }
+      { id: "domain1", name: "ด้าน 1 วินัย", icon: "fa-scale-balanced", color: "indigo", count: 6 },
+      { id: "domain2", name: "ด้าน 2 คุณธรรม", icon: "fa-hand-holding-heart", color: "emerald", count: 3 },
+      { id: "domain3", name: "ด้าน 3 จรรยาบรรณ", icon: "fa-shield-halved", color: "cyan", count: 10 },
+      { id: "domain4", name: "ด้าน 4 พอเพียง", icon: "fa-leaf", color: "teal", count: 5 },
+      { id: "domain5", name: "ด้าน 5 จิตวิญญาณครู", icon: "fa-heart", color: "rose", count: 6 },
+      { id: "domain6", name: "ด้าน 6 ความรับผิดชอบ", icon: "fa-award", color: "amber", count: 7 }
     ],
     items: [
       // ด้านที่ 1: วินัยและการรักษาวินัย (6)
-      { code: "1.1.1", domain: "domain1", title: "การมีวินัยในตนเอง ยอมรับและถือปฏิบัติตามกฎ กติกา มารยาท ขนบธรรมเนียมและแบบแผนอันดีงามของสังคม", status: "รอการประเมิน", result: "ปฏิบัติตนตามระเบียบวินัยของทางราชการ แต่งกายสุภาพเรียบร้อยถูกต้องตามระเบียบวันปฏิบัติราชการ และเป็นแบบอย่างที่ดีแก่นักเรียน", evidence: "สมุดลงเวลาปฏิบัติราชการ, ภาพการแต่งกายตามระเบียบ", link: "https://drive.google.com", image: "" },
-      { code: "1.1.2", domain: "domain1", title: "การรักษาและเสริมสร้างวินัยในตำแหน่งหน้าที่ราชการ การปฏิบัติตามกฎหมาย ระเบียบแบบแผนของทางราชการ", status: "รอการประเมิน", result: "รักษาวินัยอย่างเคร่งครัด ไม่เคยขาดราชการ ละทิ้งหน้าที่ หรือถูกตักเตือนทางวินัย ปฏิบัติตาม พ.ร.บ.ระเบียบข้าราชการครูฯ", evidence: "ก.พ.7, บันทึกการปฏิบัติงาน", link: "https://drive.google.com", image: "" },
-      { code: "1.1.3", domain: "domain1", title: "การตรงต่อเวลาและการอุทิศเวลาให้แก่ทางราชการและผู้เรียนอย่างต่อเนื่อง", status: "รอการประเมิน", result: "มาปฏิบัติหน้าที่ก่อนเวลา 07.30 น. ปฏิบัติหน้าที่เวรประจำวันหน้าประตูโรงเรียน และอุทิศเวลาสอนซ่อมเสริมวิทยาการคำนวณ", evidence: "สมุดลงเวลา, ภาพเวรยามประจำวัน", link: "https://drive.google.com", image: "" },
-      { code: "1.1.4", domain: "domain1", title: "ความซื่อสัตย์ สุจริตในการปฏิบัติหน้าที่ การรักษาผลประโยชน์ของทางราชการและไม่มีประโยชน์ทับซ้อน", status: "รอการประเมิน", result: "ปฏิบัติหน้าที่งานฝ่ายงบประมาณและพัสดุด้วยความโปร่งใส ตรวจสอบได้ จัดซื้อจัดจ้างตามระเบียบพัสดุภาครัฐ", evidence: "เอกสารตรวจรับพัสดุ, รายงานบัญชี", link: "https://drive.google.com", image: "" },
-      { code: "1.1.5", domain: "domain1", title: "การปฏิบัติตามคำสั่งของผู้บังคับบัญชาซึ่งสั่งในหน้าที่ราชการโดยชอบด้วยกฎหมายและระเบียบ", status: "รอการประเมิน", result: "สนองนโยบายและปฏิบัติตามคำสั่งของผู้บริหารโรงเรียนวัดควนเนียงอย่างเคร่งครัด ทุ่มเทและสำเร็จลุล่วงทุกภารกิจ", evidence: "คำสั่งแต่งตั้งปฏิบัติหน้าที่, แฟ้มคำสั่งโรงเรียน", link: "https://drive.google.com", image: "" },
-      { code: "1.1.6", domain: "domain1", title: "การรักษาความสามัคคี มีน้ำใจ เอื้อเฟื้อเผื่อแผ่ต่อเพื่อนร่วมงาน องค์กร และชุมชน", status: "รอการประเมิน", result: "ให้ความร่วมมือและช่วยเหลือเพื่อนครูทั้งด้านโสตทัศนูปกรณ์ งานระบบคอมพิวเตอร์ และการจัดกิจกรรมโรงเรียนอย่างต่อเนื่อง", evidence: "ภาพกิจกรรมร่วมกับคณะครู, บันทึก PLC", link: "https://drive.google.com", image: "" },
+      { code: "1.1.1", domain: "domain1", title: "การมีวินัยในตนเอง ยอมรับและถือปฏิบัติตามกฎ กติกา มารยาท ขนบธรรมเนียมและแบบแผนอันดีงามของสังคม", result: "ปฏิบัติตนตามระเบียบวินัยของทางราชการ แต่งกายสุภาพเรียบร้อยถูกต้องตามระเบียบวันปฏิบัติราชการ และเป็นแบบอย่างที่ดีแก่นักเรียน", evidence: "สมุดลงเวลาปฏิบัติราชการ, ภาพการแต่งกายตามระเบียบ", link: "https://drive.google.com", image: "" },
+      { code: "1.1.2", domain: "domain1", title: "การรักษาและเสริมสร้างวินัยในตำแหน่งหน้าที่ราชการ การปฏิบัติตามกฎหมาย ระเบียบแบบแผนของทางราชการ", result: "รักษาวินัยอย่างเคร่งครัด ไม่เคยขาดราชการ ละทิ้งหน้าที่ หรือถูกตักเตือนทางวินัย ปฏิบัติตาม พ.ร.บ.ระเบียบข้าราชการครูฯ", evidence: "ก.พ.7, บันทึกการปฏิบัติงาน", link: "https://drive.google.com", image: "" },
+      { code: "1.1.3", domain: "domain1", title: "การตรงต่อเวลาและการอุทิศเวลาให้แก่ทางราชการและผู้เรียนอย่างต่อเนื่อง", result: "มาปฏิบัติหน้าที่ก่อนเวลา 07.30 น. ปฏิบัติหน้าที่เวรประจำวันหน้าประตูโรงเรียน และอุทิศเวลาสอนซ่อมเสริมวิทยาการคำนวณ", evidence: "สมุดลงเวลา, ภาพเวรยามประจำวัน", link: "https://drive.google.com", image: "" },
+      { code: "1.1.4", domain: "domain1", title: "ความซื่อสัตย์ สุจริตในการปฏิบัติหน้าที่ การรักษาผลประโยชน์ของทางราชการและไม่มีประโยชน์ทับซ้อน", result: "ปฏิบัติหน้าที่งานฝ่ายงบประมาณและพัสดุด้วยความโปร่งใส ตรวจสอบได้ จัดซื้อจัดจ้างตามระเบียบพัสดุภาครัฐ", evidence: "เอกสารตรวจรับพัสดุ, รายงานบัญชี", link: "https://drive.google.com", image: "" },
+      { code: "1.1.5", domain: "domain1", title: "การปฏิบัติตามคำสั่งของผู้บังคับบัญชาซึ่งสั่งในหน้าที่ราชการโดยชอบด้วยกฎหมายและระเบียบ", result: "สนองนโยบายและปฏิบัติตามคำสั่งของผู้บริหารโรงเรียนวัดควนเนียงอย่างเคร่งครัด ทุ่มเทและสำเร็จลุล่วงทุกภารกิจ", evidence: "คำสั่งแต่งตั้งปฏิบัติหน้าที่, แฟ้มคำสั่งโรงเรียน", link: "https://drive.google.com", image: "" },
+      { code: "1.1.6", domain: "domain1", title: "การรักษาความสามัคคี มีน้ำใจ เอื้อเฟื้อเผื่อแผ่ต่อเพื่อนร่วมงาน องค์กร และชุมชน", result: "ให้ความร่วมมือและช่วยเหลือเพื่อนครูทั้งด้านโสตทัศนูปกรณ์ งานระบบคอมพิวเตอร์ และการจัดกิจกรรมโรงเรียนอย่างต่อเนื่อง", evidence: "ภาพกิจกรรมร่วมกับคณะครู, บันทึก PLC", link: "https://drive.google.com", image: "" },
 
       // ด้านที่ 2: คุณธรรม จริยธรรม (3)
-      { code: "1.2.1", domain: "domain2", title: "การปฏิบัติตนตามหลักศาสนาที่ตนนับถืออย่างเคร่งครัด", status: "รอการประเมิน", result: "ยึดมั่นและปฏิบัติตนตามหลักพุทธศาสนา ร่วมกิจกรรมวันสำคัญทางศาสนา ณ วัดควนเนียง และนำนักเรียนสวดมนต์ประจำสัปดาห์", evidence: "ภาพถ่ายกิจกรรมวันสำคัญทางศาสนา, โครงการโรงเรียนวิถีพุทธ", link: "https://drive.google.com", image: "" },
-      { code: "1.2.2", domain: "domain2", title: "การยึดมั่นในขนบธรรมเนียมประเพณี ศิลปวัฒนธรรม และการอนุรักษ์สิ่งแวดล้อม", status: "รอการประเมิน", result: "ส่งเสริมและเข้าร่วมกิจกรรมประเพณีท้องถิ่น เช่น ประเพณีลอยกระทง วันสงกรานต์ และรณรงค์คัดแยกขยะในห้องเรียน", evidence: "ภาพกิจกรรมวันสำคัญทางประเพณี, กิจกรรม 5 ส ห้องคอมพิวเตอร์", link: "https://drive.google.com", image: "" },
-      { code: "1.2.3", domain: "domain2", title: "การมีจิตสาธารณะ เสียสละ มุ่งประโยชน์ส่วนรวมมากกว่าประโยชน์ส่วนตน", status: "รอการประเมิน", result: "ร่วมกิจกรรมจิตอาสาพระราชทาน พัฒนาสิ่งแวดล้อมโรงเรียนวัดควนเนียงและชุมชนโดยรอบอย่างสม่ำเสมอ", evidence: "เกียรติบัตรจิตอาสา, ภาพถ่ายกิจกรรมพัฒนาชุมชน", link: "https://drive.google.com", image: "" },
+      { code: "1.2.1", domain: "domain2", title: "การปฏิบัติตนตามหลักศาสนาที่ตนนับถืออย่างเคร่งครัด", result: "ยึดมั่นและปฏิบัติตนตามหลักพุทธศาสนา ร่วมกิจกรรมวันสำคัญทางศาสนา ณ วัดควนเนียง และนำนักเรียนสวดมนต์ประจำสัปดาห์", evidence: "ภาพถ่ายกิจกรรมวันสำคัญทางศาสนา, โครงการโรงเรียนวิถีพุทธ", link: "https://drive.google.com", image: "" },
+      { code: "1.2.2", domain: "domain2", title: "การยึดมั่นในขนบธรรมเนียมประเพณี ศิลปวัฒนธรรม และการอนุรักษ์สิ่งแวดล้อม", result: "ส่งเสริมและเข้าร่วมกิจกรรมประเพณีท้องถิ่น เช่น ประเพณีลอยกระทง วันสงกรานต์ และรณรงค์คัดแยกขยะในห้องเรียน", evidence: "ภาพกิจกรรมวันสำคัญทางประเพณี, กิจกรรม 5 ส ห้องคอมพิวเตอร์", link: "https://drive.google.com", image: "" },
+      { code: "1.2.3", domain: "domain2", title: "การมีจิตสาธารณะ เสียสละ มุ่งประโยชน์ส่วนรวมมากกว่าประโยชน์ส่วนตน", result: "ร่วมกิจกรรมจิตอาสาพระราชทาน พัฒนาสิ่งแวดล้อมโรงเรียนวัดควนเนียงและชุมชนโดยรอบอย่างสม่ำเสมอ", evidence: "เกียรติบัตรจิตอาสา, ภาพถ่ายกิจกรรมพัฒนาชุมชน", link: "https://drive.google.com", image: "" },
 
       // ด้านที่ 3: จรรยาบรรณวิชาชีพ (10)
-      { code: "1.3.1", domain: "domain3", title: "การพัฒนาวิชาชีพและบุคลิกภาพอย่างต่อเนื่อง", status: "รอการประเมิน", result: "ศึกษาหาความรู้ด้านเทคโนโลยี AI และวิทยาการคำนวณ พัฒนาตนเองสู่การเป็นวิทยากร สสวท. และครูแกนนำ", evidence: "เกียรติบัตรการอบรม, วุฒิบัตรวิทยากร AI", link: "https://drive.google.com", image: "" },
-      { code: "1.3.2", domain: "domain3", title: "วิสัยทัศน์ รู้และเข้าใจ สนใจ ติดตามความเปลี่ยนแปลงด้านวิทยาการ เศรษฐกิจ สังคม การเมือง", status: "รอการประเมิน", result: "ติดตามแนวโน้มด้านปัญญาประดิษฐ์ (AI Literacy) และนำมาบูรณาการจัดทำหลักสูตร Unplugged Coding", evidence: "แผนการจัดการเรียนรู้ C-ALADIN, สื่อการสอน", link: "https://drive.google.com", image: "" },
-      { code: "1.3.3", domain: "domain3", title: "ความไม่อคติและปฏิบัติต่อศิษย์อย่างเสมอภาค", status: "รอการประเมิน", result: "ให้ความรัก ความเมตตา และเปิดโอกาสให้นักเรียนทุกคนได้ใช้อุปกรณ์คอมพิวเตอร์อย่างเท่าเทียม 1 คนต่อ 1 เครื่อง", evidence: "บันทึกการจัดสภาพแวดล้อมชั้นเรียน, ภาพห้องคอมพิวเตอร์", link: "https://drive.google.com", image: "" },
-      { code: "1.3.4", domain: "domain3", title: "การส่งเสริมการเรียนรู้ ทักษะ และนิสัยที่ถูกต้องดีงามแก่ศิษย์", status: "รอการประเมิน", result: "ปลูกฝังวินัยเชิงบวก การใช้สื่อสังคมออนไลน์อย่างรู้เท่าทัน และความปลอดภัยทางไซเบอร์ในคาบเรียนเทคโนโลยี", evidence: "ชุดกิจกรรม Digital Literacy, แผนบูรณาการความปลอดภัย", link: "https://drive.google.com", image: "" },
-      { code: "1.3.5", domain: "domain3", title: "การประพฤติปฏิบัติตนเป็นแบบอย่างที่ดีแก่ผู้เรียน", status: "รอการประเมิน", result: "เป็นแบบอย่างในการพูดจาไพเราะ มีสัมมาคารวะ ตรงต่อเวลา และมีจิตใจโอบอ้อมอารีแก่นักเรียน", evidence: "แบบสังเกตพฤติกรรมครู, ผลการประเมินจากผู้บริหาร", link: "https://drive.google.com", image: "" },
-      { code: "1.3.6", domain: "domain3", title: "การไม่แสวงหาประโยชน์อันมิชอบจากผู้เรียน", status: "รอการประเมิน", result: "ไม่เคยเรียกรับผลประโยชน์ ของขวัญ หรือผลตอบแทนใดๆ จากผู้ปกครองและนักเรียน ให้บริการทางการศึกษาอย่างเท่าเทียม", evidence: "รายงานความโปร่งใส, บันทึกการเยี่ยมบ้าน", link: "https://drive.google.com", image: "" },
-      { code: "1.3.7", domain: "domain3", title: "การให้ความร่วมมือและช่วยเหลือเพื่อนครูและผู้ร่วมงาน", status: "รอการประเมิน", result: "ช่วยสนับสนุนเทคโนโลยี ออกแบบสื่อสิ่งพิมพ์ และจัดการระบบเสียงในงานกิจกรรมโรงเรียนทุกรายการ", evidence: "ภาพถ่ายการปฏิบัติงานเบื้องหลัง, บันทึกความร่วมมือ", link: "https://drive.google.com", image: "" },
-      { code: "1.3.8", domain: "domain3", title: "การสร้างความสามัคคีในหมู่คณะและรักษาเกียรติแห่งวิชาชีพ", status: "รอการประเมิน", result: "ร่วมกิจกรรมสานสัมพันธ์คณะครู รับฟังความคิดเห็น และรักษาบรรยากาศการทำงานที่เป็นกัลยาณมิตร", evidence: "ภาพการประชุมประจำเดือน, กิจกรรมสร้างขวัญกำลังใจ", link: "https://drive.google.com", image: "" },
-      { code: "1.3.9", domain: "domain3", title: "การร่วมมือกับชุมชนในการพัฒนาการศึกษา", status: "รอการประเมิน", result: "ร่วมประชุมผู้ปกครอง จัดทำระบบสารสนเทศเพจโรงเรียนเพื่อประชาสัมพันธ์ข่าวสารสู่ชุมชนควนเนียง", evidence: "เพจ Facebook โรงเรียนวัดควนเนียง, เอกสารประชาสัมพันธ์", link: "https://drive.google.com", image: "" },
-      { code: "1.3.10", domain: "domain3", title: "การอนุรักษ์ ส่งเสริมภูมิปัญญาและศิลปวัฒนธรรมท้องถิ่น", status: "รอการประเมิน", result: "นำภูมิปัญญาท้องถิ่นอำเภอควนเนียงมาเป็นโจทย์โครงงานวิทยาการคำนวณและภาพยนตร์สั้นนักเรียน", evidence: "ผลงานภาพยนตร์สั้น 'เมล็ดพันธุ์', โครงงานนักเรียน", link: "https://drive.google.com", image: "" },
+      { code: "1.3.1", domain: "domain3", title: "การพัฒนาวิชาชีพและบุคลิกภาพอย่างต่อเนื่อง", result: "ศึกษาหาความรู้ด้านเทคโนโลยี AI และวิทยาการคำนวณ พัฒนาตนเองสู่การเป็นวิทยากร สสวท. และครูแกนนำ", evidence: "เกียรติบัตรการอบรม, วุฒิบัตรวิทยากร AI", link: "https://drive.google.com", image: "" },
+      { code: "1.3.2", domain: "domain3", title: "วิสัยทัศน์ รู้และเข้าใจ สนใจ ติดตามความเปลี่ยนแปลงด้านวิทยาการ เศรษฐกิจ สังคม การเมือง", result: "ติดตามแนวโน้มด้านปัญญาประดิษฐ์ (AI Literacy) และนำมาบูรณาการจัดทำหลักสูตร Unplugged Coding", evidence: "แผนการจัดการเรียนรู้ C-ALADIN, สื่อการสอน", link: "https://drive.google.com", image: "" },
+      { code: "1.3.3", domain: "domain3", title: "ความไม่อคติและปฏิบัติต่อศิษย์อย่างเสมอภาค", result: "ให้ความรัก ความเมตตา และเปิดโอกาสให้นักเรียนทุกคนได้ใช้อุปกรณ์คอมพิวเตอร์อย่างเท่าเทียม 1 คนต่อ 1 เครื่อง", evidence: "บันทึกการจัดสภาพแวดล้อมชั้นเรียน, ภาพห้องคอมพิวเตอร์", link: "https://drive.google.com", image: "" },
+      { code: "1.3.4", domain: "domain3", title: "การส่งเสริมการเรียนรู้ ทักษะ และนิสัยที่ถูกต้องดีงามแก่ศิษย์", result: "ปลูกฝังวินัยเชิงบวก การใช้สื่อสังคมออนไลน์อย่างรู้เท่าทัน และความปลอดภัยทางไซเบอร์ในคาบเรียนเทคโนโลยี", evidence: "ชุดกิจกรรม Digital Literacy, แผนบูรณาการความปลอดภัย", link: "https://drive.google.com", image: "" },
+      { code: "1.3.5", domain: "domain3", title: "การประพฤติปฏิบัติตนเป็นแบบอย่างที่ดีแก่ผู้เรียน", result: "เป็นแบบอย่างในการพูดจาไพเราะ มีสัมมาคารวะ ตรงต่อเวลา และมีจิตใจโอบอ้อมอารีแก่นักเรียน", evidence: "แบบสังเกตพฤติกรรมครู, ผลการประเมินจากผู้บริหาร", link: "https://drive.google.com", image: "" },
+      { code: "1.3.6", domain: "domain3", title: "การไม่แสวงหาประโยชน์อันมิชอบจากผู้เรียน", result: "ไม่เคยเรียกรับผลประโยชน์ ของขวัญ หรือผลตอบแทนใดๆ จากผู้ปกครองและนักเรียน ให้บริการทางการศึกษาอย่างเท่าเทียม", evidence: "รายงานความโปร่งใส, บันทึกการเยี่ยมบ้าน", link: "https://drive.google.com", image: "" },
+      { code: "1.3.7", domain: "domain3", title: "การให้ความร่วมมือและช่วยเหลือเพื่อนครูและผู้ร่วมงาน", result: "ช่วยสนับสนุนเทคโนโลยี ออกแบบสื่อสิ่งพิมพ์ และจัดการระบบเสียงในงานกิจกรรมโรงเรียนทุกรายการ", evidence: "ภาพถ่ายการปฏิบัติงานเบื้องหลัง, บันทึกความร่วมมือ", link: "https://drive.google.com", image: "" },
+      { code: "1.3.8", domain: "domain3", title: "การสร้างความสามัคคีในหมู่คณะและรักษาเกียรติแห่งวิชาชีพ", result: "ร่วมกิจกรรมสานสัมพันธ์คณะครู รับฟังความคิดเห็น และรักษาบรรยากาศการทำงานที่เป็นกัลยาณมิตร", evidence: "ภาพการประชุมประจำเดือน, กิจกรรมสร้างขวัญกำลังใจ", link: "https://drive.google.com", image: "" },
+      { code: "1.3.9", domain: "domain3", title: "การร่วมมือกับชุมชนในการพัฒนาการศึกษา", result: "ร่วมประชุมผู้ปกครอง จัดทำระบบสารสนเทศเพจโรงเรียนเพื่อประชาสัมพันธ์ข่าวสารสู่ชุมชนควนเนียง", evidence: "เพจ Facebook โรงเรียนวัดควนเนียง, เอกสารประชาสัมพันธ์", link: "https://drive.google.com", image: "" },
+      { code: "1.3.10", domain: "domain3", title: "การอนุรักษ์ ส่งเสริมภูมิปัญญาและศิลปวัฒนธรรมท้องถิ่น", result: "นำภูมิปัญญาท้องถิ่นอำเภอควนเนียงมาเป็นโจทย์โครงงานวิทยาการคำนวณและภาพยนตร์สั้นนักเรียน", evidence: "ผลงานภาพยนตร์สั้น 'เมล็ดพันธุ์', โครงงานนักเรียน", link: "https://drive.google.com", image: "" },
 
       // ด้านที่ 4: พอเพียง (5)
-      { code: "1.4.1", domain: "domain4", title: "ความรู้ ความเข้าใจในหลักปรัชญาของเศรษฐกิจพอเพียง", status: "รอการประเมิน", result: "เข้าใจหลัก 3 ห่วง 2 เงื่อนไข บูรณาการสอนในกิจกรรมการออกแบบเทคโนโลยีอย่างคุ้มค่า", evidence: "แผนการสอนบูรณาการเศรษฐกิจพอเพียง", link: "https://drive.google.com", image: "" },
-      { code: "1.4.2", domain: "domain4", title: "การนำหลักเศรษฐกิจพอเพียงไปปรับใช้กับการจัดการเรียนรู้", status: "รอการประเมิน", result: "จัดกิจกรรม Unplugged Coding ใช้วัสดุเหลือใช้ กระดาษรีไซเคิล และอุปกรณ์ราคาประหยัดในการเรียนโค้ดดิ้ง", evidence: "ชุดการเรียนรู้ Unplugged Game, ภาพสื่อการสอน", link: "https://drive.google.com", image: "" },
-      { code: "1.4.3", domain: "domain4", title: "การนำหลักเศรษฐกิจพอเพียงไปใช้ในการดำรงชีวิตประจำวัน", status: "รอการประเมิน", result: "วางแผนการเงิน บันทึกบัญชีรายรับ-รายจ่ายส่วนตัว ใช้จ่ายอย่างสมเหตุสมผลและออมทรัพย์สม่ำเสมอ", evidence: "สมุดบันทึกรายรับ-รายจ่าย, สลิปเงินออม", link: "https://drive.google.com", image: "" },
-      { code: "1.4.4", domain: "domain4", title: "การเป็นแบบอย่างที่ดีในการใช้ทรัพยากรอย่างคุ้มค่า", status: "รอการประเมิน", result: "ประหยัดพลังงานไฟฟ้าและปิดสวิตช์คอมพิวเตอร์-เครื่องปรับอากาศห้องเรียนทุกครั้งหลังเสร็จสิ้นการสอน", evidence: "มาตรการประหยัดพลังงานห้องคอมพิวเตอร์", link: "https://drive.google.com", image: "" },
-      { code: "1.4.5", domain: "domain4", title: "การมีส่วนร่วมในโครงการเศรษฐกิจพอเพียงของสถานศึกษา", status: "รอการประเมิน", result: "สนับสนุนระบบสารสนเทศโครงการสวนเกษตรโรงเรียน และช่วยบันทึกข้อมูลผลผลิตการเกษตรเพื่ออาหารกลางวัน", evidence: "ตารางข้อมูลผลผลิต, ภาพกิจกรรมสหกรณ์โรงเรียน", link: "https://drive.google.com", image: "" },
+      { code: "1.4.1", domain: "domain4", title: "ความรู้ ความเข้าใจในหลักปรัชญาของเศรษฐกิจพอเพียง", result: "เข้าใจหลัก 3 ห่วง 2 เงื่อนไข บูรณาการสอนในกิจกรรมการออกแบบเทคโนโลยีอย่างคุ้มค่า", evidence: "แผนการสอนบูรณาการเศรษฐกิจพอเพียง", link: "https://drive.google.com", image: "" },
+      { code: "1.4.2", domain: "domain4", title: "การนำหลักเศรษฐกิจพอเพียงไปปรับใช้กับการจัดการเรียนรู้", result: "จัดกิจกรรม Unplugged Coding ใช้วัสดุเหลือใช้ กระดาษรีไซเคิล และอุปกรณ์ราคาประหยัดในการเรียนโค้ดดิ้ง", evidence: "ชุดการเรียนรู้ Unplugged Game, ภาพสื่อการสอน", link: "https://drive.google.com", image: "" },
+      { code: "1.4.3", domain: "domain4", title: "การนำหลักเศรษฐกิจพอเพียงไปใช้ในการดำรงชีวิตประจำวัน", result: "วางแผนการเงิน บันทึกบัญชีรายรับ-รายจ่ายส่วนตัว ใช้จ่ายอย่างสมเหตุสมผลและออมทรัพย์สม่ำเสมอ", evidence: "สมุดบันทึกรายรับ-รายจ่าย, สลิปเงินออม", link: "https://drive.google.com", image: "" },
+      { code: "1.4.4", domain: "domain4", title: "การเป็นแบบอย่างที่ดีในการใช้ทรัพยากรอย่างคุ้มค่า", result: "ประหยัดพลังงานไฟฟ้าและปิดสวิตช์คอมพิวเตอร์-เครื่องปรับอากาศห้องเรียนทุกครั้งหลังเสร็จสิ้นการสอน", evidence: "มาตรการประหยัดพลังงานห้องคอมพิวเตอร์", link: "https://drive.google.com", image: "" },
+      { code: "1.4.5", domain: "domain4", title: "การมีส่วนร่วมในโครงการเศรษฐกิจพอเพียงของสถานศึกษา", result: "สนับสนุนระบบสารสนเทศโครงการสวนเกษตรโรงเรียน และช่วยบันทึกข้อมูลผลผลิตการเกษตรเพื่ออาหารกลางวัน", evidence: "ตารางข้อมูลผลผลิต, ภาพกิจกรรมสหกรณ์โรงเรียน", link: "https://drive.google.com", image: "" },
 
       // ด้านที่ 5: จิตวิญญาณความเป็นครู (6)
-      { code: "1.5.1", domain: "domain5", title: "การเข้าสอนตรงเวลาและสอนเต็มเวลา", status: "รอการประเมิน", result: "เข้าสอนตรงตามตารางสอน 19 คาบต่อสัปดาห์ ควบคุมชั้นเรียนด้วยความเอาใจใส่ และสอนเต็มเวลาทุกคาบ", evidence: "ตารางสอนประจำสัปดาห์, ปพ.5", link: "https://drive.google.com", image: "" },
-      { code: "1.5.2", domain: "domain5", title: "การตระหนักในความรู้และทักษะที่ถูกต้องให้แก่ผู้เรียน", status: "รอการประเมิน", result: "เตรียมการสอนล่วงหน้า ค้นคว้าความรู้ด้านวิทยาการคำนวณที่ถูกต้องและทันสมัยมาถ่ายทอดแก่นักเรียน", evidence: "บันทึกหลังแผนการสอน, สื่อ Interactive Apps", link: "https://drive.google.com", image: "" },
-      { code: "1.5.3", domain: "domain5", title: "การสร้างความเสมอภาคและเป็นธรรมให้แก่ผู้เรียนทุกคน", status: "รอการประเมิน", result: "ดูแลนักเรียนที่มีทักษะต่างกันอย่างใกล้ชิด ให้โอกาสนักเรียนที่เรียนช้าได้ฝึกซ้ำและให้เพื่อนช่วยเพื่อน", evidence: "แบบบันทึกการเรียนรู้รายบุคคล, กิจกรรมกลุ่ม", link: "https://drive.google.com", image: "" },
-      { code: "1.5.4", domain: "domain5", title: "การเป็นที่พึ่งให้แก่ผู้เรียนได้ตลอดเวลา", status: "รอการประเมิน", result: "เปิดรับฟังปัญหาของนักเรียน ทั้งเรื่องการเรียนและการใช้ชีวิต ให้คำปรึกษาด้วยความเมตตาและอบอุ่น", evidence: "บันทึกการให้คำปรึกษา, บันทึกการโฮมรูม", link: "https://drive.google.com", image: "" },
-      { code: "1.5.5", domain: "domain5", title: "การจัดกิจกรรมส่งเสริมคุณธรรม จริยธรรม และทักษะชีวิต", status: "รอการประเมิน", result: "สอดแทรกคุณธรรมจริยธรรม การรู้แพ้รู้ชนะในการเล่นเกมสร้างสรรค์ และมารยาทในห้องปฏิบัติการ", evidence: "ภาพกิจกรรมกลุ่มในห้องคอมฯ, กฎกติกาห้องเรียน", link: "https://drive.google.com", image: "" },
-      { code: "1.5.6", domain: "domain5", title: "การทุ่มเท เสียสละเพื่อพัฒนาผู้เรียนอย่างเต็มศักยภาพ", status: "รอการประเมิน", result: "ฝึกซ้อมนักเรียนแข่งขันงานศิลปหัตถกรรมนักเรียน การประกวดภาพยนตร์สั้น และกิจกรรม Coding นอกเวลาเรียน", evidence: "ภาพฝึกซ้อมนักเรียน, เกียรติบัตรรางวัลนักเรียน", link: "https://drive.google.com", image: "" },
+      { code: "1.5.1", domain: "domain5", title: "การเข้าสอนตรงเวลาและสอนเต็มเวลา", result: "เข้าสอนตรงตามตารางสอน 19 คาบต่อสัปดาห์ ควบคุมชั้นเรียนด้วยความเอาใจใส่ และสอนเต็มเวลาทุกคาบ", evidence: "ตารางสอนประจำสัปดาห์, ปพ.5", link: "https://drive.google.com", image: "" },
+      { code: "1.5.2", domain: "domain5", title: "การตระหนักในความรู้และทักษะที่ถูกต้องให้แก่ผู้เรียน", result: "เตรียมการสอนล่วงหน้า ค้นคว้าความรู้ด้านวิทยาการคำนวณที่ถูกต้องและทันสมัยมาถ่ายทอดแก่นักเรียน", evidence: "บันทึกหลังแผนการสอน, สื่อ Interactive Apps", link: "https://drive.google.com", image: "" },
+      { code: "1.5.3", domain: "domain5", title: "การสร้างความเสมอภาคและเป็นธรรมให้แก่ผู้เรียนทุกคน", result: "ดูแลนักเรียนที่มีทักษะต่างกันอย่างใกล้ชิด ให้โอกาสนักเรียนที่เรียนช้าได้ฝึกซ้ำและให้เพื่อนช่วยเพื่อน", evidence: "แบบบันทึกการเรียนรู้รายบุคคล, กิจกรรมกลุ่ม", link: "https://drive.google.com", image: "" },
+      { code: "1.5.4", domain: "domain5", title: "การเป็นที่พึ่งให้แก่ผู้เรียนได้ตลอดเวลา", result: "เปิดรับฟังปัญหาของนักเรียน ทั้งเรื่องการเรียนและการใช้ชีวิต ให้คำปรึกษาด้วยความเมตตาและอบอุ่น", evidence: "บันทึกการให้คำปรึกษา, บันทึกการโฮมรูม", link: "https://drive.google.com", image: "" },
+      { code: "1.5.5", domain: "domain5", title: "การจัดกิจกรรมส่งเสริมคุณธรรม จริยธรรม และทักษะชีวิต", result: "สอดแทรกคุณธรรมจริยธรรม การรู้แพ้รู้ชนะในการเล่นเกมสร้างสรรค์ และมารยาทในห้องปฏิบัติการ", evidence: "ภาพกิจกรรมกลุ่มในห้องคอมฯ, กฎกติกาห้องเรียน", link: "https://drive.google.com", image: "" },
+      { code: "1.5.6", domain: "domain5", title: "การทุ่มเท เสียสละเพื่อพัฒนาผู้เรียนอย่างเต็มศักยภาพ", result: "ฝึกซ้อมนักเรียนแข่งขันงานศิลปหัตถกรรมนักเรียน การประกวดภาพยนตร์สั้น และกิจกรรม Coding นอกเวลาเรียน", evidence: "ภาพฝึกซ้อมนักเรียน, เกียรติบัตรรางวัลนักเรียน", link: "https://drive.google.com", image: "" },
 
       // ด้านที่ 6: จิตสำนึกความรับผิดชอบ (7)
-      { code: "1.6.1", domain: "domain6", title: "การมีเจตคติเชิงบวกต่อวิชาชีพครู", status: "รอการประเมิน", result: "ภูมิใจในการเป็นข้าราชการครู มุ่งมั่นพัฒนาตนเองและผู้เรียน นำเสนอภาพลักษณ์ที่ดีงามของครูสู่สังคม", evidence: "บทความแบ่งปันประสบการณ์, ผลงานเชิงประจักษ์", link: "https://drive.google.com", image: "" },
-      { code: "1.6.2", domain: "domain6", title: "การมุ่งมั่น ทุ่มเทในการปฏิบัติงานครูให้เกิดผลสัมฤทธิ์สูงสุด", status: "รอการประเมิน", result: "ทุ่มเทสร้างสื่อนวัตกรรม C-ALADIN MODEL จนนักเรียนมีทักษะการคิดเชิงคำนวณสูงขึ้นอย่างชัดเจน", evidence: "รายงานผลการใช้นวัตกรรม, สถิติคะแนนพัฒนาการ", link: "https://drive.google.com", image: "" },
-      { code: "1.6.3", domain: "domain6", title: "การเสียสละประโยชน์ส่วนตนเพื่อประโยชน์ของทางราชการ", status: "รอการประเมิน", result: "มาปฏิบัติงานในวันหยุดเมื่อมีภารกิจเร่งด่วน ดูแลระบบสารสนเทศ และเตรียมงานกิจกรรมสำคัญของโรงเรียน", evidence: "คำสั่งปฏิบัติงานวันหยุด, ภาพถ่ายการทำงาน", link: "https://drive.google.com", image: "" },
-      { code: "1.6.4", domain: "domain6", title: "การเป็นผู้นำและมีส่วนร่วมในการขับเคลื่อนองค์กรวิชาชีพ", status: "รอการประเมิน", result: "ร่วมเป็นวิทยากรอบรม AI Literacy ระดับเขตพื้นที่และ สสวท. ขยายผลความรู้สู่ครูในเครือข่าย", evidence: "หนังสือเชิญวิทยากร, ภาพถ่ายการบรรยาย", link: "https://drive.google.com", image: "" },
-      { code: "1.6.5", domain: "domain6", title: "การปกป้องชื่อเสียงและผลประโยชน์ขององค์กรวิชาชีพครู", status: "รอการประเมิน", result: "รักษาชื่อเสียงของสถานศึกษา ไม่โพสต์ข้อความเชิงลบต่อวิชาชีพ และปฏิบัติตามวินัยจรรยาบรรณวิชาชีพ", evidence: "การประเมินมาตรฐานจรรยาบรรณวิชาชีพ", link: "https://drive.google.com", image: "" },
-      { code: "1.6.6", domain: "domain6", title: "การส่งเสริมและมีส่วนร่วมในกิจกรรมของสมาคม/องค์กรวิชาชีพ", status: "รอการประเมิน", result: "เข้าร่วมกิจกรรมวันครู กิจกรรมของคุรุสภา และกลุ่มเครือข่ายครูวิทยาการคำนวณแห่งประเทศไทย", evidence: "ภาพร่วมงานวันครู, วารสารสมาคมครู", link: "https://drive.google.com", image: "" },
-      { code: "1.6.7", domain: "domain6", title: "การสร้างความร่วมมือกับทุกฝ่ายเพื่อยกระดับคุณภาพการศึกษา", status: "รอการประเมิน", result: "ประสานงานกับผู้ปกครอง คณะกรรมการสถานศึกษา และชุมชน เพื่อพัฒนาห้องคอมพิวเตอร์และสิ่งแวดล้อมการเรียนรู้", evidence: "รายงานการประชุมคณะกรรมการสถานศึกษา", link: "https://drive.google.com", image: "" }
+      { code: "1.6.1", domain: "domain6", title: "การมีเจตคติเชิงบวกต่อวิชาชีพครู", result: "ภูมิใจในการเป็นข้าราชการครู มุ่งมั่นพัฒนาตนเองและผู้เรียน นำเสนอภาพลักษณ์ที่ดีงามของครูสู่สังคม", evidence: "บทความแบ่งปันประสบการณ์, ผลงานเชิงประจักษ์", link: "https://drive.google.com", image: "" },
+      { code: "1.6.2", domain: "domain6", title: "การมุ่งมั่น ทุ่มเทในการปฏิบัติงานครูให้เกิดผลสัมฤทธิ์สูงสุด", result: "ทุ่มเทสร้างสื่อนวัตกรรม C-ALADIN MODEL จนนักเรียนมีทักษะการคิดเชิงคำนวณสูงขึ้นอย่างชัดเจน", evidence: "รายงานผลการใช้นวัตกรรม, สถิติคะแนนพัฒนาการ", link: "https://drive.google.com", image: "" },
+      { code: "1.6.3", domain: "domain6", title: "การเสียสละประโยชน์ส่วนตนเพื่อประโยชน์ของทางราชการ", result: "มาปฏิบัติงานในวันหยุดเมื่อมีภารกิจเร่งด่วน ดูแลระบบสารสนเทศ และเตรียมงานกิจกรรมสำคัญของโรงเรียน", evidence: "คำสั่งปฏิบัติงานวันหยุด, ภาพถ่ายการทำงาน", link: "https://drive.google.com", image: "" },
+      { code: "1.6.4", domain: "domain6", title: "การเป็นผู้นำและมีส่วนร่วมในการขับเคลื่อนองค์กรวิชาชีพ", result: "ร่วมเป็นวิทยากรอบรม AI Literacy ระดับเขตพื้นที่และ สสวท. ขยายผลความรู้สู่ครูในเครือข่าย", evidence: "หนังสือเชิญวิทยากร, ภาพถ่ายการบรรยาย", link: "https://drive.google.com", image: "" },
+      { code: "1.6.5", domain: "domain6", title: "การปกป้องชื่อเสียงและผลประโยชน์ขององค์กรวิชาชีพครู", result: "รักษาชื่อเสียงของสถานศึกษา ไม่โพสต์ข้อความเชิงลบต่อวิชาชีพ และปฏิบัติตามวินัยจรรยาบรรณวิชาชีพ", evidence: "การประเมินมาตรฐานจรรยาบรรณวิชาชีพ", link: "https://drive.google.com", image: "" },
+      { code: "1.6.6", domain: "domain6", title: "การส่งเสริมและมีส่วนร่วมในกิจกรรมของสมาคม/องค์กรวิชาชีพ", result: "เข้าร่วมกิจกรรมวันครู กิจกรรมของคุรุสภา และกลุ่มเครือข่ายครูวิทยาการคำนวณแห่งประเทศไทย", evidence: "ภาพร่วมงานวันครู, วารสารสมาคมครู", link: "https://drive.google.com", image: "" },
+      { code: "1.6.7", domain: "domain6", title: "การสร้างความร่วมมือกับทุกฝ่ายเพื่อยกระดับคุณภาพการศึกษา", result: "ประสานงานกับผู้ปกครอง คณะกรรมการสถานศึกษา และชุมชน เพื่อพัฒนาห้องคอมพิวเตอร์และสิ่งแวดล้อมการเรียนรู้", evidence: "รายงานการประชุมคณะกรรมการสถานศึกษา", link: "https://drive.google.com", image: "" }
     ]
   },
   comp2: {
-    title: "องค์ประกอบที่ 2: การประเมินผลการปฏิบัติงาน (6 ด้าน 18 ตัวชี้วัด)",
+    title: "องค์ประกอบที่ 2: ร่องรอยการปฏิบัติงาน (6 ด้าน 18 ตัวชี้วัด)",
     subtitle: "รายงานภาระงานการสอน การดูแลนักเรียน และงานสถานศึกษา 4 ฝ่าย (เกณฑ์ ว26/2561)",
     domains: [
-      { id: "domain1", name: "1. จัดการเรียนการสอน", count: 6 },
-      { id: "domain2", name: "2. บริหารชั้นเรียน", count: 3 },
-      { id: "domain3", name: "3. พัฒนาตนเอง", count: 3 },
-      { id: "domain4", name: "4. การทำงานเป็นทีม", count: 2 },
-      { id: "domain5", name: "5. ภารกิจสถานศึกษา", count: 1 },
-      { id: "domain6", name: "6. ภาษาและเทคโนโลยี", count: 3 }
+      { id: "domain1", name: "1. จัดการเรียนการสอน", icon: "fa-chalkboard-user", color: "indigo", count: 6 },
+      { id: "domain2", name: "2. บริหารชั้นเรียน", icon: "fa-people-roof", color: "cyan", count: 3 },
+      { id: "domain3", name: "3. พัฒนาตนเอง", icon: "fa-book-open-reader", color: "emerald", count: 3 },
+      { id: "domain4", name: "4. การทำงานเป็นทีม", icon: "fa-users-gear", color: "purple", count: 2 },
+      { id: "domain5", name: "5. ภารกิจสถานศึกษา", icon: "fa-school", color: "amber", count: 1 },
+      { id: "domain6", name: "6. ภาษาและเทคโนโลยี", icon: "fa-laptop-code", color: "rose", count: 3 }
     ],
     items: [
       // ด้านที่ 1: การจัดการเรียนการสอน (6)
-      { code: "2.1.1", domain: "domain1", title: "การนำผลการวิเคราะห์หลักสูตร มาตรฐานการเรียนรู้ และตัวชี้วัด มาจัดทำรายวิชาและหน่วยการเรียนรู้", status: "รอการประเมิน", result: "วิเคราะห์หลักสูตรกลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี จัดทำโครงสร้างรายวิชาวิทยาการคำนวณ ปฐมวัย - ป.6 ครบถ้วน", evidence: "หลักสูตรกลุ่มสาระฯ, กำหนดการสอนรายสัปดาห์", link: "https://drive.google.com", image: "" },
-      { code: "2.1.2", domain: "domain1", title: "การออกแบบการจัดการเรียนรู้โดยเน้นผู้เรียนเป็นสำคัญ (Active Learning)", status: "รอการประเมิน", result: "ออกแบบกิจกรรมการเรียนรู้แบบ Active Learning โดยใช้นวัตกรรม C-ALADIN MODEL ผสานเกมและการปฏิบัติจริง", evidence: "แผนการจัดการเรียนรู้ Active Learning, ใบกิจกรรม", link: "https://drive.google.com", image: "" },
-      { code: "2.1.3", domain: "domain1", title: "การจัดกิจกรรมการเรียนรู้ อำนวยความสะดวก และส่งเสริมการเรียนรู้ที่สอดคล้องกับผู้เรียน", status: "รอการประเมิน", result: "จัดกิจกรรมทั้งรูปแบบ Unplugged (บอร์ดเกม/การ์ดเกม) และ Plugged Coding ในห้องปฏิบัติการคอมพิวเตอร์", evidence: "ภาพถ่ายการจัดการเรียนรู้, ผลงานการเขียนโค้ดของนักเรียน", link: "https://drive.google.com", image: "" },
-      { code: "2.1.4", domain: "domain1", title: "การเลือกและใช้สื่อ เทคโนโลยี และแหล่งเรียนรู้ที่สอดคล้องกับกิจกรรม", status: "รอการประเมิน", result: "พัฒนาและนำสื่อ Interactive Web Apps, สื่อมัลติมีเดีย และโปรแกรม Scratch มาใช้ในการสอนวิทยาการคำนวณ", evidence: "ลิงก์สื่อเว็บแอป, Best Practice สพป.สงขลา เขต 2", link: "https://drive.google.com", image: "" },
-      { code: "2.1.5", domain: "domain1", title: "การวัดและประเมินผลการเรียนรู้ด้วยวิธีการที่หลากหลาย สอดคล้องกับมาตรฐาน", status: "รอการประเมิน", result: "ประเมินตามสภาพจริงด้วย Rubric Score, การทดสอบภาคปฏิบัติ, และการประเมินการทำงานกลุ่ม", evidence: "แบบประเมินชิ้นงาน, ปพ.5, คลังข้อสอบดิจิทัล", link: "https://drive.google.com", image: "" },
-      { code: "2.1.6", domain: "domain1", title: "การศึกษา วิเคราะห์ สังเคราะห์ หรือวิจัย เพื่อแก้ปัญหาหรือพัฒนาการเรียนรู้", status: "รอการประเมิน", result: "จัดทำวิจัยในชั้นเรียนเรื่องการพัฒนาทักษะการคิดเชิงคำนวณโดยใช้ C-ALADIN MODEL สำหรับนักเรียนชั้น ป.6", evidence: "เล่มรายงานวิจัยในชั้นเรียน, บทคัดย่อวิจัย", link: "https://drive.google.com", image: "" },
+      { code: "2.1.1", domain: "domain1", title: "การนำผลการวิเคราะห์หลักสูตร มาตรฐานการเรียนรู้ และตัวชี้วัด มาจัดทำรายวิชาและหน่วยการเรียนรู้", result: "วิเคราะห์หลักสูตรกลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี จัดทำโครงสร้างรายวิชาวิทยาการคำนวณ ปฐมวัย - ป.6 ครบถ้วน", evidence: "หลักสูตรกลุ่มสาระฯ, กำหนดการสอนรายสัปดาห์", link: "https://drive.google.com", image: "" },
+      { code: "2.1.2", domain: "domain1", title: "การออกแบบการจัดการเรียนรู้โดยเน้นผู้เรียนเป็นสำคัญ (Active Learning)", result: "ออกแบบกิจกรรมการเรียนรู้แบบ Active Learning โดยใช้นวัตกรรม C-ALADIN MODEL ผสานเกมและการปฏิบัติจริง", evidence: "แผนการจัดการเรียนรู้ Active Learning, ใบกิจกรรม", link: "https://drive.google.com", image: "" },
+      { code: "2.1.3", domain: "domain1", title: "การจัดกิจกรรมการเรียนรู้ อำนวยความสะดวก และส่งเสริมการเรียนรู้ที่สอดคล้องกับผู้เรียน", result: "จัดกิจกรรมทั้งรูปแบบ Unplugged (บอร์ดเกม/การ์ดเกม) และ Plugged Coding ในห้องปฏิบัติการคอมพิวเตอร์", evidence: "ภาพถ่ายการจัดการเรียนรู้, ผลงานการเขียนโค้ดของนักเรียน", link: "https://drive.google.com", image: "" },
+      { code: "2.1.4", domain: "domain1", title: "การเลือกและใช้สื่อ เทคโนโลยี และแหล่งเรียนรู้ที่สอดคล้องกับกิจกรรม", result: "พัฒนาและนำสื่อ Interactive Web Apps, สื่อมัลติมีเดีย และโปรแกรม Scratch มาใช้ในการสอนวิทยาการคำนวณ", evidence: "ลิงก์สื่อเว็บแอป, Best Practice สพป.สงขลา เขต 2", link: "https://drive.google.com", image: "" },
+      { code: "2.1.5", domain: "domain1", title: "การวัดและประเมินผลการเรียนรู้ด้วยวิธีการที่หลากหลาย สอดคล้องกับมาตรฐาน", result: "ประเมินตามสภาพจริงด้วย Rubric Score, การทดสอบภาคปฏิบัติ, และการประเมินการทำงานกลุ่ม", evidence: "แบบประเมินชิ้นงาน, ปพ.5, คลังข้อสอบดิจิทัล", link: "https://drive.google.com", image: "" },
+      { code: "2.1.6", domain: "domain1", title: "การศึกษา วิเคราะห์ สังเคราะห์ หรือวิจัย เพื่อแก้ปัญหาหรือพัฒนาการเรียนรู้", result: "จัดทำวิจัยในชั้นเรียนเรื่องการพัฒนาทักษะการคิดเชิงคำนวณโดยใช้ C-ALADIN MODEL สำหรับนักเรียนชั้น ป.6", evidence: "เล่มรายงานวิจัยในชั้นเรียน, บทคัดย่อวิจัย", link: "https://drive.google.com", image: "" },
 
       // ด้านที่ 2: การบริหารจัดการชั้นเรียน (3)
-      { code: "2.2.1", domain: "domain2", title: "การจัดบรรยากาศที่ส่งเสริมการเรียนรู้ กระบวนการคิด ทักษะชีวิต และพัฒนาผู้เรียน", status: "รอการประเมิน", result: "จัดห้องปฏิบัติการคอมพิวเตอร์ให้สะอาด มีป้ายนิเทศความรู้ ปลอดภัยต่อการใช้อุปกรณ์ และเอื้อต่อการสร้างสรรค์", evidence: "ภาพถ่ายบรรยากาศห้องคอมพิวเตอร์, ป้ายนิเทศดิจิทัล", link: "https://drive.google.com", image: "" },
-      { code: "2.2.2", domain: "domain2", title: "การดำเนินการตามระบบดูแลช่วยเหลือนักเรียน โดยมีการรวบรวมข้อมูลรายบุคคล", status: "รอการประเมิน", result: "ออกเยี่ยมบ้านนักเรียนชั้น ป.6 ครบ 100%, คัดกรองนักเรียนผ่านแบบประเมิน SDQ และจัดทำสารสนเทศรายบุคคล", evidence: "รายงานการเยี่ยมบ้าน, แบบบันทึก SDQ รายบุคคล", link: "https://drive.google.com", image: "" },
-      { code: "2.2.3", domain: "domain2", title: "การอบรมบ่มนิสัยให้ผู้เรียนมีคุณธรรม จริยธรรม คุณลักษณะอันพึงประสงค์ และค่านิยมที่ดี", status: "รอการประเมิน", result: "จัดกิจกรรมโฮมรูม สอดแทรกมารยาทในการใช้ห้องคอมพิวเตอร์ การมีน้ำใจ และวินัยในการจัดเก็บอุปกรณ์", evidence: "บันทึกการโฮมรูม, แบบประเมินคุณลักษณะอันพึงประสงค์", link: "https://drive.google.com", image: "" },
+      { code: "2.2.1", domain: "domain2", title: "การจัดบรรยากาศที่ส่งเสริมการเรียนรู้ กระบวนการคิด ทักษะชีวิต และพัฒนาผู้เรียน", result: "จัดห้องปฏิบัติการคอมพิวเตอร์ให้สะอาด มีป้ายนิเทศความรู้ ปลอดภัยต่อการใช้อุปกรณ์ และเอื้อต่อการสร้างสรรค์", evidence: "ภาพถ่ายบรรยากาศห้องคอมพิวเตอร์, ป้ายนิเทศดิจิทัล", link: "https://drive.google.com", image: "" },
+      { code: "2.2.2", domain: "domain2", title: "การดำเนินการตามระบบดูแลช่วยเหลือนักเรียน โดยมีการรวบรวมข้อมูลรายบุคคล", result: "ออกเยี่ยมบ้านนักเรียนชั้น ป.6 ครบ 100%, คัดกรองนักเรียนผ่านแบบประเมิน SDQ และจัดทำสารสนเทศรายบุคคล", evidence: "รายงานการเยี่ยมบ้าน, แบบบันทึก SDQ รายบุคคล", link: "https://drive.google.com", image: "" },
+      { code: "2.2.3", domain: "domain2", title: "การอบรมบ่มนิสัยให้ผู้เรียนมีคุณธรรม จริยธรรม คุณลักษณะอันพึงประสงค์ และค่านิยมที่ดี", result: "จัดกิจกรรมโฮมรูม สอดแทรกมารยาทในการใช้ห้องคอมพิวเตอร์ การมีน้ำใจ และวินัยในการจัดเก็บอุปกรณ์", evidence: "บันทึกการโฮมรูม, แบบประเมินคุณลักษณะอันพึงประสงค์", link: "https://drive.google.com", image: "" },
 
       // ด้านที่ 3: การพัฒนาตนเอง (3)
-      { code: "2.3.1", domain: "domain3", title: "การจัดทำแผนพัฒนาตนเองรายบุคคล (ID PLAN)", status: "รอการประเมิน", result: "จัดทำแผน ID PLAN มุ่งเน้นการพัฒนาทักษะปัญญาประดิษฐ์ (AI), การจัดการเรียนรู้เชิงรุก และงานประกันคุณภาพ", evidence: "เล่มแผนพัฒนาตนเอง (ID PLAN)", link: "https://drive.google.com", image: "" },
-      { code: "2.3.2", domain: "domain3", title: "การเข้าร่วมชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC) เพื่อแลกเปลี่ยนเรียนรู้", status: "รอการประเมิน", result: "ร่วมกลุ่ม PLC โรงเรียนวัดควนเนียง แลกเปลี่ยนประเด็นการพัฒนาการอ่านและการคิดเชิงคำนวณ ครบตามเกณฑ์ชั่วโมง", evidence: "สมุดบันทึกชั่วโมง PLC, ภาพถ่ายการประชุมกลุ่ม", link: "https://drive.google.com", image: "" },
-      { code: "2.3.3", domain: "domain3", title: "การนำความรู้ ความสามารถ ทักษะที่ได้จากการพัฒนาตนเองมาใช้ในการสอน", status: "รอการประเมิน", result: "นำความรู้จากการอบรม Canva for Education และ AI มาออกแบบใบงานและสื่อการสอนให้มีความน่าสนใจ", evidence: "สื่อการสอนดิจิทัล, เกียรติบัตรการอบรม", link: "https://drive.google.com", image: "" },
+      { code: "2.3.1", domain: "domain3", title: "การจัดทำแผนพัฒนาตนเองรายบุคคล (ID PLAN)", result: "จัดทำแผน ID PLAN มุ่งเน้นการพัฒนาทักษะปัญญาประดิษฐ์ (AI), การจัดการเรียนรู้เชิงรุก และงานประกันคุณภาพ", evidence: "เล่มแผนพัฒนาตนเอง (ID PLAN)", link: "https://drive.google.com", image: "" },
+      { code: "2.3.2", domain: "domain3", title: "การเข้าร่วมชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC) เพื่อแลกเปลี่ยนเรียนรู้", result: "ร่วมกลุ่ม PLC โรงเรียนวัดควนเนียง แลกเปลี่ยนประเด็นการพัฒนาการอ่านและการคิดเชิงคำนวณ ครบตามเกณฑ์ชั่วโมง", evidence: "สมุดบันทึกชั่วโมง PLC, ภาพถ่ายการประชุมกลุ่ม", link: "https://drive.google.com", image: "" },
+      { code: "2.3.3", domain: "domain3", title: "การนำความรู้ ความสามารถ ทักษะที่ได้จากการพัฒนาตนเองมาใช้ในการสอน", result: "นำความรู้จากการอบรม Canva for Education และ AI มาออกแบบใบงานและสื่อการสอนให้มีความน่าสนใจ", evidence: "สื่อการสอนดิจิทัล, เกียรติบัตรการอบรม", link: "https://drive.google.com", image: "" },
 
       // ด้านที่ 4: การทำงานเป็นทีม (2)
-      { code: "2.4.1", domain: "domain4", title: "หลักการทำงานเป็นทีม และการมีส่วนร่วมในกิจกรรมกลุ่มอย่างสร้างสรรค์", status: "รอการประเมิน", result: "ให้ความร่วมมือในการทำงานกับคณะครูทุกกลุ่มสาระฯ มีมนุษยสัมพันธ์ดี รับฟังความคิดเห็นและมุ่งผลสำเร็จร่วมกัน", evidence: "ภาพการจัดกิจกรรมค่ายวิชาการ, บันทึกการประชุม", link: "https://drive.google.com", image: "" },
-      { code: "2.4.2", domain: "domain4", title: "การพัฒนาทีมงานและการสร้างเครือข่ายความร่วมมือในการจัดการศึกษา", status: "รอการประเมิน", result: "ร่วมมือกับเครือข่ายครูคอมพิวเตอร์อำเภอควนเนียงในการจัดกิจกรรมแข่งขันกีฬาและทักษะวิชาการ", evidence: "คำสั่งเครือข่ายโรงเรียน, ภาพกิจกรรมเครือข่าย", link: "https://drive.google.com", image: "" },
+      { code: "2.4.1", domain: "domain4", title: "หลักการทำงานเป็นทีม และการมีส่วนร่วมในกิจกรรมกลุ่มอย่างสร้างสรรค์", result: "ให้ความร่วมมือในการทำงานกับคณะครูทุกกลุ่มสาระฯ มีมนุษยสัมพันธ์ดี รับฟังความคิดเห็นและมุ่งผลสำเร็จร่วมกัน", evidence: "ภาพการจัดกิจกรรมค่ายวิชาการ, บันทึกการประชุม", link: "https://drive.google.com", image: "" },
+      { code: "2.4.2", domain: "domain4", title: "การพัฒนาทีมงานและการสร้างเครือข่ายความร่วมมือในการจัดการศึกษา", result: "ร่วมมือกับเครือข่ายครูคอมพิวเตอร์อำเภอควนเนียงในการจัดกิจกรรมแข่งขันกีฬาและทักษะวิชาการ", evidence: "คำสั่งเครือข่ายโรงเรียน, ภาพกิจกรรมเครือข่าย", link: "https://drive.google.com", image: "" },
 
-      // ด้านที่ 5: งานกิจกรรมตามภารกิจบริหารงานของสถานศึกษา (1)
-      { code: "2.5.1", domain: "domain5", title: "มีความรู้ความเข้าใจภาระงานของสถานศึกษา และมีส่วนร่วมปฏิบัติงาน 4 ฝ่าย", status: "รอการประเมิน", result: "ปฏิบัติหน้าที่งานฝ่ายวิชาการ (ครูผู้สอน/วัดผล), งานฝ่ายงบประมาณ (พัสดุ), งานฝ่ายบุคคล (เวรยาม), และฝ่ายทั่วไป (โสตฯ)", evidence: "คำสั่งมอบหมายภาระงาน 4 ฝ่าย, แฟ้มงานสารสนเทศ", link: "https://drive.google.com", image: "" },
+      // ด้านที่ 5: ภารกิจสถานศึกษา (1)
+      { code: "2.5.1", domain: "domain5", title: "มีความรู้ความเข้าใจภาระงานของสถานศึกษา และมีส่วนร่วมปฏิบัติงาน 4 ฝ่าย", result: "ปฏิบัติหน้าที่งานฝ่ายวิชาการ (ครูผู้สอน/วัดผล), งานฝ่ายงบประมาณ (พัสดุ), งานฝ่ายบุคคล (เวรยาม), และฝ่ายทั่วไป (โสตฯ)", evidence: "คำสั่งมอบหมายภาระงาน 4 ฝ่าย, แฟ้มงานสารสนเทศ", link: "https://drive.google.com", image: "" },
 
       // ด้านที่ 6: การใช้ภาษาและเทคโนโลยี (3)
-      { code: "2.6.1", domain: "domain6", title: "การใช้ภาษาไทยเพื่อการสื่อสารในการปฏิบัติหน้าที่ได้อย่างถูกต้อง เหมาะสม", status: "รอการประเมิน", result: "สื่อสารภาษาไทยอย่างถูกต้อง ชัดเจน ทั้งในการจัดการเรียนการสอน การจัดทำรายงาน SAR และหนังสือราชการ", evidence: "เอกสารรายงานผลสัมฤทธิ์, รายงาน SAR", link: "https://drive.google.com", image: "" },
-      { code: "2.6.2", domain: "domain6", title: "การใช้ภาษาต่างประเทศ (ภาษาอังกฤษ) เพื่อการจัดการเรียนรู้และการสืบค้น", status: "รอการประเมิน", result: "ใช้ภาษาอังกฤษขั้นพื้นฐานในคำสั่งโค้ดดิ้ง (Block-based Code) และสืบค้นแหล่งเรียนรู้ระดับสากล", evidence: "ใบกิจกรรม Coding ภาษาอังกฤษ, ผลงาน Scratch", link: "https://drive.google.com", image: "" },
-      { code: "2.6.3", domain: "domain6", title: "การใช้เทคโนโลยีดิจิทัลเพื่อการศึกษา การจัดการเรียนรู้ และการบริหารจัดการ", status: "รอการประเมิน", result: "ดูแลระบบเครือข่ายอินเทอร์เน็ตโรงเรียน เพจ Facebook โรงเรียนวัดควนเนียง และพัฒนาเว็บแอปประเมินตนเองดิจิทัล", evidence: "ลิงก์เว็บแอปพลิเคชัน, หน้าเพจ Facebook โรงเรียน", link: "https://drive.google.com", image: "" }
+      { code: "2.6.1", domain: "domain6", title: "การใช้ภาษาไทยเพื่อการสื่อสารในการปฏิบัติหน้าที่ได้อย่างถูกต้อง เหมาะสม", result: "สื่อสารภาษาไทยอย่างถูกต้อง ชัดเจน ทั้งในการจัดการเรียนการสอน การจัดทำรายงาน SAR และหนังสือราชการ", evidence: "เอกสารรายงานผลสัมฤทธิ์, รายงาน SAR", link: "https://drive.google.com", image: "" },
+      { code: "2.6.2", domain: "domain6", title: "การใช้ภาษาต่างประเทศ (ภาษาอังกฤษ) เพื่อการจัดการเรียนรู้และการสืบค้น", result: "ใช้ภาษาอังกฤษขั้นพื้นฐานในคำสั่งโค้ดดิ้ง (Block-based Code) และสืบค้นแหล่งเรียนรู้ระดับสากล", evidence: "ใบกิจกรรม Coding ภาษาอังกฤษ, ผลงาน Scratch", link: "https://drive.google.com", image: "" },
+      { code: "2.6.3", domain: "domain6", title: "การใช้เทคโนโลยีดิจิทัลเพื่อการศึกษา การจัดการเรียนรู้ และการบริหารจัดการ", result: "ดูแลระบบเครือข่ายอินเทอร์เน็ตโรงเรียน เพจ Facebook โรงเรียนวัดควนเนียง และพัฒนาเว็บแอปประเมินตนเองดิจิทัล", evidence: "ลิงก์เว็บแอปพลิเคชัน, หน้าเพจ Facebook โรงเรียน", link: "https://drive.google.com", image: "" }
     ]
   }
 };
 
-// Global States
 var evalCurrentTab = 'comp1';
 var evalCurrentDomain = 'all';
+var evalEvidenceFilter = 'all';
+var evalViewMode = 'grid';
 var evalDataStore = null;
-var evalOpenAccordions = new Set();
-var evalActiveEditCode = null;
-var evalTempImageUrl = "";
+var evalDrawerImgUrl = "";
+
+var EVAL_DOMAIN_COLORS = {
+  indigo: { bg: 'bg-indigo-50', text: 'text-indigo-600', border: 'border-indigo-500', bar: 'bg-indigo-600', ring: 'ring-indigo-200', strip: 'border-l-indigo-500' },
+  emerald: { bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-500', bar: 'bg-emerald-600', ring: 'ring-emerald-200', strip: 'border-l-emerald-500' },
+  cyan: { bg: 'bg-cyan-50', text: 'text-cyan-600', border: 'border-cyan-500', bar: 'bg-cyan-600', ring: 'ring-cyan-200', strip: 'border-l-cyan-500' },
+  teal: { bg: 'bg-teal-50', text: 'text-teal-600', border: 'border-teal-500', bar: 'bg-teal-600', ring: 'ring-teal-200', strip: 'border-l-teal-500' },
+  rose: { bg: 'bg-rose-50', text: 'text-rose-600', border: 'border-rose-500', bar: 'bg-rose-600', ring: 'ring-rose-200', strip: 'border-l-rose-500' },
+  amber: { bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-500', bar: 'bg-amber-500', ring: 'ring-amber-200', strip: 'border-l-amber-500' },
+  purple: { bg: 'bg-purple-50', text: 'text-purple-600', border: 'border-purple-500', bar: 'bg-purple-600', ring: 'ring-purple-200', strip: 'border-l-purple-500' }
+};
+
+function evalHasValidDrive(link) {
+  return !!(link && link.trim() !== "" && link.trim() !== "#" && link.trim() !== "https://drive.google.com");
+}
+
+function evalHasImage(img) {
+  return !!(img && img.trim() !== "");
+}
 
 async function evalInitData() {
   if (window.DPAS) {
@@ -249,6 +337,14 @@ async function evalInitData() {
   }
   if (!evalDataStore || !evalDataStore.comp1 || !evalDataStore.comp2) {
     evalDataStore = JSON.parse(JSON.stringify(EVAL_DEFAULT_DATA));
+  } else {
+    // เติม icon และ color ให้ domains กรณีโหลดข้อมูลเก่าจาก Firebase
+    ['comp1', 'comp2'].forEach(k => {
+      evalDataStore[k].domains = EVAL_DEFAULT_DATA[k].domains.map(defD => {
+        const found = (evalDataStore[k].domains || []).find(d => d.id === defD.id);
+        return found ? { ...defD, ...found, icon: defD.icon, color: defD.color } : defD;
+      });
+    });
   }
 }
 
@@ -259,7 +355,7 @@ async function evalSaveToCloud() {
     Swal.fire({
       toast: true, position: 'top-end',
       icon: res.success ? 'success' : 'warning',
-      title: res.success ? 'บันทึกลง Firebase สำเร็จ!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
+      title: res.success ? 'บันทึกร่องรอยหลักฐานลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
       showConfirmButton: false, timer: 1800
     });
   }
@@ -268,8 +364,7 @@ async function evalSaveToCloud() {
 function evalSwitchMainTab(tabKey) {
   evalCurrentTab = tabKey;
   evalCurrentDomain = 'all';
-  evalActiveEditCode = null;
-  evalOpenAccordions.clear();
+  evalEvidenceFilter = 'all';
   const searchInput = document.getElementById('evalSearchInput');
   if (searchInput) searchInput.value = '';
 
@@ -277,117 +372,133 @@ function evalSwitchMainTab(tabKey) {
   const btn2 = document.getElementById('evalTabBtn-comp2');
 
   if (tabKey === 'comp1') {
-    btn1.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
-    btn2.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+    btn1.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
+    btn2.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
   } else {
-    btn2.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
-    btn1.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+    btn2.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
+    btn1.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
   }
 
+  evalSetEvidenceFilter('all');
   evalRenderHeader();
-  evalRenderDomainPills();
-  evalRenderAccordions();
+  evalRenderDomainCards();
+  evalRenderItems();
 }
 
 function evalRenderHeader() {
-  const currentData = evalDataStore[evalCurrentTab];
-  document.getElementById('evalHeaderTitle').innerText = currentData.title;
-  document.getElementById('evalHeaderSubtitle').innerText = currentData.subtitle;
-  document.getElementById('evalStatTotalIndicators').innerText = `${currentData.items.length} ตัวชี้วัด`;
-  document.getElementById('evalStatDomainCount').innerText = `${currentData.domains.length} ด้านหลัก`;
+  const data = evalDataStore[evalCurrentTab];
+  document.getElementById('evalHeaderTitle').innerText = data.title;
+  document.getElementById('evalHeaderSubtitle').innerText = data.subtitle;
 
-  const total = currentData.items.length;
-  const evaluatedItems = currentData.items.filter(i => i.status && i.status !== 'รอการประเมิน');
-  const evaluatedCount = evaluatedItems.length;
+  const total = data.items.length;
+  const imgCount = data.items.filter(i => evalHasImage(i.image)).length;
+  const driveCount = data.items.filter(i => evalHasValidDrive(i.link)).length;
 
-  const badgeElem = document.getElementById('evalHeaderStatusBadge');
-  const statSelfScore = document.getElementById('evalStatSelfScore');
-
-  if (evaluatedCount === 0) {
-    badgeElem.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 shadow-xs";
-    badgeElem.innerHTML = `<i class="fa-solid fa-hourglass-start mr-1 text-amber-600"></i> ยังไม่ได้รับการประเมิน`;
-    statSelfScore.className = "font-bold text-slate-500 text-sm";
-    statSelfScore.innerText = `รอประเมิน (0/${total})`;
-  } else if (evaluatedCount < total) {
-    badgeElem.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 shadow-xs";
-    badgeElem.innerHTML = `<i class="fa-solid fa-hourglass-half mr-1 text-amber-600"></i> อยู่ระหว่างการประเมิน (${evaluatedCount}/${total})`;
-    statSelfScore.className = "font-bold text-amber-600 text-sm";
-    statSelfScore.innerText = `ประเมินแล้ว (${evaluatedCount}/${total})`;
-  } else {
-    const hasFailed = evaluatedItems.some(i => i.status.includes('ระดับ 1'));
-    if (!hasFailed) {
-      badgeElem.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shadow-xs";
-      badgeElem.innerHTML = `<i class="fa-solid fa-circle-check mr-1 text-emerald-600"></i> ประเมินครบถ้วน (ผ่านเกณฑ์)`;
-    } else {
-      badgeElem.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200 shadow-xs";
-      badgeElem.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1 text-rose-600"></i> มีตัวชี้วัดต้องปรับปรุง`;
-    }
-    const count4 = evaluatedItems.filter(i => i.status.includes('ระดับ 4')).length;
-    statSelfScore.className = "font-bold text-emerald-600 text-sm";
-    statSelfScore.innerText = `ระดับ 4 (${count4}/${total})`;
-  }
+  document.getElementById('evalSummaryImgBadge').innerHTML = `<i class="fa-solid fa-image"></i> แนบภาพแล้ว ${imgCount}/${total}`;
+  document.getElementById('evalSummaryDriveBadge').innerHTML = `<i class="fa-brands fa-google-drive"></i> ลิงก์ Drive ${driveCount}/${total}`;
 }
 
-function evalRenderDomainPills() {
-  const container = document.getElementById('evalDomainFilterPills');
-  const domains = evalDataStore[evalCurrentTab].domains;
-  const totalCount = evalDataStore[evalCurrentTab].items.length;
+// เรนเดอร์การ์ด 6 ด้าน พร้อมแถบความครบถ้วนของหลักฐาน
+function evalRenderDomainCards() {
+  const container = document.getElementById('evalDomainCardsGrid');
+  const data = evalDataStore[evalCurrentTab];
 
-  let html = `
-    <button onclick="evalFilterDomain('all')" id="evalDomainBtn-all" 
-            class="eval-filter-pill px-3 py-1 rounded-full font-bold transition shrink-0 ${evalCurrentDomain === 'all' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-      ทั้งหมด (${totalCount})
-    </button>
-  `;
-
-  domains.forEach(d => {
+  container.innerHTML = data.domains.map(d => {
+    const itemsInDomain = data.items.filter(i => i.domain === d.id);
+    const total = itemsInDomain.length;
+    const readyCount = itemsInDomain.filter(i => evalHasImage(i.image) || evalHasValidDrive(i.link)).length;
+    const pct = total > 0 ? Math.round((readyCount / total) * 100) : 0;
     const isActive = evalCurrentDomain === d.id;
-    html += `
-      <button onclick="evalFilterDomain('${d.id}')" id="evalDomainBtn-${d.id}" 
-              class="eval-filter-pill px-3 py-1 rounded-full font-bold transition shrink-0 ${isActive ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-        ${d.name} (${d.count})
+    const c = EVAL_DOMAIN_COLORS[d.color] || EVAL_DOMAIN_COLORS.indigo;
+
+    return `
+      <button type="button" onclick="evalFilterDomain('${isActive ? 'all' : d.id}')"
+              class="text-left p-3 rounded-2xl bg-white border transition-all duration-200 flex flex-col justify-between gap-2 hover:shadow-md ${isActive ? `${c.border} ring-2 ${c.ring} shadow-sm` : 'border-slate-200/90 hover:border-slate-300'}">
+        <div class="flex items-center justify-between gap-1.5">
+          <div class="w-8 h-8 rounded-xl ${c.bg} ${c.text} flex items-center justify-center text-xs shrink-0">
+            <i class="fa-solid ${d.icon || 'fa-folder'}"></i>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${total} ข้อ</span>
+        </div>
+        <div>
+          <div class="font-bold text-slate-800 text-[11px] font-display leading-snug line-clamp-1">${d.name}</div>
+          <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1">
+            <span>หลักฐานแนบ</span>
+            <span class="font-bold ${c.text}">${readyCount}/${total}</span>
+          </div>
+          <div class="w-full bg-slate-100 h-1.5 rounded-full mt-1 overflow-hidden">
+            <div class="${c.bar} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+          </div>
+        </div>
       </button>
     `;
-  });
+  }).join('');
 
-  container.innerHTML = html;
+  const clearBtn = document.getElementById('evalClearDomainBtn');
+  if (clearBtn) clearBtn.classList.toggle('hidden', evalCurrentDomain === 'all');
 }
 
 function evalFilterDomain(domainId) {
   evalCurrentDomain = domainId;
-  evalRenderDomainPills();
-  evalRenderAccordions();
+  evalRenderDomainCards();
+  evalRenderItems();
 }
 
-function evalFilterSearch() {
-  evalRenderAccordions();
+function evalSetEvidenceFilter(filterKey) {
+  evalEvidenceFilter = filterKey;
+  document.querySelectorAll('.eval-ev-chip').forEach(btn => {
+    btn.className = "eval-ev-chip px-3 py-1.5 rounded-xl font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shrink-0";
+  });
+  const active = document.getElementById(`evalEvFilter-${filterKey}`);
+  if (active) {
+    active.className = "eval-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-xs shrink-0";
+  }
+  evalRenderItems();
 }
 
-function evalGetStatusBadgeConfig(status) {
-  if (!status || status === 'รอการประเมิน') {
-    return { css: 'bg-slate-100 text-slate-600 border-slate-200', icon: '<i class="fa-regular fa-clock mr-1 text-slate-400"></i>', text: 'รอการประเมิน' };
-  }
-  if (status.includes('4')) {
-    return { css: 'bg-emerald-50 text-emerald-700 border-emerald-200', icon: '<i class="fa-solid fa-circle-check mr-1 text-emerald-600"></i>', text: status };
-  }
-  if (status.includes('3')) {
-    return { css: 'bg-blue-50 text-blue-700 border-blue-200', icon: '<i class="fa-solid fa-check mr-1 text-blue-600"></i>', text: status };
-  }
-  if (status.includes('2')) {
-    return { css: 'bg-amber-50 text-amber-700 border-amber-200', icon: '<i class="fa-solid fa-triangle-exclamation mr-1 text-amber-600"></i>', text: status };
-  }
-  return { css: 'bg-rose-50 text-rose-700 border-rose-200', icon: '<i class="fa-solid fa-circle-exclamation mr-1 text-rose-600"></i>', text: status };
-}
-
-function evalRenderAccordions() {
+function evalSetViewMode(mode) {
+  evalViewMode = mode;
+  const gridBtn = document.getElementById('evalViewBtn-grid');
+  const listBtn = document.getElementById('evalViewBtn-list');
   const container = document.getElementById('evalDynamicContainer');
-  const search = (document.getElementById('evalSearchInput')?.value || '').toLowerCase().trim();
-  const currentData = evalDataStore[evalCurrentTab];
 
-  let filtered = currentData.items;
-  if (evalCurrentDomain !== 'all') {
-    filtered = filtered.filter(item => item.domain === evalCurrentDomain);
+  if (mode === 'grid') {
+    gridBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    listBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
+    container.className = "grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs";
+  } else {
+    listBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    gridBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
+    container.className = "grid grid-cols-1 gap-4 text-xs";
   }
+  evalRenderItems();
+}
+
+function evalGetDomainMeta(domainId) {
+  const found = (evalDataStore[evalCurrentTab].domains || []).find(d => d.id === domainId);
+  return found || { name: '', color: 'indigo', icon: 'fa-folder' };
+}
+
+// เรนเดอร์การ์ดหลักฐาน (View-Only + แสดงภาพเต็มไม่ตัดขอบไม่เพี้ยน)
+function evalRenderItems() {
+  const container = document.getElementById('evalDynamicContainer');
+  if (!container) return;
+
+  const search = (document.getElementById('evalSearchInput')?.value || '').toLowerCase().trim();
+  const data = evalDataStore[evalCurrentTab];
+  let filtered = data.items;
+
+  if (evalCurrentDomain !== 'all') {
+    filtered = filtered.filter(i => i.domain === evalCurrentDomain);
+  }
+  if (evalEvidenceFilter === 'has-image') {
+    filtered = filtered.filter(i => evalHasImage(i.image));
+  } else if (evalEvidenceFilter === 'has-drive') {
+    filtered = filtered.filter(i => evalHasValidDrive(i.link));
+  } else if (evalEvidenceFilter === 'missing-image') {
+    filtered = filtered.filter(i => !evalHasImage(i.image));
+  }
+
   if (search) {
     filtered = filtered.filter(item =>
       item.code.toLowerCase().includes(search) ||
@@ -397,316 +508,206 @@ function evalRenderAccordions() {
     );
   }
 
+  const countText = document.getElementById('evalVisibleCountText');
+  if (countText) countText.innerText = `แสดง ${filtered.length} จาก ${data.items.length} ตัวชี้วัด`;
+
   if (filtered.length === 0) {
     container.innerHTML = `
-      <div class="bg-white rounded-2xl p-8 border border-slate-200 text-center text-slate-400">
-        <i class="fa-solid fa-folder-open text-3xl mb-2 text-slate-300"></i>
-        <p class="font-medium">ไม่พบข้อมูลตัวชี้วัดที่ตรงกับเงื่อนไขการค้นหา</p>
+      <div class="col-span-full bg-white rounded-3xl p-10 border border-slate-200 text-center text-slate-400 space-y-2">
+        <i class="fa-solid fa-folder-open text-3xl text-slate-300"></i>
+        <p class="font-medium text-xs">ไม่พบรายการตัวชี้วัดที่ตรงกับตัวกรอง</p>
       </div>
     `;
     return;
   }
 
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
+  const labelText = evalCurrentTab === 'comp1' ? 'การปฏิบัติตน / พฤติกรรมที่แสดงออก' : 'การปฏิบัติงาน / วิธีการดำเนินงานจริง';
+
   container.innerHTML = filtered.map(item => {
-    const isEditing = evalActiveEditCode === item.code;
-    const isExpanded = evalOpenAccordions.has(item.code) || isEditing;
-    const badgeCfg = evalGetStatusBadgeConfig(item.status);
-    const hasImage = item.image && item.image.trim() !== "";
+    const domMeta = evalGetDomainMeta(item.domain);
+    const c = EVAL_DOMAIN_COLORS[domMeta.color] || EVAL_DOMAIN_COLORS.indigo;
+    const hasImg = evalHasImage(item.image);
     const hasLink = item.link && item.link.trim() !== "" && item.link !== "#";
 
     return `
-      <div class="bg-white rounded-2xl border ${isEditing ? 'border-indigo-500 shadow-md ring-2 ring-indigo-100' : 'border-slate-200/90 shadow-xs'} overflow-hidden transition-all duration-200 hover:border-indigo-300" id="accordion-card-${item.code}">
-        <div class="p-3.5 sm:p-4 flex items-start justify-between gap-3 cursor-pointer select-none bg-white hover:bg-slate-50/80 transition"
-             onclick="evalToggleAccordion('${item.code}')">
-          <div class="flex items-start gap-2.5 flex-1">
-            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold border border-indigo-200 shrink-0 mt-0.5">
-              ${item.code}
-            </span>
-            <div>
-              <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${item.title}</h4>
-              <div class="flex items-center gap-2 mt-1.5 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badgeCfg.css}">
-                  ${badgeCfg.icon} ${badgeCfg.text}
-                </span>
-                ${hasImage ? `<span class="text-[10px] text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100 flex items-center gap-1"><i class="fa-solid fa-image"></i> มีรูปภาพ</span>` : ''}
-                ${hasLink ? `<span class="text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 flex items-center gap-1"><i class="fa-brands fa-google-drive"></i> มีลิงก์ Drive</span>` : ''}
+      <article class="bg-white rounded-3xl border border-slate-200/90 border-l-4 ${c.strip} shadow-xs hover:shadow-md transition-all duration-200 p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+        <div class="space-y-3">
+          <!-- Card Header -->
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-lg ${c.bg} ${c.text} text-[11px] font-extrabold font-display">
+                ${item.code}
+              </span>
+              <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                ${domMeta.name}
+              </span>
+            </div>
+
+            <!-- ปุ่มแก้ไขหลักฐาน (ซ่อนในโหมดพรีวิว แสดงเฉพาะตอนปลดล็อกโหมดแก้ไข) -->
+            <button type="button" onclick="evalOpenDrawer('${item.code}')"
+                    class="edit-control ${isEditMode ? '' : 'hidden'} px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200 flex items-center gap-1 shrink-0 transition">
+              <i class="fa-regular fa-pen-to-square"></i> แก้ไขหลักฐาน
+            </button>
+          </div>
+
+          <!-- Indicator Title -->
+          <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug font-display">
+            ${item.title}
+          </h4>
+
+          <!-- Full Image Display (ไม่ครอป ไม่ย่อเพี้ยน แสดงเต็มภาพพอดีกรอบ) -->
+          ${hasImg ? `
+            <div class="rounded-2xl border border-slate-200/80 bg-slate-50/90 p-2 group cursor-pointer relative overflow-hidden"
+                 onclick="evalOpenImageModal('${item.image}', '${item.code} ${item.title.replace(/'/g, "\\'")}')">
+              <img src="${item.image}" loading="lazy"
+                   class="w-full h-auto max-h-[380px] object-contain mx-auto rounded-xl transition duration-300 group-hover:scale-[1.01]"
+                   alt="หลักฐาน ${item.code}">
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold backdrop-blur-xs opacity-85 group-hover:opacity-100 transition flex items-center gap-1">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> ขยายเต็มจอ
               </div>
             </div>
+          ` : ''}
+
+          <!-- Result Description -->
+          <div class="bg-slate-50/80 p-3 rounded-2xl border border-slate-100 space-y-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">${labelText}</span>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              ${item.result || '<span class="text-slate-400 italic">ยังไม่มีการบันทึกรายละเอียด</span>'}
+            </p>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
-            ${!isEditing ? `
-              <button onclick="event.stopPropagation(); evalStartInlineEdit('${item.code}')" 
-                      class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-indigo-600 hover:text-indigo-800 text-[11px] font-semibold transition border border-slate-200 flex items-center gap-1">
-                <i class="fa-regular fa-pen-to-square"></i>
-                <span class="hidden sm:inline">แก้ไข</span>
-              </button>
-            ` : `
-              <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md border border-indigo-200 flex items-center gap-1">
-                <i class="fa-solid fa-pen-clip"></i> กำลังแก้ไข
-              </span>
-            `}
-            <div class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}">
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
-            </div>
+          <!-- Evidence Text -->
+          <div class="flex items-start gap-2 text-[11px] text-slate-600 px-1">
+            <i class="fa-regular fa-folder-open ${c.text} mt-0.5 shrink-0"></i>
+            <span><strong class="text-slate-700">เอกสารอ้างอิง:</strong> ${item.evidence || '<span class="text-slate-400">-</span>'}</span>
           </div>
         </div>
 
-        <div id="acc-content-${item.code}" class="${isExpanded ? '' : 'hidden'} border-t border-slate-100 p-4 bg-slate-50/60">
-          ${isEditing ? evalGenerateInlineEditFormHTML(item) : evalGenerateViewHTML(item)}
+        <!-- Card Footer -->
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 text-[10px]">
+            ${hasImg
+              ? `<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold border border-indigo-100"><i class="fa-solid fa-image mr-1"></i>มีภาพหลักฐาน</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-400 font-medium">ยังไม่มีภาพแนบ</span>`
+            }
+          </div>
+
+          ${hasLink ? `
+            <a href="${item.link}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition">
+              <i class="fa-brands fa-google-drive text-emerald-600"></i> เปิดเอกสาร Drive
+            </a>
+          ` : `<span class="text-[10px] text-slate-400 italic">ไม่มีลิงก์ไฟล์ภายนอก</span>`}
         </div>
-      </div>
+      </article>
     `;
   }).join('');
 }
 
-function evalGenerateViewHTML(item) {
-  const hasImage = item.image && item.image.trim() !== "";
-  const hasLink = item.link && item.link.trim() !== "" && item.link !== "#";
-  const labelText = evalCurrentTab === 'comp1' ? 'การปฏิบัติตน / พฤติกรรมที่แสดงออก:' : 'การปฏิบัติงาน / วิธีการดำเนินงานจริง:';
-
-  return `
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-      <div class="md:col-span-2 space-y-2">
-        <div>
-          <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">${labelText}</span>
-          <p class="text-xs text-slate-700 mt-1 leading-relaxed bg-white p-3 rounded-xl border border-slate-200/80">
-            ${item.result || '<span class="text-slate-400">ยังไม่มีการบันทึกข้อมูลผลการดำเนินงาน</span>'}
-          </p>
-        </div>
-
-        <div>
-          <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">ร่องรอย / เอกสารหลักฐานอ้างอิง:</span>
-          <p class="text-xs text-slate-600 mt-1 flex items-center gap-1.5 bg-white p-2.5 rounded-xl border border-slate-200/80">
-            <i class="fa-regular fa-folder-open text-indigo-500 shrink-0"></i>
-            <span>${item.evidence || '<span class="text-slate-400">ยังไม่ได้ระบุเอกสารอ้างอิง</span>'}</span>
-          </p>
-        </div>
-
-        <div class="pt-1 flex items-center gap-2">
-          ${hasLink ? `
-            <a href="${item.link}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition">
-              <i class="fa-brands fa-google-drive"></i> เปิดไฟล์ใน Google Drive
-            </a>
-          ` : `
-            <span class="text-[11px] text-slate-400 italic">ไม่มีลิงก์เอกสารภายนอก</span>
-          `}
-        </div>
-      </div>
-
-      <div class="md:col-span-1">
-        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">ภาพถ่ายร่องรอยหลักฐาน:</span>
-        ${hasImage ? `
-          <div class="relative rounded-xl overflow-hidden border border-slate-200 group bg-slate-900 cursor-pointer h-36" 
-               onclick="evalOpenImageModal('${item.image}')">
-            <img src="${item.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-95 group-hover:opacity-100" alt="หลักฐาน ${item.code}">
-            <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent flex items-center justify-center transition">
-              <span class="px-2 py-1 bg-black/60 rounded-md text-[10px] text-white backdrop-blur-xs flex items-center gap-1">
-                <i class="fa-solid fa-magnifying-glass-plus"></i> คลิกเพื่อขยาย
-              </span>
-            </div>
-          </div>
-        ` : `
-          <div class="rounded-xl border border-dashed border-slate-300 bg-white h-36 flex flex-col items-center justify-center text-slate-400 text-xs gap-1">
-            <i class="fa-regular fa-image text-xl text-slate-300"></i>
-            <span>ไม่มีภาพแนบ</span>
-          </div>
-        `}
-      </div>
-    </div>
-  `;
-}
-
-function evalGenerateInlineEditFormHTML(item) {
-  const labelText = evalCurrentTab === 'comp1' ? 'สรุปการปฏิบัติตน / พฤติกรรมที่แสดงออก:' : 'สรุปการปฏิบัติงาน / วิธีการดำเนินงานจริง:';
-  const hasTempImg = evalTempImageUrl && evalTempImageUrl !== "";
-
-  return `
-    <div class="bg-white p-4 rounded-xl border border-indigo-200 space-y-3.5 shadow-xs">
-      <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-        <span class="font-bold text-indigo-700 text-xs flex items-center gap-1.5">
-          <i class="fa-solid fa-sliders"></i> แก้ไขข้อมูลตัวชี้วัด ${item.code}
-        </span>
-        <span class="text-[11px] text-slate-400">บันทึกลง Firebase & อัปโหลดไฟล์ลง Google Drive</span>
-      </div>
-
-      <div>
-        <label class="block font-bold text-slate-700 mb-1">ผลการประเมินระดับคุณภาพ:</label>
-        <select id="inlineStatus-${item.code}" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none font-medium text-xs focus:ring-2 focus:ring-indigo-500">
-          <option value="รอการประเมิน" ${item.status === 'รอการประเมิน' ? 'selected' : ''}>-- ยังไม่ได้รับการประเมิน (รอการประเมิน) --</option>
-          <option value="คุณภาพระดับ 4" ${item.status === 'คุณภาพระดับ 4' ? 'selected' : ''}>คุณภาพระดับ 4 (ดีเด่น / ปฏิบัติครบถ้วน เป็นแบบอย่างที่ดี)</option>
-          <option value="คุณภาพระดับ 3" ${item.status === 'คุณภาพระดับ 3' ? 'selected' : ''}>คุณภาพระดับ 3 (ปฏิบัติได้ถูกต้องตามเกณฑ์มาตรฐาน)</option>
-          <option value="คุณภาพระดับ 2" ${item.status === 'คุณภาพระดับ 2' ? 'selected' : ''}>คุณภาพระดับ 2 (ปฏิบัติตนได้ในระดับปานกลาง / อยู่ระหว่างพัฒนา)</option>
-          <option value="คุณภาพระดับ 1" ${item.status === 'คุณภาพระดับ 1' ? 'selected' : ''}>คุณภาพระดับ 1 (ต้องได้รับการพัฒนาและส่งเสริม)</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block font-bold text-slate-700 mb-1">${labelText}</label>
-        <textarea id="inlineResult-${item.code}" rows="3" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500 leading-relaxed" placeholder="ระบุการประพฤติปฏิบัติตนหรือผลการปฏิบัติงานจริง...">${item.result || ''}</textarea>
-      </div>
-
-      <div>
-        <label class="block font-bold text-slate-700 mb-1">ร่องรอย / เอกสารหลักฐานอ้างอิง (คั่นด้วยจุลภาค):</label>
-        <input type="text" id="inlineEvidence-${item.code}" value="${(item.evidence || '').replace(/"/g, '&quot;')}" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500" placeholder="เช่น แผนการสอน, สมุดลงเวลา, บันทึกข้อความ">
-      </div>
-
-      <div>
-        <label class="block font-bold text-slate-700 mb-1">
-          <i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> ลิงก์ไฟล์หลักฐาน (Google Drive URL หรืออัปโหลดไฟล์ PDF/เอกสาร):
-        </label>
-        <div class="flex items-center gap-2">
-          <input type="url" id="inlineLink-${item.code}" value="${(item.link || '').replace(/"/g, '&quot;')}" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500" placeholder="https://drive.google.com/...">
-          <label class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold cursor-pointer transition shrink-0 flex items-center gap-1">
-            <i class="fa-solid fa-file-arrow-up"></i> อัปโหลดเอกสาร
-            <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" class="hidden" onchange="evalHandleDocFile(this, '${item.code}')">
-          </label>
-        </div>
-      </div>
-
-      <div class="space-y-2 pt-2 border-t border-slate-100">
-        <label class="block font-bold text-slate-700 flex items-center justify-between">
-          <span><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพถ่ายร่องรอยหลักฐาน:</span>
-          <span class="text-[10px] text-slate-400 font-normal">อัปโหลดลง Google Drive อัตโนมัติ</span>
-        </label>
-        
-        <div class="flex items-center gap-2">
-          <label class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold cursor-pointer transition flex items-center gap-1.5 border border-slate-200">
-            <i class="fa-solid fa-arrow-up-from-bracket text-emerald-600"></i> เลือกรูปภาพ
-            <input type="file" accept="image/*" class="hidden" onchange="evalHandleImageFile(this, '${item.code}')">
-          </label>
-          <button type="button" onclick="evalRemoveInlineImage('${item.code}')" id="inlineRemoveImgBtn-${item.code}" class="${hasTempImg ? '' : 'hidden'} px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
-            <i class="fa-regular fa-trash-can mr-1"></i> ลบรูปภาพ
-          </button>
-        </div>
-
-        <div id="inlineImgPreviewBox-${item.code}" class="${hasTempImg ? '' : 'hidden'} relative rounded-xl overflow-hidden border border-slate-200 max-h-48 bg-slate-900/5">
-          <img id="inlineImgPreview-${item.code}" src="${evalTempImageUrl}" class="w-full h-44 object-contain" alt="Preview">
-        </div>
-      </div>
-
-      <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
-        <button type="button" onclick="evalCancelInlineEdit()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold transition">
-          ยกเลิก
-        </button>
-        <button type="button" onclick="evalSaveInlineEdit('${item.code}')" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center gap-1.5">
-          <i class="fa-solid fa-check"></i> บันทึกข้อมูล
-        </button>
-      </div>
-    </div>
-  `;
-}
-
-function evalStartInlineEdit(code) {
-  evalActiveEditCode = code;
-  evalOpenAccordions.add(code);
-  const item = evalDataStore[evalCurrentTab].items.find(i => i.code === code);
-  evalTempImageUrl = (item && item.image) ? item.image : "";
-  evalRenderAccordions();
-}
-
-function evalCancelInlineEdit() {
-  evalActiveEditCode = null;
-  evalTempImageUrl = "";
-  evalRenderAccordions();
-}
-
-async function evalSaveInlineEdit(code) {
+// --- SLIDE-OVER EDIT DRAWER ---
+function evalOpenDrawer(code) {
   const item = evalDataStore[evalCurrentTab].items.find(i => i.code === code);
   if (!item) return;
 
-  const statusInput = document.getElementById(`inlineStatus-${code}`);
-  const resultInput = document.getElementById(`inlineResult-${code}`);
-  const evidenceInput = document.getElementById(`inlineEvidence-${code}`);
-  const linkInput = document.getElementById(`inlineLink-${code}`);
+  document.getElementById('drawerEditCode').value = item.code;
+  document.getElementById('drawerIndCodeBadge').innerText = `ตัวชี้วัด ${item.code}`;
+  document.getElementById('drawerIndTitle').innerText = item.title;
+  document.getElementById('drawerResultLabel').innerText = evalCurrentTab === 'comp1'
+    ? 'สรุปการปฏิบัติตน / พฤติกรรมที่แสดงออก:'
+    : 'สรุปการปฏิบัติงาน / วิธีการดำเนินงานจริง:';
+  document.getElementById('drawerResultInput').value = item.result || '';
+  document.getElementById('drawerEvidenceInput').value = item.evidence || '';
+  document.getElementById('drawerLinkInput').value = item.link || '';
 
-  if (statusInput) item.status = statusInput.value;
-  if (resultInput) item.result = resultInput.value.trim();
-  if (evidenceInput) item.evidence = evidenceInput.value.trim();
-  if (linkInput) item.link = linkInput.value.trim();
-  item.image = evalTempImageUrl;
+  evalDrawerImgUrl = item.image || '';
+  evalUpdateDrawerImgPreview();
 
-  evalActiveEditCode = null;
-  evalTempImageUrl = "";
+  document.getElementById('evalEditDrawerBackdrop').classList.remove('hidden');
+}
 
+function evalCloseDrawer() {
+  document.getElementById('evalEditDrawerBackdrop').classList.add('hidden');
+}
+
+function evalUpdateDrawerImgPreview() {
+  const box = document.getElementById('drawerImgPreviewBox');
+  const img = document.getElementById('drawerImgPreview');
+  const rmBtn = document.getElementById('drawerRemoveImgBtn');
+
+  if (evalDrawerImgUrl) {
+    img.src = evalDrawerImgUrl;
+    box.classList.remove('hidden');
+    rmBtn.classList.remove('hidden');
+  } else {
+    img.src = '';
+    box.classList.add('hidden');
+    rmBtn.classList.add('hidden');
+  }
+}
+
+async function evalSaveDrawer() {
+  const code = document.getElementById('drawerEditCode').value;
+  const item = evalDataStore[evalCurrentTab].items.find(i => i.code === code);
+  if (!item) return;
+
+  item.result = document.getElementById('drawerResultInput').value.trim();
+  item.evidence = document.getElementById('drawerEvidenceInput').value.trim();
+  item.link = document.getElementById('drawerLinkInput').value.trim();
+  item.image = evalDrawerImgUrl;
+
+  evalCloseDrawer();
   evalRenderHeader();
-  evalRenderAccordions();
+  evalRenderDomainCards();
+  evalRenderItems();
   await evalSaveToCloud();
 }
 
-// อัปโหลดรูปภาพขึ้น Google Drive โฟลเดอร์ Tab3_Evaluation
-async function evalHandleImageFile(input, code) {
+async function evalHandleImageFile(input) {
   if (!input.files || !input.files[0] || !window.DPAS) return;
-  const file = input.files[0];
-
   Swal.fire({ title: 'กำลังอัปโหลดภาพขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-  const res = await window.DPAS.uploadFile(file, 'Tab3_Evaluation', true);
+  const res = await window.DPAS.uploadFile(input.files[0], 'Tab3_Evaluation', true);
   Swal.close();
+  input.value = '';
 
   if (res && res.success) {
-    evalTempImageUrl = res.url;
-    const previewImg = document.getElementById(`inlineImgPreview-${code}`);
-    const previewBox = document.getElementById(`inlineImgPreviewBox-${code}`);
-    const removeBtn = document.getElementById(`inlineRemoveImgBtn-${code}`);
-    if (previewImg && previewBox && removeBtn) {
-      previewImg.src = evalTempImageUrl;
-      previewBox.classList.remove('hidden');
-      removeBtn.classList.remove('hidden');
-    }
+    evalDrawerImgUrl = res.url;
+    evalUpdateDrawerImgPreview();
   } else {
     Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
   }
 }
 
-// อัปโหลดเอกสาร PDF / Word / Excel ขึ้น Google Drive แล้วใส่ลิงก์ให้อัตโนมัติ
-async function evalHandleDocFile(input, code) {
+async function evalHandleDocFile(input) {
   if (!input.files || !input.files[0] || !window.DPAS) return;
-  const file = input.files[0];
-
   Swal.fire({ title: 'กำลังอัปโหลดเอกสารขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-  const res = await window.DPAS.uploadFile(file, 'Tab3_Evaluation_Docs', false);
+  const res = await window.DPAS.uploadFile(input.files[0], 'Tab3_Evaluation_Docs', false);
   Swal.close();
+  input.value = '';
 
   if (res && res.success) {
-    const linkInput = document.getElementById(`inlineLink-${code}`);
-    if (linkInput) linkInput.value = res.viewUrl || res.url;
+    document.getElementById('drawerLinkInput').value = res.viewUrl || res.url;
     Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปโหลดเอกสารและใส่ลิงก์แล้ว!', showConfirmButton: false, timer: 2000 });
   } else {
     Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
   }
 }
 
-function evalRemoveInlineImage(code) {
-  evalTempImageUrl = "";
-  const previewImg = document.getElementById(`inlineImgPreview-${code}`);
-  const previewBox = document.getElementById(`inlineImgPreviewBox-${code}`);
-  const removeBtn = document.getElementById(`inlineRemoveImgBtn-${code}`);
-  if (previewImg) previewImg.src = "";
-  if (previewBox) previewBox.classList.add('hidden');
-  if (removeBtn) removeBtn.classList.add('hidden');
+function evalRemoveDrawerImage() {
+  evalDrawerImgUrl = '';
+  document.getElementById('drawerFileInput').value = '';
+  evalUpdateDrawerImgPreview();
 }
 
-function evalToggleAccordion(code) {
-  if (evalActiveEditCode === code) return;
-  if (evalOpenAccordions.has(code)) evalOpenAccordions.delete(code);
-  else evalOpenAccordions.add(code);
-  evalRenderAccordions();
-}
-
-function evalToggleAllAccordions(expand) {
-  const items = evalDataStore[evalCurrentTab].items;
-  if (expand) {
-    items.forEach(i => evalOpenAccordions.add(i.code));
-  } else {
-    evalOpenAccordions.clear();
-    evalActiveEditCode = null;
-  }
-  evalRenderAccordions();
-}
-
-function evalOpenImageModal(imgSrc) {
+// --- LIGHTBOX MODAL ---
+function evalOpenImageModal(imgSrc, caption = '') {
   if (!imgSrc) return;
   document.getElementById('evalModalImg').src = imgSrc;
+  const capEl = document.getElementById('evalModalCaption');
+  if (capEl) {
+    capEl.innerText = caption;
+    capEl.classList.toggle('hidden', !caption);
+  }
   document.getElementById('evalImageModal').classList.remove('hidden');
 }
 
@@ -717,12 +718,18 @@ function evalCloseImageModal() {
 async function evalResetCurrentData() {
   if (!confirm(`คุณต้องการรีเซ็ตข้อมูล "${evalDataStore[evalCurrentTab].title}" กลับเป็นค่าเริ่มต้นใช่หรือไม่?`)) return;
   evalDataStore[evalCurrentTab] = JSON.parse(JSON.stringify(EVAL_DEFAULT_DATA[evalCurrentTab]));
-  evalActiveEditCode = null;
-  evalOpenAccordions.clear();
   evalRenderHeader();
-  evalRenderAccordions();
+  evalRenderDomainCards();
+  evalRenderItems();
   await evalSaveToCloud();
 }
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    evalCloseImageModal();
+    evalCloseDrawer();
+  }
+});
 
 // เริ่มต้นทำงานทันทีเมื่อโหลดแท็บ
 (async function initTab3Evaluation() {
