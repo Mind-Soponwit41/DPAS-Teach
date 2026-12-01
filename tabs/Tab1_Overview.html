@@ -1,78 +1,108 @@
-<!-- ================= TAB 1: EXECUTIVE DASHBOARD OVERVIEW (UPGRADED EDITION) ================= -->
+<!-- ================= TAB 1: EXECUTIVE DASHBOARD OVERVIEW (COMPLETE EDITION) ================= -->
 <div class="space-y-5">
 
-  <!-- 1. EXECUTIVE HERO BANNER + TEACHER CARD + QUICK ACTIONS -->
+  <!-- 1. EXECUTIVE HERO BANNER + OFFICIAL PORTRAIT + RANK LADDER -->
   <div class="bg-gradient-to-br from-slate-900 via-brand-950 to-indigo-900 rounded-3xl p-5 sm:p-7 text-white shadow-xl relative overflow-hidden border border-indigo-800/50">
     <!-- Subtle Ambient Glow -->
     <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute left-1/3 -bottom-20 w-56 h-56 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
-      <!-- Left: Avatar + Title + Quick Actions -->
-      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 flex-1 min-w-0">
-        <!-- Teacher Photo synced from AppState.profile -->
-        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/10 p-1 border border-white/20 shadow-lg shrink-0 backdrop-blur-sm">
-          <img id="heroTeacherPhotoImg" src="" alt="ภาพถ่ายครู" class="w-full h-full object-cover rounded-xl hidden">
-          <div id="heroTeacherPhotoFallback" class="w-full h-full rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-500 flex items-center justify-center text-white text-2xl sm:text-3xl shadow-inner">
-            <i class="fa-solid fa-user-tie"></i>
+    <div class="relative z-10 space-y-5">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+        <!-- Left: Official Portrait (3:4) + Teacher Info + Quick Actions -->
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 flex-1 min-w-0 text-center sm:text-left">
+          <!-- กรอบรูปผู้รับการประเมินแนวตั้ง 3:4 -->
+          <div class="relative group shrink-0">
+            <div onclick="previewHeroTeacherPhoto()" title="คลิกเพื่อขยายรูปถ่ายผู้รับการประเมิน"
+                 class="w-24 h-32 sm:w-28 sm:h-36 rounded-2xl bg-white/10 p-1.5 border-2 border-white/25 shadow-2xl backdrop-blur-sm cursor-pointer overflow-hidden transition hover:border-cyan-300/80">
+              <img id="heroTeacherPhotoImg" src="" alt="ภาพถ่ายผู้รับการประเมิน"
+                   class="w-full h-full object-cover object-top rounded-xl hidden">
+              <div id="heroTeacherPhotoFallback"
+                   class="w-full h-full rounded-xl bg-gradient-to-b from-indigo-500 via-purple-600 to-slate-800 flex flex-col items-center justify-center text-white/90 gap-1 shadow-inner">
+                <i class="fa-solid fa-user-tie text-3xl sm:text-4xl"></i>
+                <span class="text-[9px] text-indigo-200 font-medium">รูปผู้รับประเมิน</span>
+              </div>
+            </div>
+            <!-- ปุ่มเปลี่ยนรูปด่วน (แสดงในโหมดแก้ไข) -->
+            <button type="button" onclick="openProfileEditModal('teacher')" title="อัปโหลด/เปลี่ยนรูปถ่ายผู้รับการประเมิน"
+                    class="edit-control hidden absolute -bottom-2 -right-2 px-2 py-1 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-bold shadow-lg border-2 border-slate-900 flex items-center gap-1 transition">
+              <i class="fa-solid fa-camera"></i> เปลี่ยนรูป
+            </button>
+          </div>
+
+          <div class="space-y-2.5 min-w-0 flex-1">
+            <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 backdrop-blur-md border border-white/25 text-indigo-100">
+                <i class="fa-solid fa-shield-halved text-cyan-300 mr-1"></i> ผู้รับการประเมินผลการปฏิบัติงาน
+              </span>
+              <!-- ป้ายตำแหน่ง/วิทยฐานะ เปลี่ยนสีอัตโนมัติ -->
+              <span id="heroTeacherPosBadge" class="px-3 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white shadow-sm inline-flex items-center gap-1.5">
+                <i id="heroTeacherPosIcon" class="fa-solid fa-seedling"></i>
+                <span id="heroTeacherPos">ครูผู้ช่วย</span>
+              </span>
+              <button type="button" onclick="openProfileEditModal('all')" title="แก้ไขชื่อและตำแหน่งวิทยฐานะ"
+                      class="edit-control hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/20 hover:bg-white/30 text-white border border-white/25 transition">
+                <i class="fa-solid fa-pen mr-1"></i> เปลี่ยนตำแหน่ง
+              </button>
+            </div>
+
+            <div>
+              <h2 id="heroTeacherName" class="text-xl sm:text-2xl font-extrabold tracking-tight font-display text-white leading-snug">
+                นายโสภณวิชญ์ จันทร์แก้ว
+              </h2>
+              <p class="text-xs text-indigo-200/95 mt-0.5 leading-relaxed">
+                <span id="heroSchoolInfo" class="font-semibold text-white">โรงเรียนวัดควนเนียง สพป.สงขลา เขต 2</span>
+                — แดชบอร์ดสรุปผลการปฏิบัติงานและสมรรถนะตามมาตรฐานตำแหน่ง ก.ค.ศ.
+              </p>
+            </div>
+
+            <!-- Quick Action Shortcuts -->
+            <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap pt-1">
+              <button type="button" onclick="switchTab('tab-teaching')"
+                      class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white transition flex items-center gap-1.5 backdrop-blur-xs">
+                <i class="fa-solid fa-calendar-week text-cyan-300"></i> ตารางสอน
+              </button>
+              <button type="button" onclick="switchTab('tab-evaluation')"
+                      class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white transition flex items-center gap-1.5 backdrop-blur-xs">
+                <i class="fa-solid fa-clipboard-check text-emerald-300"></i> ประเมิน 37/18
+              </button>
+              <button type="button" onclick="switchTab('tab-development')"
+                      class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white transition flex items-center gap-1.5 backdrop-blur-xs">
+                <i class="fa-solid fa-book-bookmark text-purple-300"></i> พัฒนาตนเอง & PLC
+              </button>
+              <button type="button" onclick="switchTab('tab-awards')"
+                      class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white transition flex items-center gap-1.5 backdrop-blur-xs">
+                <i class="fa-solid fa-trophy text-amber-300"></i> รางวัล & วิทยากร
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="space-y-2 min-w-0 flex-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 backdrop-blur-md border border-white/25 text-indigo-100">
-              <i class="fa-solid fa-shield-halved text-cyan-300 mr-1"></i> การเตรียมความพร้อมและพัฒนาอย่างเข้ม ครั้งที่ 3
-            </span>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white shadow-sm">
-              <span id="heroTeacherPos">ครูผู้ช่วย</span>
-            </span>
-          </div>
-
-          <div>
-            <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight font-display text-white leading-snug">
-              แดชบอร์ดสรุปผลการปฏิบัติงาน & สมรรถนะครูผู้ช่วย
-            </h2>
-            <p class="text-xs text-indigo-200/90 mt-0.5 leading-relaxed">
-              <span id="heroTeacherName" class="font-semibold text-white">นายโสภณวิชญ์ จันทร์แก้ว</span> •
-              <span id="heroSchoolInfo">โรงเรียนวัดควนเนียง สพป.สงขลา เขต 2</span> — ประเมินตนเองตามมาตรฐานตำแหน่ง ก.ค.ศ. (ว26/2561)
-            </p>
-          </div>
-
-          <!-- Quick Action Shortcuts -->
-          <div class="flex items-center gap-2 flex-wrap pt-1">
-            <button type="button" onclick="switchTab('tab-teaching')"
-                    class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white transition flex items-center gap-1.5 backdrop-blur-xs">
-              <i class="fa-solid fa-calendar-week text-cyan-300"></i> ตารางสอน
-            </button>
-            <button type="button" onclick="switchTab('tab-evaluation')"
-                    class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white transition flex items-center gap-1.5 backdrop-blur-xs">
-              <i class="fa-solid fa-clipboard-check text-emerald-300"></i> ประเมิน 37/18
-            </button>
-            <button type="button" onclick="switchTab('tab-development')"
-                    class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white transition flex items-center gap-1.5 backdrop-blur-xs">
-              <i class="fa-solid fa-book-bookmark text-purple-300"></i> พัฒนาตนเอง & PLC
-            </button>
-            <button type="button" onclick="switchTab('tab-awards')"
-                    class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white transition flex items-center gap-1.5 backdrop-blur-xs">
-              <i class="fa-solid fa-trophy text-amber-300"></i> รางวัล & วิทยากร
+        <!-- Right: PA Preview Switch Card -->
+        <div class="bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/15 flex flex-row xl:flex-col items-center xl:items-end justify-between gap-2 shrink-0 xl:min-w-[225px]">
+          <div class="flex items-center gap-2.5">
+            <span class="text-[11px] font-bold text-indigo-100">กรอบ ว.PA (ร่างสู่ คศ.1)</span>
+            <button type="button" id="btnTogglePADashboard" onclick="togglePADashboardDisplay()"
+                    class="w-11 h-6 bg-slate-600/80 rounded-full p-0.5 transition-colors duration-200 ease-in-out relative focus:outline-none border border-white/20"
+                    aria-pressed="false">
+              <span id="toggleKnobPADashboard" class="w-[18px] h-[18px] bg-white rounded-full shadow-md transform transition-transform duration-200 ease-in-out block translate-x-0"></span>
             </button>
           </div>
+          <p id="paStatusHintText" class="text-[10px] text-slate-300">
+            สถานะ: <span class="text-amber-300 font-bold">ปิดซ่อน (อยู่ระหว่างครูผู้ช่วย)</span>
+          </p>
         </div>
       </div>
 
-      <!-- Right: PA Preview Switch Card -->
-      <div class="bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/15 flex flex-row xl:flex-col items-center xl:items-end justify-between gap-2 shrink-0 xl:min-w-[220px]">
-        <div class="flex items-center gap-2.5">
-          <span class="text-[11px] font-bold text-indigo-100">กรอบ ว.PA (ร่างสู่ คศ.1)</span>
-          <button type="button" id="btnTogglePADashboard" onclick="togglePADashboardDisplay()"
-                  class="w-11 h-6 bg-slate-600/80 rounded-full p-0.5 transition-colors duration-200 ease-in-out relative focus:outline-none border border-white/20"
-                  aria-pressed="false">
-            <span id="toggleKnobPADashboard" class="w-4.5 h-4.5 w-[18px] h-[18px] bg-white rounded-full shadow-md transform transition-transform duration-200 ease-in-out block translate-x-0"></span>
-          </button>
+      <!-- แถบเส้นทางวิทยฐานะ 6 ระดับ (ครูผู้ช่วย -> ครูเชี่ยวชาญพิเศษ) -->
+      <div class="pt-3 border-t border-white/10">
+        <div class="flex items-center justify-between text-[10px] text-indigo-200/80 mb-2">
+          <span class="font-bold uppercase tracking-wider"><i class="fa-solid fa-stairs text-amber-300 mr-1"></i> เส้นทางตำแหน่งและวิทยฐานะข้าราชการครู (ก.ค.ศ.)</span>
+          <span id="heroRankProgressText" class="font-semibold text-white">ระดับปัจจุบัน: ครูผู้ช่วย</span>
         </div>
-        <p id="paStatusHintText" class="text-[10px] text-slate-300">
-          สถานะ: <span class="text-amber-300 font-bold">ปิดซ่อน (อยู่ระหว่างครูผู้ช่วย)</span>
-        </p>
+        <div id="heroRankLadder" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[10px]">
+          <!-- สร้างอัตโนมัติด้วย JS -->
+        </div>
       </div>
     </div>
   </div>
@@ -98,7 +128,6 @@
 
   <!-- 3. FOUR PILLARS KEY METRICS (WITH LIVE CAREER COUNTER) -->
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-    <!-- Live Career Counter -->
     <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex items-center gap-3">
       <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-brand-600 flex items-center justify-center text-lg shrink-0 border border-indigo-100">
         <i class="fa-solid fa-business-time"></i>
@@ -155,7 +184,6 @@
     </div>
 
     <div class="grid grid-cols-2 md:grid-cols-5 gap-2.5 text-xs">
-      <!-- Evaluated Indicators -->
       <button type="button" onclick="switchTab('tab-evaluation')" class="text-left p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50/70 border border-slate-100 hover:border-indigo-200 transition group">
         <div class="text-[10px] text-slate-400 font-medium flex items-center justify-between">
           <span>ตัวชี้วัดที่ประเมินแล้ว</span>
@@ -167,7 +195,6 @@
         </div>
       </button>
 
-      <!-- Evidence Readiness -->
       <button type="button" onclick="switchTab('tab-evaluation')" class="text-left p-3 rounded-2xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-100 hover:border-emerald-200 transition group">
         <div class="text-[10px] text-slate-400 font-medium flex items-center justify-between">
           <span>ความพร้อมร่องรอยหลักฐาน</span>
@@ -179,7 +206,6 @@
         </div>
       </button>
 
-      <!-- Training Hours -->
       <button type="button" onclick="switchTab('tab-development')" class="text-left p-3 rounded-2xl bg-slate-50 hover:bg-teal-50/70 border border-slate-100 hover:border-teal-200 transition group">
         <div class="text-[10px] text-slate-400 font-medium flex items-center justify-between">
           <span>ชั่วโมงอบรมสะสม (Tab 6)</span>
@@ -189,7 +215,6 @@
         <div class="text-[10px] text-slate-400 mt-1">+ PLC 48 ชม.</div>
       </button>
 
-      <!-- Awards & Speakers -->
       <button type="button" onclick="switchTab('tab-awards')" class="text-left p-3 rounded-2xl bg-slate-50 hover:bg-amber-50/70 border border-slate-100 hover:border-amber-200 transition group">
         <div class="text-[10px] text-slate-400 font-medium flex items-center justify-between">
           <span>รางวัล & วิทยากร (Tab 7)</span>
@@ -199,7 +224,6 @@
         <div class="text-[10px] text-slate-400 mt-1">Best Practice & วิทยากร</div>
       </button>
 
-      <!-- Committee Feedback -->
       <button type="button" onclick="typeof openFeedbackModal==='function' && openFeedbackModal()" class="col-span-2 md:col-span-1 text-left p-3 rounded-2xl bg-amber-50/60 hover:bg-amber-100/70 border border-amber-200/70 transition group">
         <div class="text-[10px] text-amber-800 font-semibold flex items-center justify-between">
           <span>ความเห็นกรรมการ</span>
@@ -486,7 +510,6 @@
     <!-- HTML5 CANVAS VECTOR CHART WITH HOVER TOOLTIP -->
     <div class="relative w-full bg-slate-50/70 p-3 sm:p-4 rounded-2xl border border-slate-100">
       <canvas id="evalProgressionCanvas" height="290" class="w-full block cursor-crosshair"></canvas>
-      <!-- Interactive Tooltip -->
       <div id="chartHoverTooltip" class="hidden pointer-events-none absolute z-20 bg-slate-900/95 text-white rounded-2xl p-3 shadow-xl border border-white/15 text-[11px] min-w-[190px] backdrop-blur-md transition-opacity duration-150"></div>
     </div>
 
@@ -511,7 +534,6 @@
       <span class="text-[10px] bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full font-mono font-bold">เกณฑ์ ก.ค.ศ. ว 26/2561</span>
     </div>
 
-    <!-- Connected Stepper Bar -->
     <div class="relative pt-2">
       <div class="hidden sm:block absolute top-7 left-[12%] right-[12%] h-1 bg-slate-100 rounded-full overflow-hidden z-0">
         <div id="roadmapProgressBar" class="h-full bg-gradient-to-r from-emerald-500 via-brand-500 to-cyan-500 rounded-full transition-all duration-700" style="width: 75%"></div>
@@ -563,7 +585,6 @@
         <p class="text-[11px] text-slate-500 mt-0.5">สลับดูได้ทั้งแบบแถบความก้าวหน้าและกราฟใยแมงมุม (Radar Chart)</p>
       </div>
 
-      <!-- View Switcher: Bars vs Radar -->
       <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-bold self-start sm:self-auto">
         <button type="button" id="btnCompViewBars" onclick="switchCompetencyView('bars')"
                 class="px-3 py-1.5 rounded-lg bg-white text-brand-700 shadow-2xs transition flex items-center gap-1.5">
@@ -578,7 +599,6 @@
 
     <!-- VIEW A: PROGRESS BARS -->
     <div id="compViewBars" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-      <!-- หมวดปฏิบัติตน -->
       <div class="space-y-2.5 bg-slate-50/70 p-4 rounded-2xl border border-slate-100">
         <p class="font-bold text-emerald-700 text-xs flex items-center justify-between font-display">
           <span><i class="fa-solid fa-shield-heart text-emerald-600 mr-1.5"></i>สมรรถนะด้านการปฏิบัติตน (6 ด้าน)</span>
@@ -587,7 +607,6 @@
         <div id="barsComp1Container" class="space-y-2.5"></div>
       </div>
 
-      <!-- หมวดปฏิบัติงาน -->
       <div class="space-y-2.5 bg-slate-50/70 p-4 rounded-2xl border border-slate-100">
         <p class="font-bold text-brand-700 text-xs flex items-center justify-between font-display">
           <span><i class="fa-solid fa-chalkboard-user text-brand-600 mr-1.5"></i>สมรรถนะด้านการปฏิบัติงาน (6 ด้าน)</span>
@@ -684,16 +703,27 @@
     { label: "เทคโนโลยี", full: "6. การใช้ภาษาและเทคโนโลยี (3 ตัวชี้วัด)", score: 100 }
   ];
 
-  // 1. ซิงก์รูปถ่ายและชื่อครูใน Hero Banner
+  // 1. ซิงก์รูปถ่าย ตำแหน่งวิทยฐานะ และแถบความก้าวหน้า 6 ระดับใน Hero Banner
   function syncHeroProfileDisplay() {
     if (!window.AppState || !window.AppState.profile) return;
     const p = window.AppState.profile;
+    const rank = typeof window.getTeacherRankInfo === 'function'
+      ? window.getTeacherRankInfo(p.teacherPosition)
+      : { value: p.teacherPosition || 'ครูผู้ช่วย', icon: 'fa-seedling', badgeClass: 'bg-amber-500 text-white', index: 0 };
+
     const nameEl = document.getElementById('heroTeacherName');
-    const posEl = document.getElementById('heroTeacherPos');
     const schoolEl = document.getElementById('heroSchoolInfo');
+    const posBadge = document.getElementById('heroTeacherPosBadge');
+    const progressText = document.getElementById('heroRankProgressText');
+
     if (nameEl) nameEl.innerText = p.teacherName;
-    if (posEl) posEl.innerText = p.teacherPosition;
     if (schoolEl) schoolEl.innerText = `${p.schoolName} ${p.schoolArea}`;
+    if (progressText) progressText.innerText = `ระดับปัจจุบัน: ${rank.value}`;
+
+    if (posBadge) {
+      posBadge.className = `${rank.badgeClass} px-3 py-0.5 rounded-full text-[10px] font-bold shadow-sm inline-flex items-center gap-1.5`;
+      posBadge.innerHTML = `<i id="heroTeacherPosIcon" class="fa-solid ${rank.icon}"></i> <span id="heroTeacherPos">${rank.value}</span>`;
+    }
 
     const img = document.getElementById('heroTeacherPhotoImg');
     const fb = document.getElementById('heroTeacherPhotoFallback');
@@ -703,10 +733,52 @@
         img.classList.remove('hidden');
         fb.classList.add('hidden');
       } else {
+        img.src = '';
         img.classList.add('hidden');
         fb.classList.remove('hidden');
       }
     }
+
+    // แถบวิทยฐานะ 6 ระดับ (ครูผู้ช่วย -> เชี่ยวชาญพิเศษ)
+    const ladder = document.getElementById('heroRankLadder');
+    const ranks = window.TEACHER_RANKS || [];
+    if (ladder && ranks.length) {
+      ladder.innerHTML = ranks.map((r, i) => {
+        const isCurrent = i === rank.index;
+        const isPassed = i < rank.index;
+        let cls = 'bg-white/5 border-white/10 text-indigo-200/60';
+        if (isCurrent) cls = 'bg-white text-slate-900 border-white shadow-md font-extrabold scale-[1.02]';
+        else if (isPassed) cls = 'bg-emerald-500/25 border-emerald-400/40 text-emerald-200 font-semibold';
+
+        return `
+          <div class="px-2 py-1.5 rounded-xl border text-center transition flex items-center justify-center gap-1 truncate ${cls}" title="${r.value}">
+            <i class="fa-solid ${isPassed ? 'fa-circle-check text-emerald-300' : r.icon} text-[9px] shrink-0"></i>
+            <span class="truncate">${r.short}</span>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  // คลิกที่รูปผู้รับการประเมินเพื่อขยายดูเต็มตา
+  function previewHeroTeacherPhoto() {
+    const photo = window.AppState && window.AppState.profile && window.AppState.profile.teacherPhoto;
+    if (!photo) {
+      if (window.AppState && window.AppState.isEditMode && typeof openProfileEditModal === 'function') {
+        openProfileEditModal('teacher');
+      }
+      return;
+    }
+    const p = window.AppState.profile;
+    Swal.fire({
+      imageUrl: photo,
+      imageAlt: p.teacherName,
+      title: p.teacherName,
+      text: `${p.teacherPosition} • ${p.schoolName}`,
+      confirmButtonText: 'ปิดหน้าต่าง',
+      confirmButtonColor: '#4f46e5',
+      width: 420
+    });
   }
 
   // 2. คำนวณอายุราชการจริงและเปอร์เซ็นต์ความก้าวหน้าสู่ คศ.1 อัตโนมัติ
@@ -718,9 +790,7 @@
     let years = now.getFullYear() - startDate.getFullYear();
     let months = now.getMonth() - startDate.getMonth();
     let days = now.getDate() - startDate.getDate();
-    if (days < 0) {
-      months -= 1;
-    }
+    if (days < 0) months -= 1;
     if (months < 0) {
       years -= 1;
       months += 12;
@@ -743,7 +813,6 @@
         : `ครบกำหนด 2 ปี พร้อมแต่งตั้ง คศ.1 ✓`;
     }
 
-    // อัปเดต SVG Ring การ์ดที่ 3 และเส้น Stepper
     const ringCareer = document.getElementById('svgRingCareer');
     const pctEl = document.getElementById('careerRingPct');
     const roadmapBar = document.getElementById('roadmapProgressBar');
@@ -778,7 +847,7 @@
     }
   }
 
-  // 4. ดึงข้อมูลสดจากแท็บอื่นๆ ใน Firebase (Tab 3, Tab 6, Tab 7, Feedback)
+  // 4. ดึงข้อมูลสดจากแท็บอื่นๆ ใน Firebase
   async function loadLiveCloudInsights() {
     if (!window.DPAS) return;
 
@@ -795,7 +864,6 @@
       if (el) el.innerText = philData.text;
     }
 
-    // Tab 3: นับจำนวนข้อที่ประเมินแล้ว + ความพร้อมหลักฐาน
     let totalInd = 55;
     let evaluatedInd = 0;
     let withEvidence = 0;
@@ -822,20 +890,17 @@
     if (evPctEl) evPctEl.innerText = `${evPct}% (${withEvidence}/${totalInd})`;
     if (evBarEl) evBarEl.style.width = `${evPct}%`;
 
-    // Tab 6: ชั่วโมงอบรมสะสม
     if (devData && Array.isArray(devData.courses)) {
       const sumHrs = devData.courses.reduce((s, c) => s + (parseFloat(c.hours) || 0), 0);
       const hrsEl = document.getElementById('liveTrainingHours');
       if (hrsEl) hrsEl.innerText = `${Number.isInteger(sumHrs) ? sumHrs : sumHrs.toFixed(1)} ชั่วโมง`;
     }
 
-    // Tab 7: จำนวนรางวัล & วิทยากร
     if (Array.isArray(awardsData)) {
       const awEl = document.getElementById('liveAwardsCount');
       if (awEl) awEl.innerText = `${awardsData.length} ผลงาน`;
     }
 
-    // Feedback: จำนวนความเห็นกรรมการ
     if (Array.isArray(fbData)) {
       const fbEl = document.getElementById('liveFeedbackCount');
       if (fbEl) fbEl.innerText = `${fbData.length} รายการ`;
@@ -878,7 +943,7 @@
   function updateScoreRings() {
     const c1 = Math.max(0, Math.min(100, currentEvaluationScores.r3.c1));
     const c2 = Math.max(0, Math.min(100, currentEvaluationScores.r3.c2));
-    const circ = 2 * Math.PI * 42; // 263.89
+    const circ = 2 * Math.PI * 42;
 
     const ring1 = document.getElementById('svgRingElem1');
     const ring2 = document.getElementById('svgRingElem2');
@@ -917,7 +982,7 @@
 
     const rounds = ['ครั้งที่ 1 (มิ.ย. 68)', 'ครั้งที่ 2 (ธ.ค. 68)', 'ครั้งที่ 3 (มิ.ย. 69)*', 'ครั้งที่ 4 (ธ.ค. 69)'];
     const minVal = 50;
-    const maxVal = 105; // เผื่อพื้นที่ด้านบนให้ Pill ของ 100% ไม่ถูกตัดขอบ
+    const maxVal = 105;
 
     const getX = (index) => padding.left + (index * (width - padding.left - padding.right) / (rounds.length - 1));
     const getY = (val) => height - padding.bottom - ((val - minVal) / (maxVal - minVal) * (height - padding.top - padding.bottom));
@@ -930,7 +995,6 @@
                   : ctx.rect(xR3 - 34, padding.top - 12, 68, height - padding.top - padding.bottom + 14);
     ctx.fill();
 
-    // เส้น Hover แนวตั้งเมื่อเอาเมาส์ชี้
     if (activeHoverIndex >= 0 && activeHoverIndex < rounds.length) {
       const hx = getX(activeHoverIndex);
       ctx.beginPath();
@@ -943,7 +1007,6 @@
       ctx.setLineDash([]);
     }
 
-    // เส้น Grid แนวนอน (60% ถึง 100%)
     ctx.lineWidth = 1;
     ctx.strokeStyle = '#e2e8f0';
     ctx.fillStyle = '#94a3b8';
@@ -959,7 +1022,7 @@
       ctx.fillText(v + '%', padding.left - 8, y + 4);
     }
 
-    // เส้นประเกณฑ์ผ่าน ก.ค.ศ. (60% -> 70%)
+    // เส้นประเกณฑ์ผ่าน ก.ค.ศ.
     ctx.beginPath();
     ctx.setLineDash([5, 5]);
     ctx.strokeStyle = '#f43f5e';
@@ -974,7 +1037,6 @@
     const scoresC1 = [currentEvaluationScores.r1.c1, currentEvaluationScores.r2.c1, currentEvaluationScores.r3.c1, currentEvaluationScores.r4.c1];
     const scoresC2 = [currentEvaluationScores.r1.c2, currentEvaluationScores.r2.c2, currentEvaluationScores.r3.c2, currentEvaluationScores.r4.c2];
 
-    // วาดพื้นที่ Gradient Area ใต้เส้น
     function drawGradientArea(data, colorStart, colorEnd) {
       const grad = ctx.createLinearGradient(0, padding.top, 0, height - padding.bottom);
       grad.addColorStop(0, colorStart);
@@ -997,7 +1059,6 @@
     drawGradientArea(scoresC1, 'rgba(16, 185, 129, 0.16)', 'rgba(16, 185, 129, 0.0)');
     drawGradientArea(scoresC2, 'rgba(79, 70, 229, 0.14)', 'rgba(79, 70, 229, 0.0)');
 
-    // วาดเส้นหลัก
     function drawLineOnly(data, strokeColor) {
       ctx.beginPath();
       ctx.lineWidth = 3;
@@ -1015,7 +1076,6 @@
     drawLineOnly(scoresC1, '#10b981');
     drawLineOnly(scoresC2, '#4f46e5');
 
-    // ช่วยวาดป้ายตัวเลขแบบ Pill (Anti-Overlap)
     function drawValuePill(x, y, text, bgColor, textColor) {
       ctx.font = 'bold 10.5px Sarabun';
       const tw = ctx.measureText(text).width;
@@ -1032,7 +1092,6 @@
       ctx.textBaseline = 'alphabetic';
     }
 
-    // วาดจุด + ป้ายตัวเลขแยกตำแหน่งบน/ล่างไม่ให้ทับกัน
     tab1ChartHitPoints = [];
     for (let i = 0; i < rounds.length; i++) {
       const x = getX(i);
@@ -1042,7 +1101,6 @@
 
       tab1ChartHitPoints.push({ index: i, x, round: rounds[i], c1: scoresC1[i], c2: scoresC2[i] });
 
-      // จุดกลมทั้ง 2 เส้น
       [{ y: y1, color: '#10b981' }, { y: y2, color: '#4f46e5' }].forEach(pt => {
         ctx.beginPath();
         ctx.arc(x, pt.y, isHovered ? 6.5 : 5, 0, Math.PI * 2);
@@ -1053,7 +1111,6 @@
         ctx.stroke();
       });
 
-      // Anti-Overlap: ค่าที่สูงกว่าอยู่ด้านบน ค่าที่ต่ำกว่าอยู่ด้านล่างเสมอเมื่ออยู่ใกล้กัน
       const dist = Math.abs(y1 - y2);
       if (dist < 30) {
         if (scoresC1[i] >= scoresC2[i]) {
@@ -1069,7 +1126,6 @@
       }
     }
 
-    // ชื่อแกน X
     ctx.textAlign = 'center';
     rounds.forEach((r, i) => {
       ctx.fillStyle = i === 2 ? '#4338ca' : '#475569';
@@ -1078,7 +1134,6 @@
     });
   }
 
-  // ผูก Hover Tooltip บนกราฟ
   function bindChartHoverEvents() {
     const canvas = document.getElementById('evalProgressionCanvas');
     const tooltip = document.getElementById('chartHoverTooltip');
@@ -1177,7 +1232,6 @@
     const cx = w / 2, cy = h / 2 + 4, radius = 82;
     const count = domains.length;
 
-    // วาดใยแมงมุม 4 ชั้น (25%, 50%, 75%, 100%)
     [0.25, 0.5, 0.75, 1].forEach(level => {
       ctx.beginPath();
       for (let i = 0; i < count; i++) {
@@ -1193,7 +1247,6 @@
       ctx.stroke();
     });
 
-    // เส้นแกนและชื่อแต่ละด้าน
     ctx.font = 'bold 11px Sarabun';
     ctx.fillStyle = '#334155';
     domains.forEach((d, i) => {
@@ -1213,7 +1266,6 @@
       ctx.fillText(d.label, lx, ly);
     });
 
-    // วาดพื้นที่คะแนน
     ctx.beginPath();
     domains.forEach((d, i) => {
       const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
@@ -1230,7 +1282,6 @@
     ctx.lineWidth = 2.5;
     ctx.stroke();
 
-    // วาดจุดมุม
     domains.forEach((d, i) => {
       const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
       const r = radius * (d.score / 100);
