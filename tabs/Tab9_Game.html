@@ -1,0 +1,311 @@
+<!-- แหล่งทรัพยากรภายนอก (Fonts สำหรับ Arcade) -->
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --arc-font-main: 'Chakra Petch', sans-serif;
+    --arc-font-display: 'Orbitron', sans-serif;
+  }
+
+  .arcade-scope {
+    font-family: var(--arc-font-main);
+    background: radial-gradient(circle at 15% 15%, rgba(88, 28, 135, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, #0f172a 0%, #030712 100%);
+    color: #f8fafc;
+    border-radius: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  }
+
+  .arcade-scope .arcade-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-size: 36px 36px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .arcade-scope .arc-glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .arcade-scope .game-poster-card {
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.75) 0%, rgba(15, 23, 42, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  }
+
+  .arcade-scope .game-poster-card:hover {
+    transform: translateY(-8px) scale(1.015);
+    border-color: rgba(244, 114, 182, 0.6);
+    box-shadow: 0 20px 40px -10px rgba(236, 72, 153, 0.35);
+  }
+
+  .arcade-scope .game-poster-card:hover .game-cover-img {
+    transform: scale(1.08);
+  }
+
+  .arcade-scope .game-cover-img {
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* จำกัดฟอนต์ Orbitron ให้อยู่เฉพาะใน Arcade ไม่ไปกระทบเมนูหลัก */
+  .arcade-scope .arc-font-display {
+    font-family: var(--arc-font-display);
+  }
+
+  .arcade-scope .cat-filter-btn.active {
+    background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+  }
+</style>
+
+<div class="arcade-scope p-4 md:p-8 space-y-8">
+  <div class="arcade-grid-bg"></div>
+
+  <!-- BGM พื้นหลัง -->
+  <audio id="arcAudio" loop preload="none">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=game-music-loop-7-145285.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 1. Header Bar -->
+  <header class="arc-glass rounded-3xl p-4 md:p-5 flex flex-wrap items-center justify-between gap-4 relative z-10">
+    <div class="flex items-center space-x-4">
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-pink-500/30">
+        <i class="fa-solid fa-gamepad"></i>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 class="arc-font-display text-2xl md:text-3xl font-black tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300">
+            KUAN-NIANG ARCADE
+          </h2>
+          <span class="px-2 py-0.5 rounded-md bg-pink-500/30 border border-pink-400/50 text-[10px] font-bold text-pink-300 uppercase tracking-widest">
+            DIGITAL HUB
+          </span>
+        </div>
+        <p class="text-xs text-slate-300 font-medium">ศูนย์รวมเกมการเรียนรู้ดิจิทัล วิทยาการคำนวณ และปัญญาประดิษฐ์ (AI) • โรงเรียนวัดควนเนียง</p>
+      </div>
+    </div>
+
+    <button onclick="toggleArcAudio()" id="arcAudioBtn" class="px-4 py-2 rounded-xl arc-glass hover:bg-white/10 text-slate-200 text-xs font-semibold flex items-center gap-2 transition active:scale-95 border border-white/15">
+      <i id="arcAudioIcon" class="fa-solid fa-volume-xmark text-slate-400"></i>
+      <span id="arcAudioText">เสียง: ปิด</span>
+    </button>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section class="arc-glass rounded-3xl p-6 md:p-10 relative overflow-hidden z-10 border border-white/15">
+    <div class="max-w-3xl space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 text-xs font-black uppercase tracking-wider shadow-lg">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Active Learning & Gamification Portal</span>
+      </div>
+      <h3 class="text-3xl md:text-5xl font-black leading-tight tracking-wide text-white">
+        ปลดล็อกขีดจำกัด <br>
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-rose-300 to-cyan-300">
+          สู่สุดยอดผู้พิทักษ์โลกไซเบอร์
+        </span>
+      </h3>
+      <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+        ตะลุย 16 ภารกิจดิจิทัล ฝึกคิดเชิงคำนวณ เสริมเกราะความปลอดภัยไซเบอร์ รู้เท่าทัน AI และประลองปัญญาคณิตศาสตร์ สะสมแต้มและเปิดเล่นได้ทันที!
+      </p>
+      <div class="pt-2 flex items-center gap-4">
+        <a href="#gamesGallery" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 text-slate-950 font-black text-sm shadow-xl shadow-pink-500/25 flex items-center gap-2 hover:scale-105 transition active:scale-95">
+          <i class="fa-solid fa-play"></i>
+          <span>เลือกภารกิจเข้าเล่น</span>
+        </a>
+        <div class="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-xs font-bold text-slate-300 flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-pink-400"></i>
+          <span>พร้อมเล่นครบทั้ง 16 ภารกิจ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ส่วนค้นหา และเลือกหมวดหมู่ -->
+  <section class="space-y-6 relative z-10" id="gamesGallery">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-pink-500/20 border border-pink-500/40 flex items-center justify-center text-pink-400">
+          <i class="fa-solid fa-cubes text-lg"></i>
+        </div>
+        <div>
+          <h4 class="text-xl font-black text-white">คลังภารกิจเกมการเรียนรู้ (16 ภารกิจ)</h4>
+          <p class="text-xs text-slate-400">คลิกด่านที่สนใจเพื่อเปิดหน้าจอเกมและเริ่มประลองปัญญา</p>
+        </div>
+      </div>
+
+      <div class="relative w-full md:w-80">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+        <input type="text" id="arcSearchInput" onkeyup="filterArcadeCards()" placeholder="ค้นหาชื่อเกม, ทักษะที่ได้..."
+               class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder-slate-400 text-xs focus:outline-none focus:border-pink-500 focus:bg-white/10 transition">
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      <button onclick="setArcadeCategory('all', this)" class="cat-filter-btn active px-4 py-2 rounded-xl text-xs font-bold transition arc-glass text-white border border-white/10">
+        <i class="fa-solid fa-border-all mr-1.5"></i> ทั้งหมด (16)
+      </button>
+      <button onclick="setArcadeCategory('cyber', this)" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition arc-glass text-slate-300 hover:text-white border border-white/10">
+        <i class="fa-solid fa-shield-halved mr-1.5 text-cyan-400"></i> Cyber Security (6)
+      </button>
+      <button onclick="setArcadeCategory('coding', this)" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition arc-glass text-slate-300 hover:text-white border border-white/10">
+        <i class="fa-solid fa-code mr-1.5 text-amber-400"></i> Coding & Logic (6)
+      </button>
+      <button onclick="setArcadeCategory('ai', this)" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition arc-glass text-slate-300 hover:text-white border border-white/10">
+        <i class="fa-solid fa-brain mr-1.5 text-purple-400"></i> AI & Data (3)
+      </button>
+      <button onclick="setArcadeCategory('math', this)" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition arc-glass text-slate-300 hover:text-white border border-white/10">
+        <i class="fa-solid fa-calculator mr-1.5 text-emerald-400"></i> Game คณิตสนุก (1)
+      </button>
+    </div>
+
+    <!-- Grid การ์ดเกม 16 ด่าน -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="gamesCardsGrid">
+      <!-- เรนเดอร์ด้วย JavaScript -->
+    </div>
+  </section>
+</div>
+
+<script>
+  var GITHUB_BASE_URL = "https://mind-soponwit41.github.io/my-arcade-games/";
+
+  var arcadeGamesData = [
+    { id: 1, title: 'นักสืบไซเบอร์ (Cyber Detective)', category: 'cyber', catLabel: 'Cyber Security', file: GITHUB_BASE_URL + 'Game1.html', image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&auto=format&fit=crop&q=80', icon: 'fa-user-secret', color: 'from-pink-500 to-rose-600', desc: 'สวมบทนักสืบไซเบอร์ แกะรอยเบาะแสข้อมูลดิจิทัล หลบหลีกกลลวง และเอาชีวิตรอดจากภัยออนไลน์' },
+    { id: 2, title: 'Sudoku Cyber Logic', category: 'coding', catLabel: 'Coding & Logic', file: GITHUB_BASE_URL + 'Game2.html', image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80', icon: 'fa-cubes-stacked', color: 'from-cyan-500 to-blue-600', desc: 'ฝึกฝนทักษะการคิดเชิงคำนวณและตรรกศาสตร์ขั้นสูง ผ่านปริศนาตารางซูโดกุสไตล์ไซเบอร์' },
+    { id: 3, title: 'Smart Network Tycoon', category: 'cyber', catLabel: 'Cyber Security', file: GITHUB_BASE_URL + 'Game3.html', image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=80', icon: 'fa-network-wired', color: 'from-pink-500 via-purple-600 to-indigo-600', desc: 'บริหารและวางแผนเชื่อมต่อโครงข่ายอินเทอร์เน็ตความเร็วสูง กระจายสัญญาณ 16 เขตยุทธศาสตร์' },
+    { id: 4, title: 'รอยเท้าดิจิทัล (Digital Footprint)', category: 'cyber', catLabel: 'Cyber Security', file: GITHUB_BASE_URL + 'Game4.html', image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&auto=format&fit=crop&q=80', icon: 'fa-shoe-prints', color: 'from-amber-400 to-orange-500', desc: 'ตามรอยร่องรอยดิจิทัลที่ทิ้งไว้บนโลกออนไลน์ ปกป้องข้อมูลส่วนบุคคล และสร้างสุขอนามัยไซเบอร์' },
+    { id: 5, title: 'AI Startup: Data Auction', category: 'ai', catLabel: 'AI & Data', file: GITHUB_BASE_URL + 'Game5.html', image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&auto=format&fit=crop&q=80', icon: 'fa-gavel', color: 'from-cyan-500 to-purple-600', desc: 'ประมูลชุดข้อมูล Dataset คุณภาพสูง ฝึกบริหารต้นทุน พัฒนาโมเดลปัญญาประดิษฐ์ให้ประสบความสำเร็จ' },
+    { id: 6, title: 'เกราะป้องกันข่าวปลอม (AI Risk)', category: 'ai', catLabel: 'AI & Data', file: GITHUB_BASE_URL + 'Game6.html', image: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&auto=format&fit=crop&q=80', icon: 'fa-shield-virus', color: 'from-emerald-400 to-teal-600', desc: 'จับผิดภาพ Deepfake ข่าวบิดเบือน และตรวจจับอคติ (AI Bias) เสริมภูมิคุ้มกันสื่อดิจิทัล' },
+    { id: 7, title: 'Coding: Shortest Path (Loops)', category: 'coding', catLabel: 'Coding & Logic', file: GITHUB_BASE_URL + 'Game7.html', image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&auto=format&fit=crop&q=80', icon: 'fa-laptop-code', color: 'from-purple-600 to-indigo-600', desc: 'เขียนโค้ดวางลูปคำสั่งซ้ำ (Loops) ย่นระยะโปรแกรม หาเส้นทางสั้นที่สุดนำหุ่นยนต์กลับฐานปฏิบัติการ' },
+    { id: 8, title: 'คณิตศาสตร์พิชิตรถถัง', category: 'math', catLabel: 'Math Game', file: GITHUB_BASE_URL + 'Game8.html', image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&auto=format&fit=crop&q=80', icon: 'fa-calculator', color: 'from-emerald-500 to-teal-600', desc: 'คำนวณตัวเลขความเร็วสูง เล็งกระสุนปืนใหญ่ทำลายรถถังศัตรู สะสมเหรียญอัปเกรดอาวุธสุดล้ำ' },
+    { id: 9, title: 'Password Fortress', category: 'cyber', catLabel: 'Cyber Security', file: GITHUB_BASE_URL + 'Game9.html', image: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=600&auto=format&fit=crop&q=80', icon: 'fa-vault', color: 'from-amber-500 to-red-600', desc: 'สร้างและเสริมแกร่งรหัสผ่าน ป้องกันการเจาะระบบ Brute Force และการขโมยอัตลักษณ์ออนไลน์' },
+    { id: 10, title: 'Flowchart Simulator Pro', category: 'coding', catLabel: 'Coding & Logic', file: GITHUB_BASE_URL + 'Game10.html', image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&auto=format&fit=crop&q=80', icon: 'fa-diagram-project', color: 'from-cyan-600 to-blue-600', desc: 'จำลองการออกแบบผังงานอัลกอริทึม ทดสอบลอจิก พร้อมเครื่องมือ Tracer ค้นหาและแก้ไขจุดบกพร่อง' },
+    { id: 11, title: 'Binary Decoder Quest', category: 'coding', catLabel: 'Coding & Logic', file: GITHUB_BASE_URL + 'Game11.html', image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=80', icon: 'fa-terminal', color: 'from-teal-500 to-emerald-600', desc: 'ผจญภัยในโลกเลขฐานสอง เรียนรู้การแทนค่าเลข 0 และ 1 ถอดรหัสข้อความลับจากระบบคอมพิวเตอร์' },
+    { id: 12, title: 'Phishing Catcher', category: 'cyber', catLabel: 'Cyber Security', file: GITHUB_BASE_URL + 'Game12.html', image: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=600&auto=format&fit=crop&q=80', icon: 'fa-fish-fins', color: 'from-blue-500 to-indigo-600', desc: 'จับพิรุธอีเมลปลอม ลิงก์ลวง และหน้าเว็บหลอกลวง ป้องกันการตกเป็นเหยื่อมิจฉาชีพทางไซเบอร์' },
+    { id: 13, title: 'Sorting Algorithm Race', category: 'coding', catLabel: 'Coding & Logic', file: GITHUB_BASE_URL + 'Game13.html', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80', icon: 'fa-arrow-down-short-wide', color: 'from-orange-500 to-rose-600', desc: 'ประลองความเร็วขั้นตอนวิธีจัดเรียงข้อมูล ทำความเข้าใจ Bubble Sort และ Quick Sort ผ่านเกมจำลอง' },
+    { id: 14, title: 'Prompt Master AI', category: 'ai', catLabel: 'AI & Data', file: GITHUB_BASE_URL + 'Game14.html', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&auto=format&fit=crop&q=80', icon: 'fa-wand-magic-sparkles', color: 'from-fuchsia-500 to-pink-600', desc: 'ฝึกทักษะวิศวกรรมคำสั่ง (Prompt Engineering) สั่งการปัญญาประดิษฐ์ให้ได้คำตอบและภาพที่แม่นยำ' },
+    { id: 15, title: 'Cyberbully Defender', category: 'cyber', catLabel: 'Cyber Security', file: GITHUB_BASE_URL + 'Game15.html', image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=600&auto=format&fit=crop&q=80', icon: 'fa-shield-heart', color: 'from-rose-500 to-red-700', desc: 'จำลองสถานการณ์รับมือ ยุติการระรานและกลั่นแกล้งบนโซเชียลมีเดียอย่างสร้างสรรค์และปลอดภัย' },
+    { id: 16, title: 'Logic Gate Builder', category: 'coding', catLabel: 'Coding & Logic', file: GITHUB_BASE_URL + 'Game16.html', image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80', icon: 'fa-microchip', color: 'from-sky-500 to-blue-700', desc: 'สร้างและต่อแผงวงจรตรรกศาสตร์ AND, OR, NOT, XOR เพื่อส่งผ่านสัญญาณไฟฟ้าปลดล็อกระบบ' }
+  ];
+
+  var currentCategory = 'all';
+
+  function playArcadeGame(url) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  function renderArcadeCards(games) {
+    const container = document.getElementById('gamesCardsGrid');
+    if (!container) return;
+
+    if (games.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-full py-16 text-center text-slate-400">
+          <i class="fa-solid fa-gamepad text-3xl mb-3 text-slate-600"></i>
+          <p class="text-sm">ไม่พบภารกิจเกมที่ตรงกับคำค้นหา</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = games.map(game => `
+      <div class="game-poster-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+        <div class="relative h-44 overflow-hidden bg-slate-900">
+          <img src="${game.image}" alt="${game.title}" class="game-cover-img w-full h-full object-cover opacity-85">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+          
+          <div class="absolute top-3 left-3 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-slate-950/80 border border-white/20 text-white backdrop-blur-md">
+              ภารกิจที่ ${game.id}
+            </span>
+          </div>
+
+          <div class="absolute top-3 right-3">
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-amber-300 bg-amber-400/20 border border-amber-400/30 backdrop-blur-md flex items-center gap-1">
+              <i class="fa-solid fa-star text-[9px]"></i> 5.0
+            </span>
+          </div>
+
+          <div class="absolute -bottom-3 right-4 w-12 h-12 rounded-2xl bg-gradient-to-tr ${game.color} flex items-center justify-center text-white text-xl shadow-lg border-2 border-slate-900 group-hover:scale-110 transition duration-300">
+            <i class="fa-solid ${game.icon}"></i>
+          </div>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-pink-400 block mb-1">
+              ${game.catLabel}
+            </span>
+            <h5 class="text-base font-black text-white group-hover:text-pink-300 transition line-clamp-1" title="${game.title}">
+              ${game.title}
+            </h5>
+            <p class="text-slate-400 text-xs font-medium leading-relaxed mt-1.5 line-clamp-2">
+              ${game.desc}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-white/10">
+            <button onclick="playArcadeGame('${game.file}')" 
+                    class="w-full py-2.5 rounded-2xl bg-gradient-to-r ${game.color} hover:opacity-95 text-white font-black text-xs shadow-lg flex items-center justify-center gap-2 transition active:scale-95">
+              <i class="fa-solid fa-play text-xs"></i>
+              <span>เริ่มภารกิจ</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterArcadeCards() {
+    const query = (document.getElementById('arcSearchInput')?.value || '').toLowerCase().trim();
+    const filtered = arcadeGamesData.filter(g => {
+      const matchCat = currentCategory === 'all' || g.category === currentCategory;
+      const matchText = g.title.toLowerCase().includes(query) || g.desc.toLowerCase().includes(query);
+      return matchCat && matchText;
+    });
+    renderArcadeCards(filtered);
+  }
+
+  function setArcadeCategory(cat, btn) {
+    currentCategory = cat;
+    document.querySelectorAll('.cat-filter-btn').forEach(b => {
+      b.className = 'cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition arc-glass text-slate-300 hover:text-white border border-white/10';
+    });
+    btn.className = 'cat-filter-btn active px-4 py-2 rounded-xl text-xs font-bold transition arc-glass text-white border border-white/10';
+    filterArcadeCards();
+  }
+
+  function toggleArcAudio() {
+    const audio = document.getElementById('arcAudio');
+    const icon = document.getElementById('arcAudioIcon');
+    const text = document.getElementById('arcAudioText');
+    if (!audio) return;
+
+    if (audio.paused) {
+      audio.play().then(() => {
+        icon.className = 'fa-solid fa-volume-high text-amber-400';
+        text.textContent = 'เสียง: เปิด';
+      }).catch(() => {});
+    } else {
+      audio.pause();
+      icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+      text.textContent = 'เสียง: ปิด';
+    }
+  }
+
+  renderArcadeCards(arcadeGamesData);
+</script>

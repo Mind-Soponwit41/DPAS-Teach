@@ -1,0 +1,643 @@
+<!-- 1. EXECUTIVE HERO BANNER -->
+<div class="bg-gradient-to-r from-brand-900 via-indigo-950 to-slate-900 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden border border-indigo-900/40">
+  <div class="absolute -right-12 -top-12 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="space-y-2 max-w-2xl">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 backdrop-blur-md border border-white/30 text-white">
+          การเตรียมความพร้อมและพัฒนาอย่างเข้ม ครั้งที่ 3 (รอบปัจจุบัน)
+        </span>
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/90 text-white shadow-sm">
+          ตำแหน่ง: ครูผู้ช่วย
+        </span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight font-display text-white">
+        แดชบอร์ดสรุปผลการปฏิบัติงาน & สมรรถนะครูผู้ช่วย
+      </h2>
+      <p class="text-xs text-indigo-200 leading-relaxed">
+        สรุปข้อมูลประเมินตนเองตามมาตรฐานตำแหน่ง ก.ค.ศ. มุ่งเน้นการปฏิบัติตน (วินัย คุณธรรม จริยธรรม) และการปฏิบัติงานจัดการเรียนรู้เชิงรุก (Active Learning) โรงเรียนวัดควนเนียง สพป.สงขลา เขต 2
+      </p>
+    </div>
+
+    <!-- PA Preview Switch -->
+    <div class="bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/15 flex flex-col items-start sm:items-end justify-center shrink-0 space-y-1.5">
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-semibold text-indigo-200">กรอบ ว.PA (ร่างเตรียมสู่ คศ.1)</span>
+        <button type="button" id="btnTogglePADashboard" onclick="togglePADashboardDisplay()" 
+                class="w-10 h-5 bg-slate-600 rounded-full p-0.5 transition-colors duration-200 ease-in-out relative focus:outline-none"
+                aria-pressed="false">
+          <span id="toggleKnobPADashboard" class="w-4 h-4 bg-white rounded-full shadow-md transform transition-transform duration-200 ease-in-out block translate-x-0"></span>
+        </button>
+      </div>
+      <p id="paStatusHintText" class="text-[10px] text-slate-300">
+        สถานะ: <span class="text-amber-300 font-bold">ปิดซ่อน (อยู่ระหว่างครูผู้ช่วย)</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 2. FOUR PILLARS KEY METRICS -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+  <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm flex items-center gap-3">
+    <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-brand-600 flex items-center justify-center text-lg shrink-0">
+      <i class="fa-solid fa-business-time"></i>
+    </div>
+    <div>
+      <p class="text-[10px] text-slate-400 font-medium">อายุราชการปัจจุบัน</p>
+      <p class="text-sm font-extrabold text-slate-900 font-display">1 ปี 8 เดือน</p>
+      <p class="text-[10px] text-emerald-600 font-semibold">บรรจุ 20 ธ.ค. 2567</p>
+    </div>
+  </div>
+
+  <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm flex items-center gap-3">
+    <div class="w-11 h-11 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-lg shrink-0">
+      <i class="fa-solid fa-chalkboard"></i>
+    </div>
+    <div>
+      <p class="text-[10px] text-slate-400 font-medium">ภาระการสอนจริง</p>
+      <p class="text-sm font-extrabold text-slate-900 font-display">18-19 คาบ/สัปดาห์</p>
+      <p class="text-[10px] text-indigo-600 font-semibold">อ.1 - ป.6 (ห้องคอมฯ)</p>
+    </div>
+  </div>
+
+  <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm flex items-center gap-3">
+    <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+      <i class="fa-solid fa-user-clock"></i>
+    </div>
+    <div>
+      <p class="text-[10px] text-slate-400 font-medium">สถิติการมาทำงาน</p>
+      <p class="text-sm font-extrabold text-slate-900 font-display">ลาป่วย 0 วัน</p>
+      <p class="text-[10px] text-slate-500">ลากิจ 2 วัน (ปฏิบัติงาน 100%)</p>
+    </div>
+  </div>
+
+  <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm flex items-center gap-3">
+    <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">
+      <i class="fa-solid fa-list-check"></i>
+    </div>
+    <div>
+      <p class="text-[10px] text-slate-400 font-medium">ภารกิจสถานศึกษา</p>
+      <p class="text-sm font-extrabold text-slate-900 font-display">ครบทั้ง 4 ฝ่าย</p>
+      <p class="text-[10px] text-brand-600 font-semibold">วิชาการ, พัสดุ, เวร, ปชส.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 3. SCORECARD RINGS GRID -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+  <!-- Card 1: ปฏิบัติตน -->
+  <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col items-center text-center space-y-2.5">
+    <div class="relative w-16 h-16 rounded-full border-4 border-emerald-500 flex items-center justify-center text-emerald-600 font-extrabold text-base shadow-inner font-display">
+      <span id="scoreBadgeElem1">98%</span>
+    </div>
+    <div>
+      <h4 class="font-bold text-slate-900 text-sm font-display">องค์ประกอบที่ 1: การปฏิบัติตน</h4>
+      <p class="text-[11px] text-slate-500">6 ด้าน 37 ตัวชี้วัด (วินัย คุณธรรม จริยธรรม)</p>
+    </div>
+    <div class="w-full bg-slate-50 py-1.5 px-3 rounded-xl border border-slate-100 flex items-center justify-between text-[11px]">
+      <span class="text-slate-500">ผลการประเมินตนเอง:</span>
+      <span class="font-bold text-emerald-600">ระดับคุณภาพ 4 (ทุกข้อ)</span>
+    </div>
+    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+      ผ่านเกณฑ์การประเมินเข้ม
+    </span>
+  </div>
+
+  <!-- Card 2: ปฏิบัติงาน -->
+  <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col items-center text-center space-y-2.5">
+    <div class="relative w-16 h-16 rounded-full border-4 border-indigo-500 flex items-center justify-center text-brand-600 font-extrabold text-base shadow-inner font-display">
+      <span id="scoreBadgeElem2">96%</span>
+    </div>
+    <div>
+      <h4 class="font-bold text-slate-900 text-sm font-display">องค์ประกอบที่ 2: การปฏิบัติงาน</h4>
+      <p class="text-[11px] text-slate-500">6 ด้าน 18 ตัวชี้วัด (Active Learning & หน้าที่)</p>
+    </div>
+    <div class="w-full bg-slate-50 py-1.5 px-3 rounded-xl border border-slate-100 flex items-center justify-between text-[11px]">
+      <span class="text-slate-500">ผลการประเมินตนเอง:</span>
+      <span class="font-bold text-brand-600">ระดับคุณภาพ 4 (ทุกข้อ)</span>
+    </div>
+    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-brand-700 border border-indigo-200">
+      ผ่านเกณฑ์การประเมินเข้ม
+    </span>
+  </div>
+
+  <!-- Card 3: สลับสถานะได้เมื่อ Toggle -->
+  <div id="cardDashboardThirdCol" class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex flex-col items-center text-center space-y-2.5 md:col-span-2 lg:col-span-1">
+    <div id="cardContentNormalState" class="w-full flex flex-col items-center space-y-2.5">
+      <div class="relative w-16 h-16 rounded-full border-4 border-cyan-500 flex items-center justify-center text-cyan-600 font-extrabold text-base shadow-inner font-display">
+        <i class="fa-solid fa-award text-xl"></i>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 text-sm font-display">การพัฒนาอย่างเข้ม 2 ปี</h4>
+        <p class="text-[11px] text-slate-500">เตรียมความพร้อมเลื่อนตำแหน่งเป็น ครู (คศ.1)</p>
+      </div>
+      <div class="w-full bg-slate-50 py-1.5 px-3 rounded-xl border border-slate-100 flex items-center justify-between text-[11px]">
+        <span class="text-slate-500">ความก้าวหน้าปัจจุบัน:</span>
+        <span class="font-bold text-cyan-700 font-display">รอบที่ 3/4 (75%)</span>
+      </div>
+      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-50 text-cyan-700 border border-cyan-200">
+        พร้อมรับการประเมินรอบ 3
+      </span>
+    </div>
+
+    <div id="cardContentPAState" class="hidden w-full flex flex-col items-center space-y-2.5">
+      <div class="relative w-16 h-16 rounded-full border-4 border-amber-500 flex items-center justify-center text-amber-600 font-extrabold text-base shadow-inner font-display">
+        <span>DRAFT</span>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 text-sm font-display">กรอบข้อตกลง ว.PA ล่วงหน้า</h4>
+        <p class="text-[11px] text-slate-500">3 ด้าน 15 ตัวชี้วัด (โครงสร้างร่างเพื่อ คศ.1)</p>
+      </div>
+      <div class="w-full bg-amber-50/60 py-1.5 px-3 rounded-xl border border-amber-100 flex items-center justify-between text-[11px]">
+        <span class="text-slate-500">สถานะข้อตกลง:</span>
+        <span class="font-bold text-amber-700">ตั้งเป้าหมายล่วงหน้า</span>
+      </div>
+      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+        โครงสร้างเตรียมความพร้อม
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- 4. กราฟเส้นวิเคราะห์พัฒนาการผลการประเมิน -->
+<div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-2">
+    <div>
+      <div class="flex items-center gap-2">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2 font-display">
+          <i class="fa-solid fa-chart-line text-brand-600"></i> กราฟพัฒนาการระดับผลการประเมินการพัฒนาอย่างเข้ม 4 ครั้ง
+        </h3>
+        <span class="text-[10px] bg-indigo-50 text-brand-700 font-bold px-2 py-0.5 rounded-full border border-indigo-200">
+          Interactive Chart
+        </span>
+      </div>
+      <p class="text-xs text-slate-500 mt-0.5">
+        เปรียบเทียบระดับผลการประเมิน องค์ประกอบที่ 1 (ปฏิบัติตน) และ องค์ประกอบที่ 2 (ปฏิบัติงาน) ต่อเนื่อง 4 รอบ
+      </p>
+    </div>
+
+    <div class="flex items-center gap-3 text-[11px] font-semibold shrink-0">
+      <div class="flex items-center gap-1.5">
+        <span class="w-3 h-3 rounded-full bg-emerald-500 shadow-sm"></span>
+        <span class="text-slate-600">องค์ประกอบ 1 (ปฏิบัติตน)</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-3 h-3 rounded-full bg-brand-600 shadow-sm"></span>
+        <span class="text-slate-600">องค์ประกอบ 2 (ปฏิบัติงาน)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT SCORE INPUT PANEL (แสดงเฉพาะโหมดแก้ไข) -->
+  <div id="editScorePanel" class="edit-control hidden bg-indigo-50/70 p-4 rounded-2xl border border-indigo-100 space-y-3">
+    <div class="flex items-center justify-between">
+      <p class="text-xs font-bold text-brand-900 flex items-center gap-1.5">
+        <i class="fa-solid fa-sliders text-brand-600"></i> แผงปรับแก้คะแนนผลการประเมินแต่ละครั้ง (ใส่คะแนนเพื่อปรับกราฟทันที)
+      </p>
+      <button type="button" onclick="resetEvaluationScoresToDefault()" class="text-[10px] text-brand-600 hover:underline">รีเซ็ตคะแนนเริ่มต้น</button>
+    </div>
+    
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+      <div class="bg-white p-2.5 rounded-xl border border-indigo-100 space-y-1.5 shadow-sm">
+        <div class="font-bold text-slate-800 text-[11px] border-b pb-1">ครั้งที่ 1 (มิ.ย. 68)</div>
+        <div>
+          <label class="text-[10px] text-slate-500 block">ปฏิบัติตน (%):</label>
+          <input type="number" id="inputScoreR1_1" min="0" max="100" class="w-full p-1 bg-slate-50 border rounded text-xs font-bold text-emerald-600" oninput="handleScoreInputChange()">
+        </div>
+        <div>
+          <label class="text-[10px] text-slate-500 block">ปฏิบัติงาน (%):</label>
+          <input type="number" id="inputScoreR1_2" min="0" max="100" class="w-full p-1 bg-slate-50 border rounded text-xs font-bold text-brand-600" oninput="handleScoreInputChange()">
+        </div>
+      </div>
+
+      <div class="bg-white p-2.5 rounded-xl border border-indigo-100 space-y-1.5 shadow-sm">
+        <div class="font-bold text-slate-800 text-[11px] border-b pb-1">ครั้งที่ 2 (ธ.ค. 68)</div>
+        <div>
+          <label class="text-[10px] text-slate-500 block">ปฏิบัติตน (%):</label>
+          <input type="number" id="inputScoreR2_1" min="0" max="100" class="w-full p-1 bg-slate-50 border rounded text-xs font-bold text-emerald-600" oninput="handleScoreInputChange()">
+        </div>
+        <div>
+          <label class="text-[10px] text-slate-500 block">ปฏิบัติงาน (%):</label>
+          <input type="number" id="inputScoreR2_2" min="0" max="100" class="w-full p-1 bg-slate-50 border rounded text-xs font-bold text-brand-600" oninput="handleScoreInputChange()">
+        </div>
+      </div>
+
+      <div class="bg-white p-2.5 rounded-xl border-2 border-brand-400 space-y-1.5 shadow-sm">
+        <div class="font-bold text-brand-900 text-[11px] border-b pb-1 font-display">ครั้งที่ 3 (มิ.ย. 69)*</div>
+        <div>
+          <label class="text-[10px] text-slate-500 block">ปฏิบัติตน (%):</label>
+          <input type="number" id="inputScoreR3_1" min="0" max="100" class="w-full p-1 bg-slate-50 border rounded text-xs font-bold text-emerald-600" oninput="handleScoreInputChange()">
+        </div>
+        <div>
+          <label class="text-[10px] text-slate-500 block">ปฏิบัติงาน (%):</label>
+          <input type="number" id="inputScoreR3_2" min="0" max="100" class="w-full p-1 bg-slate-50 border rounded text-xs font-bold text-brand-600" oninput="handleScoreInputChange()">
+        </div>
+      </div>
+
+      <div class="bg-white p-2.5 rounded-xl border border-indigo-100 space-y-1.5 shadow-sm">
+        <div class="font-bold text-slate-800 text-[11px] border-b pb-1">ครั้งที่ 4 (ธ.ค. 69)</div>
+        <div>
+          <label class="text-[10px] text-slate-500 block">ปฏิบัติตน (%):</label>
+          <input type="number" id="inputScoreR4_1" min="0" max="100" class="w-full p-1 bg-slate-50 border rounded text-xs font-bold text-emerald-600" oninput="handleScoreInputChange()">
+        </div>
+        <div>
+          <label class="text-[10px] text-slate-500 block">ปฏิบัติงาน (%):</label>
+          <input type="number" id="inputScoreR4_2" min="0" max="100" class="w-full p-1 bg-slate-50 border rounded text-xs font-bold text-brand-600" oninput="handleScoreInputChange()">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HTML5 CANVAS VECTOR CHART -->
+  <div class="relative w-full bg-slate-50/70 p-3 rounded-2xl border border-slate-100 overflow-hidden">
+    <canvas id="evalProgressionCanvas" height="260" class="w-full block"></canvas>
+  </div>
+
+  <!-- Benchmark Note -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100 gap-2">
+    <div class="flex items-center gap-2">
+      <span class="w-3 h-0.5 bg-rose-400 border-t border-dashed border-rose-500"></span>
+      <span>เกณฑ์การผ่าน ก.ค.ศ.: รอบที่ 1–2 ผ่าน 60% ขึ้นไป / รอบที่ 3–4 ผ่าน 70% ขึ้นไป</span>
+    </div>
+    <span class="text-emerald-600 font-bold">ผลการประเมินทุกรอบสูงกว่าเกณฑ์มาตรฐาน ✓</span>
+  </div>
+</div>
+
+<!-- 5. CAREER PROGRESSION ROADMAP -->
+<div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-3">
+  <div class="flex items-center justify-between">
+    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 font-display">
+      <i class="fa-solid fa-route text-brand-600"></i> เส้นทางความก้าวหน้าสู่ตำแหน่ง ครู (คศ.1)
+    </h3>
+    <span class="text-[10px] text-slate-400 font-mono">เกณฑ์ ก.ค.ศ. ว 26/2561</span>
+  </div>
+  <p class="text-xs text-slate-500">การเตรียมความพร้อมและพัฒนาอย่างเข้ม 4 ครั้ง ในระยะเวลา 2 ปี (ประเมินทุก 6 เดือน)</p>
+
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-1">
+    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-1">
+      <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">ผ่านเกณฑ์</span>
+      <p class="font-bold text-slate-800 text-xs">ครั้งที่ 1</p>
+      <p class="text-[10px] text-slate-400">มิ.ย. 2568 (ครบ 6 ด.)</p>
+    </div>
+    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-1">
+      <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">ผ่านเกณฑ์</span>
+      <p class="font-bold text-slate-800 text-xs">ครั้งที่ 2</p>
+      <p class="text-[10px] text-slate-400">ธ.ค. 2568 (ครบ 12 ด.)</p>
+    </div>
+    <div class="p-3 rounded-2xl bg-indigo-50 border-2 border-brand-500 text-center shadow-md relative space-y-1">
+      <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-600 text-white">รอบปัจจุบัน</span>
+      <p class="font-bold text-brand-900 text-xs font-display">ครั้งที่ 3</p>
+      <p class="text-[10px] text-indigo-600 font-bold">มิ.ย. 2569 (ครบ 18 ด.)</p>
+    </div>
+    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center opacity-80 space-y-1">
+      <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-300 text-slate-600">รอบถัดไป</span>
+      <p class="font-bold text-slate-700 text-xs">ครั้งที่ 4</p>
+      <p class="text-[10px] text-slate-400">ธ.ค. 2569 (แต่งตั้ง คศ.1)</p>
+    </div>
+  </div>
+</div>
+
+<!-- 6. COMPETENCY PROGRESS BREAKDOWN -->
+<div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-4">
+  <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 font-display">
+      <i class="fa-solid fa-sliders text-brand-600"></i> ผลการประเมินสมรรถนะครูผู้ช่วยตามตัวชี้วัด (12 ด้านมาตรฐาน)
+    </h3>
+    <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-lg font-bold">ระดับ 4 เต็มทุกด้าน</span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+    <div class="space-y-2.5 bg-slate-50/60 p-4 rounded-2xl border border-slate-100">
+      <p class="font-bold text-slate-800 text-xs text-brand-700 flex items-center gap-1.5 font-display">
+        <i class="fa-solid fa-shield-heart text-rose-500"></i> สมรรถนะด้านการปฏิบัติตน (6 ด้าน)
+      </p>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">1. วินัยและการรักษาวินัย (6 ตัวชี้วัด)</span>
+          <span class="text-emerald-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full rounded-full w-full"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">2. คุณธรรม จริยธรรม (6 ตัวชี้วัด)</span>
+          <span class="text-emerald-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full rounded-full w-full"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">3. จรรยาบรรณวิชาชีพครู (11 ตัวชี้วัด)</span>
+          <span class="text-emerald-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full rounded-full w-full"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">4. การดำรงชีวิตตามหลักเศรษฐกิจพอเพียง (5 ตัวชี้วัด)</span>
+          <span class="text-emerald-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full rounded-full w-full"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">5. จิตวิญญาณความเป็นครู (7 ตัวชี้วัด)</span>
+          <span class="text-emerald-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full rounded-full w-full"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">6. จิตสำนึกความรับผิดชอบในวิชาชีพ (5 ตัวชี้วัด)</span>
+          <span class="text-emerald-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full rounded-full w-full"></div></div>
+      </div>
+    </div>
+
+    <div class="space-y-2.5 bg-slate-50/60 p-4 rounded-2xl border border-slate-100">
+      <p class="font-bold text-slate-800 text-xs text-brand-700 flex items-center gap-1.5 font-display">
+        <i class="fa-solid fa-chalkboard-user text-cyan-600"></i> สมรรถนะด้านการปฏิบัติงาน (6 ด้าน)
+      </p>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">1. การจัดการเรียนการสอน (6 ตัวชี้วัด)</span>
+          <span class="text-brand-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-brand-600 h-full rounded-full w-full"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">2. การบริหารจัดการชั้นเรียน (3 ตัวชี้วัด)</span>
+          <span class="text-brand-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-brand-600 h-full rounded-full w-full"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">3. การพัฒนาตนเอง (2 ตัวชี้วัด)</span>
+          <span class="text-brand-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-brand-600 h-full rounded-full w-full"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">4. การทำงานเป็นทีม (2 ตัวชี้วัด)</span>
+          <span class="text-brand-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-brand-600 h-full rounded-full w-full"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">5. ภารกิจบริหารงานสถานศึกษา (1 ตัวชี้วัด)</span>
+          <span class="text-brand-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-brand-600 h-full rounded-full w-full"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between text-[11px] font-medium mb-1">
+          <span class="text-slate-600">6. การใช้ภาษาและเทคโนโลยี (1 ตัวชี้วัด)</span>
+          <span class="text-brand-600 font-bold">100% (ระดับ 4)</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-brand-600 h-full rounded-full w-full"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. COMMITTEE AUDIT CHECKLIST -->
+<div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-3">
+  <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 font-display">
+      <i class="fa-solid fa-clipboard-check text-emerald-600"></i> รายการตรวจสอบคุณสมบัติเพื่อรับการประเมิน (Committee Checklist)
+    </h3>
+    <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-lg font-bold border border-emerald-200">
+      พร้อมรับการประเมิน 100%
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
+      <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+      <span>วุฒิการศึกษาตรงตามมาตรฐานวิชาชีพ (ค.บ. คอมพิวเตอร์)</span>
+    </div>
+    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
+      <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+      <span>มีใบอนุญาตประกอบวิชาชีพครูถูกต้องและยังไม่หมดอายุ</span>
+    </div>
+    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
+      <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+      <span>เวลาปฏิบัติราชการครบถ้วน ไม่เคยขาดราชการหรือละทิ้งหน้าที่</span>
+    </div>
+    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
+      <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+      <span>ไม่เคยถูกลงโทษทางวินัยและไม่เคยต้องโทษคดีอาญาใดๆ</span>
+    </div>
+    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
+      <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+      <span>มีแผนการจัดการเรียนรู้ Active Learning ครบทุกหน่วยการเรียนรู้</span>
+    </div>
+    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2">
+      <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+      <span>มีร่องรอยการเยี่ยมบ้านและระบบดูแลช่วยเหลือนักเรียน 100%</span>
+    </div>
+  </div>
+</div>
+
+<!-- JAVASCRIPT TAB 1 CONTROLLER (Firebase Sync) -->
+<script>
+  var defaultEvaluationScores = {
+    r1: { c1: 92, c2: 88 },
+    r2: { c1: 95, c2: 92 },
+    r3: { c1: 98, c2: 96 },
+    r4: { c1: 100, c2: 99 }
+  };
+
+  var currentEvaluationScores = JSON.parse(JSON.stringify(defaultEvaluationScores));
+  var isPADashboardActive = false;
+
+  function togglePADashboardDisplay() {
+    isPADashboardActive = !isPADashboardActive;
+    const btn = document.getElementById('btnTogglePADashboard');
+    const knob = document.getElementById('toggleKnobPADashboard');
+    const hint = document.getElementById('paStatusHintText');
+    const normalState = document.getElementById('cardContentNormalState');
+    const paState = document.getElementById('cardContentPAState');
+
+    if (isPADashboardActive) {
+      btn.classList.remove('bg-slate-600');
+      btn.classList.add('bg-indigo-600');
+      knob.classList.remove('translate-x-0');
+      knob.classList.add('translate-x-5');
+      hint.innerHTML = 'สถานะ: <span class="text-emerald-400 font-bold">เปิดแสดง (ร่าง ว.PA)</span>';
+      normalState.classList.add('hidden');
+      paState.classList.remove('hidden');
+    } else {
+      btn.classList.remove('bg-indigo-600');
+      btn.classList.add('bg-slate-600');
+      knob.classList.remove('translate-x-5');
+      knob.classList.add('translate-x-0');
+      hint.innerHTML = 'สถานะ: <span class="text-amber-300 font-bold">ปิดซ่อน (อยู่ระหว่างครูผู้ช่วย)</span>';
+      paState.classList.add('hidden');
+      normalState.classList.remove('hidden');
+    }
+
+    if (typeof syncPATabState === 'function') {
+      syncPATabState(isPADashboardActive);
+    }
+  }
+
+  function drawEvaluationGraph() {
+    const canvas = document.getElementById('evalProgressionCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = 260 * dpr;
+    ctx.scale(dpr, dpr);
+
+    const width = rect.width;
+    const height = 260;
+    const padding = { top: 30, right: 35, bottom: 45, left: 45 };
+
+    ctx.clearRect(0, 0, width, height);
+
+    const rounds = ['ครั้งที่ 1 (มิ.ย. 68)', 'ครั้งที่ 2 (ธ.ค. 68)', 'ครั้งที่ 3 (มิ.ย. 69)*', 'ครั้งที่ 4 (ธ.ค. 69)'];
+    const minVal = 50;
+    const maxVal = 100;
+
+    const getX = (index) => padding.left + (index * (width - padding.left - padding.right) / (rounds.length - 1));
+    const getY = (val) => height - padding.bottom - ((val - minVal) / (maxVal - minVal) * (height - padding.top - padding.bottom));
+
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '10px Sarabun';
+
+    for (let v = 60; v <= 100; v += 10) {
+      const y = getY(v);
+      ctx.beginPath();
+      ctx.moveTo(padding.left, y);
+      ctx.lineTo(width - padding.right, y);
+      ctx.stroke();
+      ctx.fillText(v + '%', 12, y + 3);
+    }
+
+    ctx.beginPath();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = '#f43f5e';
+    ctx.lineWidth = 1.5;
+    ctx.moveTo(getX(0), getY(60));
+    ctx.lineTo(getX(1), getY(60));
+    ctx.lineTo(getX(1), getY(70));
+    ctx.lineTo(getX(3), getY(70));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const scoresC1 = [currentEvaluationScores.r1.c1, currentEvaluationScores.r2.c1, currentEvaluationScores.r3.c1, currentEvaluationScores.r4.c1];
+    const scoresC2 = [currentEvaluationScores.r1.c2, currentEvaluationScores.r2.c2, currentEvaluationScores.r3.c2, currentEvaluationScores.r4.c2];
+
+    function drawDataLine(data, strokeColor) {
+      ctx.beginPath();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = strokeColor;
+      data.forEach((val, i) => {
+        const x = getX(i);
+        const y = getY(val);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      data.forEach((val, i) => {
+        const x = getX(i);
+        const y = getY(val);
+        ctx.beginPath();
+        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = strokeColor;
+        ctx.stroke();
+
+        ctx.fillStyle = strokeColor;
+        ctx.font = 'bold 11px Sarabun';
+        ctx.textAlign = 'center';
+        ctx.fillText(val + '%', x, y - 8);
+      });
+    }
+
+    drawDataLine(scoresC1, '#10b981');
+    drawDataLine(scoresC2, '#4f46e5');
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '11px Prompt';
+    ctx.textAlign = 'center';
+    rounds.forEach((r, i) => {
+      ctx.fillText(r, getX(i), height - 12);
+    });
+  }
+
+  function redrawDashboardChart() {
+    populateScoreInputs();
+    const b1 = document.getElementById('scoreBadgeElem1');
+    const b2 = document.getElementById('scoreBadgeElem2');
+    if (b1) b1.textContent = currentEvaluationScores.r3.c1 + '%';
+    if (b2) b2.textContent = currentEvaluationScores.r3.c2 + '%';
+    drawEvaluationGraph();
+  }
+
+  function handleScoreInputChange() {
+    currentEvaluationScores.r1.c1 = Number(document.getElementById('inputScoreR1_1').value) || 0;
+    currentEvaluationScores.r1.c2 = Number(document.getElementById('inputScoreR1_2').value) || 0;
+    currentEvaluationScores.r2.c1 = Number(document.getElementById('inputScoreR2_1').value) || 0;
+    currentEvaluationScores.r2.c2 = Number(document.getElementById('inputScoreR2_2').value) || 0;
+    currentEvaluationScores.r3.c1 = Number(document.getElementById('inputScoreR3_1').value) || 0;
+    currentEvaluationScores.r3.c2 = Number(document.getElementById('inputScoreR3_2').value) || 0;
+    currentEvaluationScores.r4.c1 = Number(document.getElementById('inputScoreR4_1').value) || 0;
+    currentEvaluationScores.r4.c2 = Number(document.getElementById('inputScoreR4_2').value) || 0;
+
+    redrawDashboardChart();
+  }
+
+  async function resetEvaluationScoresToDefault() {
+    currentEvaluationScores = JSON.parse(JSON.stringify(defaultEvaluationScores));
+    redrawDashboardChart();
+    if (window.DPAS) {
+      await window.DPAS.saveDoc('tab1_scores', currentEvaluationScores);
+    }
+  }
+
+  function populateScoreInputs() {
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    };
+    setVal('inputScoreR1_1', currentEvaluationScores.r1.c1);
+    setVal('inputScoreR1_2', currentEvaluationScores.r1.c2);
+    setVal('inputScoreR2_1', currentEvaluationScores.r2.c1);
+    setVal('inputScoreR2_2', currentEvaluationScores.r2.c2);
+    setVal('inputScoreR3_1', currentEvaluationScores.r3.c1);
+    setVal('inputScoreR3_2', currentEvaluationScores.r3.c2);
+    setVal('inputScoreR4_1', currentEvaluationScores.r4.c1);
+    setVal('inputScoreR4_2', currentEvaluationScores.r4.c2);
+  }
+
+  async function initTab1Overview() {
+    if (window.DPAS) {
+      const saved = await window.DPAS.loadDoc('tab1_scores', defaultEvaluationScores);
+      if (saved && saved.r1 && saved.r3) {
+        currentEvaluationScores = saved;
+      }
+    }
+    redrawDashboardChart();
+    window.addEventListener('resize', drawEvaluationGraph);
+  }
+
+  initTab1Overview();
+</script>

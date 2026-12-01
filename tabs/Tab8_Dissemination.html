@@ -1,0 +1,618 @@
+<!-- ================= TAB 8: การเผยแพร่นวัตกรรม สื่อดิจิทัล & สารสนเทศสู่สาธารณะ (FIREBASE + DRIVE API) ================= -->
+<div id="tab8-dissemination-content" class="space-y-5">
+  
+  <!-- HEADER & TOOLBAR -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 gap-3">
+    <div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
+          <i class="fa-solid fa-share-nodes text-indigo-600"></i> การเผยแพร่นวัตกรรม สื่อดิจิทัล & สารสนเทศสถานศึกษา
+        </h3>
+        <span class="text-[10px] bg-indigo-50 text-indigo-700 font-bold px-2.5 py-0.5 rounded-full border border-indigo-200 shadow-xs">
+          Public Dissemination & Outreach
+        </span>
+        <span class="text-xs bg-emerald-50 text-emerald-700 font-bold px-2.5 py-0.5 rounded-full border border-emerald-200">
+          ว.PA ด้านการเป็นแบบอย่าง
+        </span>
+      </div>
+      <p class="text-xs text-slate-500 mt-0.5">
+        คลังสื่อนวัตกรรม Interactive Web Apps วิทยาการคำนวณ, วารสารประชาสัมพันธ์, การบริหารแฟนเพจ Facebook และสื่อภาพยนตร์สั้น โรงเรียนวัดควนเนียง
+      </p>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="tab8ResetDefaultData()" title="คืนค่าข้อมูลเริ่มต้น" 
+              class="px-3 py-2 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded-2xl text-xs font-semibold transition border border-slate-200 flex items-center gap-1.5 shadow-xs">
+        <i class="fa-solid fa-rotate-left text-[11px]"></i> คืนค่าเริ่มต้น
+      </button>
+
+      <button onclick="tab8OpenDrawer()" class="px-4 py-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 hover:from-indigo-700 hover:to-purple-700 text-white rounded-2xl text-xs font-bold shadow-md shadow-indigo-500/20 transition-all flex items-center gap-1.5 active:scale-95">
+        <i class="fa-solid fa-circle-plus text-sm"></i> <span>เพิ่มช่องทางเผยแพร่</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STATS OVERVIEW CARDS -->
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold text-sm shrink-0 border border-cyan-100">
+        <i class="fa-solid fa-laptop-code"></i>
+      </div>
+      <div>
+        <div class="text-[11px] text-slate-400 font-medium">Interactive Web Apps</div>
+        <div id="tab8CountApps" class="font-bold text-slate-800 text-sm">0 แอปพลิเคชัน</div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm shrink-0 border border-blue-100">
+        <i class="fa-brands fa-facebook"></i>
+      </div>
+      <div>
+        <div class="text-[11px] text-slate-400 font-medium">เพจ Facebook โรงเรียน</div>
+        <div class="font-bold text-slate-800 text-sm">ชุมชนวัดควนเนียง</div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm shrink-0 border border-emerald-100">
+        <i class="fa-solid fa-newspaper"></i>
+      </div>
+      <div>
+        <div class="text-[11px] text-slate-400 font-medium">วารสารประชาสัมพันธ์</div>
+        <div id="tab8CountNewsletters" class="font-bold text-slate-800 text-sm">0 ฉบับ</div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm shrink-0 border border-amber-100">
+        <i class="fa-solid fa-film"></i>
+      </div>
+      <div>
+        <div class="text-[11px] text-slate-400 font-medium">สื่อวิดีโอ & หนังสั้น</div>
+        <div id="tab8CountMedia" class="font-bold text-slate-800 text-sm">0 ผลงาน</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY FILTER PILLS -->
+  <div class="flex items-center gap-1.5 overflow-x-auto py-1 text-xs font-semibold max-w-full">
+    <button onclick="tab8FilterCategory('all')" id="tab8Filter-all" class="tab8-filter-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0">
+      ทั้งหมด (<span id="tab8BadgeCountAll">0</span>)
+    </button>
+    <button onclick="tab8FilterCategory('webapp')" id="tab8Filter-webapp" class="tab8-filter-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+      <i class="fa-solid fa-laptop-code text-cyan-500 mr-1"></i> Interactive Web Apps
+    </button>
+    <button onclick="tab8FilterCategory('social')" id="tab8Filter-social" class="tab8-filter-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+      <i class="fa-brands fa-facebook text-blue-500 mr-1"></i> สารสนเทศ & เพจ Facebook
+    </button>
+    <button onclick="tab8FilterCategory('newsletter')" id="tab8Filter-newsletter" class="tab8-filter-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+      <i class="fa-solid fa-newspaper text-emerald-500 mr-1"></i> วารสาร / แผ่นพับ
+    </button>
+    <button onclick="tab8FilterCategory('media')" id="tab8Filter-media" class="tab8-filter-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+      <i class="fa-solid fa-film text-amber-500 mr-1"></i> ภาพยนตร์สั้น & สื่อสร้างสรรค์
+    </button>
+  </div>
+
+  <!-- ================= FORM DRAWER ================= -->
+  <div id="tab8ItemDrawer" class="hidden bg-white rounded-3xl p-5 sm:p-6 border-2 border-dashed border-indigo-300 shadow-xl space-y-4 transition-all">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2 font-display">
+        <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-bullhorn"></i>
+        </span>
+        <span id="tab8DrawerHeading">บันทึกข้อมูลการเผยแพร่นวัตกรรมและสื่อ</span>
+      </h4>
+      <button onclick="tab8CloseDrawer()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-500 flex items-center justify-center text-xs transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <input type="hidden" id="tab8FormEditId" value="">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+      <div class="sm:col-span-2">
+        <label class="block font-bold text-slate-700 mb-1">ชื่อผลงาน / หัวข้อการเผยแพร่ *</label>
+        <input type="text" id="tab8InputTitle" placeholder="เช่น สื่อ Interactive Web App C-ALADIN สอนคิดโค้ดดิ้ง หรือ วารสารประชาสัมพันธ์ ฉบับที่ 1" 
+               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-semibold text-xs">
+      </div>
+
+      <div>
+        <label class="block font-bold text-slate-700 mb-1">หมวดหมู่ช่องทางเผยแพร่ *</label>
+        <select id="tab8InputCategory" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none font-medium text-slate-700 cursor-pointer">
+          <option value="webapp">💻 Interactive Web Apps (เว็บแอป/สื่อซอฟต์แวร์)</option>
+          <option value="social">📢 เพจ Facebook & สารสนเทศสถานศึกษา</option>
+          <option value="newsletter">📰 วารสารประชาสัมพันธ์ / สิ่งพิมพ์ดิจิทัล</option>
+          <option value="media">🎬 สื่อภาพยนตร์สั้น / VTR สร้างสรรค์</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-bold text-slate-700 mb-1">สถานะ / รูปแบบการเข้าถึง</label>
+        <input type="text" id="tab8InputBadge" placeholder="เช่น Open Access, อัปเดตรายสัปดาห์, ฉบับพิเศษ" 
+               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
+      </div>
+
+      <div>
+        <label class="block font-bold text-slate-700 mb-1">กลุ่มเป้าหมาย / แพลตฟอร์มเผยแพร่</label>
+        <input type="text" id="tab8InputPlatform" placeholder="เช่น นักเรียน ปฐมวัย - ป.6, Facebook Fanpage, YouTube" 
+               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
+      </div>
+
+      <div>
+        <label class="block font-bold text-slate-700 mb-1">วันที่เผยแพร่ / รอบระยะเวลา</label>
+        <input type="text" id="tab8InputDate" placeholder="เช่น ภาคเรียนที่ 1/2569 หรือ เผยแพร่อย่างต่อเนื่อง" 
+               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
+      </div>
+
+      <div class="sm:col-span-2">
+        <label class="block font-bold text-slate-700 mb-1">
+          <i class="fa-solid fa-arrow-up-right-from-square text-indigo-600 mr-1"></i> URL ลิงก์ตรงสู่ผลงาน (หรืออัปโหลดไฟล์ PDF วารสารขึ้น Drive):
+        </label>
+        <div class="flex items-center gap-2">
+          <input type="url" id="tab8InputUrl" placeholder="https://..." 
+                 class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium">
+          <label class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold cursor-pointer transition shrink-0 flex items-center gap-1">
+            <i class="fa-solid fa-file-arrow-up"></i> อัปโหลด PDF
+            <input type="file" accept=".pdf,.doc,.docx,.ppt,.pptx" class="hidden" onchange="tab8UploadDocFile(this)">
+          </label>
+        </div>
+      </div>
+
+      <div class="sm:col-span-2">
+        <label class="block font-bold text-slate-700 mb-1">สรุปรายละเอียดการเผยแพร่ & ประโยชน์ที่เกิดขึ้น:</label>
+        <textarea id="tab8InputDesc" rows="3" placeholder="อธิบายจุดเด่นของผลงาน วิธีการเผยแพร่ การนำไปใช้ของผู้เรียน หรือยอดการเข้าถึง..." 
+                  class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none leading-relaxed"></textarea>
+      </div>
+
+      <div class="sm:col-span-2 space-y-2 pt-2 border-t border-slate-100">
+        <label class="block font-bold text-slate-700 flex items-center justify-between">
+          <span><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพตัวอย่างหน้าจอ / ปกวารสาร / QR Code ผลงาน:</span>
+          <span class="text-[10px] text-slate-400 font-normal">อัปโหลดเก็บลง Google Drive อัตโนมัติ</span>
+        </label>
+
+        <div class="flex items-center gap-2">
+          <label class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold cursor-pointer transition flex items-center gap-1.5 border border-slate-200">
+            <i class="fa-solid fa-arrow-up-from-bracket text-indigo-600"></i> เลือกรูปภาพตัวอย่าง
+            <input type="file" id="tab8FileInput" accept="image/*" class="hidden" onchange="tab8ProcessImage(this)">
+          </label>
+          <button type="button" onclick="tab8RemoveImage()" id="tab8RemoveImgBtn" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
+            <i class="fa-regular fa-trash-can mr-1"></i> ลบรูป
+          </button>
+        </div>
+
+        <div id="tab8ImgPreviewBox" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 max-h-48 bg-slate-900/5">
+          <img id="tab8ImgPreview" src="" class="w-full h-48 object-contain" alt="ตัวอย่างผลงาน">
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 text-xs">
+      <button onclick="tab8CloseDrawer()" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-xl font-semibold hover:bg-slate-200 transition">
+        ยกเลิก
+      </button>
+      <button onclick="tab8SaveDisseminationItem()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-md shadow-indigo-500/20 transition flex items-center gap-1.5 active:scale-95">
+        <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูล
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= DISSEMINATION CARDS GRID ================= -->
+  <div id="disseminationGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+    <!-- Items rendered dynamically -->
+  </div>
+
+  <!-- LIGHTBOX / ZOOM IMAGE MODAL -->
+  <div id="tab8LightboxModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="tab8CloseLightbox()">
+    <div class="relative max-w-4xl max-h-[90vh] flex items-center justify-center" onclick="event.stopPropagation()">
+      <img id="tab8LightboxImg" src="" class="max-w-full max-h-[85vh] rounded-2xl object-contain shadow-2xl" alt="Enlarged view">
+      <button onclick="tab8CloseLightbox()" class="absolute -top-3 -right-3 w-9 h-9 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-sm backdrop-blur-md transition shadow-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= JAVASCRIPT: TAB 8 LOGIC ENGINE (FIREBASE + DRIVE API) ================= -->
+<script>
+var TAB8_DEFAULT_ITEMS = [
+  {
+    id: "diss-101",
+    title: "Interactive Web Apps วิทยาการคำนวณ 'C-ALADIN MODEL'",
+    category: "webapp",
+    badge: "รางวัล Best Practice • Open Source",
+    platform: "Web Application (HTML5/CSS3/JS Offline-ready)",
+    date: "เปิดใช้งานต่อเนื่อง ปีการศึกษา 2568 - 2569",
+    url: "https://mind-soponwit41.github.io/my-arcade-games/",
+    desc: "เว็บแอปพลิเคชันเพื่อการจัดการเรียนรู้วิทยาการคำนวณและโค้ดดิ้ง ออกแบบตามแนวคิด C-ALADIN MODEL รองรับการทำงานแบบออฟไลน์บนคอมพิวเตอร์และแท็บเล็ตในห้องเรียน ช่วยฝึกทักษะการแยกย่อยปัญหาและการคิดเชิงนามธรรม",
+    image: ""
+  },
+  {
+    id: "diss-102",
+    title: "Scratch 3.0 Debugging & Kids Paint Training Web Apps",
+    category: "webapp",
+    badge: "นวัตกรรมช่วยสอน ปฐมวัย - ป.6",
+    platform: "Single-file HTML Web Apps (LocalStorage)",
+    date: "ปีการศึกษา 2569",
+    url: "https://mind-soponwit41.github.io/my-arcade-games/",
+    desc: "ชุดเว็บแอปพลิเคชันฝึกทักษะกล้ามเนื้อมัดเล็กสำหรับปฐมวัย และโปรแกรมจำลองการ Debugging สำหรับนักเรียนระดับประถมศึกษา เพื่อเรียนรู้การแก้ไขข้อผิดพลาดของอัลกอริทึมอย่างเป็นขั้นตอน",
+    image: ""
+  },
+  {
+    id: "diss-103",
+    title: "การบริหารจัดการแฟนเพจ Facebook โรงเรียนวัดควนเนียง สพป.สงขลา เขต 2",
+    category: "social",
+    badge: "ช่องทางสื่อสารหลักสถานศึกษา",
+    platform: "Facebook Official Page (งานสารสนเทศและประชาสัมพันธ์)",
+    date: "อัปเดตข้อมูลข่าวสารสม่ำเสมอทุกสัปดาห์",
+    url: "https://www.facebook.com",
+    desc: "ปฏิบัติหน้าที่ผู้ดูแลระบบสารสนเทศ ออกแบบสื่อประชาสัมพันธ์ อินโฟกราฟิก และรายงานกิจกรรมสถานศึกษา 4 ฝ่าย สร้างการมีส่วนร่วมระหว่างโรงเรียน ผู้ปกครอง ชุมชนวัดควนเนียง และเครือข่ายทางการศึกษา",
+    image: ""
+  },
+  {
+    id: "diss-104",
+    title: "วารสารประชาสัมพันธ์อิเล็กทรอนิกส์ (E-Newsletter) โรงเรียนวัดควนเนียง",
+    category: "newsletter",
+    badge: "จดหมายข่าว 4 ฝ่ายบริหาร",
+    platform: "Canva Education / PDF Online / ป้ายนิเทศดิจิทัล",
+    date: "ประจำเดือน / ภาคเรียนที่ 1 ปีการศึกษา 2569",
+    url: "https://drive.google.com",
+    desc: "จัดทำวารสารประชาสัมพันธ์สรุปผลงานวิชาการ กิจกรรมวันสำคัญ กิจกรรมลูกเสือจิตอาสาพระราชทาน และผลสัมฤทธิ์ทางการศึกษา เผยแพร่ในรูปแบบเอกสารดิจิทัลสู่ผู้ปกครองและหน่วยงานต้นสังกัด",
+    image: ""
+  },
+  {
+    id: "diss-105",
+    title: "ภาพยนตร์สั้นส่งเสริมคุณธรรมและอัตลักษณ์ชุมชน เรื่อง 'เมล็ดพันธุ์'",
+    category: "media",
+    badge: "รางวัลชนะเลิศ ระดับจังหวัด (ศธจ.สงขลา)",
+    platform: "YouTube / ฉายในกิจกรรมวิชาการสถานศึกษา",
+    date: "กรกฎาคม 2569",
+    url: "https://www.youtube.com",
+    desc: "ผลงานภาพยนตร์สั้นที่กำกับและตัดต่อร่วมกับนักเรียนโรงเรียนวัดควนเนียง เพื่อสะท้อนคุณธรรม ความกตัญญู และการสืบสานภูมิปัญญาท้องถิ่นอำเภอควนเนียง เผยแพร่สู่สาธารณชนจนได้รับคำชื่นชมในระดับจังหวัด",
+    image: ""
+  }
+];
+
+var tab8Items = [];
+var tab8CurrentCategory = 'all';
+var tab8EditingImageUrl = "";
+
+async function tab8Init() {
+  if (window.DPAS) {
+    tab8Items = await window.DPAS.loadDoc('tab8_dissemination', TAB8_DEFAULT_ITEMS);
+  }
+  if (!Array.isArray(tab8Items)) {
+    tab8Items = JSON.parse(JSON.stringify(TAB8_DEFAULT_ITEMS));
+  }
+  tab8UpdateStats();
+  tab8RenderCards();
+}
+
+async function tab8SaveToCloud() {
+  if (!window.DPAS) return;
+  const res = await window.DPAS.saveDoc('tab8_dissemination', tab8Items);
+  if (typeof Swal !== 'undefined') {
+    Swal.fire({
+      toast: true, position: 'top-end',
+      icon: res.success ? 'success' : 'warning',
+      title: res.success ? 'บันทึกช่องทางเผยแพร่ลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
+      showConfirmButton: false, timer: 1800
+    });
+  }
+}
+
+function tab8UpdateStats() {
+  const countApps = tab8Items.filter(i => i.category === 'webapp').length;
+  const countNewsletters = tab8Items.filter(i => i.category === 'newsletter').length;
+  const countMedia = tab8Items.filter(i => i.category === 'media').length;
+
+  document.getElementById('tab8CountApps').innerText = `${countApps} แอปพลิเคชัน`;
+  document.getElementById('tab8CountNewsletters').innerText = `${countNewsletters} ฉบับ`;
+  document.getElementById('tab8CountMedia').innerText = `${countMedia} ผลงาน`;
+  document.getElementById('tab8BadgeCountAll').innerText = tab8Items.length;
+}
+
+function tab8FilterCategory(category) {
+  tab8CurrentCategory = category;
+  document.querySelectorAll('.tab8-filter-btn').forEach(btn => {
+    btn.className = "tab8-filter-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0";
+  });
+  const activeBtn = document.getElementById(`tab8Filter-${category}`);
+  if (activeBtn) {
+    activeBtn.className = "tab8-filter-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0";
+  }
+  tab8RenderCards();
+}
+
+function tab8RenderCards() {
+  const container = document.getElementById('disseminationGrid');
+  if (!container) return;
+  let filtered = tab8Items;
+
+  if (tab8CurrentCategory !== 'all') {
+    filtered = filtered.filter(i => i.category === tab8CurrentCategory);
+  }
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="md:col-span-2 bg-white rounded-3xl p-10 border border-slate-200 text-center text-slate-400 space-y-2">
+        <i class="fa-solid fa-bullhorn text-3xl text-slate-300"></i>
+        <p class="font-medium text-xs">ไม่พบรายการเผยแพร่ในหมวดหมู่นี้</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = filtered.map(item => {
+    let catBadge = "bg-cyan-50 text-cyan-700 border-cyan-200";
+    let catIcon = "fa-solid fa-laptop-code";
+    let catName = "Interactive Web App";
+    let buttonLabel = "เปิดใช้งาน Web App";
+    let buttonIcon = "fa-solid fa-arrow-up-right-from-square";
+
+    if (item.category === 'social') {
+      catBadge = "bg-blue-50 text-blue-700 border-blue-200";
+      catIcon = "fa-brands fa-facebook";
+      catName = "เพจสถานศึกษา & สารสนเทศ";
+      buttonLabel = "เยี่ยมชมแฟนเพจ Facebook";
+      buttonIcon = "fa-brands fa-facebook";
+    } else if (item.category === 'newsletter') {
+      catBadge = "bg-emerald-50 text-emerald-700 border-emerald-200";
+      catIcon = "fa-solid fa-newspaper";
+      catName = "วารสารประชาสัมพันธ์";
+      buttonLabel = "เปิดอ่านวารสาร / PDF";
+      buttonIcon = "fa-regular fa-file-pdf";
+    } else if (item.category === 'media') {
+      catBadge = "bg-amber-50 text-amber-700 border-amber-200";
+      catIcon = "fa-solid fa-film";
+      catName = "ภาพยนตร์สั้น & วิดีโอ";
+      buttonLabel = "รับชมคลิปวิดีโอ";
+      buttonIcon = "fa-brands fa-youtube";
+    }
+
+    const hasImage = item.image && item.image.trim() !== "";
+    const hasUrl = item.url && item.url.trim() !== "" && item.url !== "#";
+
+    return `
+      <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-xs flex flex-col justify-between hover:border-indigo-300 hover:shadow-md transition-all duration-200">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${catBadge} flex items-center gap-1">
+                <i class="${catIcon}"></i> ${catName}
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-semibold border border-slate-200">
+                ${item.badge}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="tab8EditItem('${item.id}')" title="แก้ไข"
+                      class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-500 hover:text-indigo-600 flex items-center justify-center text-xs transition">
+                <i class="fa-regular fa-pen-to-square"></i>
+              </button>
+              <button onclick="tab8DeleteItem('${item.id}')" title="ลบ"
+                      class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center text-xs transition">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+
+          <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${item.title}</h4>
+
+          <div class="text-[11px] text-slate-500 space-y-1">
+            <div class="flex items-center gap-1.5">
+              <i class="fa-solid fa-layer-group text-slate-400 w-3.5"></i>
+              <span>${item.platform}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <i class="fa-regular fa-clock text-slate-400 w-3.5"></i>
+              <span>${item.date}</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            ${item.desc}
+          </p>
+
+          ${hasImage ? `
+            <div class="pt-1">
+              <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 group relative max-h-48 cursor-pointer" onclick="tab8OpenLightbox('${item.image}')">
+                <img src="${item.image}" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300 opacity-95 group-hover:opacity-100" alt="ตัวอย่างผลงาน">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent flex items-center justify-center transition">
+                  <span class="px-2.5 py-1 bg-black/60 rounded-full text-[10px] text-white backdrop-blur-xs flex items-center gap-1">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i> คลิกเพื่อขยาย
+                  </span>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          ${hasUrl ? `
+            <a href="${item.url}" target="_blank" 
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
+              <i class="${buttonIcon}"></i> ${buttonLabel}
+            </a>
+          ` : `<span class="text-[11px] text-slate-400 italic">ไม่มีลิงก์ภายนอก</span>`}
+
+          <span class="text-[10px] text-slate-400 font-medium">โรงเรียนวัดควนเนียง</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function tab8OpenDrawer() {
+  document.getElementById('tab8FormEditId').value = "";
+  document.getElementById('tab8DrawerHeading').innerText = "บันทึกข้อมูลการเผยแพร่นวัตกรรมและสื่อ";
+  document.getElementById('tab8InputTitle').value = "";
+  document.getElementById('tab8InputCategory').value = "webapp";
+  document.getElementById('tab8InputBadge').value = "";
+  document.getElementById('tab8InputPlatform').value = "";
+  document.getElementById('tab8InputDate').value = "";
+  document.getElementById('tab8InputUrl').value = "";
+  document.getElementById('tab8InputDesc').value = "";
+
+  tab8EditingImageUrl = "";
+  tab8UpdateImagePreview();
+
+  const drawer = document.getElementById('tab8ItemDrawer');
+  drawer.classList.remove('hidden');
+  drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function tab8CloseDrawer() {
+  document.getElementById('tab8ItemDrawer').classList.add('hidden');
+}
+
+function tab8EditItem(id) {
+  const item = tab8Items.find(i => i.id === id);
+  if (!item) return;
+
+  document.getElementById('tab8FormEditId').value = item.id;
+  document.getElementById('tab8DrawerHeading').innerText = "แก้ไขข้อมูลการเผยแพร่";
+  document.getElementById('tab8InputTitle').value = item.title;
+  document.getElementById('tab8InputCategory').value = item.category;
+  document.getElementById('tab8InputBadge').value = item.badge;
+  document.getElementById('tab8InputPlatform').value = item.platform;
+  document.getElementById('tab8InputDate').value = item.date;
+  document.getElementById('tab8InputUrl').value = item.url || '';
+  document.getElementById('tab8InputDesc').value = item.desc;
+
+  tab8EditingImageUrl = item.image || '';
+  tab8UpdateImagePreview();
+
+  const drawer = document.getElementById('tab8ItemDrawer');
+  drawer.classList.remove('hidden');
+  drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function tab8ProcessImage(input) {
+  if (!input.files || !input.files[0] || !window.DPAS) return;
+  Swal.fire({ title: 'กำลังอัปโหลดภาพขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  const res = await window.DPAS.uploadFile(input.files[0], 'Tab8_Dissemination', true);
+  Swal.close();
+
+  if (res && res.success) {
+    tab8EditingImageUrl = res.url;
+    tab8UpdateImagePreview();
+  } else {
+    Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
+  }
+}
+
+async function tab8UploadDocFile(input) {
+  if (!input.files || !input.files[0] || !window.DPAS) return;
+  Swal.fire({ title: 'กำลังอัปโหลดเอกสารขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  const res = await window.DPAS.uploadFile(input.files[0], 'Tab8_Dissemination_Docs', false);
+  Swal.close();
+
+  if (res && res.success) {
+    document.getElementById('tab8InputUrl').value = res.viewUrl || res.url;
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปโหลดไฟล์และใส่ลิงก์แล้ว!', showConfirmButton: false, timer: 2000 });
+  } else {
+    Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
+  }
+}
+
+function tab8RemoveImage() {
+  tab8EditingImageUrl = "";
+  document.getElementById('tab8FileInput').value = "";
+  tab8UpdateImagePreview();
+}
+
+function tab8UpdateImagePreview() {
+  const previewBox = document.getElementById('tab8ImgPreviewBox');
+  const previewImg = document.getElementById('tab8ImgPreview');
+  const removeBtn = document.getElementById('tab8RemoveImgBtn');
+
+  if (tab8EditingImageUrl) {
+    previewImg.src = tab8EditingImageUrl;
+    previewBox.classList.remove('hidden');
+    removeBtn.classList.remove('hidden');
+  } else {
+    previewImg.src = '';
+    previewBox.classList.add('hidden');
+    removeBtn.classList.add('hidden');
+  }
+}
+
+async function tab8SaveDisseminationItem() {
+  const title = document.getElementById('tab8InputTitle').value.trim();
+  const category = document.getElementById('tab8InputCategory').value;
+  const badge = document.getElementById('tab8InputBadge').value.trim();
+  const platform = document.getElementById('tab8InputPlatform').value.trim();
+  const date = document.getElementById('tab8InputDate').value.trim();
+  const url = document.getElementById('tab8InputUrl').value.trim();
+  const desc = document.getElementById('tab8InputDesc').value.trim();
+  const editId = document.getElementById('tab8FormEditId').value;
+
+  if (!title) {
+    alert("กรุณาระบุชื่อผลงาน / หัวข้อการเผยแพร่");
+    document.getElementById('tab8InputTitle').focus();
+    return;
+  }
+
+  if (editId) {
+    const item = tab8Items.find(i => i.id === editId);
+    if (item) {
+      item.title = title;
+      item.category = category;
+      item.badge = badge;
+      item.platform = platform;
+      item.date = date;
+      item.url = url;
+      item.desc = desc;
+      item.image = tab8EditingImageUrl;
+    }
+  } else {
+    tab8Items.unshift({
+      id: "diss-" + Date.now(),
+      title: title,
+      category: category,
+      badge: badge || "เผยแพร่สู่สาธารณะ",
+      platform: platform,
+      date: date,
+      url: url,
+      desc: desc,
+      image: tab8EditingImageUrl
+    });
+  }
+
+  tab8UpdateStats();
+  tab8RenderCards();
+  tab8CloseDrawer();
+  await tab8SaveToCloud();
+}
+
+async function tab8DeleteItem(id) {
+  if (!confirm("คุณต้องการลบรายการเผยแพร่นี้ใช่หรือไม่?")) return;
+  tab8Items = tab8Items.filter(i => i.id !== id);
+  tab8UpdateStats();
+  tab8RenderCards();
+  await tab8SaveToCloud();
+}
+
+function tab8OpenLightbox(imgSrc) {
+  if (!imgSrc) return;
+  document.getElementById('tab8LightboxImg').src = imgSrc;
+  document.getElementById('tab8LightboxModal').classList.remove('hidden');
+}
+
+function tab8CloseLightbox() {
+  document.getElementById('tab8LightboxModal').classList.add('hidden');
+}
+
+async function tab8ResetDefaultData() {
+  if (!confirm("ต้องการคืนค่าเริ่มต้นของรายการเผยแพร่ผลงานทั้งหมดใช่หรือไม่?")) return;
+  tab8Items = JSON.parse(JSON.stringify(TAB8_DEFAULT_ITEMS));
+  tab8UpdateStats();
+  tab8RenderCards();
+  await tab8SaveToCloud();
+}
+
+tab8Init();
+</script>

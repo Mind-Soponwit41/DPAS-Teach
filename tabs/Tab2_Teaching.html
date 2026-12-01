@@ -1,0 +1,502 @@
+<!-- ================= TAB 2: ข้อมูลทั่วไป & ภาระงานสอน (FIREBASE + DRIVE API) ================= -->
+<div class="space-y-6">
+  
+  <!-- 1. ข้อมูลประวัติการรับราชการ & วุฒิการศึกษา -->
+  <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-2">
+      <div>
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2 font-display">
+          <i class="fa-solid fa-id-card text-brand-600"></i> ประวัติการรับราชการ & คุณวุฒิการศึกษา
+        </h3>
+        <p class="text-xs text-slate-500 mt-0.5">ข้อมูลส่วนบุคคลตามแบบรายงานผลการปฏิบัติงาน เอกสารหมายเลข ๕</p>
+      </div>
+      <span class="text-xs bg-indigo-50 text-brand-700 font-bold px-3 py-1 rounded-full border border-indigo-200 self-start sm:self-auto">
+        ตอนที่ ๑ ข้อมูลผู้ขอรับการประเมิน
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+      <!-- คอลัมน์ซ้าย: ข้อมูลตำแหน่งและการรับราชการ -->
+      <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-2.5 flex flex-col justify-between">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between border-b border-slate-200/60 pb-1.5">
+            <span class="font-bold text-brand-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-user-tie text-brand-600"></i> ข้อมูลตำแหน่งและการปฏิบัติงาน
+            </span>
+            <span class="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">ปฏิบัติงานสมบูรณ์</span>
+          </div>
+          <p><strong class="text-slate-700">ชื่อ-สกุล:</strong> <span class="editable-content" id="tab1_name">นายโสภณวิชญ์ จันทร์แก้ว (อายุ 28 ปี)</span></p>
+          <p><strong class="text-slate-700">ตำแหน่งปัจจุบัน:</strong> <span class="editable-content" id="tab1_pos">ข้าราชการครู ตำแหน่ง ครูผู้ช่วย</span></p>
+          <p><strong class="text-slate-700">สถานที่ปฏิบัติงาน:</strong> <span class="editable-content" id="tab1_school">โรงเรียนวัดควนเนียง อ.หาดใหญ่ จ.สงขลา</span></p>
+          <p><strong class="text-slate-700">หน่วยงานต้นสังกัด:</strong> <span class="editable-content" id="tab1_dept">สพป.สงขลา เขต 2 กระทรวงศึกษาธิการ</span></p>
+          <p><strong class="text-slate-700">วันบรรจุรับราชการ:</strong> <span class="editable-content" id="tab1_appointDate">20 ธันวาคม 2567 (อายุราชการ 1 ปี 8 เดือน)</span></p>
+          <p><strong class="text-slate-700">เลขที่ตำแหน่ง:</strong> <span class="editable-content" id="tab1_posNo">6440</span> | <strong class="text-slate-700">เงินเดือนปัจจุบัน:</strong> <span class="editable-content" id="tab1_salary">20,340 บาท</span></p>
+          <p><strong class="text-slate-700">สถิติวันลาในรอบประเมิน:</strong> <span class="editable-content" id="tab1_leaveStats">ลากิจ 2 ครั้ง (2 วัน) | ลาป่วย 0 วัน</span></p>
+        </div>
+
+        <!-- เอกสารแนบ: คำสั่งบรรจุแต่งตั้ง / ก.พ.7 -->
+        <div class="pt-3 border-t border-slate-200/60 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <img id="img_doc_appoint" src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=400&q=80" 
+                 class="w-10 h-10 object-cover rounded-lg border border-slate-200 cursor-pointer shadow-sm hover:opacity-90 transition"
+                 onclick="openPreviewModal(this.src, 'เอกสารคำสั่งบรรจุแต่งตั้ง / สำเนา ก.พ.7')">
+            <div>
+              <span class="font-bold text-slate-800 block text-[11px]">คำสั่งบรรจุ / ก.พ.7</span>
+              <button type="button" onclick="openPreviewModal(document.getElementById('img_doc_appoint').src, 'เอกสารคำสั่งบรรจุแต่งตั้ง / สำเนา ก.พ.7')" 
+                      class="text-brand-600 hover:underline text-[10px] font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-eye text-[9px]"></i> ดูเอกสารแนบ
+              </button>
+            </div>
+          </div>
+
+          <label class="edit-control hidden px-2.5 py-1 bg-brand-600 text-white rounded-lg text-[10px] font-semibold cursor-pointer hover:bg-brand-700 transition shadow-sm">
+            <i class="fa-solid fa-camera mr-1"></i> เปลี่ยนภาพ
+            <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'img_doc_appoint')">
+          </label>
+        </div>
+      </div>
+
+      <!-- คอลัมน์ขวา: คุณวุฒิการศึกษาและใบอนุญาตวิชาชีพ -->
+      <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-2.5 flex flex-col justify-between">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between border-b border-slate-200/60 pb-1.5">
+            <span class="font-bold text-brand-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-graduation-cap text-cyan-600"></i> คุณวุฒิและมาตรฐานวิชาชีพ
+            </span>
+            <span class="text-[10px] text-cyan-700 font-bold bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">วิชาชีพครูถูกต้อง</span>
+          </div>
+          <p><strong class="text-slate-700">คุณวุฒิการศึกษา:</strong> <span class="editable-content" id="tab1_degree">ปริญญาตรี ครุศาสตรบัณฑิต (ค.บ.)</span></p>
+          <p><strong class="text-slate-700">วิชาเอก/สาขาวิชา:</strong> <span class="editable-content" id="tab1_major">คอมพิวเตอร์</span></p>
+          <p><strong class="text-slate-700">สถาบันการศึกษา:</strong> <span class="editable-content" id="tab1_uni">มหาวิทยาลัยราชภัฏนครศรีธรรมราช (ปีที่สำเร็จ 2565)</span></p>
+          <p><strong class="text-slate-700">ใบอนุญาตประกอบวิชาชีพครู:</strong> <span class="editable-content" id="tab1_licNo">เลขที่ 65109000094490</span></p>
+          <p><strong class="text-slate-700">วันที่ออกใบอนุญาต:</strong> <span class="editable-content" id="tab1_licDate">3 พฤษภาคม 2565 (คุรุสภา)</span></p>
+          <p><strong class="text-slate-700">วิทยฐานะ:</strong> <span class="editable-content" id="tab1_academicStand">ไม่มีวิทยฐานะ (ครูผู้ช่วย)</span></p>
+          <p><strong class="text-slate-700">เกษียณอายุราชการ:</strong> <span class="editable-content" id="tab1_retireDate">30 กันยายน พ.ศ. 2600</span></p>
+        </div>
+
+        <!-- เอกสารแนบ: ใบอนุญาตวิชาชีพ & ปริญญาบัตร -->
+        <div class="pt-3 border-t border-slate-200/60 grid grid-cols-2 gap-2">
+          <div class="flex items-center justify-between bg-white p-2 rounded-xl border border-slate-200/80">
+            <div class="flex items-center gap-1.5 overflow-hidden">
+              <img id="img_doc_license" src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=400&q=80" 
+                   class="w-8 h-8 object-cover rounded border border-slate-200 cursor-pointer shrink-0 hover:opacity-90 transition"
+                   onclick="openPreviewModal(this.src, 'สำเนาใบอนุญาตประกอบวิชาชีพครู (คุรุสภา)')">
+              <div class="truncate">
+                <span class="font-bold text-slate-800 block text-[10px] truncate">ใบอนุญาตวิชาชีพ</span>
+                <button type="button" onclick="openPreviewModal(document.getElementById('img_doc_license').src, 'สำเนาใบอนุญาตประกอบวิชาชีพครู (คุรุสภา)')" 
+                        class="text-cyan-600 hover:underline text-[9px] font-semibold">ดูเอกสาร</button>
+              </div>
+            </div>
+            <label class="edit-control hidden p-1 bg-cyan-600 text-white rounded text-[10px] cursor-pointer hover:bg-cyan-700" title="เปลี่ยนภาพ">
+              <i class="fa-solid fa-camera"></i>
+              <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'img_doc_license')">
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between bg-white p-2 rounded-xl border border-slate-200/80">
+            <div class="flex items-center gap-1.5 overflow-hidden">
+              <img id="img_doc_degree" src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=400&q=80" 
+                   class="w-8 h-8 object-cover rounded border border-slate-200 cursor-pointer shrink-0 hover:opacity-90 transition"
+                   onclick="openPreviewModal(this.src, 'สำเนาปริญญาบัตร ค.บ. คอมพิวเตอร์ มรภ.นครศรีธรรมราช')">
+              <div class="truncate">
+                <span class="font-bold text-slate-800 block text-[10px] truncate">ปริญญาบัตร ค.บ.</span>
+                <button type="button" onclick="openPreviewModal(document.getElementById('img_doc_degree').src, 'สำเนาปริญญาบัตร ค.บ. คอมพิวเตอร์ มรภ.นครศรีธรรมราช')" 
+                        class="text-brand-600 hover:underline text-[9px] font-semibold">ดูเอกสาร</button>
+              </div>
+            </div>
+            <label class="edit-control hidden p-1 bg-brand-600 text-white rounded text-[10px] cursor-pointer hover:bg-brand-700" title="เปลี่ยนภาพ">
+              <i class="fa-solid fa-camera"></i>
+              <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'img_doc_degree')">
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ไทม์ไลน์เส้นทางวิชาชีพและประสบการณ์สอน -->
+  <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-3">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+      <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2 font-display">
+        <i class="fa-solid fa-timeline text-brand-600"></i> เส้นทางประสบการณ์การสอนและประวัติการทำงาน
+      </h4>
+      <span class="text-[10px] text-slate-500">รวมประสบการณ์ทำการสอนกว่า 4 ปี 3 เดือน</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">14 พ.ค. 2565 - 19 ธ.ค. 2567</span>
+          <span class="text-[11px] font-bold text-indigo-700">ระยะเวลา 2 ปี 7 เดือน</span>
+        </div>
+        <h5 class="font-bold text-slate-800 text-xs font-display">ครูอัตราจ้าง กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</h5>
+        <p class="text-slate-600 text-[11px]">โรงเรียนควนเกยสุทธิวิทยา อ.ร่อนพิบูลย์ จ.นครศรีธรรมราช</p>
+        <p class="text-slate-500 text-[10px]">ปฏิบัติการสอนสาระวิทยาศาสตร์และเทคโนโลยี ระดับชั้นมัธยมศึกษาปีที่ 1-6</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-indigo-50/70 border-2 border-brand-300 space-y-1.5 relative overflow-hidden shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-600 text-white">20 ธ.ค. 2567 - ปัจจุบัน</span>
+          <span class="text-[11px] font-bold text-brand-700">อายุราชการ 1 ปี 8 เดือน</span>
+        </div>
+        <h5 class="font-bold text-brand-900 text-xs font-display">ข้าราชการครู ตำแหน่ง ครูผู้ช่วย (บรรจุแต่งตั้ง)</h5>
+        <p class="text-slate-700 text-[11px]">โรงเรียนวัดควนเนียง อ.หาดใหญ่ จ.สงขลา (สพป.สงขลา เขต 2)</p>
+        <p class="text-slate-600 text-[10px]">ปฏิบัติการสอนกลุ่มสาระฯ วิทยาศาสตร์และเทคโนโลยี ชั้นอนุบาล 1 ถึง ประถมศึกษาปีที่ 6</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. การวิเคราะห์สัดส่วนภาระงานสอนตามเกณฑ์ ก.ค.ศ. -->
+  <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-3">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-2 gap-1">
+      <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2 font-display">
+        <i class="fa-solid fa-chart-pie text-cyan-600"></i> สรุปสัดส่วนภาระงานสอน ภาคเรียนที่ 1/2569
+      </h4>
+      <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 self-start sm:self-auto">
+        ✓ เป็นไปตามเกณฑ์ที่ ก.ค.ศ. กำหนด (ไม่ต่ำกว่า 18 คาบ/สัปดาห์)
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+      <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] text-slate-500 font-bold">กลุ่มสาระการเรียนรู้หลัก</span>
+          <span class="text-sm font-extrabold text-brand-700 font-display">14-15 คาบ</span>
+        </div>
+        <p class="font-bold text-slate-800 text-xs">วิทยาการคำนวณ & คอมพิวเตอร์</p>
+        <p class="text-[10px] text-slate-500">ระดับชั้นอนุบาล 1-3 และ ประถมศึกษาปีที่ 1-6</p>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-100 space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] text-slate-500 font-bold">กิจกรรมพัฒนาผู้เรียน</span>
+          <span class="text-sm font-extrabold text-amber-700 font-display">2 คาบ</span>
+        </div>
+        <p class="font-bold text-slate-800 text-xs">ลูกเสือ-เนตรนารี & กิจกรรมชุมนุม</p>
+        <p class="text-[10px] text-slate-500">ลูกเสือ ป.4 และ กิจกรรมชุมนุมคอมพิวเตอร์</p>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-cyan-50/60 border border-cyan-100 space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] text-slate-500 font-bold">งานสนับสนุนการเรียนรู้</span>
+          <span class="text-sm font-extrabold text-cyan-700 font-display">2 คาบ</span>
+        </div>
+        <p class="font-bold text-slate-800 text-xs">ชุมชนการเรียนรู้ PLC & สวดมนต์</p>
+        <p class="text-[10px] text-slate-500">แลกเปลี่ยนเรียนรู้ PLC และสวดมนต์สุดสัปดาห์</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ตารางการจัดกิจกรรมการเรียนรู้ -->
+  <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm space-y-3">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2">
+      <div>
+        <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2 font-display">
+          <i class="fa-solid fa-calendar-week text-brand-600"></i> ตารางการจัดกิจกรรมการเรียนรู้ ประจำภาคเรียนที่ 1/2569
+        </h4>
+        <p class="text-[11px] text-slate-500">ห้องปฏิบัติการคอมพิวเตอร์ โรงเรียนวัดควนเนียง (รวม 18-19 คาบ/สัปดาห์)</p>
+      </div>
+      
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <span class="text-xs bg-indigo-50 text-brand-700 px-2.5 py-0.5 rounded-full font-bold">
+          18-19 คาบ/สัปดาห์
+        </span>
+        <button type="button" onclick="openPreviewModal(document.getElementById('img_doc_timetable').src, 'คำสั่งตารางการจัดกิจกรรมการเรียนรู้ทางการ ภาคเรียนที่ 1/2569')" 
+                class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-semibold transition flex items-center gap-1 shadow-sm">
+          <i class="fa-solid fa-table text-indigo-600"></i> ดูเอกสารตารางสอน
+        </button>
+        <label class="edit-control hidden px-2.5 py-1 bg-brand-600 text-white rounded-lg text-[11px] font-semibold cursor-pointer hover:bg-brand-700 transition shadow-sm">
+          <i class="fa-solid fa-camera mr-1"></i> เปลี่ยนภาพตารางสอน
+          <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'img_doc_timetable')">
+        </label>
+        <img id="img_doc_timetable" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" class="hidden">
+      </div>
+    </div>
+
+    <div class="overflow-x-auto text-xs border border-slate-200 rounded-2xl">
+      <table class="w-full text-left border-collapse min-w-[650px]">
+        <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 text-[11px]">
+          <tr>
+            <th class="p-2.5 text-center w-20">วัน</th>
+            <th class="p-2.5">คาบ 1<br><span class="font-normal text-[10px] text-slate-400">08.30-09.30</span></th>
+            <th class="p-2.5">คาบ 2<br><span class="font-normal text-[10px] text-slate-400">09.30-10.30</span></th>
+            <th class="p-2.5">คาบ 3<br><span class="font-normal text-[10px] text-slate-400">10.30-11.30</span></th>
+            <th class="p-2.5 bg-amber-50/80 text-amber-900 text-center font-bold border-x border-amber-200/60 w-24">
+              พักกลางวัน<br><span class="font-normal text-[9px] text-amber-700">11.30-12.30</span>
+            </th>
+            <th class="p-2.5">คาบ 4<br><span class="font-normal text-[10px] text-slate-400">12.30-13.30</span></th>
+            <th class="p-2.5">คาบ 5<br><span class="font-normal text-[10px] text-slate-400">13.30-14.30</span></th>
+            <th class="p-2.5">คาบ 6<br><span class="font-normal text-[10px] text-slate-400">14.30-15.30</span></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 text-slate-700 text-xs">
+          <tr class="hover:bg-slate-50/60 transition">
+            <td class="p-2.5 font-bold text-amber-600 bg-amber-50/40 text-center">จันทร์</td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">คอมพิวเตอร์ ป.5</span><span class="text-[10px] text-slate-400">ว15101</span></td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">คอมพิวเตอร์ ป.3</span><span class="text-[10px] text-slate-400">ว13101</span></td>
+            <td class="p-2 text-slate-300 text-center">-</td>
+            <td rowspan="5" class="bg-amber-50/50 text-amber-800 text-center text-[11px] font-bold border-x border-amber-100 p-2 align-middle">พักรับประทานอาหารกลางวัน</td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">วิทย์คำนวณ ป.6</span><span class="text-[10px] text-slate-400">ว16101</span></td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">คอมพิวเตอร์ ป.4</span><span class="text-[10px] text-slate-400">ว14101</span></td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">วิทย์คำนวณ ป.1</span><span class="text-[10px] text-slate-400">ว11101</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50/60 transition">
+            <td class="p-2.5 font-bold text-rose-600 bg-rose-50/40 text-center">อังคาร</td>
+            <td class="p-2 text-slate-300 text-center">-</td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">คอมพิวเตอร์ อ.1</span><span class="text-[10px] text-slate-400">ปฐมวัย</span></td>
+            <td class="p-2 text-slate-300 text-center">-</td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">วิทย์คำนวณ ป.2</span><span class="text-[10px] text-slate-400">ว12101</span></td>
+            <td class="p-2 text-slate-300 text-center">-</td>
+            <td class="p-2 text-slate-300 text-center">-</td>
+          </tr>
+          <tr class="hover:bg-slate-50/60 transition">
+            <td class="p-2.5 font-bold text-emerald-600 bg-emerald-50/40 text-center">พุธ</td>
+            <td class="p-2 text-slate-300 text-center">-</td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">คอมพิวเตอร์ อ.2</span><span class="text-[10px] text-slate-400">ปฐมวัย</span></td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">การงานอาชีพ ป.1</span><span class="text-[10px] text-slate-400">ง11101</span></td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">วิทย์คำนวณ ป.5</span><span class="text-[10px] text-slate-400">ว15101</span></td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">คอมพิวเตอร์ ป.1</span><span class="text-[10px] text-slate-400">ว11101</span></td>
+            <td class="p-2 bg-indigo-50/50"><span class="font-semibold block text-brand-700">ชุมนุม / PLC</span><span class="text-[10px] text-indigo-500">พัฒนาผู้เรียน/วิชาชีพ</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50/60 transition">
+            <td class="p-2.5 font-bold text-orange-600 bg-orange-50/40 text-center">พฤหัสฯ</td>
+            <td class="p-2 text-slate-300 text-center">-</td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">คอมพิวเตอร์ อ.3</span><span class="text-[10px] text-slate-400">ปฐมวัย</span></td>
+            <td class="p-2 text-slate-300 text-center">-</td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">วิทย์คำนวณ ป.4</span><span class="text-[10px] text-slate-400">ว14101</span></td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">คอมพิวเตอร์ ป.2</span><span class="text-[10px] text-slate-400">ว12101</span></td>
+            <td class="p-2 bg-orange-50/50"><span class="font-semibold block text-orange-700">ลูกเสือ - เนตรนารี</span><span class="text-[10px] text-orange-500">ชั้น ป.4</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50/60 transition">
+            <td class="p-2.5 font-bold text-blue-600 bg-blue-50/40 text-center">ศุกร์</td>
+            <td class="p-2 text-slate-300 text-center">-</td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">วิทย์คำนวณ ป.3</span><span class="text-[10px] text-slate-400">ว13101</span></td>
+            <td class="p-2 text-slate-300 text-center">-</td>
+            <td class="p-2 text-slate-300 text-center">-</td>
+            <td class="p-2"><span class="font-semibold block text-slate-900">คอมพิวเตอร์ ป.6</span><span class="text-[10px] text-slate-400">ว16101</span></td>
+            <td class="p-2 bg-blue-50/50"><span class="font-semibold block text-blue-700">สวดมนต์สุดสัปดาห์</span><span class="text-[10px] text-blue-500">คุณธรรมจริยธรรม</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 5. ภารกิจหน้าที่พิเศษและการบริหารงานสถานศึกษา 4 ฝ่าย -->
+  <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-2">
+      <div>
+        <h4 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2 font-display">
+          <i class="fa-solid fa-briefcase text-brand-600"></i> งานหน้าที่พิเศษและภารกิจการบริหารงานสถานศึกษา 4 ฝ่าย
+        </h4>
+        <p class="text-xs text-slate-500 mt-0.5">
+          การปฏิบัติงานตามมาตรฐานตำแหน่งครูผู้ช่วย องค์ประกอบที่ 2 ด้านที่ 5 (คำสั่ง รร.วัดควนเนียง)
+        </p>
+      </div>
+      
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <button type="button" onclick="openPreviewModal(document.getElementById('img_doc_assignment').src, 'คำสั่งมอบหมายหน้าที่การบริหารงานสถานศึกษา 4 ฝ่าย')" 
+                class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-brand-700 border border-indigo-200 rounded-lg text-[11px] font-semibold transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-file-signature text-brand-600"></i> ดูเอกสารคำสั่งมอบหมายงาน
+        </button>
+        <label class="edit-control hidden px-2.5 py-1 bg-brand-600 text-white rounded-lg text-[11px] font-semibold cursor-pointer hover:bg-brand-700 transition shadow-sm">
+          <i class="fa-solid fa-camera mr-1"></i> เปลี่ยนภาพคำสั่ง
+          <input type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(this, 'img_doc_assignment')">
+        </label>
+        <img id="img_doc_assignment" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" class="hidden">
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100 space-y-2">
+        <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-sm"><i class="fa-solid fa-book-open"></i></div>
+        <h5 class="font-bold text-brand-900 text-xs font-display">๑. งานบริหารวิชาการ</h5>
+        <ul class="text-[11px] text-slate-600 space-y-1">
+          <li>• หัวหน้าห้องปฏิบัติการคอมพิวเตอร์</li>
+          <li>• รับผิดชอบโครงการห้องเรียนไทยแลนด์ 4.0</li>
+          <li>• จัดทำและพัฒนาหลักสูตรกลุ่มสาระฯ วิทย์</li>
+          <li>• คณะทำงานบ้านนักวิทยาศาสตร์น้อย</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-cyan-50/50 border border-cyan-100 space-y-2">
+        <div class="w-8 h-8 rounded-xl bg-cyan-600 text-white flex items-center justify-center font-bold text-xs shadow-sm"><i class="fa-solid fa-coins"></i></div>
+        <h5 class="font-bold text-cyan-900 text-xs font-display">๒. งานบริหารงบประมาณ</h5>
+        <ul class="text-[11px] text-slate-600 space-y-1">
+          <li>• โครงการจัดซื้อวัสดุอุปกรณ์การศึกษา</li>
+          <li>• ดูแลทะเบียนคุมพัสดุและครุภัณฑ์คอมฯ</li>
+          <li>• ช่วยปฏิบัติงานบัญชีการเงินสถานศึกษา</li>
+          <li>• กรรมการตรวจสอบการรื้อถอนอาคาร รร.</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-amber-50/50 border border-amber-100 space-y-2">
+        <div class="w-8 h-8 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-xs shadow-sm"><i class="fa-solid fa-users-gear"></i></div>
+        <h5 class="font-bold text-amber-900 text-xs font-display">๓. งานบริหารงานบุคคล</h5>
+        <ul class="text-[11px] text-slate-600 space-y-1">
+          <li>• ปฏิบัติหน้าที่ครูเวรประจำวันอังคาร</li>
+          <li>• ปฏิบัติหน้าที่เวรยามรักษาการณ์วันหยุด</li>
+          <li>• ร่วมขับเคลื่อนกลุ่ม PLC ภายในโรงเรียน</li>
+          <li>• กรรมการคุมสอบประเมินการอ่านเขียน ป.1</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 space-y-2">
+        <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow-sm"><i class="fa-solid fa-globe"></i></div>
+        <h5 class="font-bold text-emerald-900 text-xs font-display">๔. งานบริหารทั่วไป</h5>
+        <ul class="text-[11px] text-slate-600 space-y-1">
+          <li>• ครูเวรอาหารกลางวัน ประจำวันพฤหัสบดี</li>
+          <li>• ผู้ดูแลเว็บไซต์และเพจ Facebook โรงเรียน</li>
+          <li>• ผลิตสื่อวารสารประชาสัมพันธ์โรงเรียน</li>
+          <li>• ครูผู้รับผิดชอบระบบดูแลช่วยเหลือนักเรียน</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL: แสดงตัวอย่างภาพเอกสารหลักฐาน -->
+<div id="previewDocModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePreviewModal()">
+  <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-100 transform transition-all" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between p-4 border-b border-slate-100 bg-slate-50">
+      <h3 id="modalDocTitle" class="text-sm font-bold text-slate-800 font-display flex items-center gap-2">
+        <i class="fa-solid fa-file-image text-brand-600"></i> แสดงภาพเอกสารหลักฐาน
+      </h3>
+      <button type="button" onclick="closePreviewModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-xs transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="p-4 bg-slate-900/5 flex items-center justify-center max-h-[75vh] overflow-auto">
+      <img id="modalDocImg" src="" alt="เอกสารหลักฐาน" class="max-h-[70vh] w-auto rounded-xl object-contain shadow-md border border-white">
+    </div>
+    <div class="p-3 bg-white border-t border-slate-100 flex justify-between items-center text-xs">
+      <span class="text-slate-400 text-[11px]">ระบบจัดเก็บร่องรอยหลักฐานดิจิทัล โรงเรียนวัดควนเนียง</span>
+      <button type="button" onclick="closePreviewModal()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-medium transition">
+        ปิดหน้าต่าง
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- JAVASCRIPT CONTROLLER ประจำ TAB 2 (Firebase + Drive API) -->
+<script>
+  var TAB2_TEXT_IDS = [
+    'tab1_name', 'tab1_pos', 'tab1_school', 'tab1_dept', 'tab1_appointDate',
+    'tab1_posNo', 'tab1_salary', 'tab1_leaveStats', 'tab1_degree', 'tab1_major',
+    'tab1_uni', 'tab1_licNo', 'tab1_licDate', 'tab1_academicStand', 'tab1_retireDate'
+  ];
+  var TAB2_IMG_IDS = [
+    'img_doc_appoint', 'img_doc_license', 'img_doc_degree', 'img_doc_timetable', 'img_doc_assignment'
+  ];
+
+  function openPreviewModal(imgSrc, title) {
+    const modal = document.getElementById('previewDocModal');
+    const modalImg = document.getElementById('modalDocImg');
+    const modalTitle = document.getElementById('modalDocTitle');
+    if (modal && modalImg) {
+      modalImg.src = imgSrc;
+      if (modalTitle) modalTitle.innerHTML = `<i class="fa-solid fa-file-image text-brand-600"></i> ${title || 'แสดงเอกสารหลักฐาน'}`;
+      modal.classList.remove('hidden');
+    }
+  }
+
+  function closePreviewModal() {
+    const modal = document.getElementById('previewDocModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePreviewModal();
+  });
+
+  // รวบรวมข้อมูลข้อความและ URL รูปภาพทั้งหมดของ Tab 2 เพื่อบันทึกขึ้น Firebase
+  async function saveTab2TeachingData() {
+    if (!window.DPAS) return;
+    const fields = {};
+    TAB2_TEXT_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) fields[id] = el.innerText.trim();
+    });
+
+    const documents = {};
+    TAB2_IMG_IDS.forEach((id) => {
+      const img = document.getElementById(id);
+      if (img && img.src) documents[id] = img.src;
+    });
+
+    return await window.DPAS.saveDoc('tab2_teaching', { fields, documents });
+  }
+
+  // อัปโหลดรูปเอกสารขึ้น Google Drive ผ่าน Apps Script API แล้วบันทึกลง Firebase ทันที
+  async function handleImageFileSelect(inputElement, targetImgId) {
+    const file = inputElement.files[0];
+    if (!file || !window.DPAS) return;
+
+    Swal.fire({
+      title: 'กำลังอัปโหลดขึ้น Google Drive...',
+      text: 'ระบบกำลังบีบอัดและจัดเก็บไฟล์หลักฐานลงโฟลเดอร์ Tab2_Docs',
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading()
+    });
+
+    const res = await window.DPAS.uploadFile(file, 'Tab2_Docs', true);
+    Swal.close();
+
+    if (res && res.success) {
+      const targetImg = document.getElementById(targetImgId);
+      if (targetImg) targetImg.src = res.url;
+
+      await saveTab2TeachingData();
+
+      Swal.fire({
+        icon: 'success',
+        title: res.isLocalFallback ? 'อัปเดตภาพชั่วคราวแล้ว' : 'อัปโหลดขึ้น Drive สำเร็จ!',
+        text: res.isLocalFallback
+          ? 'ยังไม่ได้ตั้งค่า DRIVE_API_URL ใน js/app-core.js'
+          : 'จัดเก็บไฟล์ลง Google Drive และบันทึกลิงก์ขึ้น Firebase แล้ว',
+        timer: 2000,
+        showConfirmButton: false
+      });
+    } else {
+      Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
+    }
+  }
+
+  function toggleContentEditableFields(isEdit) {
+    const editables = document.querySelectorAll('#tab-teaching .editable-content');
+    editables.forEach((el) => {
+      if (isEdit) {
+        el.setAttribute('contenteditable', 'true');
+        el.classList.add('bg-amber-50', 'text-brand-900', 'px-1.5', 'py-0.5', 'rounded', 'border', 'border-dashed', 'border-amber-300', 'focus:outline-none', 'focus:ring-1', 'focus:ring-brand-500');
+      } else {
+        el.removeAttribute('contenteditable');
+        el.classList.remove('bg-amber-50', 'text-brand-900', 'px-1.5', 'py-0.5', 'rounded', 'border', 'border-dashed', 'border-amber-300', 'focus:outline-none', 'focus:ring-1', 'focus:ring-brand-500');
+      }
+    });
+  }
+
+  async function initTab2Teaching() {
+    if (window.DPAS) {
+      const saved = await window.DPAS.loadDoc('tab2_teaching', null);
+      if (saved) {
+        if (saved.fields) {
+          Object.entries(saved.fields).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el && val) el.innerText = val;
+          });
+        }
+        if (saved.documents) {
+          Object.entries(saved.documents).forEach(([id, url]) => {
+            const img = document.getElementById(id);
+            if (img && url) img.src = url;
+          });
+        }
+      }
+    }
+    if (window.AppState && window.AppState.isEditMode) {
+      toggleContentEditableFields(true);
+    }
+  }
+
+  initTab2Teaching();
+</script>
