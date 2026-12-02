@@ -1,4 +1,4 @@
-<!-- ================= TAB 5: พื้นที่กิจกรรม & ชุมชนห้องเรียน (UNIFORM GRID + SLIDE-OVER DRAWER) ================= -->
+<!-- ================= TAB 5: พื้นที่กิจกรรม & ชุมชนห้องเรียน (OPEN POST + REACTIONS + IMAGE COMMENTS) ================= -->
 <div id="tab5-activities-content" class="space-y-5 font-sans">
 
   <!-- 1. HEADER & TOOLBAR -->
@@ -9,8 +9,8 @@
           <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
             <i class="fa-solid fa-users text-indigo-600"></i> พื้นที่กิจกรรม & ชุมชนห้องเรียน
           </h3>
-          <span class="text-[10px] bg-indigo-50 text-indigo-700 font-bold px-2.5 py-0.5 rounded-full border border-indigo-200">
-            Activity Feed & Community
+          <span class="text-[10px] bg-emerald-50 text-emerald-700 font-bold px-2.5 py-0.5 rounded-full border border-emerald-200">
+            <i class="fa-solid fa-globe mr-1"></i> โพสต์ & คอมเมนต์อิสระ
           </span>
         </div>
         <p class="text-xs text-slate-500 mt-0.5">
@@ -20,8 +20,8 @@
 
       <div class="flex items-center flex-wrap gap-2 shrink-0">
         <!-- ช่องค้นหา -->
-        <div class="relative flex-1 sm:w-56">
-          <input type="text" id="tab5SearchInput" oninput="tab5RenderGrid()" placeholder="ค้นหากิจกรรม, สถานที่..."
+        <div class="relative flex-1 sm:w-52">
+          <input type="text" id="tab5SearchInput" oninput="tab5RenderGrid()" placeholder="ค้นหากิจกรรม, ผู้โพสต์..."
                  class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-[11px]"></i>
         </div>
@@ -38,15 +38,15 @@
           </button>
         </div>
 
-        <!-- ปุ่มคืนค่าเริ่มต้น (เฉพาะโหมดแก้ไข) -->
+        <!-- ปุ่มคืนค่าเริ่มต้น (เฉพาะโหมดแก้ไขเพื่อความปลอดภัย) -->
         <button type="button" onclick="tab5ResetDefaultData()" title="คืนค่าข้อมูลเริ่มต้น"
                 class="edit-control hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition border border-rose-200 flex items-center gap-1.5">
           <i class="fa-solid fa-rotate-left text-[11px]"></i> คืนค่า
         </button>
 
-        <!-- ปุ่มโพสต์กิจกรรมใหม่ (เฉพาะโหมดแก้ไข) -->
+        <!-- ปุ่มโพสต์กิจกรรมใหม่ (เปิดใช้งานได้ทันทีไม่ต้องกรอกรหัส PIN) -->
         <button type="button" onclick="tab5OpenDrawer()"
-                class="edit-control hidden px-4 py-2 bg-gradient-to-r from-indigo-600 to-brand-700 hover:from-indigo-700 hover:to-brand-800 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-500/20 transition flex items-center gap-1.5 active:scale-95">
+                class="px-4 py-2 bg-gradient-to-r from-indigo-600 to-brand-700 hover:from-indigo-700 hover:to-brand-800 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-500/20 transition flex items-center gap-1.5 active:scale-95">
           <i class="fa-solid fa-circle-plus text-sm"></i> โพสต์กิจกรรมใหม่
         </button>
       </div>
@@ -65,22 +65,22 @@
       </div>
 
       <div class="bg-slate-50/80 rounded-2xl p-3 border border-slate-100 flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-sm shrink-0 border border-cyan-100">
-          <i class="fa-solid fa-laptop-code"></i>
+        <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm shrink-0 border border-rose-100">
+          <i class="fa-solid fa-heart"></i>
         </div>
         <div class="min-w-0">
-          <div class="text-[10px] text-slate-400 font-medium">ห้องเรียน & โค้ดดิ้ง</div>
-          <div id="tab5StatClass" class="font-extrabold text-slate-800 text-sm font-display">0 โพสต์</div>
+          <div class="text-[10px] text-slate-400 font-medium">ยอดถูกใจ & รีแอคชัน</div>
+          <div id="tab5StatReactions" class="font-extrabold text-slate-800 text-sm font-display">0 ครั้ง</div>
         </div>
       </div>
 
       <div class="bg-slate-50/80 rounded-2xl p-3 border border-slate-100 flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shrink-0 border border-emerald-100">
-          <i class="fa-solid fa-hand-holding-heart"></i>
+          <i class="fa-solid fa-comments"></i>
         </div>
         <div class="min-w-0">
-          <div class="text-[10px] text-slate-400 font-medium">ลูกเสือ & จิตอาสา</div>
-          <div id="tab5StatScout" class="font-extrabold text-slate-800 text-sm font-display">0 โพสต์</div>
+          <div class="text-[10px] text-slate-400 font-medium">ความคิดเห็นทั้งหมด</div>
+          <div id="tab5StatComments" class="font-extrabold text-slate-800 text-sm font-display">0 คอมเมนต์</div>
         </div>
       </div>
 
@@ -129,7 +129,7 @@
     <!-- Rendered dynamically -->
   </div>
 
-  <!-- 5. SLIDE-OVER DRAWER: โพสต์ / แก้ไขกิจกรรม (ไม่ทำให้หน้าฟีดกระโดด) -->
+  <!-- 5. SLIDE-OVER DRAWER: โพสต์ / แก้ไขกิจกรรม (ไม่ต้องกรอกรหัส PIN) -->
   <div id="tab5DrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end transition-opacity" onclick="tab5CloseDrawer()">
     <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
       <!-- Drawer Header -->
@@ -153,6 +153,12 @@
         <input type="hidden" id="tab5EditId" value="">
 
         <div>
+          <label class="block font-bold text-slate-700 mb-1">ชื่อผู้โพสต์</label>
+          <input type="text" id="tab5InputAuthor" placeholder="เช่น ครูมายด์, ผู้ปกครองน้อง..., คณะกรรมการ..."
+                 class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white font-medium">
+        </div>
+
+        <div>
           <label class="block font-bold text-slate-700 mb-1">หัวข้อกิจกรรม / ชื่อโพสต์ *</label>
           <input type="text" id="tab5InputTitle" placeholder="เช่น กิจกรรม Unplugged Coding ชั้น ป.5 หรือ เยี่ยมบ้านนักเรียน"
                  class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white font-semibold">
@@ -171,7 +177,7 @@
 
           <div>
             <label class="block font-bold text-slate-700 mb-1">วันที่จัดกิจกรรม</label>
-            <input type="text" id="tab5InputDate" placeholder="เช่น 15 พ.ย. 2569"
+            <input type="text" id="tab5InputDate" placeholder="เช่น 2 ธ.ค. 2569"
                    class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
           </div>
         </div>
@@ -200,9 +206,7 @@
             <input type="file" id="tab5FileInput" accept="image/*" multiple class="hidden" onchange="tab5HandleImagesUpload(this)">
           </label>
 
-          <div id="tab5DrawerGalleryPreview" class="grid grid-cols-3 gap-2 pt-1">
-            <!-- Preview thumbnails -->
-          </div>
+          <div id="tab5DrawerGalleryPreview" class="grid grid-cols-3 gap-2 pt-1"></div>
         </div>
       </div>
 
@@ -212,13 +216,13 @@
           ยกเลิก
         </button>
         <button type="button" onclick="tab5SavePost()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
-          <i class="fa-solid fa-paper-plane"></i> บันทึกโพสต์
+          <i class="fa-solid fa-paper-plane"></i> โพสต์เลย
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 6. POST DETAIL & FULL IMAGE GALLERY MODAL -->
+  <!-- 6. POST DETAIL, REACTIONS & PUBLIC IMAGE COMMENTS MODAL -->
   <div id="tab5DetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="tab5CloseDetailModal()">
     <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
       <!-- Modal Header -->
@@ -226,7 +230,8 @@
         <div class="min-w-0 space-y-1">
           <div class="flex items-center gap-2 flex-wrap">
             <span id="tab5DetailCatBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border"></span>
-            <span id="tab5DetailDate" class="text-[11px] text-slate-500 font-medium"></span>
+            <span id="tab5DetailAuthor" class="text-[11px] font-bold text-slate-700"></span>
+            <span id="tab5DetailDate" class="text-[11px] text-slate-400 font-medium"></span>
           </div>
           <h4 id="tab5DetailTitle" class="text-sm sm:text-base font-extrabold text-slate-900 font-display leading-snug"></h4>
         </div>
@@ -236,11 +241,11 @@
       </div>
 
       <!-- Modal Content -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 custom-scrollbar">
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 custom-scrollbar">
         <!-- Main Full Image Viewer (ไม่ตัดขอบ ไม่เพี้ยน) -->
         <div id="tab5DetailImageSection" class="hidden space-y-2.5">
-          <div class="relative rounded-2xl bg-slate-900/95 p-2 flex items-center justify-center min-h-[260px]">
-            <img id="tab5DetailMainImg" src="" class="max-w-full max-h-[56vh] object-contain rounded-xl" alt="ภาพกิจกรรม">
+          <div class="relative rounded-2xl bg-slate-900/95 p-2 flex items-center justify-center min-h-[240px]">
+            <img id="tab5DetailMainImg" src="" class="max-w-full max-h-[50vh] object-contain rounded-xl" alt="ภาพกิจกรรม">
             <button type="button" id="tab5PrevImgBtn" onclick="tab5StepDetailImg(-1)"
                     class="hidden absolute left-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition backdrop-blur-xs">
               <i class="fa-solid fa-chevron-left text-xs"></i>
@@ -251,19 +256,70 @@
             </button>
             <span id="tab5DetailImgCounter" class="hidden absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-black/65 text-white text-[10px] font-bold backdrop-blur-xs"></span>
           </div>
-          <!-- Thumbnails -->
           <div id="tab5DetailThumbs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
         </div>
 
-        <!-- Location -->
-        <div id="tab5DetailLocationRow" class="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-100">
-          <i class="fa-solid fa-location-dot text-indigo-500"></i>
-          <span id="tab5DetailLocation" class="font-medium text-slate-700"></span>
+        <!-- Location & Description -->
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-100">
+            <i class="fa-solid fa-location-dot text-indigo-500"></i>
+            <span id="tab5DetailLocation" class="font-medium text-slate-700"></span>
+          </div>
+          <p id="tab5DetailDesc" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line px-1"></p>
         </div>
 
-        <!-- Full Description -->
-        <div class="bg-white p-1">
-          <p id="tab5DetailDesc" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+        <!-- Reaction Bar (👍 ❤️ 😂 😮 👏) -->
+        <div class="pt-3 border-t border-slate-100">
+          <div class="text-[11px] font-bold text-slate-500 mb-2">แสดงความรู้สึกต่อโพสต์นี้:</div>
+          <div id="tab5DetailReactionsBar" class="flex items-center flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Public Comment Section (คอมเมนต์ข้อความ + แนบรูปภาพได้) -->
+        <div class="pt-4 border-t border-slate-100 space-y-4">
+          <div class="flex items-center justify-between">
+            <h5 class="text-xs sm:text-sm font-bold text-slate-900 font-display flex items-center gap-2">
+              <i class="fa-solid fa-comments text-indigo-600"></i>
+              <span>ความคิดเห็นจากชุมชน (<span id="tab5DetailCommentCount">0</span>)</span>
+            </h5>
+            <span class="text-[10px] text-slate-400">สามารถพิมพ์ข้อความและแนบรูปภาพได้</span>
+          </div>
+
+          <!-- ฟอร์มเพิ่มคอมเมนต์ -->
+          <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-2.5 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="tab5CommentAuthorInput" placeholder="ชื่อของคุณ (เช่น ผู้ปกครอง, ครู..., นักเรียน...)"
+                     class="p-2 bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-400 font-medium">
+              <input type="text" id="tab5CommentRoleInput" placeholder="บทบาท (ไม่บังคับ เช่น ป.5, ผู้ปกครอง, กรรมการ)"
+                     class="p-2 bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-400">
+            </div>
+
+            <textarea id="tab5CommentTextInput" rows="2" placeholder="เขียนความคิดเห็น ชื่นชม หรือแลกเปลี่ยนเรียนรู้..."
+                      class="w-full p-2.5 bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-400 resize-none"></textarea>
+
+            <!-- พรีวิวรูปภาพที่จะแนบในคอมเมนต์ -->
+            <div id="tab5CommentImgPreviewWrap" class="hidden relative inline-block rounded-xl border border-slate-200 bg-white p-1.5">
+              <img id="tab5CommentImgPreview" src="" class="max-h-36 w-auto object-contain rounded-lg" alt="ภาพประกอบคอมเมนต์">
+              <button type="button" onclick="tab5RemoveCommentImage()" title="ลบรูป"
+                      class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-[10px] shadow-md">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 hover:border-indigo-200 rounded-xl text-[11px] font-bold cursor-pointer transition">
+                <i class="fa-regular fa-image text-indigo-600"></i> แนบรูปภาพในคอมเมนต์
+                <input type="file" id="tab5CommentFileInput" accept="image/*" class="hidden" onchange="tab5HandleCommentImageUpload(this)">
+              </label>
+
+              <button type="button" onclick="tab5SubmitComment()"
+                      class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5 active:scale-95">
+                <i class="fa-solid fa-paper-plane"></i> ส่งคอมเมนต์
+              </button>
+            </div>
+          </div>
+
+          <!-- รายการคอมเมนต์ทั้งหมด -->
+          <div id="tab5CommentsList" class="space-y-3 text-xs"></div>
         </div>
       </div>
     </div>
@@ -271,48 +327,66 @@
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 5 ACTIVITIES ENGINE ================= -->
+<!-- ================= JAVASCRIPT: TAB 5 ACTIVITIES & SOCIAL ENGINE ================= -->
 <script>
+var TAB5_REACTIONS_META = [
+  { key: 'like', emoji: '👍', label: 'ถูกใจ', activeCls: 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' },
+  { key: 'love', emoji: '❤️', label: 'หัวใจ', activeCls: 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100' },
+  { key: 'haha', emoji: '😂', label: 'ขำๆ', activeCls: 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100' },
+  { key: 'wow', emoji: '😮', label: 'ว้าว', activeCls: 'bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100' },
+  { key: 'clap', emoji: '👏', label: 'ปรบมือ', activeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' }
+];
+
 var TAB5_DEFAULT_POSTS = [
   {
     id: "act-101",
+    author: "ครูมายด์ (โสภณวิชญ์)",
     title: "กิจกรรมการเรียนรู้เชิงรุก (Active Learning) วิทยาการคำนวณด้วย C-ALADIN MODEL",
     category: "classroom",
     date: "14 พ.ย. 2569",
     location: "ห้องปฏิบัติการคอมพิวเตอร์ โรงเรียนวัดควนเนียง (ป.4–ป.6)",
     desc: "จัดกิจกรรมการเรียนรู้แบบลงมือปฏิบัติจริง ผสานเกมบอร์ด Unplugged Coding และเว็บแอปพลิเคชันฝึกทักษะการแก้ปัญหาอย่างเป็นขั้นตอน นักเรียนมีส่วนร่วมอย่างกระตือรือร้นและสามารถสร้างชิ้นงาน Scratch ได้ด้วยตนเอง",
     images: [],
-    likes: 18
+    reactions: { like: 12, love: 8, haha: 1, wow: 4, clap: 6 },
+    comments: [
+      { id: "c-101", author: "ผู้ปกครองนักเรียน ป.5", role: "ผู้ปกครอง", text: "ลูกกลับมาเล่าให้ฟังอย่างสนุกเลยครับ ชอบกิจกรรมเกมโค้ดดิ้งมากครับ", image: "", time: "14 พ.ย. 69 18:20" }
+    ]
   },
   {
     id: "act-102",
+    author: "ครูมายด์ (โสภณวิชญ์)",
     title: "กิจกรรมลูกเสือจิตอาสาพระราชทาน พัฒนาภูมิทัศน์รอบสถานศึกษา",
     category: "scout",
     date: "5 พ.ย. 2569",
     location: "โรงเรียนวัดควนเนียง และชุมชนวัดควนเนียง",
     desc: "นำกองลูกเสือ-เนตรนารีร่วมบำเพ็ญประโยชน์ ทำความสะอาดลานกิจกรรม คัดแยกขยะ และปรับปรุงภูมิทัศน์โดยรอบโรงเรียน เพื่อปลูกฝังจิตสาธารณะ ความสามัคคี และความรับผิดชอบต่อส่วนรวม",
     images: [],
-    likes: 15
+    reactions: { like: 9, love: 6, haha: 0, wow: 1, clap: 5 },
+    comments: []
   },
   {
     id: "act-103",
+    author: "ครูมายด์ (โสภณวิชญ์)",
     title: "โครงการเยี่ยมบ้านนักเรียนและสานสัมพันธ์ผู้ปกครอง 100%",
     category: "community",
     date: "22 ต.ค. 2569",
     location: "บ้านพักนักเรียนในเขตบริการอำเภอควนเนียง",
     desc: "ลงพื้นที่เยี่ยมบ้านนักเรียนครบทุกคนเพื่อรับฟังความคิดเห็นจากผู้ปกครอง สำรวจสภาพความเป็นอยู่ และร่วมวางแผนดูแลช่วยเหลือนักเรียนรายบุคคลอย่างใกล้ชิดและต่อเนื่อง",
     images: [],
-    likes: 21
+    reactions: { like: 10, love: 11, haha: 0, wow: 2, clap: 4 },
+    comments: []
   },
   {
     id: "act-104",
+    author: "ครูมายด์ (โสภณวิชญ์)",
     title: "ฝึกซ้อมนักเรียนเตรียมความพร้อมแข่งขันทักษะคอมพิวเตอร์และภาพยนตร์สั้น",
     category: "school",
     date: "10 ต.ค. 2569",
     location: "ห้องปฏิบัติการคอมพิวเตอร์ โรงเรียนวัดควนเนียง",
     desc: "ฝึกทักษะการวางแผนสตอรี่บอร์ด การถ่ายทำ การตัดต่อวิดีโอ และการเขียนโปรแกรมให้แก่นักเรียนตัวแทนโรงเรียน เพื่อเสริมสร้างความมั่นใจและทักษะแห่งศตวรรษที่ 21",
     images: [],
-    likes: 14
+    reactions: { like: 8, love: 5, haha: 2, wow: 3, clap: 7 },
+    comments: []
   }
 ];
 
@@ -327,8 +401,10 @@ var tab5Posts = [];
 var tab5CurrentCat = 'all';
 var tab5GridCols = 3;
 var tab5DrawerImages = [];
+var tab5DetailPostId = null;
 var tab5DetailPostImages = [];
 var tab5DetailImgIndex = 0;
+var tab5CommentTempImgUrl = "";
 
 function tab5NormalizePost(p) {
   let imgs = [];
@@ -337,16 +413,33 @@ function tab5NormalizePost(p) {
   } else if (p.image && p.image.trim() !== "") {
     imgs = [p.image.trim()];
   }
+
+  const baseReactions = { like: 0, love: 0, haha: 0, wow: 0, clap: 0 };
+  if (p.reactions && typeof p.reactions === 'object') {
+    Object.keys(baseReactions).forEach(k => {
+      baseReactions[k] = Number(p.reactions[k]) || 0;
+    });
+  } else if (typeof p.likes === 'number') {
+    baseReactions.love = p.likes;
+  }
+
   return {
     id: p.id || ("act-" + Date.now() + Math.random().toString(36).slice(2, 6)),
+    author: p.author || "ครูมายด์ (โสภณวิชญ์)",
     title: p.title || "กิจกรรมโรงเรียน",
     category: TAB5_CAT_META[p.category] ? p.category : "school",
     date: p.date || "",
     location: p.location || "โรงเรียนวัดควนเนียง",
     desc: p.desc || p.content || "",
     images: imgs,
-    likes: typeof p.likes === 'number' ? p.likes : 0
+    reactions: baseReactions,
+    comments: Array.isArray(p.comments) ? p.comments : []
   };
+}
+
+function tab5SumPostReactions(post) {
+  const r = post.reactions || {};
+  return (r.like || 0) + (r.love || 0) + (r.haha || 0) + (r.wow || 0) + (r.clap || 0);
 }
 
 async function tab5Init() {
@@ -373,7 +466,7 @@ async function tab5SaveToCloud(silent = false) {
     Swal.fire({
       toast: true, position: 'top-end',
       icon: res.success ? 'success' : 'warning',
-      title: res.success ? 'บันทึกโพสต์กิจกรรมลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
+      title: res.success ? 'บันทึกข้อมูลลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
       showConfirmButton: false, timer: 1800
     });
   }
@@ -381,9 +474,12 @@ async function tab5SaveToCloud(silent = false) {
 
 function tab5UpdateStats() {
   const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+  const totalReacts = tab5Posts.reduce((sum, p) => sum + tab5SumPostReactions(p), 0);
+  const totalComments = tab5Posts.reduce((sum, p) => sum + (p.comments?.length || 0), 0);
+
   setTxt('tab5StatAll', `${tab5Posts.length} โพสต์`);
-  setTxt('tab5StatClass', `${tab5Posts.filter(p => p.category === 'classroom').length} โพสต์`);
-  setTxt('tab5StatScout', `${tab5Posts.filter(p => p.category === 'scout').length} โพสต์`);
+  setTxt('tab5StatReactions', `${totalReacts} ครั้ง`);
+  setTxt('tab5StatComments', `${totalComments} คอมเมนต์`);
   setTxt('tab5StatCommunity', `${tab5Posts.filter(p => p.category === 'community').length} โพสต์`);
 }
 
@@ -429,7 +525,8 @@ function tab5RenderGrid() {
     filtered = filtered.filter(p =>
       p.title.toLowerCase().includes(q) ||
       p.desc.toLowerCase().includes(q) ||
-      p.location.toLowerCase().includes(q)
+      p.location.toLowerCase().includes(q) ||
+      p.author.toLowerCase().includes(q)
     );
   }
 
@@ -452,6 +549,7 @@ function tab5RenderGrid() {
     const meta = TAB5_CAT_META[post.category] || TAB5_CAT_META.school;
     const coverImg = post.images.length > 0 ? post.images[0] : "";
     const extraCount = post.images.length > 1 ? post.images.length - 1 : 0;
+    const commentCount = post.comments ? post.comments.length : 0;
 
     return `
       <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-indigo-300 transition-all duration-200 overflow-hidden flex flex-col h-full group">
@@ -482,7 +580,7 @@ function tab5RenderGrid() {
             </span>
           ` : ''}
 
-          <!-- ปุ่มแก้ไข/ลบ (เฉพาะโหมดแก้ไข) -->
+          <!-- ปุ่มแก้ไข/ลบโพสต์ (เฉพาะโหมดแก้ไขเพื่อความปลอดภัย) -->
           <div class="edit-control ${isEditMode ? '' : 'hidden'} absolute top-3 right-3 flex items-center gap-1" onclick="event.stopPropagation()">
             <button type="button" onclick="tab5EditPost('${post.id}')" title="แก้ไขโพสต์"
                     class="w-7 h-7 rounded-lg bg-white/95 hover:bg-indigo-600 text-slate-600 hover:text-white shadow-sm border border-slate-200 flex items-center justify-center text-[11px] transition">
@@ -495,12 +593,14 @@ function tab5RenderGrid() {
           </div>
         </div>
 
-        <!-- เนื้อหาการ์ด (จัดสัดส่วนความสูงให้เท่ากันทุกใบ) -->
+        <!-- เนื้อหาการ์ด (จัดสัดส่วนความสูงเท่ากันทุกใบ) -->
         <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
           <div class="space-y-2">
-            <!-- วันที่ & สถานที่ -->
+            <!-- ผู้โพสต์ & วันที่ -->
             <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400 font-medium">
-              <span class="truncate flex items-center gap-1"><i class="fa-solid fa-location-dot text-indigo-400"></i> ${post.location || 'โรงเรียนวัดควนเนียง'}</span>
+              <span class="truncate flex items-center gap-1 text-slate-600 font-semibold">
+                <i class="fa-solid fa-circle-user text-indigo-400"></i> ${post.author}
+              </span>
               <span class="shrink-0 flex items-center gap-1"><i class="fa-regular fa-calendar"></i> ${post.date || '-'}</span>
             </div>
 
@@ -516,18 +616,35 @@ function tab5RenderGrid() {
             </p>
           </div>
 
-          <!-- Footer การ์ด -->
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-            <button type="button" onclick="tab5ToggleLike('${post.id}')"
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-rose-50/70 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition active:scale-95">
-              <i class="fa-solid fa-heart"></i> <span>${post.likes}</span>
-            </button>
+          <!-- แถบรีแอคชันด่วน 5 อารมณ์ (👍 ❤️ 😂 😮 👏) -->
+          <div class="space-y-2.5 pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between gap-1 flex-wrap">
+              ${TAB5_REACTIONS_META.map(r => {
+                const cnt = (post.reactions && post.reactions[r.key]) || 0;
+                return `
+                  <button type="button" onclick="tab5AddReaction('${post.id}', '${r.key}')" title="${r.label}"
+                          class="px-2 py-1 rounded-xl border text-[11px] font-bold transition active:scale-90 flex items-center gap-1 ${cnt > 0 ? r.activeCls : 'bg-slate-50 text-slate-500 border-slate-200/80 hover:bg-slate-100'}">
+                    <span>${r.emoji}</span>
+                    ${cnt > 0 ? `<span>${cnt}</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
 
-            <button type="button" onclick="tab5OpenDetailModal('${post.id}')"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-[11px] font-bold transition">
-              <span>อ่านเต็ม & ดูภาพ</span>
-              <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </button>
+            <!-- ปุ่มเปิดคอมเมนต์ & อ่านเต็ม -->
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="tab5OpenDetailModal('${post.id}', true)"
+                      class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600 hover:text-indigo-600 transition">
+                <i class="fa-regular fa-comment-dots text-indigo-500"></i>
+                <span>คอมเมนต์ (${commentCount})</span>
+              </button>
+
+              <button type="button" onclick="tab5OpenDetailModal('${post.id}', false)"
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-[11px] font-bold transition">
+                <span>อ่านเต็ม & ดูภาพ</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
           </div>
         </div>
       </article>
@@ -535,19 +652,27 @@ function tab5RenderGrid() {
   }).join('');
 }
 
-// --- กดถูกใจโพสต์ ---
-async function tab5ToggleLike(id) {
-  const post = tab5Posts.find(p => p.id === id);
+// --- กดรีแอคชัน (👍 ❤️ 😂 😮 👏) ---
+async function tab5AddReaction(postId, reactionKey) {
+  const post = tab5Posts.find(p => p.id === postId);
   if (!post) return;
-  post.likes = (post.likes || 0) + 1;
+  if (!post.reactions) post.reactions = { like: 0, love: 0, haha: 0, wow: 0, clap: 0 };
+  post.reactions[reactionKey] = (post.reactions[reactionKey] || 0) + 1;
+
+  tab5UpdateStats();
   tab5RenderGrid();
+  if (tab5DetailPostId === postId) {
+    tab5RenderDetailReactions(post);
+  }
   await tab5SaveToCloud(true);
 }
 
 // --- SLIDE-OVER DRAWER (โพสต์ / แก้ไข) ---
 function tab5OpenDrawer() {
+  const defaultAuthor = (window.AppState && window.AppState.profile && window.AppState.profile.teacherName) || "ครูมายด์";
   document.getElementById('tab5EditId').value = "";
   document.getElementById('tab5DrawerHeading').innerText = "โพสต์กิจกรรมใหม่";
+  document.getElementById('tab5InputAuthor').value = defaultAuthor;
   document.getElementById('tab5InputTitle').value = "";
   document.getElementById('tab5InputCategory').value = "classroom";
   document.getElementById('tab5InputDate').value = new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -564,6 +689,7 @@ function tab5EditPost(id) {
 
   document.getElementById('tab5EditId').value = post.id;
   document.getElementById('tab5DrawerHeading').innerText = "แก้ไขโพสต์กิจกรรม";
+  document.getElementById('tab5InputAuthor').value = post.author || "";
   document.getElementById('tab5InputTitle').value = post.title;
   document.getElementById('tab5InputCategory').value = post.category;
   document.getElementById('tab5InputDate').value = post.date;
@@ -590,10 +716,10 @@ function tab5RenderDrawerGallery() {
   }
 
   box.innerHTML = tab5DrawerImages.map((url, idx) => `
-    <div class="relative rounded-xl border border-slate-200 bg-slate-50 p-1 h-24 flex items-center justify-center overflow-hidden group">
+    <div class="relative rounded-xl border border-slate-200 bg-slate-50 p-1 h-24 flex items-center justify-center overflow-hidden">
       <img src="${url}" class="w-full h-full object-contain rounded-lg" alt="ภาพ ${idx + 1}">
       <button type="button" onclick="tab5RemoveDrawerImg(${idx})" title="ลบรูปนี้"
-              class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-[9px] shadow-sm opacity-90 hover:opacity-100">
+              class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-[9px] shadow-sm">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -629,6 +755,7 @@ async function tab5HandleImagesUpload(input) {
 }
 
 async function tab5SavePost() {
+  const author = document.getElementById('tab5InputAuthor').value.trim() || "ผู้เยี่ยมชม";
   const title = document.getElementById('tab5InputTitle').value.trim();
   const category = document.getElementById('tab5InputCategory').value;
   const date = document.getElementById('tab5InputDate').value.trim();
@@ -644,6 +771,7 @@ async function tab5SavePost() {
   if (editId) {
     const post = tab5Posts.find(p => p.id === editId);
     if (post) {
+      post.author = author;
       post.title = title;
       post.category = category;
       post.date = date;
@@ -654,13 +782,15 @@ async function tab5SavePost() {
   } else {
     tab5Posts.unshift({
       id: "act-" + Date.now(),
+      author,
       title,
       category,
       date: date || new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }),
       location: location || "โรงเรียนวัดควนเนียง",
       desc,
       images: [...tab5DrawerImages],
-      likes: 0
+      reactions: { like: 0, love: 0, haha: 0, wow: 0, clap: 0 },
+      comments: []
     });
   }
 
@@ -686,17 +816,19 @@ async function tab5ResetDefaultData() {
   await tab5SaveToCloud();
 }
 
-// --- POST DETAIL & GALLERY MODAL ---
-function tab5OpenDetailModal(id) {
+// --- POST DETAIL, REACTIONS & PUBLIC COMMENTS MODAL ---
+function tab5OpenDetailModal(id, focusComment = false) {
   const post = tab5Posts.find(p => p.id === id);
   if (!post) return;
+  tab5DetailPostId = id;
   const meta = TAB5_CAT_META[post.category] || TAB5_CAT_META.school;
 
   const badge = document.getElementById('tab5DetailCatBadge');
   badge.className = `px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${meta.badge}`;
   badge.innerHTML = `<i class="fa-solid ${meta.icon} mr-1"></i>${meta.label}`;
 
-  document.getElementById('tab5DetailDate').innerText = post.date ? `วันที่ ${post.date}` : '';
+  document.getElementById('tab5DetailAuthor').innerText = `โดย ${post.author}`;
+  document.getElementById('tab5DetailDate').innerText = post.date ? `• ${post.date}` : '';
   document.getElementById('tab5DetailTitle').innerText = post.title;
   document.getElementById('tab5DetailLocation').innerText = post.location || 'โรงเรียนวัดควนเนียง';
   document.getElementById('tab5DetailDesc').innerText = post.desc || '-';
@@ -704,8 +836,170 @@ function tab5OpenDetailModal(id) {
   tab5DetailPostImages = post.images || [];
   tab5DetailImgIndex = 0;
   tab5RenderDetailGallery();
+  tab5RenderDetailReactions(post);
+  tab5RenderCommentsList(post);
+
+  // เคลียร์ฟอร์มคอมเมนต์
+  document.getElementById('tab5CommentTextInput').value = '';
+  tab5RemoveCommentImage();
 
   document.getElementById('tab5DetailModal').classList.remove('hidden');
+
+  if (focusComment) {
+    setTimeout(() => {
+      document.getElementById('tab5CommentAuthorInput')?.focus();
+    }, 150);
+  }
+}
+
+function tab5RenderDetailReactions(post) {
+  const bar = document.getElementById('tab5DetailReactionsBar');
+  if (!bar) return;
+  bar.innerHTML = TAB5_REACTIONS_META.map(r => {
+    const cnt = (post.reactions && post.reactions[r.key]) || 0;
+    return `
+      <button type="button" onclick="tab5AddReaction('${post.id}', '${r.key}')"
+              class="px-3 py-1.5 rounded-xl border text-xs font-bold transition active:scale-95 flex items-center gap-1.5 ${cnt > 0 ? r.activeCls : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+        <span class="text-sm">${r.emoji}</span>
+        <span>${r.label}</span>
+        <span class="px-1.5 py-0.2 rounded-full bg-white/80 text-[10px]">${cnt}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function tab5RenderCommentsList(post) {
+  const list = document.getElementById('tab5CommentsList');
+  const countEl = document.getElementById('tab5DetailCommentCount');
+  const comments = post.comments || [];
+  if (countEl) countEl.innerText = comments.length;
+  if (!list) return;
+
+  if (comments.length === 0) {
+    list.innerHTML = `<div class="p-5 text-center text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">ยังไม่มีความคิดเห็น มาร่วมแสดงความคิดเห็นคนแรกกันเลย!</div>`;
+    return;
+  }
+
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
+
+  list.innerHTML = comments.map((c, idx) => `
+    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/70 space-y-2">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold shrink-0">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div>
+            <span class="font-bold text-slate-800">${c.author}</span>
+            ${c.role ? `<span class="ml-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-[10px] font-semibold">${c.role}</span>` : ''}
+            <div class="text-[10px] text-slate-400">${c.time || ''}</div>
+          </div>
+        </div>
+        ${isEditMode ? `
+          <button type="button" onclick="tab5DeleteComment('${post.id}', ${idx})" title="ลบคอมเมนต์"
+                  class="text-slate-300 hover:text-rose-500 p-1 transition">
+            <i class="fa-regular fa-trash-can"></i>
+          </button>
+        ` : ''}
+      </div>
+
+      ${c.text ? `<p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line pl-9">${c.text}</p>` : ''}
+
+      ${c.image ? `
+        <div class="pl-9">
+          <div onclick="tab5PreviewSingleImage('${c.image}', 'ภาพจากคุณ ${c.author.replace(/'/g, "\\'")}')"
+               class="inline-block rounded-2xl border border-slate-200 bg-white p-1.5 cursor-pointer hover:border-indigo-300 transition">
+            <img src="${c.image}" loading="lazy" class="max-h-60 w-auto object-contain rounded-xl" alt="รูปภาพในคอมเมนต์">
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `).join('');
+}
+
+async function tab5HandleCommentImageUpload(input) {
+  if (!input.files || !input.files[0] || !window.DPAS) return;
+  Swal.fire({ title: 'กำลังอัปโหลดรูปคอมเมนต์ขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  const res = await window.DPAS.uploadFile(input.files[0], 'Tab5_Comments', true);
+  Swal.close();
+  input.value = '';
+
+  if (res && res.success && res.url) {
+    tab5CommentTempImgUrl = res.url;
+    document.getElementById('tab5CommentImgPreview').src = res.url;
+    document.getElementById('tab5CommentImgPreviewWrap').classList.remove('hidden');
+  } else {
+    Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
+  }
+}
+
+function tab5RemoveCommentImage() {
+  tab5CommentTempImgUrl = "";
+  const wrap = document.getElementById('tab5CommentImgPreviewWrap');
+  const img = document.getElementById('tab5CommentImgPreview');
+  if (wrap) wrap.classList.add('hidden');
+  if (img) img.src = '';
+}
+
+async function tab5SubmitComment() {
+  if (!tab5DetailPostId) return;
+  const post = tab5Posts.find(p => p.id === tab5DetailPostId);
+  if (!post) return;
+
+  const author = document.getElementById('tab5CommentAuthorInput').value.trim();
+  const role = document.getElementById('tab5CommentRoleInput').value.trim();
+  const text = document.getElementById('tab5CommentTextInput').value.trim();
+
+  if (!author) {
+    Swal.fire('กรุณาระบุชื่อของคุณ', 'เพื่อแสดงชื่อผู้แสดงความคิดเห็น', 'warning');
+    return;
+  }
+  if (!text && !tab5CommentTempImgUrl) {
+    Swal.fire('กรุณาพิมพ์ข้อความหรือแนบรูปภาพ', '', 'warning');
+    return;
+  }
+
+  const timeStr = new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+  if (!Array.isArray(post.comments)) post.comments = [];
+  post.comments.unshift({
+    id: 'c-' + Date.now(),
+    author,
+    role,
+    text,
+    image: tab5CommentTempImgUrl,
+    time: timeStr
+  });
+
+  document.getElementById('tab5CommentTextInput').value = '';
+  tab5RemoveCommentImage();
+
+  tab5RenderCommentsList(post);
+  tab5UpdateStats();
+  tab5RenderGrid();
+  await tab5SaveToCloud(false);
+}
+
+async function tab5DeleteComment(postId, idx) {
+  if (!confirm("ต้องการลบความคิดเห็นนี้ใช่หรือไม่?")) return;
+  const post = tab5Posts.find(p => p.id === postId);
+  if (!post || !Array.isArray(post.comments)) return;
+  post.comments.splice(idx, 1);
+  tab5RenderCommentsList(post);
+  tab5UpdateStats();
+  tab5RenderGrid();
+  await tab5SaveToCloud(true);
+}
+
+function tab5PreviewSingleImage(url, caption = '') {
+  Swal.fire({
+    imageUrl: url,
+    imageAlt: caption,
+    text: caption,
+    showConfirmButton: true,
+    confirmButtonText: 'ปิด',
+    confirmButtonColor: '#4f46e5',
+    width: 'auto'
+  });
 }
 
 function tab5RenderDetailGallery() {
@@ -750,6 +1044,7 @@ function tab5StepDetailImg(step) {
 }
 
 function tab5CloseDetailModal() {
+  tab5DetailPostId = null;
   document.getElementById('tab5DetailModal').classList.add('hidden');
 }
 
