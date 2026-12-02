@@ -1,295 +1,472 @@
-<!-- ================= TAB 6: การพัฒนาตนเอง & วิชาชีพ (FIREBASE + DRIVE API) ================= -->
-<div id="tab-dev" class="space-y-4">
+<!-- ================= TAB 6: พัฒนาตนเอง อบรม ID PLAN SAR & PLC (UPGRADED EDITION) ================= -->
+<div id="tab6-development-content" class="space-y-5 font-sans">
 
-  <!-- Top Bar: Header & Actions -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 gap-3">
-    <div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <h3 class="text-base font-bold text-slate-900 font-display">การพัฒนาตนเองและวิชาชีพ (Professional Development)</h3>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shadow-xs">
-          <i class="fa-solid fa-circle-check mr-1 text-emerald-600"></i> ตัวชี้วัด 3.1 - 3.3
-        </span>
-        <span class="text-xs bg-indigo-50 text-indigo-700 font-bold px-2.5 py-0.5 rounded-full border border-indigo-200">
-          ด้านที่ 3 ตามเกณฑ์ ก.ค.ศ.
-        </span>
+  <!-- 1. HEADER & KPI SUMMARY STRIP -->
+  <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-xs space-y-4">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
+            <i class="fa-solid fa-book-bookmark text-indigo-600"></i> การพัฒนาตนเอง อบรมสัมมนา ID PLAN, SAR & PLC
+          </h3>
+          <span class="text-[10px] bg-teal-50 text-teal-700 font-bold px-2.5 py-0.5 rounded-full border border-teal-200">
+            Professional Development
+          </span>
+        </div>
+        <p class="text-xs text-slate-500 mt-0.5">
+          คลังเกียรติบัตรการอบรมพัฒนาวิชาชีพ เอกสารแผนพัฒนาตนเอง (ID PLAN / SAR) และบันทึกชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC)
+        </p>
       </div>
-      <p class="text-xs text-slate-500 mt-0.5">บันทึกประวัติการอบรมคำนวณชั่วโมงอัตโนมัติ, ID PLAN, SAR, กิจกรรม PLC โรงเรียนวัดควนเนียง และการพัฒนานวัตกรรม</p>
+
+      <div class="flex items-center flex-wrap gap-2 shrink-0">
+        <!-- คืนค่าเริ่มต้น (เฉพาะโหมดแก้ไข) -->
+        <button type="button" onclick="tab6ResetDefaultData()" title="คืนค่าข้อมูลเริ่มต้น"
+                class="edit-control hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition border border-rose-200 flex items-center gap-1.5">
+          <i class="fa-solid fa-rotate-left text-[11px]"></i> คืนค่า
+        </button>
+
+        <!-- ปุ่มเพิ่มข้อมูล (เฉพาะโหมดแก้ไข ปรับตามแท็บย่อยที่เปิดอยู่) -->
+        <button type="button" id="tab6AddMainBtn" onclick="tab6OpenAddCurrent()"
+                class="edit-control hidden px-4 py-2 bg-gradient-to-r from-indigo-600 to-brand-700 hover:from-indigo-700 hover:to-brand-800 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-500/20 transition flex items-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-circle-plus text-sm"></i> <span id="tab6AddMainBtnText">เพิ่มรายการอบรม</span>
+        </button>
+      </div>
     </div>
 
-    <div class="flex items-center gap-2 self-start sm:self-auto">
-      <button onclick="tab6ResetDefaultData()" title="รีเซ็ตข้อมูลทั้งหมดกลับเป็นค่าเริ่มต้น" 
-              class="px-3 py-1.5 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded-xl text-xs font-semibold transition border border-slate-200 flex items-center gap-1.5 shadow-xs">
-        <i class="fa-solid fa-rotate-left text-[11px]"></i> คืนค่าเริ่มต้น
-      </button>
+    <!-- KPI Cards เทียบเกณฑ์ ก.ค.ศ. -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100 text-xs">
+      <!-- 1. ชั่วโมงอบรม -->
+      <div class="bg-slate-50/80 rounded-2xl p-3.5 border border-slate-100 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] text-slate-500 font-semibold">ชั่วโมงอบรมสะสม</span>
+          <i class="fa-solid fa-clock text-teal-500"></i>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span id="tab6KpiTrainHours" class="text-base font-extrabold text-slate-900 font-display">0 ชม.</span>
+          <span class="text-[10px] text-teal-600 font-bold">เกณฑ์ 20 ชม./ปี</span>
+        </div>
+        <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+          <div id="tab6KpiTrainBar" class="bg-teal-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 2. ชั่วโมง PLC -->
+      <div class="bg-slate-50/80 rounded-2xl p-3.5 border border-slate-100 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] text-slate-500 font-semibold">ชั่วโมงกิจกรรม PLC</span>
+          <i class="fa-solid fa-people-group text-indigo-500"></i>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span id="tab6KpiPlcHours" class="text-base font-extrabold text-slate-900 font-display">0 ชม.</span>
+          <span class="text-[10px] text-indigo-600 font-bold">เกณฑ์ 50 ชม./ปี</span>
+        </div>
+        <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+          <div id="tab6KpiPlcBar" class="bg-indigo-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 3. คลังเกียรติบัตร -->
+      <div class="bg-slate-50/80 rounded-2xl p-3.5 border border-slate-100 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] text-slate-500 font-semibold">เกียรติบัตรที่แนบภาพ</span>
+          <i class="fa-solid fa-certificate text-amber-500"></i>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span id="tab6KpiCertCount" class="text-base font-extrabold text-slate-900 font-display">0 / 0</span>
+          <span id="tab6KpiCertPct" class="text-[10px] text-amber-600 font-bold">0%</span>
+        </div>
+        <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+          <div id="tab6KpiCertBar" class="bg-amber-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 4. เอกสาร ID PLAN / SAR -->
+      <div class="bg-slate-50/80 rounded-2xl p-3.5 border border-slate-100 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] text-slate-500 font-semibold">เอกสาร ID PLAN & SAR</span>
+          <i class="fa-solid fa-file-shield text-emerald-500"></i>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span id="tab6KpiDocStatus" class="text-base font-extrabold text-emerald-700 font-display">ครบ 2 ฉบับ</span>
+          <span class="text-[10px] text-slate-400 font-semibold">พร้อมตรวจ</span>
+        </div>
+        <div class="text-[10px] text-slate-500 truncate">อัปเดตล่าสุดประจำปีการศึกษา</div>
+      </div>
     </div>
   </div>
 
-  <!-- Summary Statistics Overview Card -->
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm shrink-0 border border-indigo-100">
-        <i class="fa-solid fa-id-card-clip"></i>
-      </div>
-      <div>
-        <div class="text-[11px] text-slate-400 font-medium">แผนและรายงาน</div>
-        <div class="font-bold text-slate-800 text-sm">ID PLAN & SAR</div>
-      </div>
-    </div>
-
-    <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-2xl p-3 shadow-sm flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-bold text-sm shrink-0 backdrop-blur-xs">
-        <i class="fa-solid fa-clock"></i>
-      </div>
-      <div>
-        <div class="text-[11px] text-emerald-100 font-medium">ชั่วโมงอบรมสะสม</div>
-        <div class="font-black text-white text-base tracking-wide flex items-baseline gap-1">
-          <span id="tab6TotalTrainingHours">0</span> <span class="text-xs font-normal opacity-90">ชั่วโมง</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-sm shrink-0 border border-purple-100">
-        <i class="fa-solid fa-users"></i>
-      </div>
-      <div>
-        <div class="text-[11px] text-slate-400 font-medium">ชุมชนเรียนรู้ทางวิชาชีพ</div>
-        <div class="font-bold text-slate-800 text-sm">PLC 24 สัปดาห์ (48 ชม.)</div>
-      </div>
-    </div>
-
-    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm shrink-0 border border-amber-100">
-        <i class="fa-solid fa-lightbulb"></i>
-      </div>
-      <div>
-        <div class="text-[11px] text-slate-400 font-medium">นวัตกรรมเผยแพร่</div>
-        <div class="font-bold text-slate-800 text-sm">C-ALADIN MODEL</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 1: ตารางบันทึกประวัติการอบรม & แนบเกียรติบัตร -->
-  <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-4">
-    <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-100">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center font-bold text-sm shrink-0">
-          <i class="fa-solid fa-certificate"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h4 class="font-bold text-slate-900 text-xs sm:text-sm font-display">รายการหลักสูตรอบรมพัฒนาตนเอง & คลังเกียรติบัตร</h4>
-            <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full font-bold border border-emerald-200">ตัวชี้วัด 3.1</span>
+  <!-- 2. ID PLAN & SAR HUB (2 CARDS) -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+    <!-- ID PLAN Card -->
+    <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-xs hover:border-indigo-300 transition flex flex-col justify-between gap-3">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-compass-drafting"></i>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">หลักสูตรพัฒนาทักษะวิชาชีพและเทคโนโลยีดิจิทัล (ระบบคำนวณชั่วโมงรวมอัตโนมัติ)</p>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-bold">ID PLAN</span>
+              <span id="tab6IdPlanYear" class="text-[10px] text-slate-400 font-semibold">ปีการศึกษา 2569</span>
+            </div>
+            <h4 id="tab6IdPlanTitle" class="text-sm font-bold text-slate-900 font-display mt-0.5 leading-snug">
+              แผนพัฒนาตนเองรายบุคคล (Individual Development Plan)
+            </h4>
+          </div>
         </div>
+        <button type="button" onclick="tab6OpenDocDrawer('idplan')" title="แก้ไข/อัปโหลดไฟล์ ID PLAN"
+                class="edit-control hidden px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200 shrink-0 transition">
+          <i class="fa-regular fa-pen-to-square"></i> แก้ไข
+        </button>
       </div>
 
-      <button onclick="tab6OpenCourseModal()" 
-              class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 active:scale-95">
-        <i class="fa-solid fa-plus text-[11px]"></i> เพิ่มหลักสูตรอบรม
+      <p id="tab6IdPlanDesc" class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-2xl border border-slate-100">
+        มุ่งเน้นพัฒนาทักษะด้านปัญญาประดิษฐ์ (AI Literacy), การออกแบบการเรียนรู้เชิงรุก (Active Learning) และการสร้างสื่อนวัตกรรมดิจิทัลวิทยาการคำนวณ
+      </p>
+
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-[10px] text-slate-400 font-medium"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> เอกสารประกอบ ว26/2561</span>
+        <a id="tab6IdPlanLink" href="https://drive.google.com" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-xs transition">
+          <i class="fa-regular fa-file-pdf"></i> เปิดเล่ม ID PLAN
+        </a>
+      </div>
+    </div>
+
+    <!-- SAR Card -->
+    <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-xs hover:border-emerald-300 transition flex flex-col justify-between gap-3">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-file-circle-check"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold">SAR</span>
+              <span id="tab6SarYear" class="text-[10px] text-slate-400 font-semibold">ปีการศึกษา 2568–2569</span>
+            </div>
+            <h4 id="tab6SarTitle" class="text-sm font-bold text-slate-900 font-display mt-0.5 leading-snug">
+              รายงานผลการประเมินตนเอง (Self-Assessment Report)
+            </h4>
+          </div>
+        </div>
+        <button type="button" onclick="tab6OpenDocDrawer('sar')" title="แก้ไข/อัปโหลดไฟล์ SAR"
+                class="edit-control hidden px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold border border-emerald-200 shrink-0 transition">
+          <i class="fa-regular fa-pen-to-square"></i> แก้ไข
+        </button>
+      </div>
+
+      <p id="tab6SarDesc" class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-2xl border border-slate-100">
+        สรุปผลการจัดการเรียนรู้ ผลสัมฤทธิ์ทางการเรียนรายวิชาวิทยาการคำนวณ อ.1–ป.6 การดำเนินงาน 4 ฝ่าย และแนวทางการพัฒนาคุณภาพผู้เรียนอย่างต่อเนื่อง
+      </p>
+
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-[10px] text-slate-400 font-medium"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> รายงานประกันคุณภาพภายใน</span>
+        <a id="tab6SarLink" href="https://drive.google.com" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-xs transition">
+          <i class="fa-regular fa-file-pdf"></i> เปิดเล่ม SAR
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. SUB-TAB SWITCHER (คลังอบรม & เกียรติบัตร vs บันทึก PLC) -->
+  <div class="bg-white p-3 rounded-3xl border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+    <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl">
+      <button type="button" onclick="tab6SwitchSubTab('courses')" id="tab6SubBtn-courses"
+              class="flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs">
+        <i class="fa-solid fa-certificate text-sm"></i>
+        <span>คลังเกียรติบัตร & การอบรม (<span id="tab6CountBadgeCourses">0</span>)</span>
+      </button>
+      <button type="button" onclick="tab6SwitchSubTab('plc')" id="tab6SubBtn-plc"
+              class="flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+        <i class="fa-solid fa-people-group text-sm"></i>
+        <span>บันทึกกิจกรรม PLC (<span id="tab6CountBadgePlc">0</span>)</span>
       </button>
     </div>
 
-    <div id="tab6CourseListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-      <!-- Courses Rendered Here -->
+    <!-- Search + View Switcher -->
+    <div class="flex items-center gap-2 flex-wrap">
+      <div class="relative flex-1 sm:w-56">
+        <input type="text" id="tab6SearchInput" oninput="tab6RenderActiveSection()" placeholder="ค้นหาหลักสูตร, หน่วยงาน, PLC..."
+               class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-[11px]"></i>
+      </div>
+
+      <!-- ปุ่มสลับมุมมอง การ์ด / ตาราง (แสดงในหน้าคลังอบรม) -->
+      <div id="tab6ViewModeWrap" class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
+        <button type="button" id="tab6ViewBtn-grid" onclick="tab6SetCourseView('grid')" title="มุมมองการ์ดเกียรติบัตร"
+                class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1">
+          <i class="fa-solid fa-grip"></i><span class="hidden sm:inline text-[11px]">การ์ด</span>
+        </button>
+        <button type="button" id="tab6ViewBtn-table" onclick="tab6SetCourseView('table')" title="มุมมองตารางสรุป"
+                class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1">
+          <i class="fa-solid fa-table-list"></i><span class="hidden sm:inline text-[11px]">ตาราง</span>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- SECTION 2: กิจกรรมพัฒนาวิชาชีพหลัก -->
-  <div class="space-y-2">
-    <div class="flex items-center justify-between px-1">
-      <h4 class="font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-2">
-        <i class="fa-solid fa-layer-group text-indigo-600"></i> แผนงาน รายงาน และการมีส่วนร่วมในชุมชนวิชาชีพ (ตัวชี้วัด 3.2 - 3.3)
-      </h4>
-      <span class="text-[11px] text-slate-400 font-medium">4 เอกสาร/ภารกิจหลัก</span>
+  <!-- 4. SECTION A: คลังเกียรติบัตร & การอบรม -->
+  <div id="tab6SectionCourses" class="space-y-4">
+    <!-- Category Pills -->
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-semibold max-w-full">
+      <button type="button" onclick="tab6FilterCourseCat('all')" id="tab6CatBtn-all"
+              class="tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0">
+        ทั้งหมด
+      </button>
+      <button type="button" onclick="tab6FilterCourseCat('tech')" id="tab6CatBtn-tech"
+              class="tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-microchip text-cyan-500 mr-1"></i> AI & เทคโนโลยีดิจิทัล
+      </button>
+      <button type="button" onclick="tab6FilterCourseCat('pedagogy')" id="tab6CatBtn-pedagogy"
+              class="tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-chalkboard-user text-indigo-500 mr-1"></i> การจัดการเรียนรู้เชิงรุก
+      </button>
+      <button type="button" onclick="tab6FilterCourseCat('ethics')" id="tab6CatBtn-ethics"
+              class="tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-shield-heart text-emerald-500 mr-1"></i> คุณธรรม / วินัย / บริหาร
+      </button>
     </div>
-    
-    <div id="tab6OtherDevContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-      <!-- Other Dev Cards Rendered Here -->
-    </div>
+
+    <!-- Courses Container (Grid or Table) -->
+    <div id="tab6CoursesContainer"></div>
   </div>
 
-  <!-- ================= MODAL 1: บันทึก/แก้ไข หลักสูตรอบรม ================= -->
-  <div id="tab6CourseModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
-      <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-        <div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">ตัวชี้วัด 3.1</span>
-          <h4 id="courseModalTitle" class="text-sm sm:text-base font-bold text-slate-900 mt-1">บันทึกหลักสูตรการอบรม</h4>
+  <!-- 5. SECTION B: บันทึกกิจกรรม PLC -->
+  <div id="tab6SectionPlc" class="hidden space-y-4">
+    <div id="tab6PlcContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch text-xs"></div>
+  </div>
+
+  <!-- ================= SLIDE-OVER DRAWER 1: เพิ่ม/แก้ไขรายการอบรม ================= -->
+  <div id="tab6CourseDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="tab6CloseCourseDrawer()">
+    <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-sm shrink-0">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <div class="min-w-0">
+            <h4 id="tab6CourseDrawerTitle" class="text-sm font-bold text-slate-900 font-display truncate">เพิ่มรายการอบรม / เกียรติบัตร</h4>
+            <p class="text-[10px] text-slate-500">บันทึกลง Firebase และเก็บภาพเกียรติบัตรลง Google Drive</p>
+          </div>
         </div>
-        <button onclick="tab6CloseModal('tab6CourseModal')" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center text-xs transition">
+        <button type="button" onclick="tab6CloseCourseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-xs">
-        <input type="hidden" id="courseEditId" value="">
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
+        <input type="hidden" id="tab6CourseEditId" value="">
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">ชื่อหลักสูตร / หัวข้อการอบรม:</label>
-          <input type="text" id="courseNameInput" placeholder="เช่น การจัดการเรียนรู้ปัญญาประดิษฐ์ในโรงเรียน (AI Literacy)" 
-                 class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 font-semibold text-xs">
+          <label class="block font-bold text-slate-700 mb-1">ชื่อหลักสูตร / หัวข้อการอบรม *</label>
+          <input type="text" id="tab6CourseTitle" placeholder="เช่น การพัฒนาครูแกนนำด้าน AI Literacy เพื่อการจัดการเรียนรู้"
+                 class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white font-semibold">
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-bold text-slate-700 mb-1">
-              <i class="fa-regular fa-clock text-emerald-600 mr-1"></i> จำนวนชั่วโมงการอบรม:
-            </label>
-            <input type="number" id="courseHoursInput" min="0.5" step="0.5" placeholder="เช่น 6 หรือ 12" 
-                   class="w-full p-2.5 bg-emerald-50/50 border border-emerald-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 font-bold text-emerald-800 text-sm">
+            <label class="block font-bold text-slate-700 mb-1">หมวดหมู่ *</label>
+            <select id="tab6CourseCategory" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-slate-700 cursor-pointer">
+              <option value="tech">💻 AI & เทคโนโลยีดิจิทัล</option>
+              <option value="pedagogy">📚 การจัดการเรียนรู้เชิงรุก</option>
+              <option value="ethics">🛡️ คุณธรรม / วินัย / บริหาร</option>
+            </select>
           </div>
           <div>
-            <label class="block font-bold text-slate-700 mb-1">วันที่จัดอบรม / ปีที่อบรม:</label>
-            <input type="text" id="courseDateInput" placeholder="เช่น 15 ส.ค. 2569" 
-                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 text-xs">
+            <label class="block font-bold text-slate-700 mb-1">จำนวนชั่วโมง *</label>
+            <input type="number" id="tab6CourseHours" min="0" step="0.5" placeholder="เช่น 6 หรือ 12"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white font-bold text-teal-700">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">หน่วยงานที่จัดอบรม</label>
+            <input type="text" id="tab6CourseOrg" placeholder="เช่น สสวท., สพป.สงขลา เขต 2"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">วันที่อบรม</label>
+            <input type="text" id="tab6CourseDate" placeholder="เช่น 18 พ.ย. 2569"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
           </div>
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">หน่วยงานที่จัดการอบรม:</label>
-          <input type="text" id="courseOrganizerInput" placeholder="เช่น สสวท. / สพฐ. / สพป.สงขลา เขต 2" 
-                 class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 text-xs">
+          <label class="block font-bold text-slate-700 mb-1">การนำความรู้ไปประยุกต์ใช้ / ขยายผล:</label>
+          <textarea id="tab6CourseImpact" rows="3" placeholder="สรุปผลที่นำไปใช้พัฒนาการสอนหรือขยายผลแก่เพื่อนครู..."
+                    class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed"></textarea>
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">
-            <i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> ลิงก์ไฟล์เกียรติบัตร (Google Drive URL หรืออัปโหลดไฟล์ PDF):
-          </label>
+          <label class="block font-bold text-slate-700 mb-1">ลิงก์เกียรติบัตร / เอกสาร (Google Drive URL หรืออัปโหลด PDF):</label>
           <div class="flex items-center gap-2">
-            <input type="url" id="courseLinkInput" placeholder="https://drive.google.com/..." 
-                   class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 text-xs">
+            <input type="url" id="tab6CourseLink" placeholder="https://drive.google.com/..."
+                   class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
             <label class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold cursor-pointer transition shrink-0 flex items-center gap-1">
-              <i class="fa-solid fa-file-arrow-up"></i> อัปโหลด PDF
-              <input type="file" accept=".pdf,.doc,.docx" class="hidden" onchange="tab6UploadDocFile(this, 'courseLinkInput')">
+              <i class="fa-solid fa-file-arrow-up"></i> PDF
+              <input type="file" accept=".pdf,.doc,.docx" class="hidden" onchange="tab6UploadCoursePdf(this)">
             </label>
           </div>
         </div>
 
-        <div class="space-y-2 pt-2 border-t border-slate-100">
-          <label class="block font-bold text-slate-700 flex items-center justify-between">
-            <span><i class="fa-solid fa-image text-emerald-600 mr-1"></i> แนบรูปภาพใบเกียรติบัตร:</span>
-            <span class="text-[10px] text-slate-400 font-normal">อัปโหลดเก็บลง Google Drive อัตโนมัติ</span>
-          </label>
+        <!-- อัปโหลดภาพเกียรติบัตร (แสดงเต็มใบไม่ตัดขอบ) -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <label class="block font-bold text-slate-700"><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพเกียรติบัตร (แสดงเต็มใบ):</label>
           <div class="flex items-center gap-2">
-            <label class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold cursor-pointer transition flex items-center gap-1.5 border border-slate-200">
-              <i class="fa-solid fa-arrow-up-from-bracket text-emerald-600"></i> เลือกรูปภาพเกียรติบัตร
-              <input type="file" id="courseFileInput" accept="image/*" class="hidden" onchange="tab6ProcessCourseImage(this)">
+            <label class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-from-bracket"></i> เลือกภาพเกียรติบัตร
+              <input type="file" id="tab6CourseFileInput" accept="image/*" class="hidden" onchange="tab6UploadCourseImage(this)">
             </label>
-            <button type="button" onclick="tab6RemoveCourseImage()" id="courseRemoveImgBtn" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
+            <button type="button" id="tab6CourseRemoveImgBtn" onclick="tab6RemoveCourseImg()" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
               <i class="fa-regular fa-trash-can mr-1"></i> ลบรูป
             </button>
           </div>
-          <div id="courseImgPreviewBox" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 max-h-44 bg-slate-900/5">
-            <img id="courseImgPreview" src="" class="w-full h-44 object-contain" alt="Certificate Preview">
+          <div id="tab6CourseImgBox" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-2">
+            <img id="tab6CourseImgPreview" src="" class="w-full h-auto max-h-64 object-contain mx-auto rounded-xl" alt="ตัวอย่างเกียรติบัตร">
           </div>
         </div>
       </div>
 
-      <div class="p-4 border-t border-slate-100 flex items-center justify-end gap-2 bg-slate-50">
-        <button onclick="tab6CloseModal('tab6CourseModal')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
-        <button onclick="tab6SaveCourse()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-          <i class="fa-solid fa-check"></i> บันทึกหลักสูตร
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2 shrink-0">
+        <button type="button" onclick="tab6CloseCourseDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
+        <button type="button" onclick="tab6SaveCourse()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+          <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกข้อมูล
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL 2: แก้ไขกิจกรรมพัฒนาวิชาชีพอื่นๆ ================= -->
-  <div id="tab6EditModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl w-full max-w-xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
-      <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-        <div>
-          <span id="modalTab6CodeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700"></span>
-          <h4 id="modalTab6TitleHeading" class="text-sm sm:text-base font-bold text-slate-900 mt-1 leading-snug"></h4>
+  <!-- ================= SLIDE-OVER DRAWER 2: เพิ่ม/แก้ไขบันทึก PLC ================= -->
+  <div id="tab6PlcDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="tab6ClosePlcDrawer()">
+    <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0">
+            <i class="fa-solid fa-people-group"></i>
+          </div>
+          <div class="min-w-0">
+            <h4 id="tab6PlcDrawerTitle" class="text-sm font-bold text-slate-900 font-display truncate">บันทึกกิจกรรม PLC</h4>
+            <p class="text-[10px] text-slate-500">ชุมชนแห่งการเรียนรู้ทางวิชาชีพ (Professional Learning Community)</p>
+          </div>
         </div>
-        <button onclick="tab6CloseModal('tab6EditModal')" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center text-xs transition">
+        <button type="button" onclick="tab6ClosePlcDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-xs">
-        <input type="hidden" id="modalTab6Id">
-        
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
+        <input type="hidden" id="tab6PlcEditId" value="">
+
         <div>
-          <label class="block font-bold text-slate-700 mb-1">ชื่อหัวข้อกิจกรรม / เอกสาร:</label>
-          <input type="text" id="modalTab6Title" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500 font-semibold">
+          <label class="block font-bold text-slate-700 mb-1">ประเด็นปัญหา / หัวข้อวง PLC *</label>
+          <input type="text" id="tab6PlcTopic" placeholder="เช่น การพัฒนาทักษะการคิดเชิงคำนวณด้วยสื่อ Unplugged Coding"
+                 class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white font-semibold">
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block font-bold text-slate-700 mb-1">หมวดหมู่ / ขอบเขตงาน:</label>
-            <input type="text" id="modalTab6Category" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
+            <label class="block font-bold text-slate-700 mb-1">บทบาทหน้าที่</label>
+            <select id="tab6PlcRole" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-slate-700">
+              <option value="Model Teacher">Model Teacher</option>
+              <option value="Buddy Teacher">Buddy Teacher</option>
+              <option value="Mentor / ผู้เชี่ยวชาญ">Mentor / ผู้เชี่ยวชาญ</option>
+              <option value="สมาชิกกลุ่ม PLC">สมาชิกกลุ่ม PLC</option>
+            </select>
           </div>
           <div>
-            <label class="block font-bold text-slate-700 mb-1">สถานะสรุปผล:</label>
-            <input type="text" id="modalTab6Status" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
+            <label class="block font-bold text-slate-700 mb-1">จำนวนชั่วโมง *</label>
+            <input type="number" id="tab6PlcHours" min="0" step="0.5" placeholder="เช่น 3"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-bold text-indigo-700">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">วันที่จัดวง PLC</label>
+            <input type="text" id="tab6PlcDate" placeholder="เช่น 12 พ.ย. 2569"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">รอบระยะเวลา / ข้อมูลสรุปย่อ:</label>
-          <input type="text" id="modalTab6Meta" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
+          <label class="block font-bold text-slate-700 mb-1">สรุปผลการแลกเปลี่ยนเรียนรู้ / แนวทางแก้ปัญหา:</label>
+          <textarea id="tab6PlcSummary" rows="4" placeholder="บันทึกข้อค้นพบ การสะท้อนคิด และแนวทางนำไปปรับปรุงห้องเรียน..."
+                    class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed"></textarea>
         </div>
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">รายละเอียดการดำเนินงาน:</label>
-          <textarea id="modalTab6Desc" rows="3" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">ร่องรอย / เอกสารหลักฐานอ้างอิง:</label>
-          <input type="text" id="modalTab6Evidence" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">
-            <i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> ลิงก์ไฟล์หลักฐาน (Google Drive หรืออัปโหลดไฟล์เอกสาร):
-          </label>
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <label class="block font-bold text-slate-700"><i class="fa-solid fa-camera text-indigo-600 mr-1"></i> ภาพถ่ายกิจกรรมวง PLC:</label>
           <div class="flex items-center gap-2">
-            <input type="url" id="modalTab6Link" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
-            <label class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold cursor-pointer transition shrink-0 flex items-center gap-1">
-              <i class="fa-solid fa-file-arrow-up"></i> อัปโหลดเอกสาร
-              <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" class="hidden" onchange="tab6UploadDocFile(this, 'modalTab6Link')">
+            <label class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-from-bracket"></i> เลือกภาพถ่าย PLC
+              <input type="file" id="tab6PlcFileInput" accept="image/*" class="hidden" onchange="tab6UploadPlcImage(this)">
             </label>
-          </div>
-        </div>
-
-        <div class="space-y-2 pt-2 border-t border-slate-100">
-          <label class="block font-bold text-slate-700 flex items-center justify-between">
-            <span><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพถ่ายกิจกรรม / ปกเอกสารร่องรอย:</span>
-            <span class="text-[10px] text-slate-400 font-normal">อัปโหลดเก็บลง Google Drive อัตโนมัติ</span>
-          </label>
-          <div class="flex items-center gap-2">
-            <label class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold cursor-pointer transition flex items-center gap-1.5 border border-slate-200">
-              <i class="fa-solid fa-arrow-up-from-bracket text-indigo-600"></i> เลือกรูปภาพ
-              <input type="file" id="modalTab6FileInput" accept="image/*" class="hidden" onchange="tab6ProcessOtherImage(this)">
-            </label>
-            <button type="button" onclick="tab6RemoveOtherImage()" id="modalTab6RemoveImgBtn" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
+            <button type="button" id="tab6PlcRemoveImgBtn" onclick="tab6RemovePlcImg()" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
               <i class="fa-regular fa-trash-can mr-1"></i> ลบรูป
             </button>
           </div>
-          <div id="modalTab6ImgPreviewBox" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 max-h-44 bg-slate-900/5">
-            <img id="modalTab6ImgPreview" src="" class="w-full h-44 object-contain" alt="Other Dev Preview">
+          <div id="tab6PlcImgBox" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-2">
+            <img id="tab6PlcImgPreview" src="" class="w-full h-auto max-h-64 object-contain mx-auto rounded-xl" alt="ตัวอย่างภาพ PLC">
           </div>
         </div>
       </div>
 
-      <div class="p-4 border-t border-slate-100 flex items-center justify-end gap-2 bg-slate-50">
-        <button onclick="tab6CloseModal('tab6EditModal')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
-        <button onclick="tab6SaveOtherData()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-          <i class="fa-solid fa-check"></i> บันทึกข้อมูล
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2 shrink-0">
+        <button type="button" onclick="tab6ClosePlcDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
+        <button type="button" onclick="tab6SavePlc()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+          <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก PLC
         </button>
       </div>
     </div>
   </div>
 
-  <!-- LIGHTBOX / ZOOM IMAGE MODAL -->
-  <div id="tab6ImageModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="tab6CloseModal('tab6ImageModal')">
-    <div class="relative max-w-4xl max-h-[90vh] flex items-center justify-center" onclick="event.stopPropagation()">
-      <img id="tab6ModalImg" src="" class="max-w-full max-h-[85vh] rounded-2xl object-contain shadow-2xl" alt="Enlarged Certificate">
-      <button onclick="tab6CloseModal('tab6ImageModal')" class="absolute -top-3 -right-3 w-9 h-9 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-sm backdrop-blur-md transition shadow-lg">
+  <!-- ================= SLIDE-OVER DRAWER 3: แก้ไขเอกสาร ID PLAN / SAR ================= -->
+  <div id="tab6DocDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="tab6CloseDocDrawer()">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+        <h4 id="tab6DocDrawerTitle" class="text-sm font-bold text-slate-900 font-display">แก้ไขเอกสาร</h4>
+        <button type="button" onclick="tab6CloseDocDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs">
+        <input type="hidden" id="tab6DocKey" value="">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">ชื่อเอกสาร</label>
+          <input type="text" id="tab6DocTitleInput" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-semibold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">ปีการศึกษา / รอบรายงาน</label>
+          <input type="text" id="tab6DocYearInput" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">สรุปสาระสำคัญ</label>
+          <textarea id="tab6DocDescInput" rows="4" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">ลิงก์ไฟล์เอกสาร (Google Drive หรืออัปโหลด PDF)</label>
+          <div class="flex items-center gap-2">
+            <input type="url" id="tab6DocLinkInput" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500">
+            <label class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold cursor-pointer transition shrink-0 flex items-center gap-1">
+              <i class="fa-solid fa-file-arrow-up"></i> PDF
+              <input type="file" accept=".pdf,.doc,.docx" class="hidden" onchange="tab6UploadMainDocPdf(this)">
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-2 shrink-0">
+        <button type="button" onclick="tab6CloseDocDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold">ยกเลิก</button>
+        <button type="button" onclick="tab6SaveDoc()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm">บันทึกเอกสาร</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX MODAL (ขยายดูภาพเกียรติบัตร/PLC เต็มจอ) ================= -->
+  <div id="tab6LightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="tab6CloseLightbox()">
+    <div class="relative max-w-5xl max-h-[92vh] flex flex-col items-center justify-center gap-2" onclick="event.stopPropagation()">
+      <img id="tab6LightboxImg" src="" class="max-w-full max-h-[84vh] rounded-2xl object-contain shadow-2xl bg-black/30" alt="ภาพขยาย">
+      <div id="tab6LightboxCaption" class="text-xs text-slate-200 font-medium bg-black/60 px-4 py-1.5 rounded-full backdrop-blur-md"></div>
+      <button type="button" onclick="tab6CloseLightbox()" class="absolute -top-3 -right-3 w-9 h-9 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-sm backdrop-blur-md transition shadow-lg">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -297,126 +474,133 @@
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 6 LOGIC ENGINE (FIREBASE + DRIVE API) ================= -->
+<!-- ================= JAVASCRIPT: TAB 6 DEVELOPMENT & PLC ENGINE ================= -->
 <script>
 var TAB6_DEFAULT_DATA = {
+  docs: {
+    idplan: {
+      title: "แผนพัฒนาตนเองรายบุคคล (Individual Development Plan)",
+      year: "ปีการศึกษา 2569",
+      desc: "มุ่งเน้นพัฒนาทักษะด้านปัญญาประดิษฐ์ (AI Literacy), การออกแบบการเรียนรู้เชิงรุก (Active Learning) และการสร้างสื่อนวัตกรรมดิจิทัลวิทยาการคำนวณ",
+      link: "https://drive.google.com"
+    },
+    sar: {
+      title: "รายงานผลการประเมินตนเอง (Self-Assessment Report)",
+      year: "ปีการศึกษา 2568–2569",
+      desc: "สรุปผลการจัดการเรียนรู้ ผลสัมฤทธิ์ทางการเรียนรายวิชาวิทยาการคำนวณ อ.1–ป.6 การดำเนินงาน 4 ฝ่าย และแนวทางการพัฒนาคุณภาพผู้เรียนอย่างต่อเนื่อง",
+      link: "https://drive.google.com"
+    }
+  },
   courses: [
     {
-      id: "course-1",
-      name: "การอบรมวิทยากรแกนนำปัญญาประดิษฐ์ในโรงเรียน (AI Literacy for Schools)",
+      id: "crs-101",
+      title: "การพัฒนาครูแกนนำด้านปัญญาประดิษฐ์เพื่อการจัดการเรียนรู้ (AI Literacy)",
+      category: "tech",
+      org: "สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.)",
+      date: "15 พ.ย. 2569",
+      hours: 18,
+      impact: "นำความรู้มาออกแบบคู่มืออบรม 'AI เพื่อนคู่คิด' และจัดกิจกรรมการเรียนรู้เชิงรุกในรายวิชาวิทยาการคำนวณ",
+      link: "https://drive.google.com",
+      image: ""
+    },
+    {
+      id: "crs-102",
+      title: "การออกแบบการเรียนรู้เชิงรุก (Active Learning) และ Unplugged Coding ประถมศึกษา",
+      category: "pedagogy",
+      org: "สพป.สงขลา เขต 2",
+      date: "20 ก.ย. 2569",
       hours: 12,
-      date: "10-11 สิงหาคม 2569",
-      organizer: "สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.)",
+      impact: "นำมาพัฒนานวัตกรรม C-ALADIN MODEL และชุดบอร์ดเกม Unplugged Coding สำหรับนักเรียนชั้น ป.4–ป.6",
       link: "https://drive.google.com",
       image: ""
     },
     {
-      id: "course-2",
-      name: "การจัดการเรียนรู้เชิงรุก (Active Learning) บูรณาการสื่อนวัตกรรมดิจิทัลเพื่อพัฒนาทักษะการคิด",
+      id: "crs-103",
+      title: "การสร้างสื่อดิจิทัลและเกมการศึกษาด้วย HTML5 & Canva for Education",
+      category: "tech",
+      org: "เครือข่ายครูคอมพิวเตอร์จังหวัดสงขลา",
+      date: "12 ส.ค. 2569",
       hours: 6,
-      date: "22 กรกฎาคม 2569",
-      organizer: "สำนักงานเขตพื้นที่การศึกษาประถมศึกษาสงขลา เขต 2",
+      impact: "พัฒนาเว็บแอปคลังเกมการเรียนรู้ Kuan-Niang Arcade 16 ภารกิจ เพื่อให้นักเรียนฝึกทักษะผ่านเบราว์เซอร์",
       link: "https://drive.google.com",
       image: ""
     },
     {
-      id: "course-3",
-      name: "การสร้างสรรค์สื่อการสอนและเครื่องมือประเมินผลดิจิทัลด้วย Canva for Education",
+      id: "crs-104",
+      title: "วินัย คุณธรรม จริยธรรม และจรรยาบรรณวิชาชีพข้าราชการครู (ครูผู้ช่วย)",
+      category: "ethics",
+      org: "สำนักงานเขตพื้นที่การศึกษาประถมศึกษาสงขลา เขต 2",
+      date: "5 มิ.ย. 2569",
       hours: 6,
-      date: "5 มิถุนายน 2569",
-      organizer: "สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน (สพฐ.)",
-      link: "https://drive.google.com",
-      image: ""
-    },
-    {
-      id: "course-4",
-      name: "การจัดการเรียนรู้วิทยาการคำนวณและโค้ดดิ้ง (Coding Unplugged & Plugged) ระดับประถมศึกษา",
-      hours: 12,
-      date: "18-19 พฤษภาคม 2569",
-      organizer: "สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.)",
-      link: "https://drive.google.com",
-      image: ""
-    },
-    {
-      id: "course-5",
-      name: "ความปลอดภัยทางไซเบอร์และการรู้เท่าทันสื่อดิจิทัล (Digital Citizenship & Cyber Safety)",
-      hours: 6,
-      date: "28 เมษายน 2569",
-      organizer: "สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ (สกมช.)",
+      impact: "ยึดถือปฏิบัติตามมาตรฐานวิชาชีพและจรรยาบรรณครูอย่างเคร่งครัด เป็นแบบอย่างที่ดีแก่ผู้เรียนและเพื่อนร่วมงาน",
       link: "https://drive.google.com",
       image: ""
     }
   ],
-  otherDev: [
+  plcLogs: [
     {
-      id: "dev-idplan",
-      code: "ตัวชี้วัด 3.1",
-      badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
-      title: "แผนพัฒนาตนเองรายบุคคล (Individual Development Plan: ID PLAN)",
-      category: "การพัฒนาตนเองอย่างเป็นระบบ",
-      status: "จัดทำและปฏิบัติตามแผนครบ 100%",
-      meta: "ปีการศึกษา 2569 • กรอบสมรรถนะครูผู้ช่วยสู่ ค.ศ.1",
-      desc: "จัดทำแผน ID PLAN กำหนดเป้าหมายการพัฒนาสมรรถนะด้านการจัดการเรียนรู้วิทยาการคำนวณ การใช้ปัญญาประดิษฐ์เพื่อการศึกษา และการสร้างนวัตกรรม C-ALADIN MODEL ครอบคลุมภารกิจการสอนและงาน 4 ฝ่ายของสถานศึกษา",
-      evidence: "เล่มแผนพัฒนาตนเอง ID PLAN ประจำปีการศึกษา 2569, ตารางประเมินตนเองตามสมรรถนะ",
-      link: "https://drive.google.com",
+      id: "plc-101",
+      topic: "การยกระดับทักษะการคิดเชิงคำนวณและแก้ปัญหาด้วยเกม Unplugged Coding (ป.4–ป.6)",
+      role: "Model Teacher",
+      hours: 18,
+      date: "ภาคเรียนที่ 1/2569",
+      summary: "เปิดชั้นเรียน (Open Class) แลกเปลี่ยนวิธีการตั้งคำถามกระตุ้นคิดแบบ Socratic Questioning ร่วมกับครูพี่เลี้ยงและคณะครูกลุ่มสาระฯ ทำให้นักเรียนมีส่วนร่วมและคิดแก้ปัญหาเป็นขั้นตอนมากขึ้น",
       image: ""
     },
     {
-      id: "dev-sar",
-      code: "ตัวชี้วัด 3.1",
-      badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
-      title: "รายงานการประเมินตนเองรายบุคคล (Self-Assessment Report: SAR)",
-      category: "การประเมินผลการปฏิบัติงานรายบุคคล",
-      status: "สรุปผลการปฏิบัติงานระดับดีเด่น",
-      meta: "รายงานรอบปีการศึกษา 2568 - 2569 • โรงเรียนวัดควนเนียง",
-      desc: "รวบรวมและสรุปผลการปฏิบัติงานด้านการจัดการเรียนรู้ ภาระงานสอน 19 คาบ/สัปดาห์ ผลสัมฤทธิ์ทางการเรียนของนักเรียนชั้น ป.1-ป.6 การดูแลช่วยเหลือนักเรียน และผลงานการปฏิบัติหน้าที่พิเศษฝ่ายงบประมาณและฝ่ายบริหารทั่วไป",
-      evidence: "เล่มรายงานการประเมินตนเอง SAR, แบบสรุปผลสัมฤทธิ์ทางการเรียน ปพ.5",
-      link: "https://drive.google.com",
+      id: "plc-102",
+      topic: "การประยุกต์ใช้เครื่องมือ AI ช่วยออกแบบใบงานและสื่อการสอนลดภาระงานครู",
+      role: "Mentor / ผู้เชี่ยวชาญ",
+      hours: 16,
+      date: "ภาคเรียนที่ 1/2569",
+      summary: "แลกเปลี่ยนเทคนิคการเขียน Prompt และการใช้ AI สร้างสื่อภาพประกอบและแบบทดสอบออนไลน์ร่วมกับคณะครูโรงเรียนวัดควนเนียง ช่วยลดเวลาเตรียมสื่อและเพิ่มความน่าสนใจในชั้นเรียน",
       image: ""
     },
     {
-      id: "dev-plc",
-      code: "ตัวชี้วัด 3.2",
-      badgeClass: "bg-purple-50 text-purple-700 border-purple-200",
-      title: "ชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC โรงเรียนวัดควนเนียง)",
-      category: "การแลกเปลี่ยนเรียนรู้ทางวิชาชีพ",
-      status: "ปฏิบัติครบ 24 สัปดาห์ (48 ชั่วโมง)",
-      meta: "กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี • ภาคเรียนที่ 1-2",
-      desc: "ร่วมกิจกรรม PLC สัปดาห์ละ 2 ชั่วโมง แลกเปลี่ยนแนวทางแก้ไขปัญหา 'การพัฒนาทักษะการคิดวิเคราะห์เชิงคำนวณและการแก้ปัญหาอย่างเป็นระบบของนักเรียนชั้น ป.6' ร่วมกับผู้บริหารและคณะครูผู้สอน พร้อมสะท้อนผลการใช้นวัตกรรม",
-      evidence: "สมุดบันทึกชั่วโมง PLC โรงเรียนวัดควนเนียง, บันทึกการนิเทศการสอน, ภาพถ่ายกิจกรรมกลุ่ม PLC",
-      link: "https://drive.google.com",
-      image: ""
-    },
-    {
-      id: "dev-innovation",
-      code: "ตัวชี้วัด 3.3",
-      badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
-      title: "การพัฒนานวัตกรรมการจัดการเรียนรู้และวิจัยชั้นเรียน (C-ALADIN MODEL)",
-      category: "การนำความรู้มาพัฒนานวัตกรรมและผู้เรียน",
-      status: "รางวัล Best Practice ระดับเขตพื้นที่",
-      meta: "นวัตกรรม Active Learning & Interactive Web Apps",
-      desc: "นำองค์ความรู้ด้าน AI และการพัฒนาซอฟต์แวร์ มาออกแบบโมเดลการสอน C-ALADIN MODEL ร่วมกับสื่อเว็บแอปพลิเคชันและเกมคิดโค้ดดิ้ง Unplugged แก้ปัญหานักเรียนคิดเชิงนามธรรมได้สำเร็จ พร้อมเผยแพร่สู่เครือข่ายครู",
-      evidence: "เล่มรายงานผลการใช้นวัตกรรม C-ALADIN MODEL, รายงานวิจัยในชั้นเรียน ป.6, เกียรติบัตรรางวัล Best Practice",
-      link: "https://drive.google.com",
+      id: "plc-103",
+      topic: "การพัฒนาระบบดูแลช่วยเหลือนักเรียนและการคัดกรอง SDQ เชิงรุก",
+      role: "Buddy Teacher",
+      hours: 16,
+      date: "ภาคเรียนที่ 1/2569",
+      summary: "ร่วมสะท้อนคิดข้อมูลจากการเยี่ยมบ้านนักเรียน 100% เพื่อวางแผนส่งเสริมนักเรียนกลุ่มเสี่ยงและกลุ่มที่มีความสามารถพิเศษให้ได้รับการดูแลอย่างเหมาะสมรายบุคคล",
       image: ""
     }
   ]
 };
 
+var TAB6_CAT_META = {
+  tech: { label: "AI & เทคโนโลยีดิจิทัล", icon: "fa-microchip", badge: "bg-cyan-50 text-cyan-700 border-cyan-200", soft: "from-cyan-50 to-sky-100/70", iconColor: "text-cyan-400" },
+  pedagogy: { label: "การจัดการเรียนรู้เชิงรุก", icon: "fa-chalkboard-user", badge: "bg-indigo-50 text-indigo-700 border-indigo-200", soft: "from-indigo-50 to-purple-100/70", iconColor: "text-indigo-400" },
+  ethics: { label: "คุณธรรม / วินัย / บริหาร", icon: "fa-shield-heart", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", soft: "from-emerald-50 to-teal-100/70", iconColor: "text-emerald-400" }
+};
+
 var tab6Data = null;
-var tab6CourseImgUrl = "";
-var tab6OtherImgUrl = "";
+var tab6ActiveSubTab = 'courses';
+var tab6CourseCat = 'all';
+var tab6CourseView = 'grid';
+var tab6CourseTempImg = '';
+var tab6PlcTempImg = '';
 
 async function tab6Init() {
   if (window.DPAS) {
-    tab6Data = await window.DPAS.loadDoc('tab6_development', TAB6_DEFAULT_DATA);
+    const loaded = await window.DPAS.loadDoc('tab6_development', TAB6_DEFAULT_DATA);
+    if (loaded && typeof loaded === 'object') {
+      tab6Data = {
+        docs: {
+          idplan: { ...TAB6_DEFAULT_DATA.docs.idplan, ...(loaded.docs?.idplan || {}) },
+          sar: { ...TAB6_DEFAULT_DATA.docs.sar, ...(loaded.docs?.sar || {}) }
+        },
+        courses: Array.isArray(loaded.courses) ? loaded.courses : JSON.parse(JSON.stringify(TAB6_DEFAULT_DATA.courses)),
+        plcLogs: Array.isArray(loaded.plcLogs) ? loaded.plcLogs : JSON.parse(JSON.stringify(TAB6_DEFAULT_DATA.plcLogs))
+      };
+    }
   }
-  if (!tab6Data || !tab6Data.courses || !tab6Data.otherDev) {
+  if (!tab6Data) {
     tab6Data = JSON.parse(JSON.stringify(TAB6_DEFAULT_DATA));
   }
-  tab6CalculateTotalHours();
-  tab6RenderCourses();
-  tab6RenderOtherDev();
+  tab6RenderDocs();
+  tab6UpdateKpis();
+  tab6RenderActiveSection();
 }
 
 async function tab6SaveToCloud() {
@@ -426,374 +610,618 @@ async function tab6SaveToCloud() {
     Swal.fire({
       toast: true, position: 'top-end',
       icon: res.success ? 'success' : 'warning',
-      title: res.success ? 'บันทึกข้อมูลลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
+      title: res.success ? 'บันทึกข้อมูลพัฒนาตนเองลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
       showConfirmButton: false, timer: 1800
     });
   }
 }
 
-function tab6CalculateTotalHours() {
-  const total = tab6Data.courses.reduce((sum, c) => sum + (parseFloat(c.hours) || 0), 0);
-  const displayHours = Number.isInteger(total) ? total : total.toFixed(1);
-  const elem = document.getElementById('tab6TotalTrainingHours');
-  if (elem) elem.innerText = displayHours;
+function tab6UpdateKpis() {
+  const courses = tab6Data.courses || [];
+  const plc = tab6Data.plcLogs || [];
+
+  const sumTrain = courses.reduce((s, c) => s + (parseFloat(c.hours) || 0), 0);
+  const sumPlc = plc.reduce((s, p) => s + (parseFloat(p.hours) || 0), 0);
+  const certWithImg = courses.filter(c => c.image && c.image.trim() !== '').length;
+
+  const fmtNum = n => Number.isInteger(n) ? n : n.toFixed(1);
+  const trainPct = Math.min(100, Math.round((sumTrain / 20) * 100));
+  const plcPct = Math.min(100, Math.round((sumPlc / 50) * 100));
+  const certPct = courses.length ? Math.round((certWithImg / courses.length) * 100) : 0;
+
+  document.getElementById('tab6KpiTrainHours').innerText = `${fmtNum(sumTrain)} ชม.`;
+  document.getElementById('tab6KpiTrainBar').style.width = `${trainPct}%`;
+  document.getElementById('tab6KpiPlcHours').innerText = `${fmtNum(sumPlc)} ชม.`;
+  document.getElementById('tab6KpiPlcBar').style.width = `${plcPct}%`;
+  document.getElementById('tab6KpiCertCount').innerText = `${certWithImg} / ${courses.length}`;
+  document.getElementById('tab6KpiCertPct').innerText = `${certPct}%`;
+  document.getElementById('tab6KpiCertBar').style.width = `${certPct}%`;
+
+  document.getElementById('tab6CountBadgeCourses').innerText = courses.length;
+  document.getElementById('tab6CountBadgePlc').innerText = plc.length;
+}
+
+function tab6RenderDocs() {
+  const idp = tab6Data.docs.idplan;
+  const sar = tab6Data.docs.sar;
+  document.getElementById('tab6IdPlanYear').innerText = idp.year || '';
+  document.getElementById('tab6IdPlanTitle').innerText = idp.title || '';
+  document.getElementById('tab6IdPlanDesc').innerText = idp.desc || '';
+  document.getElementById('tab6IdPlanLink').href = idp.link || 'https://drive.google.com';
+
+  document.getElementById('tab6SarYear').innerText = sar.year || '';
+  document.getElementById('tab6SarTitle').innerText = sar.title || '';
+  document.getElementById('tab6SarDesc').innerText = sar.desc || '';
+  document.getElementById('tab6SarLink').href = sar.link || 'https://drive.google.com';
+}
+
+function tab6SwitchSubTab(sub) {
+  tab6ActiveSubTab = sub;
+  const btnC = document.getElementById('tab6SubBtn-courses');
+  const btnP = document.getElementById('tab6SubBtn-plc');
+  const secC = document.getElementById('tab6SectionCourses');
+  const secP = document.getElementById('tab6SectionPlc');
+  const viewWrap = document.getElementById('tab6ViewModeWrap');
+  const addTxt = document.getElementById('tab6AddMainBtnText');
+
+  if (sub === 'courses') {
+    btnC.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
+    btnP.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+    secC.classList.remove('hidden');
+    secP.classList.add('hidden');
+    viewWrap.classList.remove('hidden');
+    if (addTxt) addTxt.innerText = 'เพิ่มรายการอบรม';
+  } else {
+    btnP.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
+    btnC.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+    secP.classList.remove('hidden');
+    secC.classList.add('hidden');
+    viewWrap.classList.add('hidden');
+    if (addTxt) addTxt.innerText = 'เพิ่มบันทึก PLC';
+  }
+  tab6RenderActiveSection();
+}
+
+function tab6OpenAddCurrent() {
+  if (tab6ActiveSubTab === 'courses') tab6OpenCourseDrawer();
+  else tab6OpenPlcDrawer();
+}
+
+function tab6FilterCourseCat(cat) {
+  tab6CourseCat = cat;
+  document.querySelectorAll('.tab6-cat-btn').forEach(b => {
+    b.className = "tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0";
+  });
+  const active = document.getElementById(`tab6CatBtn-${cat}`);
+  if (active) active.className = "tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0";
+  tab6RenderCourses();
+}
+
+function tab6SetCourseView(mode) {
+  tab6CourseView = mode;
+  const gBtn = document.getElementById('tab6ViewBtn-grid');
+  const tBtn = document.getElementById('tab6ViewBtn-table');
+  if (mode === 'grid') {
+    gBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    tBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
+  } else {
+    tBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    gBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
+  }
+  tab6RenderCourses();
+}
+
+function tab6RenderActiveSection() {
+  if (tab6ActiveSubTab === 'courses') tab6RenderCourses();
+  else tab6RenderPlc();
 }
 
 function tab6RenderCourses() {
-  const container = document.getElementById('tab6CourseListContainer');
+  const container = document.getElementById('tab6CoursesContainer');
   if (!container) return;
 
-  container.innerHTML = tab6Data.courses.map(course => {
-    const hasImage = course.image && course.image.trim() !== "";
-    const hasLink = course.link && course.link.trim() !== "" && course.link !== "#";
+  const q = (document.getElementById('tab6SearchInput')?.value || '').toLowerCase().trim();
+  let list = tab6Data.courses || [];
+  if (tab6CourseCat !== 'all') list = list.filter(c => c.category === tab6CourseCat);
+  if (q) {
+    list = list.filter(c =>
+      (c.title || '').toLowerCase().includes(q) ||
+      (c.org || '').toLowerCase().includes(q) ||
+      (c.impact || '').toLowerCase().includes(q)
+    );
+  }
 
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="bg-white rounded-3xl p-12 border border-slate-200 text-center text-slate-400 space-y-2">
+        <i class="fa-solid fa-certificate text-3xl text-slate-300"></i>
+        <p class="text-xs font-medium">ไม่พบรายการอบรมหรือเกียรติบัตรที่ตรงกับตัวกรอง</p>
+      </div>
+    `;
+    return;
+  }
+
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
+
+  if (tab6CourseView === 'table') {
+    container.innerHTML = `
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-display">
+              <th class="p-3.5 font-bold">หลักสูตร / หัวข้อการอบรม</th>
+              <th class="p-3.5 font-bold">หน่วยงานที่จัด</th>
+              <th class="p-3.5 font-bold whitespace-nowrap">วันที่</th>
+              <th class="p-3.5 font-bold text-center whitespace-nowrap">ชั่วโมง</th>
+              <th class="p-3.5 font-bold text-right whitespace-nowrap">หลักฐาน</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${list.map(c => {
+              const m = TAB6_CAT_META[c.category] || TAB6_CAT_META.tech;
+              const hasImg = c.image && c.image.trim() !== '';
+              const hasLink = c.link && c.link.trim() !== '' && c.link !== '#';
+              return `
+                <tr class="hover:bg-slate-50/80 transition">
+                  <td class="p-3.5">
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold border mb-1 ${m.badge}">${m.label}</span>
+                    <div class="font-bold text-slate-900">${c.title}</div>
+                  </td>
+                  <td class="p-3.5 text-slate-600">${c.org || '-'}</td>
+                  <td class="p-3.5 text-slate-500 whitespace-nowrap">${c.date || '-'}</td>
+                  <td class="p-3.5 text-center font-extrabold text-teal-700 whitespace-nowrap">${c.hours || 0} ชม.</td>
+                  <td class="p-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1.5">
+                      ${hasImg ? `<button type="button" onclick="tab6OpenLightbox('${c.image}', '${c.title.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px]"><i class="fa-solid fa-image mr-1"></i>ดูภาพ</button>` : ''}
+                      ${hasLink ? `<a href="${c.link}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[11px]"><i class="fa-brands fa-google-drive mr-1"></i>Drive</a>` : ''}
+                      <button type="button" onclick="tab6EditCourse('${c.id}')" class="edit-control ${isEditMode ? '' : 'hidden'} w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-600"><i class="fa-regular fa-pen-to-square"></i></button>
+                      <button type="button" onclick="tab6DeleteCourse('${c.id}')" class="edit-control ${isEditMode ? '' : 'hidden'} w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-600 hover:text-white text-slate-500"><i class="fa-regular fa-trash-can"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    return;
+  }
+
+  // Grid View: การ์ดความสูงเท่ากันทุกใบ + ภาพเกียรติบัตรเต็มใบไม่ตัดขอบ
+  container.innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch text-xs">
+      ${list.map(c => {
+        const m = TAB6_CAT_META[c.category] || TAB6_CAT_META.tech;
+        const hasImg = c.image && c.image.trim() !== '';
+        const hasLink = c.link && c.link.trim() !== '' && c.link !== '#';
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-indigo-300 transition overflow-hidden flex flex-col h-full group">
+            <!-- กรอบภาพเกียรติบัตรเต็มใบ (object-contain) -->
+            <div ${hasImg ? `onclick="tab6OpenLightbox('${c.image}', '${c.title.replace(/'/g, "\\'")}')"` : ''}
+                 class="relative h-48 w-full shrink-0 border-b border-slate-100 flex items-center justify-center overflow-hidden ${hasImg ? 'bg-slate-50 p-2 cursor-pointer' : `bg-gradient-to-br ${m.soft}`}">
+              ${hasImg ? `
+                <img src="${c.image}" loading="lazy" alt="${c.title}"
+                     class="w-full h-full object-contain rounded-xl transition duration-300 group-hover:scale-[1.02]">
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold backdrop-blur-xs">
+                  <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>ขยาย
+                </span>
+              ` : `
+                <div class="flex flex-col items-center gap-1.5 text-center px-4">
+                  <div class="w-12 h-12 rounded-2xl bg-white/80 shadow-xs flex items-center justify-center ${m.iconColor} text-xl">
+                    <i class="fa-solid ${m.icon}"></i>
+                  </div>
+                  <span class="text-[10px] font-semibold text-slate-400">ยังไม่ได้แนบภาพเกียรติบัตร</span>
+                </div>
+              `}
+
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold border shadow-xs backdrop-blur-md ${m.badge}">
+                ${m.label}
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[10px] font-extrabold backdrop-blur-xs">
+                ${c.hours || 0} ชม.
+              </span>
+            </div>
+
+            <!-- เนื้อหาการ์ด -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400 font-medium">
+                  <span class="truncate"><i class="fa-solid fa-building-columns text-indigo-400 mr-1"></i>${c.org || '-'}</span>
+                  <span class="shrink-0"><i class="fa-regular fa-calendar mr-1"></i>${c.date || '-'}</span>
+                </div>
+
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 min-h-[2.6rem]" title="${c.title}">
+                  ${c.title}
+                </h4>
+
+                <div class="bg-slate-50/90 p-2.5 rounded-2xl border border-slate-100 text-[11px] text-slate-600 leading-relaxed line-clamp-3 min-h-[4rem]">
+                  <span class="font-bold text-slate-700">การขยายผล:</span> ${c.impact || '-'}
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                ${hasLink ? `
+                  <a href="${c.link}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition">
+                    <i class="fa-brands fa-google-drive"></i> เปิดเกียรติบัตร
+                  </a>
+                ` : `<span class="text-[10px] text-slate-400 italic">ไม่มีลิงก์ภายนอก</span>`}
+
+                <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center gap-1">
+                  <button type="button" onclick="tab6EditCourse('${c.id}')" title="แก้ไข"
+                          class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center text-xs transition">
+                    <i class="fa-regular fa-pen-to-square"></i>
+                  </button>
+                  <button type="button" onclick="tab6DeleteCourse('${c.id}')" title="ลบ"
+                          class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white flex items-center justify-center text-xs transition">
+                    <i class="fa-regular fa-trash-can"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function tab6RenderPlc() {
+  const container = document.getElementById('tab6PlcContainer');
+  if (!container) return;
+
+  const q = (document.getElementById('tab6SearchInput')?.value || '').toLowerCase().trim();
+  let list = tab6Data.plcLogs || [];
+  if (q) {
+    list = list.filter(p =>
+      (p.topic || '').toLowerCase().includes(q) ||
+      (p.role || '').toLowerCase().includes(q) ||
+      (p.summary || '').toLowerCase().includes(q)
+    );
+  }
+
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="col-span-full bg-white rounded-3xl p-12 border border-slate-200 text-center text-slate-400 space-y-2">
+        <i class="fa-solid fa-people-group text-3xl text-slate-300"></i>
+        <p class="text-xs font-medium">ไม่พบบันทึกกิจกรรม PLC</p>
+      </div>
+    `;
+    return;
+  }
+
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
+
+  container.innerHTML = list.map(p => {
+    const hasImg = p.image && p.image.trim() !== '';
     return `
-      <div class="bg-slate-50/70 rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-emerald-300 hover:bg-white transition duration-200">
-        <div>
-          <div class="flex items-start justify-between gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-emerald-100/90 text-emerald-800 text-[10px] font-bold border border-emerald-200 flex items-center gap-1 shrink-0">
-              <i class="fa-regular fa-clock"></i> ${course.hours} ชม.
-            </span>
-            <div class="flex items-center gap-1 shrink-0">
-              <button onclick="tab6OpenCourseModal('${course.id}')" title="แก้ไขหลักสูตร"
-                      class="w-7 h-7 rounded-lg bg-white hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 flex items-center justify-center text-xs border border-slate-200 transition">
+      <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-indigo-300 transition overflow-hidden flex flex-col h-full group">
+        <div ${hasImg ? `onclick="tab6OpenLightbox('${p.image}', '${p.topic.replace(/'/g, "\\'")}')"` : ''}
+             class="relative h-48 w-full shrink-0 border-b border-slate-100 flex items-center justify-center overflow-hidden ${hasImg ? 'bg-slate-50 p-2 cursor-pointer' : 'bg-gradient-to-br from-indigo-50 to-purple-100/70'}">
+          ${hasImg ? `
+            <img src="${p.image}" loading="lazy" alt="${p.topic}"
+                 class="w-full h-full object-contain rounded-xl transition duration-300 group-hover:scale-[1.02]">
+          ` : `
+            <div class="flex flex-col items-center gap-1.5 text-center px-4">
+              <div class="w-12 h-12 rounded-2xl bg-white/80 shadow-xs flex items-center justify-center text-indigo-400 text-xl">
+                <i class="fa-solid fa-people-group"></i>
+              </div>
+              <span class="text-[10px] font-semibold text-slate-400">ยังไม่ได้แนบภาพถ่ายวง PLC</span>
+            </div>
+          `}
+          <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-xs">
+            ${p.role || 'สมาชิก PLC'}
+          </span>
+          <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[10px] font-extrabold">
+            ${p.hours || 0} ชม.
+          </span>
+        </div>
+
+        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="text-[10px] text-slate-400 font-medium">
+              <i class="fa-regular fa-calendar mr-1"></i>${p.date || '-'}
+            </div>
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 min-h-[2.6rem]">
+              ${p.topic}
+            </h4>
+            <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-2xl border border-slate-100">
+              ${p.summary || '-'}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[10px] text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>บันทึกชั่วโมง PLC แล้ว</span>
+            <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center gap-1">
+              <button type="button" onclick="tab6EditPlc('${p.id}')" title="แก้ไข"
+                      class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center text-xs transition">
                 <i class="fa-regular fa-pen-to-square"></i>
               </button>
-              <button onclick="tab6DeleteCourse('${course.id}')" title="ลบหลักสูตร"
-                      class="w-7 h-7 rounded-lg bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center text-xs border border-slate-200 transition">
+              <button type="button" onclick="tab6DeletePlc('${p.id}')" title="ลบ"
+                      class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white flex items-center justify-center text-xs transition">
                 <i class="fa-regular fa-trash-can"></i>
               </button>
             </div>
           </div>
-
-          <h5 class="text-xs sm:text-sm font-bold text-slate-900 mt-2 leading-snug">${course.name}</h5>
-          
-          <div class="mt-2 space-y-1 text-[11px] text-slate-500">
-            <div class="flex items-center gap-1.5">
-              <i class="fa-solid fa-building-columns text-slate-400 w-3.5"></i>
-              <span>${course.organizer}</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <i class="fa-regular fa-calendar text-slate-400 w-3.5"></i>
-              <span>${course.date}</span>
-            </div>
-          </div>
         </div>
-
-        <div class="pt-3 mt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            ${hasImage ? `
-              <button onclick="tab6OpenImageModal('${course.image}')" 
-                      class="px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-700 rounded-lg text-[10px] font-bold border border-slate-200 flex items-center gap-1 transition">
-                <i class="fa-solid fa-image text-emerald-600"></i> ดูเกียรติบัตร
-              </button>
-            ` : `<span class="text-[10px] text-slate-400 italic">ไม่มีรูปภาพ</span>`}
-          </div>
-
-          ${hasLink ? `
-            <a href="${course.link}" target="_blank" 
-               class="text-indigo-600 hover:text-indigo-800 text-[11px] font-bold inline-flex items-center gap-1 transition">
-              <i class="fa-brands fa-google-drive"></i> เปิดไฟล์ Drive
-            </a>
-          ` : ''}
-        </div>
-      </div>
+      </article>
     `;
   }).join('');
 }
 
-function tab6RenderOtherDev() {
-  const container = document.getElementById('tab6OtherDevContainer');
-  if (!container) return;
-
-  container.innerHTML = tab6Data.otherDev.map(item => {
-    const hasImage = item.image && item.image.trim() !== "";
-    const hasLink = item.link && item.link.trim() !== "" && item.link !== "#";
-
-    return `
-      <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-xs flex flex-col justify-between hover:border-indigo-300 transition duration-200">
-        <div class="space-y-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${item.badgeClass || 'bg-indigo-50 text-indigo-700 border-indigo-200'}">
-              ${item.code}
-            </span>
-            <button onclick="tab6OpenOtherModal('${item.id}')" 
-                    class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-indigo-600 hover:text-indigo-800 text-[11px] font-semibold transition border border-slate-200 flex items-center gap-1">
-              <i class="fa-regular fa-pen-to-square"></i> แก้ไข
-            </button>
-          </div>
-
-          <div>
-            <h5 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${item.title}</h5>
-            <div class="text-[11px] font-semibold text-emerald-600 mt-0.5 flex items-center gap-1">
-              <i class="fa-solid fa-circle-check text-[10px]"></i> ${item.status}
-            </div>
-            <div class="text-[10px] text-slate-400 mt-0.5">${item.meta}</div>
-          </div>
-
-          <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-2xl border border-slate-100">
-            ${item.desc}
-          </p>
-
-          <div class="text-[11px] text-slate-500 flex items-start gap-1.5 pt-0.5">
-            <i class="fa-regular fa-folder-open text-indigo-500 mt-0.5 shrink-0"></i>
-            <span class="line-clamp-2">${item.evidence}</span>
-          </div>
-        </div>
-
-        <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-          ${hasImage ? `
-            <button onclick="tab6OpenImageModal('${item.image}')" 
-                    class="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 text-indigo-700 rounded-lg text-[10px] font-bold border border-slate-200 flex items-center gap-1 transition">
-              <i class="fa-solid fa-image text-indigo-600"></i> ดูภาพแนบ
-            </button>
-          ` : `<span class="text-[10px] text-slate-400 italic">ไม่มีภาพแนบ</span>`}
-
-          ${hasLink ? `
-            <a href="${item.link}" target="_blank" 
-               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-xs transition">
-              <i class="fa-brands fa-google-drive"></i> เปิดเอกสาร Drive
-            </a>
-          ` : ''}
-        </div>
-      </div>
-    `;
-  }).join('');
+// --- COURSE DRAWER LOGIC ---
+function tab6OpenCourseDrawer() {
+  document.getElementById('tab6CourseEditId').value = '';
+  document.getElementById('tab6CourseDrawerTitle').innerText = 'เพิ่มรายการอบรม / เกียรติบัตร';
+  document.getElementById('tab6CourseTitle').value = '';
+  document.getElementById('tab6CourseCategory').value = 'tech';
+  document.getElementById('tab6CourseHours').value = '6';
+  document.getElementById('tab6CourseOrg').value = '';
+  document.getElementById('tab6CourseDate').value = '';
+  document.getElementById('tab6CourseImpact').value = '';
+  document.getElementById('tab6CourseLink').value = '';
+  tab6CourseTempImg = '';
+  tab6UpdateCourseImgPreview();
+  document.getElementById('tab6CourseDrawerBackdrop').classList.remove('hidden');
 }
 
-// --- MODAL 1: หลักสูตรอบรม ---
-function tab6OpenCourseModal(courseId = null) {
-  const modal = document.getElementById('tab6CourseModal');
-  const title = document.getElementById('courseModalTitle');
-  const previewBox = document.getElementById('courseImgPreviewBox');
-  const previewImg = document.getElementById('courseImgPreview');
-  const removeBtn = document.getElementById('courseRemoveImgBtn');
+function tab6EditCourse(id) {
+  const c = (tab6Data.courses || []).find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('tab6CourseEditId').value = c.id;
+  document.getElementById('tab6CourseDrawerTitle').innerText = 'แก้ไขรายการอบรม / เกียรติบัตร';
+  document.getElementById('tab6CourseTitle').value = c.title || '';
+  document.getElementById('tab6CourseCategory').value = c.category || 'tech';
+  document.getElementById('tab6CourseHours').value = c.hours || 0;
+  document.getElementById('tab6CourseOrg').value = c.org || '';
+  document.getElementById('tab6CourseDate').value = c.date || '';
+  document.getElementById('tab6CourseImpact').value = c.impact || '';
+  document.getElementById('tab6CourseLink').value = c.link || '';
+  tab6CourseTempImg = c.image || '';
+  tab6UpdateCourseImgPreview();
+  document.getElementById('tab6CourseDrawerBackdrop').classList.remove('hidden');
+}
 
-  if (courseId) {
-    const course = tab6Data.courses.find(c => c.id === courseId);
-    if (!course) return;
-    title.innerText = "แก้ไขหลักสูตรการอบรม";
-    document.getElementById('courseEditId').value = course.id;
-    document.getElementById('courseNameInput').value = course.name;
-    document.getElementById('courseHoursInput').value = course.hours;
-    document.getElementById('courseDateInput').value = course.date;
-    document.getElementById('courseOrganizerInput').value = course.organizer;
-    document.getElementById('courseLinkInput').value = course.link || '';
-    tab6CourseImgUrl = course.image || '';
+function tab6CloseCourseDrawer() { document.getElementById('tab6CourseDrawerBackdrop').classList.add('hidden'); }
+
+function tab6UpdateCourseImgPreview() {
+  const box = document.getElementById('tab6CourseImgBox');
+  const img = document.getElementById('tab6CourseImgPreview');
+  const btn = document.getElementById('tab6CourseRemoveImgBtn');
+  if (tab6CourseTempImg) {
+    img.src = tab6CourseTempImg;
+    box.classList.remove('hidden');
+    btn.classList.remove('hidden');
   } else {
-    title.innerText = "เพิ่มหลักสูตรการอบรมใหม่";
-    document.getElementById('courseEditId').value = "";
-    document.getElementById('courseNameInput').value = "";
-    document.getElementById('courseHoursInput').value = "";
-    document.getElementById('courseDateInput').value = "";
-    document.getElementById('courseOrganizerInput').value = "";
-    document.getElementById('courseLinkInput').value = "";
-    tab6CourseImgUrl = "";
+    img.src = '';
+    box.classList.add('hidden');
+    btn.classList.add('hidden');
   }
+}
 
-  if (tab6CourseImgUrl) {
-    previewImg.src = tab6CourseImgUrl;
-    previewBox.classList.remove('hidden');
-    removeBtn.classList.remove('hidden');
-  } else {
-    previewImg.src = '';
-    previewBox.classList.add('hidden');
-    removeBtn.classList.add('hidden');
-  }
+function tab6RemoveCourseImg() { tab6CourseTempImg = ''; tab6UpdateCourseImgPreview(); }
 
-  modal.classList.remove('hidden');
+async function tab6UploadCourseImage(input) {
+  if (!input.files?.[0] || !window.DPAS) return;
+  Swal.fire({ title: 'กำลังอัปโหลดภาพเกียรติบัตร...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  const res = await window.DPAS.uploadFile(input.files[0], 'Tab6_Development', true);
+  Swal.close();
+  input.value = '';
+  if (res?.success) { tab6CourseTempImg = res.url; tab6UpdateCourseImgPreview(); }
+  else Swal.fire('อัปโหลดไม่สำเร็จ', res?.message || 'เกิดข้อผิดพลาด', 'error');
+}
+
+async function tab6UploadCoursePdf(input) {
+  if (!input.files?.[0] || !window.DPAS) return;
+  Swal.fire({ title: 'กำลังอัปโหลดเอกสาร PDF...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  const res = await window.DPAS.uploadFile(input.files[0], 'Tab6_Development_Docs', false);
+  Swal.close();
+  input.value = '';
+  if (res?.success) {
+    document.getElementById('tab6CourseLink').value = res.viewUrl || res.url;
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปโหลดไฟล์ PDF แล้ว!', showConfirmButton: false, timer: 1800 });
+  } else Swal.fire('อัปโหลดไม่สำเร็จ', res?.message || 'เกิดข้อผิดพลาด', 'error');
 }
 
 async function tab6SaveCourse() {
-  const name = document.getElementById('courseNameInput').value.trim();
-  const hours = parseFloat(document.getElementById('courseHoursInput').value) || 0;
-  const date = document.getElementById('courseDateInput').value.trim();
-  const organizer = document.getElementById('courseOrganizerInput').value.trim();
-  const link = document.getElementById('courseLinkInput').value.trim();
-  const editId = document.getElementById('courseEditId').value;
+  const title = document.getElementById('tab6CourseTitle').value.trim();
+  if (!title) { Swal.fire('กรุณาระบุชื่อหลักสูตร', '', 'warning'); return; }
 
-  if (!name) {
-    alert("กรุณาระบุชื่อหลักสูตรการอบรม");
-    document.getElementById('courseNameInput').focus();
-    return;
-  }
-  if (hours <= 0) {
-    alert("กรุณาระบุจำนวนชั่วโมงการอบรมให้ถูกต้อง (เช่น 6 หรือ 12)");
-    document.getElementById('courseHoursInput').focus();
-    return;
-  }
+  const itemData = {
+    title,
+    category: document.getElementById('tab6CourseCategory').value,
+    hours: parseFloat(document.getElementById('tab6CourseHours').value) || 0,
+    org: document.getElementById('tab6CourseOrg').value.trim(),
+    date: document.getElementById('tab6CourseDate').value.trim(),
+    impact: document.getElementById('tab6CourseImpact').value.trim(),
+    link: document.getElementById('tab6CourseLink').value.trim(),
+    image: tab6CourseTempImg
+  };
 
+  const editId = document.getElementById('tab6CourseEditId').value;
   if (editId) {
-    const course = tab6Data.courses.find(c => c.id === editId);
-    if (course) {
-      course.name = name;
-      course.hours = hours;
-      course.date = date;
-      course.organizer = organizer;
-      course.link = link;
-      course.image = tab6CourseImgUrl;
-    }
+    const idx = tab6Data.courses.findIndex(c => c.id === editId);
+    if (idx >= 0) tab6Data.courses[idx] = { ...tab6Data.courses[idx], ...itemData };
   } else {
-    tab6Data.courses.unshift({
-      id: "course-" + Date.now(),
-      name: name,
-      hours: hours,
-      date: date,
-      organizer: organizer,
-      link: link,
-      image: tab6CourseImgUrl
-    });
+    tab6Data.courses.unshift({ id: 'crs-' + Date.now(), ...itemData });
   }
 
-  tab6CalculateTotalHours();
-  tab6RenderCourses();
-  tab6CloseModal('tab6CourseModal');
-  await tab6SaveToCloud();
-}
-
-async function tab6DeleteCourse(courseId) {
-  if (!confirm("คุณต้องการลบหลักสูตรนี้ใช่หรือไม่?")) return;
-  tab6Data.courses = tab6Data.courses.filter(c => c.id !== courseId);
-  tab6CalculateTotalHours();
+  tab6CloseCourseDrawer();
+  tab6UpdateKpis();
   tab6RenderCourses();
   await tab6SaveToCloud();
 }
 
-async function tab6ProcessCourseImage(input) {
-  if (!input.files || !input.files[0] || !window.DPAS) return;
-  Swal.fire({ title: 'กำลังอัปโหลดเกียรติบัตรขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-  const res = await window.DPAS.uploadFile(input.files[0], 'Tab6_Development', true);
-  Swal.close();
-
-  if (res && res.success) {
-    tab6CourseImgUrl = res.url;
-    document.getElementById('courseImgPreview').src = tab6CourseImgUrl;
-    document.getElementById('courseImgPreviewBox').classList.remove('hidden');
-    document.getElementById('courseRemoveImgBtn').classList.remove('hidden');
-  } else {
-    Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
-  }
-}
-
-function tab6RemoveCourseImage() {
-  tab6CourseImgUrl = "";
-  document.getElementById('courseFileInput').value = "";
-  document.getElementById('courseImgPreview').src = "";
-  document.getElementById('courseImgPreviewBox').classList.add('hidden');
-  document.getElementById('courseRemoveImgBtn').classList.add('hidden');
-}
-
-// --- MODAL 2: กิจกรรมพัฒนาวิชาชีพอื่นๆ ---
-function tab6OpenOtherModal(id) {
-  const item = tab6Data.otherDev.find(d => d.id === id);
-  if (!item) return;
-
-  document.getElementById('modalTab6Id').value = item.id;
-  document.getElementById('modalTab6CodeBadge').innerText = item.code;
-  document.getElementById('modalTab6TitleHeading').innerText = item.title;
-  document.getElementById('modalTab6Title').value = item.title;
-  document.getElementById('modalTab6Category').value = item.category;
-  document.getElementById('modalTab6Status').value = item.status;
-  document.getElementById('modalTab6Meta').value = item.meta;
-  document.getElementById('modalTab6Desc').value = item.desc;
-  document.getElementById('modalTab6Evidence').value = item.evidence;
-  document.getElementById('modalTab6Link').value = item.link || '';
-
-  tab6OtherImgUrl = item.image || '';
-  const previewBox = document.getElementById('modalTab6ImgPreviewBox');
-  const previewImg = document.getElementById('modalTab6ImgPreview');
-  const removeBtn = document.getElementById('modalTab6RemoveImgBtn');
-
-  if (tab6OtherImgUrl) {
-    previewImg.src = tab6OtherImgUrl;
-    previewBox.classList.remove('hidden');
-    removeBtn.classList.remove('hidden');
-  } else {
-    previewImg.src = '';
-    previewBox.classList.add('hidden');
-    removeBtn.classList.add('hidden');
-  }
-
-  document.getElementById('tab6EditModal').classList.remove('hidden');
-}
-
-async function tab6SaveOtherData() {
-  const id = document.getElementById('modalTab6Id').value;
-  const item = tab6Data.otherDev.find(d => d.id === id);
-  if (!item) return;
-
-  item.title = document.getElementById('modalTab6Title').value.trim();
-  item.category = document.getElementById('modalTab6Category').value.trim();
-  item.status = document.getElementById('modalTab6Status').value.trim();
-  item.meta = document.getElementById('modalTab6Meta').value.trim();
-  item.desc = document.getElementById('modalTab6Desc').value.trim();
-  item.evidence = document.getElementById('modalTab6Evidence').value.trim();
-  item.link = document.getElementById('modalTab6Link').value.trim();
-  item.image = tab6OtherImgUrl;
-
-  tab6RenderOtherDev();
-  tab6CloseModal('tab6EditModal');
+async function tab6DeleteCourse(id) {
+  if (!confirm('ต้องการลบรายการอบรมนี้ใช่หรือไม่?')) return;
+  tab6Data.courses = tab6Data.courses.filter(c => c.id !== id);
+  tab6UpdateKpis();
+  tab6RenderCourses();
   await tab6SaveToCloud();
 }
 
-async function tab6ProcessOtherImage(input) {
-  if (!input.files || !input.files[0] || !window.DPAS) return;
-  Swal.fire({ title: 'กำลังอัปโหลดภาพขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-  const res = await window.DPAS.uploadFile(input.files[0], 'Tab6_Development', true);
-  Swal.close();
+// --- PLC DRAWER LOGIC ---
+function tab6OpenPlcDrawer() {
+  document.getElementById('tab6PlcEditId').value = '';
+  document.getElementById('tab6PlcDrawerTitle').innerText = 'เพิ่มบันทึกกิจกรรม PLC';
+  document.getElementById('tab6PlcTopic').value = '';
+  document.getElementById('tab6PlcRole').value = 'Model Teacher';
+  document.getElementById('tab6PlcHours').value = '3';
+  document.getElementById('tab6PlcDate').value = '';
+  document.getElementById('tab6PlcSummary').value = '';
+  tab6PlcTempImg = '';
+  tab6UpdatePlcImgPreview();
+  document.getElementById('tab6PlcDrawerBackdrop').classList.remove('hidden');
+}
 
-  if (res && res.success) {
-    tab6OtherImgUrl = res.url;
-    document.getElementById('modalTab6ImgPreview').src = tab6OtherImgUrl;
-    document.getElementById('modalTab6ImgPreviewBox').classList.remove('hidden');
-    document.getElementById('modalTab6RemoveImgBtn').classList.remove('hidden');
+function tab6EditPlc(id) {
+  const p = (tab6Data.plcLogs || []).find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('tab6PlcEditId').value = p.id;
+  document.getElementById('tab6PlcDrawerTitle').innerText = 'แก้ไขบันทึกกิจกรรม PLC';
+  document.getElementById('tab6PlcTopic').value = p.topic || '';
+  document.getElementById('tab6PlcRole').value = p.role || 'Model Teacher';
+  document.getElementById('tab6PlcHours').value = p.hours || 0;
+  document.getElementById('tab6PlcDate').value = p.date || '';
+  document.getElementById('tab6PlcSummary').value = p.summary || '';
+  tab6PlcTempImg = p.image || '';
+  tab6UpdatePlcImgPreview();
+  document.getElementById('tab6PlcDrawerBackdrop').classList.remove('hidden');
+}
+
+function tab6ClosePlcDrawer() { document.getElementById('tab6PlcDrawerBackdrop').classList.add('hidden'); }
+
+function tab6UpdatePlcImgPreview() {
+  const box = document.getElementById('tab6PlcImgBox');
+  const img = document.getElementById('tab6PlcImgPreview');
+  const btn = document.getElementById('tab6PlcRemoveImgBtn');
+  if (tab6PlcTempImg) {
+    img.src = tab6PlcTempImg;
+    box.classList.remove('hidden');
+    btn.classList.remove('hidden');
   } else {
-    Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
+    img.src = '';
+    box.classList.add('hidden');
+    btn.classList.add('hidden');
   }
 }
 
-async function tab6UploadDocFile(input, targetInputId) {
-  if (!input.files || !input.files[0] || !window.DPAS) return;
-  Swal.fire({ title: 'กำลังอัปโหลดเอกสารขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+function tab6RemovePlcImg() { tab6PlcTempImg = ''; tab6UpdatePlcImgPreview(); }
+
+async function tab6UploadPlcImage(input) {
+  if (!input.files?.[0] || !window.DPAS) return;
+  Swal.fire({ title: 'กำลังอัปโหลดภาพ PLC...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  const res = await window.DPAS.uploadFile(input.files[0], 'Tab6_PLC', true);
+  Swal.close();
+  input.value = '';
+  if (res?.success) { tab6PlcTempImg = res.url; tab6UpdatePlcImgPreview(); }
+  else Swal.fire('อัปโหลดไม่สำเร็จ', res?.message || 'เกิดข้อผิดพลาด', 'error');
+}
+
+async function tab6SavePlc() {
+  const topic = document.getElementById('tab6PlcTopic').value.trim();
+  if (!topic) { Swal.fire('กรุณาระบุหัวข้อวง PLC', '', 'warning'); return; }
+
+  const itemData = {
+    topic,
+    role: document.getElementById('tab6PlcRole').value,
+    hours: parseFloat(document.getElementById('tab6PlcHours').value) || 0,
+    date: document.getElementById('tab6PlcDate').value.trim(),
+    summary: document.getElementById('tab6PlcSummary').value.trim(),
+    image: tab6PlcTempImg
+  };
+
+  const editId = document.getElementById('tab6PlcEditId').value;
+  if (editId) {
+    const idx = tab6Data.plcLogs.findIndex(p => p.id === editId);
+    if (idx >= 0) tab6Data.plcLogs[idx] = { ...tab6Data.plcLogs[idx], ...itemData };
+  } else {
+    tab6Data.plcLogs.unshift({ id: 'plc-' + Date.now(), ...itemData });
+  }
+
+  tab6ClosePlcDrawer();
+  tab6UpdateKpis();
+  tab6RenderPlc();
+  await tab6SaveToCloud();
+}
+
+async function tab6DeletePlc(id) {
+  if (!confirm('ต้องการลบบันทึก PLC นี้ใช่หรือไม่?')) return;
+  tab6Data.plcLogs = tab6Data.plcLogs.filter(p => p.id !== id);
+  tab6UpdateKpis();
+  tab6RenderPlc();
+  await tab6SaveToCloud();
+}
+
+// --- ID PLAN / SAR DOC DRAWER ---
+function tab6OpenDocDrawer(key) {
+  const doc = tab6Data.docs[key];
+  if (!doc) return;
+  document.getElementById('tab6DocKey').value = key;
+  document.getElementById('tab6DocDrawerTitle').innerText = key === 'idplan' ? 'แก้ไขเอกสาร ID PLAN' : 'แก้ไขเอกสาร SAR';
+  document.getElementById('tab6DocTitleInput').value = doc.title || '';
+  document.getElementById('tab6DocYearInput').value = doc.year || '';
+  document.getElementById('tab6DocDescInput').value = doc.desc || '';
+  document.getElementById('tab6DocLinkInput').value = doc.link || '';
+  document.getElementById('tab6DocDrawerBackdrop').classList.remove('hidden');
+}
+
+function tab6CloseDocDrawer() { document.getElementById('tab6DocDrawerBackdrop').classList.add('hidden'); }
+
+async function tab6UploadMainDocPdf(input) {
+  if (!input.files?.[0] || !window.DPAS) return;
+  Swal.fire({ title: 'กำลังอัปโหลดไฟล์ PDF...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
   const res = await window.DPAS.uploadFile(input.files[0], 'Tab6_Development_Docs', false);
   Swal.close();
-
-  if (res && res.success) {
-    const el = document.getElementById(targetInputId);
-    if (el) el.value = res.viewUrl || res.url;
-    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปโหลดเอกสารและใส่ลิงก์แล้ว!', showConfirmButton: false, timer: 2000 });
-  } else {
-    Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
-  }
+  input.value = '';
+  if (res?.success) {
+    document.getElementById('tab6DocLinkInput').value = res.viewUrl || res.url;
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปโหลดไฟล์ PDF แล้ว!', showConfirmButton: false, timer: 1800 });
+  } else Swal.fire('อัปโหลดไม่สำเร็จ', res?.message || 'เกิดข้อผิดพลาด', 'error');
 }
 
-function tab6RemoveOtherImage() {
-  tab6OtherImgUrl = "";
-  document.getElementById('modalTab6FileInput').value = "";
-  document.getElementById('modalTab6ImgPreview').src = "";
-  document.getElementById('modalTab6ImgPreviewBox').classList.add('hidden');
-  document.getElementById('modalTab6RemoveImgBtn').classList.add('hidden');
-}
-
-function tab6OpenImageModal(imgSrc) {
-  if (!imgSrc) return;
-  document.getElementById('tab6ModalImg').src = imgSrc;
-  document.getElementById('tab6ImageModal').classList.remove('hidden');
-}
-
-function tab6CloseModal(modalId) {
-  const modal = document.getElementById(modalId);
-  if (modal) modal.classList.add('hidden');
-}
-
-async function tab6ResetDefaultData() {
-  if (!confirm("ต้องการคืนค่าเริ่มต้นของข้อมูลการพัฒนาตนเองและวิชาชีพทั้งหมดใช่หรือไม่?")) return;
-  tab6Data = JSON.parse(JSON.stringify(TAB6_DEFAULT_DATA));
-  tab6CalculateTotalHours();
-  tab6RenderCourses();
-  tab6RenderOtherDev();
+async function tab6SaveDoc() {
+  const key = document.getElementById('tab6DocKey').value;
+  if (!tab6Data.docs[key]) return;
+  tab6Data.docs[key].title = document.getElementById('tab6DocTitleInput').value.trim();
+  tab6Data.docs[key].year = document.getElementById('tab6DocYearInput').value.trim();
+  tab6Data.docs[key].desc = document.getElementById('tab6DocDescInput').value.trim();
+  tab6Data.docs[key].link = document.getElementById('tab6DocLinkInput').value.trim();
+  tab6CloseDocDrawer();
+  tab6RenderDocs();
   await tab6SaveToCloud();
 }
+
+// --- LIGHTBOX & RESET ---
+function tab6OpenLightbox(src, caption = '') {
+  if (!src) return;
+  document.getElementById('tab6LightboxImg').src = src;
+  const cap = document.getElementById('tab6LightboxCaption');
+  cap.innerText = caption;
+  cap.classList.toggle('hidden', !caption);
+  document.getElementById('tab6LightboxModal').classList.remove('hidden');
+}
+
+function tab6CloseLightbox() { document.getElementById('tab6LightboxModal').classList.add('hidden'); }
+
+async function tab6ResetDefaultData() {
+  if (!confirm('ต้องการคืนค่าเริ่มต้นของข้อมูลการพัฒนาตนเองและ PLC ทั้งหมดใช่หรือไม่?')) return;
+  tab6Data = JSON.parse(JSON.stringify(TAB6_DEFAULT_DATA));
+  tab6RenderDocs();
+  tab6UpdateKpis();
+  tab6RenderActiveSection();
+  await tab6SaveToCloud();
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    tab6CloseCourseDrawer();
+    tab6ClosePlcDrawer();
+    tab6CloseDocDrawer();
+    tab6CloseLightbox();
+  }
+});
 
 tab6Init();
 </script>
