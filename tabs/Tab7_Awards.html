@@ -1,642 +1,1320 @@
-<!-- ================= TAB 7: รางวัลเด่น วิทยากร & ผลงานนวัตกรรม (FIREBASE + DRIVE API) ================= -->
-<div id="tab-portfolio" class="space-y-5">
-  
-  <!-- HEADER & TOOLBAR -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 gap-3">
-    <div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
-          <i class="fa-solid fa-trophy text-amber-500"></i> รางวัลเกียรติยศ ผลงานเด่น & ภารกิจวิทยากร
-        </h3>
-        <span class="text-[10px] bg-amber-50 text-amber-700 font-bold px-2.5 py-0.5 rounded-full border border-amber-200 shadow-xs">
-          Best Practice & Keynote Speaker
-        </span>
-        <span class="text-xs bg-indigo-50 text-indigo-700 font-bold px-2.5 py-0.5 rounded-full border border-indigo-200">
-          ว.PA & เกียรติประวัติ
-        </span>
-      </div>
-      <p class="text-xs text-slate-500 mt-0.5">
-        คลังรางวัลเชิดชูเกียรติ บันทึกประวัติวิทยากรบรรยายภายนอก และวิธีปฏิบัติที่เป็นเลิศ (Best Practice) โรงเรียนวัดควนเนียง
-      </p>
-    </div>
+<!-- ================= TAB 7: รางวัลเกียรติยศ & ภารกิจวิทยากร AI (HALL OF FAME EDITION) ================= -->
+<div id="tab7-awards-content" class="space-y-5 font-sans">
 
-    <div class="flex items-center gap-2 shrink-0">
-      <button onclick="tab7ResetDefaultData()" title="คืนค่าข้อมูลเริ่มต้น" 
-              class="px-3 py-2 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded-2xl text-xs font-semibold transition border border-slate-200 flex items-center gap-1.5 shadow-xs">
-        <i class="fa-solid fa-rotate-left text-[11px]"></i> คืนค่าเริ่มต้น
-      </button>
-
-      <button onclick="tab7OpenDrawer()" class="px-4 py-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-500 hover:from-indigo-700 hover:to-amber-600 text-white rounded-2xl text-xs font-bold shadow-md shadow-indigo-500/20 transition-all flex items-center gap-1.5 active:scale-95">
-        <i class="fa-solid fa-circle-plus text-sm"></i> <span>เพิ่มผลงาน / รางวัล</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- STATS OVERVIEW CARDS -->
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm shrink-0 border border-amber-100">
-        <i class="fa-solid fa-medal"></i>
-      </div>
+  <!-- 1. HEADER, TOOLBAR & KPI METRICS -->
+  <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-xs space-y-4">
+    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
       <div>
-        <div class="text-[11px] text-slate-400 font-medium">รางวัลเกียรติยศ</div>
-        <div id="tab7CountAwards" class="font-bold text-slate-800 text-sm">0 รายการ</div>
-      </div>
-    </div>
-
-    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold text-sm shrink-0 border border-cyan-100">
-        <i class="fa-solid fa-chalkboard-user"></i>
-      </div>
-      <div>
-        <div class="text-[11px] text-slate-400 font-medium">ภารกิจวิทยากร</div>
-        <div id="tab7CountSpeakers" class="font-bold text-slate-800 text-sm">0 ครั้ง</div>
-      </div>
-    </div>
-
-    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm shrink-0 border border-indigo-100">
-        <i class="fa-solid fa-lightbulb"></i>
-      </div>
-      <div>
-        <div class="text-[11px] text-slate-400 font-medium">ผลงาน & นวัตกรรม</div>
-        <div id="tab7CountInnovations" class="font-bold text-slate-800 text-sm">0 ผลงาน</div>
-      </div>
-    </div>
-
-    <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-xs flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm shrink-0 border border-emerald-100">
-        <i class="fa-solid fa-star"></i>
-      </div>
-      <div>
-        <div class="text-[11px] text-slate-400 font-medium">ระดับสูงสุด</div>
-        <div class="font-bold text-emerald-600 text-sm">ระดับเขต / ระดับจังหวัด</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CATEGORY FILTER PILLS -->
-  <div class="flex items-center gap-1.5 overflow-x-auto py-1 text-xs font-semibold max-w-full">
-    <button onclick="tab7FilterCategory('all')" id="tab7Filter-all" class="tab7-filter-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0">
-      ทั้งหมด (<span id="tab7BadgeCountAll">0</span>)
-    </button>
-    <button onclick="tab7FilterCategory('award')" id="tab7Filter-award" class="tab7-filter-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
-      <i class="fa-solid fa-medal text-amber-500 mr-1"></i> รางวัลเกียรติยศ
-    </button>
-    <button onclick="tab7FilterCategory('speaker')" id="tab7Filter-speaker" class="tab7-filter-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
-      <i class="fa-solid fa-chalkboard-user text-cyan-500 mr-1"></i> ภารกิจวิทยากร / ผู้ทรงคุณวุฒิ
-    </button>
-    <button onclick="tab7FilterCategory('innovation')" id="tab7Filter-innovation" class="tab7-filter-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
-      <i class="fa-solid fa-lightbulb text-indigo-500 mr-1"></i> ผลงานเด่น & นวัตกรรม
-    </button>
-  </div>
-
-  <!-- ================= FORM DRAWER ================= -->
-  <div id="tab7ItemDrawer" class="hidden bg-white rounded-3xl p-5 sm:p-6 border-2 border-dashed border-indigo-300 shadow-xl space-y-4 transition-all">
-    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-      <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2 font-display">
-        <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs">
-          <i class="fa-solid fa-award"></i>
-        </span>
-        <span id="tab7DrawerHeading">บันทึกผลงาน / รางวัล / ภารกิจวิทยากร</span>
-      </h4>
-      <button onclick="tab7CloseDrawer()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-500 flex items-center justify-center text-xs transition">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-
-    <input type="hidden" id="tab7FormEditId" value="">
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
-      <div class="sm:col-span-2">
-        <label class="block font-bold text-slate-700 mb-1">ชื่อผลงาน / รางวัล / หัวข้อบรรยายวิทยากร *</label>
-        <input type="text" id="tab7InputTitle" placeholder="เช่น รางวัลระดับดีเด่น Best Practice Active Learning นวัตกรรม C-ALADIN MODEL" 
-               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-semibold text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
+            <i class="fa-solid fa-trophy text-amber-500"></i> รางวัลเกียรติยศ Best Practice & ภารกิจวิทยากร AI
+          </h3>
+          <span class="text-[10px] bg-amber-50 text-amber-700 font-bold px-2.5 py-0.5 rounded-full border border-amber-200">
+            Hall of Fame
+          </span>
+        </div>
+        <p class="text-xs text-slate-500 mt-0.5">
+          คลังรางวัลดีเด่น นวัตกรรมการจัดการเรียนรู้ ภารกิจวิทยากรแกนนำ และผลงานฝึกซ้อมนักเรียนระดับเขตพื้นที่ฯ ถึงระดับชาติ
+        </p>
       </div>
 
-      <div>
-        <label class="block font-bold text-slate-700 mb-1">หมวดหมู่ผลงาน *</label>
-        <select id="tab7InputCategory" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none font-medium text-slate-700 cursor-pointer">
-          <option value="award">🏆 รางวัลเกียรติยศ (Award / Honor)</option>
-          <option value="speaker">🎤 ภารกิจวิทยากร (Keynote / Speaker)</option>
-          <option value="innovation">💡 ผลงานเด่น & นวัตกรรม (Best Practice)</option>
+      <div class="flex items-center flex-wrap gap-2 shrink-0">
+        <!-- ค้นหา -->
+        <div class="relative flex-1 sm:w-52">
+          <input type="text" id="tab7SearchInput" oninput="tab7RenderView()" placeholder="ค้นหารางวัล, หน่วยงาน, เลขที่..."
+                 class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-[11px]"></i>
+        </div>
+
+        <!-- กรองตามปี พ.ศ. -->
+        <select id="tab7YearFilter" onchange="tab7RenderView()" title="กรองตามปี พ.ศ."
+                class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+          <option value="all">ทุกปี พ.ศ.</option>
         </select>
-      </div>
 
-      <div>
-        <label class="block font-bold text-slate-700 mb-1">ระดับของรางวัล / บทบาท</label>
-        <input type="text" id="tab7InputLevel" placeholder="เช่น ระดับดีเด่น, วิทยากรแกนนำ, ชนะเลิศอันดับ 1" 
-               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-      </div>
-
-      <div>
-        <label class="block font-bold text-slate-700 mb-1">หน่วยงานที่มอบ / ผู้จัดงาน</label>
-        <input type="text" id="tab7InputOrganizer" placeholder="เช่น สพป.สงขลา เขต 2 / ศธจ.สงขลา / สสวท." 
-               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-      </div>
-
-      <div>
-        <label class="block font-bold text-slate-700 mb-1">วันที่ได้รับ / ช่วงเวลาจัดกิจกรรม</label>
-        <input type="text" id="tab7InputDate" placeholder="เช่น สิงหาคม 2569" 
-               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-      </div>
-
-      <div class="sm:col-span-2">
-        <label class="block font-bold text-slate-700 mb-1">
-          <i class="fa-brands fa-youtube text-rose-500 mr-1"></i> ลิงก์คลิปวิดีโอ YouTube (ถ้ามี):
-        </label>
-        <input type="url" id="tab7InputYoutube" placeholder="https://www.youtube.com/watch?v=..." 
-               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-      </div>
-
-      <div class="sm:col-span-2">
-        <label class="block font-bold text-slate-700 mb-1">
-          <i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> ลิงก์เอกสารอ้างอิง / แฟ้ม Google Drive (หรืออัปโหลดไฟล์ PDF):
-        </label>
-        <div class="flex items-center gap-2">
-          <input type="url" id="tab7InputDrive" placeholder="https://drive.google.com/drive/folders/..." 
-                 class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
-          <label class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold cursor-pointer transition shrink-0 flex items-center gap-1">
-            <i class="fa-solid fa-file-arrow-up"></i> อัปโหลดเอกสาร
-            <input type="file" accept=".pdf,.doc,.docx,.ppt,.pptx" class="hidden" onchange="tab7UploadDocFile(this)">
-          </label>
-        </div>
-      </div>
-
-      <div class="sm:col-span-2">
-        <label class="block font-bold text-slate-700 mb-1">รายละเอียดผลงาน / สรุปสาระสำคัญและความสำเร็จ:</label>
-        <textarea id="tab7InputDesc" rows="3" placeholder="อธิบายกระบวนการดำเนินงาน นวัตกรรมที่ใช้ และผลลัพธ์ที่เกิดขึ้นแก่นักเรียนและสถานศึกษา..." 
-                  class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none leading-relaxed"></textarea>
-      </div>
-
-      <!-- MULTI-IMAGE UPLOADER TO GOOGLE DRIVE -->
-      <div class="sm:col-span-2 space-y-2 pt-2 border-t border-slate-100">
-        <div class="flex items-center justify-between">
-          <label class="block font-bold text-slate-700">
-            <i class="fa-solid fa-images text-indigo-600 mr-1"></i> แนบรูปภาพผลงาน / เกียรติบัตร (เลือกได้หลายภาพ):
-          </label>
-          <span class="text-[10px] text-slate-400">อัปโหลดเก็บลง Google Drive อัตโนมัติ</span>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <label class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-semibold cursor-pointer border border-indigo-200 flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-plus"></i> เลือกไฟล์รูปภาพ (กดเลือกได้ทีละหลายภาพ)
-            <input type="file" id="tab7FileInput" multiple accept="image/*" class="hidden" onchange="tab7HandleMultiImages(this)">
-          </label>
-          <button type="button" onclick="tab7ClearAllImages()" id="tab7BtnClearImgs" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
-            <i class="fa-regular fa-trash-can mr-1"></i> ล้างภาพทั้งหมด
+        <!-- สลับมุมมอง: 2 ช่อง / 3 ช่อง / Timeline -->
+        <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
+          <button type="button" id="tab7ViewBtn-grid2" onclick="tab7SetViewMode('grid2')" title="การ์ด 2 คอลัมน์"
+                  class="hidden md:flex px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition items-center gap-1">
+            <i class="fa-solid fa-table-columns"></i><span class="text-[11px]">2 ช่อง</span>
+          </button>
+          <button type="button" id="tab7ViewBtn-grid3" onclick="tab7SetViewMode('grid3')" title="การ์ด 3 คอลัมน์"
+                  class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1">
+            <i class="fa-solid fa-grip"></i><span class="hidden sm:inline text-[11px]">การ์ด</span>
+          </button>
+          <button type="button" id="tab7ViewBtn-timeline" onclick="tab7SetViewMode('timeline')" title="มุมมองเส้นเวลาตามปี พ.ศ."
+                  class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1">
+            <i class="fa-solid fa-timeline"></i><span class="hidden sm:inline text-[11px]">ไทม์ไลน์</span>
           </button>
         </div>
 
-        <div id="tab7FormImgsPreviewGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2"></div>
+        <!-- คืนค่าเริ่มต้น (เฉพาะโหมดแก้ไข) -->
+        <button type="button" onclick="tab7ResetDefaultData()" title="คืนค่าข้อมูลเริ่มต้น"
+                class="edit-control hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition border border-rose-200 flex items-center gap-1.5">
+          <i class="fa-solid fa-rotate-left text-[11px]"></i> คืนค่า
+        </button>
+
+        <!-- เพิ่มรางวัลใหม่ (เฉพาะโหมดแก้ไข) -->
+        <button type="button" onclick="tab7OpenDrawer()"
+                class="edit-control hidden px-4 py-2 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl text-xs font-bold shadow-md shadow-amber-500/20 transition flex items-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-circle-plus text-sm"></i> เพิ่มรางวัล / วิทยากร
+        </button>
       </div>
     </div>
 
-    <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 text-xs">
-      <button onclick="tab7CloseDrawer()" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-xl font-semibold hover:bg-slate-200 transition">
-        ยกเลิก
-      </button>
-      <button onclick="tab7SaveAwardItem()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-md shadow-indigo-500/20 transition flex items-center gap-1.5 active:scale-95">
-        <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูล
-      </button>
+    <!-- KPI Hall of Fame Strip -->
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-slate-100 text-xs">
+      <div class="bg-slate-50/80 rounded-2xl p-3 border border-slate-100 flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm shrink-0 border border-amber-100">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] text-slate-400 font-medium">ผลงานทั้งหมด</div>
+          <div id="tab7StatAll" class="font-extrabold text-slate-800 text-sm font-display">0 รายการ</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50/80 rounded-2xl p-3 border border-slate-100 flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0 border border-indigo-100">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] text-slate-400 font-medium">ครู & นวัตกรรม</div>
+          <div id="tab7StatTeacher" class="font-extrabold text-slate-800 text-sm font-display">0 รางวัล</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50/80 rounded-2xl p-3 border border-slate-100 flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-sm shrink-0 border border-cyan-100">
+          <i class="fa-solid fa-microphone-lines"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] text-slate-400 font-medium">ภารกิจวิทยากร</div>
+          <div id="tab7StatSpeaker" class="font-extrabold text-slate-800 text-sm font-display">0 ครั้ง</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50/80 rounded-2xl p-3 border border-slate-100 flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm shrink-0 border border-purple-100">
+          <i class="fa-solid fa-users-line"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] text-slate-400 font-medium">ถ่ายทอดความรู้แล้ว</div>
+          <div id="tab7StatAudience" class="font-extrabold text-purple-700 text-sm font-display">0 คน</div>
+        </div>
+      </div>
+
+      <div class="col-span-2 lg:col-span-1 bg-slate-50/80 rounded-2xl p-3 border border-slate-100 flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shrink-0 border border-emerald-100">
+          <i class="fa-solid fa-medal"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] text-slate-400 font-medium">ฝึกซ้อมนักเรียน</div>
+          <div id="tab7StatStudent" class="font-extrabold text-slate-800 text-sm font-display">0 รางวัล</div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ================= GALLERY GRID ================= -->
-  <div id="awardsGalleryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-    <!-- Items rendered dynamically -->
+  <!-- 2. CATEGORY & LEVEL FILTER BAR -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-semibold max-w-full">
+      <button type="button" onclick="tab7FilterCategory('all')" id="tab7CatBtn-all"
+              class="tab7-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0">
+        ทั้งหมด
+      </button>
+      <button type="button" onclick="tab7FilterCategory('speaker')" id="tab7CatBtn-speaker"
+              class="tab7-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-microphone-lines text-cyan-500 mr-1"></i> วิทยากร / ผู้ทรงคุณวุฒิ
+      </button>
+      <button type="button" onclick="tab7FilterCategory('innovation')" id="tab7CatBtn-innovation"
+              class="tab7-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-lightbulb text-indigo-500 mr-1"></i> นวัตกรรม & Best Practice
+      </button>
+      <button type="button" onclick="tab7FilterCategory('student')" id="tab7CatBtn-student"
+              class="tab7-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-medal text-emerald-500 mr-1"></i> ฝึกซ้อมนักเรียน
+      </button>
+      <button type="button" onclick="tab7FilterCategory('teacher')" id="tab7CatBtn-teacher"
+              class="tab7-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-award text-amber-500 mr-1"></i> ครูดีเด่น / เกียรติคุณ
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0 ml-auto">
+      <select id="tab7LevelFilter" onchange="tab7RenderView()"
+              class="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-600 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+        <option value="all">ทุกระดับรางวัล</option>
+        <option value="national">🏆 ระดับชาติ / นานาชาติ</option>
+        <option value="regional">🌟 ระดับภูมิภาค / สสวท.</option>
+        <option value="province">🥇 ระดับจังหวัด</option>
+        <option value="district">🥈 ระดับเขตพื้นที่ฯ</option>
+        <option value="school">🏫 ระดับสถานศึกษา / เครือข่าย</option>
+      </select>
+      <span id="tab7VisibleCount" class="text-[11px] text-slate-400 font-medium">แสดง 0 รายการ</span>
+    </div>
   </div>
 
-  <!-- LIGHTBOX / ZOOM IMAGE MODAL -->
-  <div id="tab7LightboxModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="tab7CloseLightbox()">
-    <div class="relative max-w-4xl max-h-[90vh] flex items-center justify-center" onclick="event.stopPropagation()">
-      <img id="tab7LightboxImg" src="" class="max-w-full max-h-[85vh] rounded-2xl object-contain shadow-2xl" alt="Enlarged view">
-      <button onclick="tab7CloseLightbox()" class="absolute -top-3 -right-3 w-9 h-9 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-sm backdrop-blur-md transition shadow-lg">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+  <!-- 3. MAIN CONTENT CONTAINER (UNIFORM GRID OR TIMELINE) -->
+  <div id="tab7AwardsContainer"></div>
+
+  <!-- ================= SLIDE-OVER DRAWER: เพิ่ม / แก้ไขรางวัล & วิทยากร ================= -->
+  <div id="tab7DrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="tab7CloseDrawer()">
+    <div class="bg-white w-full max-w-xl h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Drawer Header -->
+      <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm shrink-0 border border-amber-100">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <div class="min-w-0">
+            <h4 id="tab7DrawerTitle" class="text-sm font-bold text-slate-900 font-display truncate">บันทึกรางวัล / ภารกิจวิทยากร</h4>
+            <p class="text-[10px] text-slate-500">รองรับทั้งอัปโหลดภาพขึ้น Drive และวางลิงก์ URL รูปภาพโดยตรง</p>
+          </div>
+        </div>
+        <button type="button" onclick="tab7CloseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
+        <input type="hidden" id="tab7EditId" value="">
+
+        <!-- ปักหมุดผลงานเด่น -->
+        <label class="flex items-center justify-between p-3 rounded-2xl bg-amber-50/70 border border-amber-200/80 cursor-pointer">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-crown text-amber-500 text-sm"></i>
+            <div>
+              <div class="font-bold text-amber-900">ปักหมุดเป็นผลงานเด่น (Featured Highlight)</div>
+              <div class="text-[10px] text-amber-700">แสดงป้ายมงกุฎทองและจัดเรียงไว้ด้านบนสุดของหน้าเสมอ</div>
+            </div>
+          </div>
+          <input type="checkbox" id="tab7InputPinned" class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
+        </label>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">ชื่อรางวัล / หัวข้อการบรรยายวิทยากร *</label>
+          <input type="text" id="tab7InputTitle" placeholder="เช่น รางวัลชนะเลิศ Best Practice หรือ วิทยากรอบรม AI Literacy สสวท."
+                 class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white font-semibold">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">หมวดหมู่ผลงาน *</label>
+            <select id="tab7InputCategory" onchange="tab7ToggleSpeakerFields()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-slate-700 cursor-pointer">
+              <option value="speaker">🎤 วิทยากร / ผู้ทรงคุณวุฒิ</option>
+              <option value="innovation">💡 นวัตกรรม & Best Practice</option>
+              <option value="student">🏅 ฝึกซ้อมนักเรียนแข่งขัน</option>
+              <option value="teacher">🏆 ครูดีเด่น / เกียรติคุณ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">ระดับรางวัล / ขอบเขต *</label>
+            <select id="tab7InputLevel" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-slate-700 cursor-pointer">
+              <option value="national">🏆 ระดับชาติ / นานาชาติ</option>
+              <option value="regional">🌟 ระดับภูมิภาค / สสวท.</option>
+              <option value="province">🥇 ระดับจังหวัด</option>
+              <option value="district">🥈 ระดับเขตพื้นที่ฯ</option>
+              <option value="school">🏫 ระดับสถานศึกษา / เครือข่าย</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ช่องพิเศษสำหรับภารกิจวิทยากร (Speaker Impact) -->
+        <div id="tab7SpeakerImpactBox" class="p-3.5 rounded-2xl bg-cyan-50/70 border border-cyan-200/80 space-y-2.5">
+          <div class="font-bold text-cyan-900 flex items-center gap-1.5 text-[11px]">
+            <i class="fa-solid fa-users-line text-cyan-600"></i> สถิติการถ่ายทอดความรู้ (สำหรับภารกิจวิทยากร)
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-cyan-800 mb-1">จำนวนผู้เข้าอบรม (คน)</label>
+              <input type="number" id="tab7InputAudience" min="0" placeholder="เช่น 60"
+                     class="w-full p-2 bg-white border border-cyan-200 rounded-xl outline-none focus:ring-2 focus:ring-cyan-500 font-bold text-cyan-800">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-cyan-800 mb-1">จำนวนชั่วโมงบรรยาย (ชม.)</label>
+              <input type="number" id="tab7InputHours" min="0" step="0.5" placeholder="เช่น 6"
+                     class="w-full p-2 bg-white border border-cyan-200 rounded-xl outline-none focus:ring-2 focus:ring-cyan-500 font-bold text-cyan-800">
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">หน่วยงานที่มอบรางวัล / เชิญเป็นวิทยากร</label>
+            <input type="text" id="tab7InputOrg" placeholder="เช่น สสวท., ศธจ.สงขลา, สพป.สงขลา เขต 2"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">ปี พ.ศ.</label>
+            <input type="text" id="tab7InputYear" placeholder="เช่น 2569" maxlength="4"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white font-bold text-center">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">วันที่ได้รับ / วันที่ปฏิบัติหน้าที่</label>
+            <input type="text" id="tab7InputDate" placeholder="เช่น 18 พ.ย. 2569"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">เลขที่หนังสือ / เลขที่เกียรติบัตร (ถ้ามี)</label>
+            <input type="text" id="tab7InputRefNo" placeholder="เช่น ศธ 04145/1234 หรือ เลขที่ 089/2569"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white font-mono text-[11px]">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">รายละเอียดผลงาน / บทบาทหน้าที่ / ผลที่เกิดขึ้น:</label>
+          <textarea id="tab7InputDesc" rows="3" placeholder="อธิบายจุดเด่นของรางวัล หัวข้อที่บรรยาย หรือผลลัพธ์ต่อผู้เรียนและเครือข่าย..."
+                    class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed"></textarea>
+        </div>
+
+        <!-- หลักฐานอ้างอิง 2 ช่องทาง (เอกสารทางการ + สื่อ/YouTube) -->
+        <div class="space-y-3 pt-3 border-t border-slate-100">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">
+              <i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> เอกสารทางการ (หนังสือเชิญ / คำสั่ง / เกียรติบัตร PDF):
+            </label>
+            <div class="flex items-center gap-2">
+              <input type="url" id="tab7InputDocUrl" placeholder="https://drive.google.com/..."
+                     class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+              <label class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold cursor-pointer transition shrink-0 flex items-center gap-1">
+                <i class="fa-solid fa-file-arrow-up"></i> อัปโหลด PDF
+                <input type="file" accept=".pdf,.doc,.docx,.ppt,.pptx" class="hidden" onchange="tab7UploadDocFile(this)">
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">
+              <i class="fa-brands fa-youtube text-rose-500 mr-1"></i> ลิงก์สื่อผลงาน / คลิป YouTube / ข่าวประชาสัมพันธ์ (ถ้ามี):
+            </label>
+            <input type="url" id="tab7InputMediaUrl" placeholder="https://www.youtube.com/watch?v=... หรือลิงก์สไลด์/ข่าว"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+            <p class="text-[10px] text-slate-400 mt-1">* หากเป็นลิงก์ YouTube ระบบจะฝังตัวเล่นวิดีโอให้รับชมได้ในหน้าต่างรายละเอียดทันที</p>
+          </div>
+        </div>
+
+        <!-- ระบบแนบรูปภาพ 2 ช่องทาง (อัปโหลด Drive หรือ วางลิงก์ URL ภาพ) สูงสุด 4 ภาพ -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-slate-700"><i class="fa-solid fa-images text-indigo-600 mr-1"></i> ภาพเกียรติบัตร / โล่ / บรรยากาศ (สูงสุด 4 ภาพ):</label>
+            <span id="tab7ImgCountHint" class="text-[10px] font-bold text-indigo-600">0 / 4 ภาพ</span>
+          </div>
+
+          <!-- สลับช่องทางเพิ่มรูป: อัปโหลด vs วางลิงก์ URL -->
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/80 space-y-2.5">
+            <div class="inline-flex bg-white p-0.5 rounded-xl border border-slate-200 text-[11px] font-bold">
+              <button type="button" id="tab7ImgSrcBtn-upload" onclick="tab7SwitchImgSourceMode('upload')"
+                      class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white shadow-2xs transition flex items-center gap-1.5">
+                <i class="fa-solid fa-cloud-arrow-up"></i> อัปโหลดไฟล์ภาพ
+              </button>
+              <button type="button" id="tab7ImgSrcBtn-url" onclick="tab7SwitchImgSourceMode('url')"
+                      class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-link"></i> วางลิงก์ URL ภาพ
+              </button>
+            </div>
+
+            <!-- ช่องทางที่ 1: อัปโหลดขึ้น Drive -->
+            <div id="tab7ImgSrcPanel-upload">
+              <label class="inline-flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition shadow-2xs">
+                <i class="fa-solid fa-arrow-up-from-bracket"></i> เลือกรูปภาพจากเครื่อง (เลือกหลายรูปได้)
+                <input type="file" id="tab7FileInput" accept="image/*" multiple class="hidden" onchange="tab7HandleImagesUpload(this)">
+              </label>
+            </div>
+
+            <!-- ช่องทางที่ 2: วางลิงก์ URL ภาพโดยตรง (แปลงลิงก์ Drive ให้อัตโนมัติ) -->
+            <div id="tab7ImgSrcPanel-url" class="hidden space-y-1.5">
+              <div class="flex items-center gap-2">
+                <input type="url" id="tab7InputImgUrl" placeholder="วางลิงก์รูปภาพ (https://... หรือลิงก์แชร์ Google Drive)"
+                       class="flex-1 p-2 bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+                <button type="button" onclick="tab7AddImageByUrl()"
+                        class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shrink-0 flex items-center gap-1">
+                  <i class="fa-solid fa-plus"></i> เพิ่มภาพ
+                </button>
+              </div>
+              <p class="text-[10px] text-slate-500">
+                <i class="fa-solid fa-wand-magic-sparkles text-indigo-500 mr-1"></i>
+                รองรับลิงก์ภาพทั่วไป (.jpg, .png, .webp) และแปลงลิงก์แชร์จาก <strong>Google Drive</strong> เป็นภาพตรงให้อัตโนมัติ
+              </p>
+            </div>
+          </div>
+
+          <!-- พรีวิวภาพที่แนบไว้ -->
+          <div id="tab7DrawerGalleryPreview" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2 shrink-0">
+        <button type="button" onclick="tab7CloseDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
+        <button type="button" onclick="tab7SaveAward()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกข้อมูล
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DETAIL & GALLERY MODAL (ภาพเต็ม + YOUTUBE + COPY SUMMARY) ================= -->
+  <div id="tab7DetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="tab7CloseDetailModal()">
+    <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="p-4 border-b border-slate-100 flex items-start justify-between gap-3 bg-slate-50 shrink-0">
+        <div class="min-w-0 space-y-1.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="tab7DetailPinnedBadge" class="hidden px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 text-[10px] font-extrabold shadow-2xs">
+              <i class="fa-solid fa-crown mr-1"></i>ผลงานเด่น
+            </span>
+            <span id="tab7DetailLevelBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border"></span>
+            <span id="tab7DetailCatBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border"></span>
+          </div>
+          <h4 id="tab7DetailTitle" class="text-sm sm:text-base font-extrabold text-slate-900 font-display leading-snug"></h4>
+        </div>
+        <button type="button" onclick="tab7CloseDetailModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 custom-scrollbar text-xs">
+        <!-- Full Image Gallery (ไม่ตัดขอบ ไม่เพี้ยน) -->
+        <div id="tab7DetailImageSection" class="hidden space-y-2.5">
+          <div class="relative rounded-2xl bg-slate-900/95 p-2 flex items-center justify-center min-h-[240px]">
+            <img id="tab7DetailMainImg" src="" class="max-w-full max-h-[52vh] object-contain rounded-xl" alt="ภาพรางวัล">
+            <button type="button" id="tab7PrevImgBtn" onclick="tab7StepDetailImg(-1)"
+                    class="hidden absolute left-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition backdrop-blur-xs">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button type="button" id="tab7NextImgBtn" onclick="tab7StepDetailImg(1)"
+                    class="hidden absolute right-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition backdrop-blur-xs">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <span id="tab7DetailImgCounter" class="hidden absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-black/65 text-white text-[10px] font-bold backdrop-blur-xs"></span>
+          </div>
+          <div id="tab7DetailThumbs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- Smart YouTube Embed (แสดงอัตโนมัติถ้าแนบลิงก์ YouTube) -->
+        <div id="tab7DetailVideoSection" class="hidden space-y-1.5">
+          <div class="text-[11px] font-bold text-rose-600 flex items-center gap-1.5">
+            <i class="fa-brands fa-youtube"></i> วิดีโอประกอบผลงาน (รับชมได้ทันที)
+          </div>
+          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-slate-200 bg-black shadow-sm">
+            <iframe id="tab7DetailYoutubeFrame" src="" class="w-full h-full" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <!-- Metadata Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+          <div class="flex items-start gap-2">
+            <i class="fa-solid fa-building-columns text-indigo-500 mt-0.5"></i>
+            <div>
+              <span class="text-[10px] text-slate-400 block">หน่วยงานที่มอบ / เชิญ</span>
+              <span id="tab7DetailOrg" class="font-bold text-slate-800"></span>
+            </div>
+          </div>
+          <div class="flex items-start gap-2">
+            <i class="fa-regular fa-calendar text-indigo-500 mt-0.5"></i>
+            <div>
+              <span class="text-[10px] text-slate-400 block">วันที่ / ปี พ.ศ.</span>
+              <span id="tab7DetailDate" class="font-bold text-slate-800"></span>
+            </div>
+          </div>
+          <div id="tab7DetailRefRow" class="hidden sm:col-span-2 flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+            <div class="flex items-center gap-2 min-w-0">
+              <i class="fa-solid fa-hashtag text-amber-500"></i>
+              <span class="text-[10px] text-slate-400 shrink-0">เลขที่อ้างอิง:</span>
+              <span id="tab7DetailRefNo" class="font-mono font-bold text-slate-700 truncate"></span>
+            </div>
+            <button type="button" onclick="tab7CopyDetailRefNo()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-600 border border-slate-200 text-[10px] font-bold shrink-0 transition">
+              <i class="fa-regular fa-copy mr-1"></i>คัดลอกเลขที่
+            </button>
+          </div>
+        </div>
+
+        <!-- Speaker Impact Banner (เฉพาะหมวดวิทยากร) -->
+        <div id="tab7DetailSpeakerStrip" class="hidden p-3.5 rounded-2xl bg-cyan-50 border border-cyan-200 flex items-center justify-around gap-4 text-center">
+          <div>
+            <div class="text-[10px] text-cyan-700 font-semibold">จำนวนผู้เข้ารับการอบรม</div>
+            <div id="tab7DetailAudienceVal" class="text-base font-extrabold text-cyan-900 font-display">0 คน</div>
+          </div>
+          <div class="w-px h-8 bg-cyan-200"></div>
+          <div>
+            <div class="text-[10px] text-cyan-700 font-semibold">จำนวนชั่วโมงการบรรยาย</div>
+            <div id="tab7DetailHoursVal" class="text-base font-extrabold text-cyan-900 font-display">0 ชั่วโมง</div>
+          </div>
+        </div>
+
+        <!-- Full Description -->
+        <p id="tab7DetailDesc" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line px-1"></p>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between flex-wrap gap-2 shrink-0 text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <a id="tab7DetailDocBtn" href="#" target="_blank" rel="noopener noreferrer"
+             class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs transition">
+            <i class="fa-brands fa-google-drive"></i> เปิดเอกสารทางการ
+          </a>
+          <a id="tab7DetailMediaBtn" href="#" target="_blank" rel="noopener noreferrer"
+             class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold transition">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดสื่อผลงาน
+          </a>
+        </div>
+
+        <button type="button" onclick="tab7CopyAwardSummary()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold shadow-xs transition ml-auto">
+          <i class="fa-regular fa-clipboard"></i> คัดลอกสรุปผลงาน (SAR)
+        </button>
+      </div>
     </div>
   </div>
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 7 LOGIC ENGINE (FIREBASE + DRIVE API) ================= -->
+<!-- ================= JAVASCRIPT: TAB 7 HALL OF FAME ENGINE ================= -->
 <script>
-var TAB7_DEFAULT_ITEMS = [
+var TAB7_DEFAULT_AWARDS = [
   {
-    id: "item-101",
-    title: "รางวัลระดับดีเด่น วิธีปฏิบัติที่เป็นเลิศ (Best Practice) การจัดการเรียนรู้แบบ Active Learning",
-    category: "innovation",
-    level: "ระดับดีเด่น (อันดับ 1)",
-    organizer: "สำนักงานเขตพื้นที่การศึกษาประถมศึกษาสงขลา เขต 2",
-    date: "กันยายน 2569",
-    youtube: "",
-    drive: "https://drive.google.com",
-    desc: "นำเสนอผลงานนวัตกรรมการจัดการเรียนรู้วิทยาการคำนวณ 'C-ALADIN MODEL' ผ่านสื่อ Interactive Web Apps และบอร์ดเกม Unplugged เพื่อยกระดับทักษะการคิดเชิงคำนวณและการแก้ปัญหาเชิงตรรกะของนักเรียนชั้น ป.6",
-    images: []
-  },
-  {
-    id: "item-102",
-    title: "รางวัลชนะเลิศ การประกวดภาพยนตร์สั้นคุณธรรมสร้างสรรค์ เรื่อง 'เมล็ดพันธุ์'",
-    category: "award",
-    level: "รางวัลชนะเลิศ ระดับจังหวัด",
-    organizer: "สำนักงานศึกษาธิการจังหวัดสงขลา (ศธจ.สงขลา)",
-    date: "กรกฎาคม 2569",
-    youtube: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    drive: "https://drive.google.com",
-    desc: "ผู้กำกับและควบคุมการผลิตภาพยนตร์สั้นสะท้อนคุณธรรม ความกตัญญู และการอนุรักษ์วิถีชุมชนควนเนียง โดยมีนักเรียนโรงเรียนวัดควนเนียงร่วมแสดงและร่วมทีมงานโปรดักชัน ได้รับคัดเลือกเป็นผลงานยอดเยี่ยมระดับจังหวัด",
-    images: []
-  },
-  {
-    id: "item-103",
-    title: "วิทยากรแกนนำอบรมเชิงปฏิบัติการ 'ก้าวทัน AI รู้เท่าทัน ใช้อย่างสร้างสรรค์ (AI Literacy)'",
+    id: "aw-101",
+    title: "วิทยากรอบรมเชิงปฏิบัติการ การจัดการเรียนรู้เทคโนโลยี (วิทยาการคำนวณ) โรงเรียน ตชด. ภาคใต้",
     category: "speaker",
-    level: "วิทยากรหลัก / Keynote Speaker",
-    organizer: "สสวท. ร่วมกับ สพป.สงขลา เขต 2",
-    date: "สิงหาคม 2569",
-    youtube: "",
-    drive: "https://drive.google.com",
-    desc: "ทำหน้าที่วิทยากรบรรยายและจัดกิจกรรมเวิร์กช็อป Unplugged AI และ Prompt Engineering สำหรับนักเรียนระดับประถมศึกษาตอนปลายและคณะครูแกนนำ เพื่อสร้างภูมิคุ้มกันทางดิจิทัลและความเข้าใจในปัญญาประดิษฐ์",
+    level: "regional",
+    org: "สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.)",
+    year: "2569",
+    date: "พฤศจิกายน 2569",
+    refNo: "หนังสือเชิญ สสวท.",
+    pinned: true,
+    audience: 85,
+    hours: 12,
+    desc: "ได้รับเชิญเป็นวิทยากรขยายผลหลักสูตรวิทยาการคำนวณระดับประถมศึกษา ภายใต้โครงการพัฒนาการจัดการเรียนรู้ตามพระราชดำริฯ ให้แก่ครูและบุคลากรโรงเรียนตำรวจตระเวนชายแดนในพื้นที่ภาคใต้",
+    docUrl: "https://drive.google.com",
+    mediaUrl: "",
     images: []
   },
   {
-    id: "item-104",
-    title: "รางวัลครูผู้ฝึกสอนนักเรียน ได้รับรางวัลเหรียญทอง การแข่งขันหุ่นยนต์และการเขียนโปรแกรม",
-    category: "award",
-    level: "เหรียญทอง ระดับเขตพื้นที่",
-    organizer: "งานศิลปหัตถกรรมนักเรียน ครั้งที่ 72 สพป.สงขลา เขต 2",
-    date: "ธันวาคม 2568",
-    youtube: "",
-    drive: "https://drive.google.com",
-    desc: "ฝึกซ้อมนักเรียนตัวแทนโรงเรียนวัดควนเนียงเข้าร่วมแข่งขันการเขียนโปรแกรมควบคุมหุ่นยนต์พื้นฐานและโครงงานคอมพิวเตอร์ประเภทซอฟต์แวร์ จนสามารถคว้ารางวัลเหรียญทองระดับเขตพื้นที่การศึกษา",
+    id: "aw-102",
+    title: "รางวัลวิธีปฏิบัติที่เป็นเลิศ (Best Practice) นวัตกรรม C-ALADIN MODEL วิทยาการคำนวณ",
+    category: "innovation",
+    level: "district",
+    org: "สำนักงานเขตพื้นที่การศึกษาประถมศึกษาสงขลา เขต 2",
+    year: "2569",
+    date: "กันยายน 2569",
+    refNo: "BP-2569/SK2",
+    pinned: true,
+    audience: 0,
+    hours: 0,
+    desc: "พัฒนารูปแบบการจัดการเรียนรู้เชิงรุก C-ALADIN MODEL ผสานสื่อ Interactive Web Apps และบอร์ดเกม Unplugged Coding เพื่อยกระดับทักษะการคิดเชิงคำนวณของนักเรียนระดับประถมศึกษา",
+    docUrl: "https://drive.google.com",
+    mediaUrl: "https://mind-soponwit41.github.io/my-arcade-games/",
+    images: []
+  },
+  {
+    id: "aw-103",
+    title: "ครูผู้ฝึกสอนรางวัลชนะเลิศ ระดับจังหวัด การประกวดภาพยนตร์สั้นคุณธรรม เรื่อง 'เมล็ดพันธุ์'",
+    category: "student",
+    level: "province",
+    org: "สำนักงานศึกษาธิการจังหวัดสงขลา (ศธจ.สงขลา)",
+    year: "2569",
+    date: "กรกฎาคม 2569",
+    refNo: "ศธจ.สงขลา 2569",
+    pinned: true,
+    audience: 0,
+    hours: 0,
+    desc: "ฝึกซ้อม กำกับ และดูแลนักเรียนโรงเรียนวัดควนเนียงในการผลิตภาพยนตร์สั้นส่งเสริมคุณธรรมและอัตลักษณ์ท้องถิ่น จนได้รับรางวัลชนะเลิศระดับจังหวัดสงขลา",
+    docUrl: "https://drive.google.com",
+    mediaUrl: "",
+    images: []
+  },
+  {
+    id: "aw-104",
+    title: "วิทยากรและผู้จัดทำคู่มืออบรม 'AI เพื่อนคู่คิด: ช่วยคิดแก้ปัญหาทีละขั้น' (4 ชั่วโมง)",
+    category: "speaker",
+    level: "district",
+    org: "โรงเรียนวัดควนเนียง และเครือข่ายสถานศึกษา สพป.สงขลา เขต 2",
+    year: "2569",
+    date: "พฤษภาคม – พฤศจิกายน 2569",
+    refNo: "วคน. 2569",
+    pinned: false,
+    audience: 65,
+    hours: 8,
+    desc: "ออกแบบหลักสูตร คู่มืออบรมเชิงปฏิบัติการ และระบบทดสอบ Post-Test AI ประถม เพื่อถ่ายทอดทักษะ AI Literacy แบบ Socratic ให้แก่คณะครูประถมศึกษาในจังหวัดสงขลา",
+    docUrl: "https://drive.google.com",
+    mediaUrl: "",
     images: []
   }
 ];
 
-var tab7Items = [];
-var tab7CurrentCategory = 'all';
-var tab7TempImages = [];
+var TAB7_CAT_META = {
+  speaker: { label: "วิทยากร / ผู้ทรงคุณวุฒิ", icon: "fa-microphone-lines", badge: "bg-cyan-50 text-cyan-700 border-cyan-200", soft: "from-cyan-50 to-sky-100/70", iconColor: "text-cyan-400" },
+  innovation: { label: "นวัตกรรม & Best Practice", icon: "fa-lightbulb", badge: "bg-indigo-50 text-indigo-700 border-indigo-200", soft: "from-indigo-50 to-purple-100/70", iconColor: "text-indigo-400" },
+  student: { label: "ฝึกซ้อมนักเรียน", icon: "fa-medal", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", soft: "from-emerald-50 to-teal-100/70", iconColor: "text-emerald-400" },
+  teacher: { label: "ครูดีเด่น / เกียรติคุณ", icon: "fa-award", badge: "bg-amber-50 text-amber-700 border-amber-200", soft: "from-amber-50 to-orange-100/70", iconColor: "text-amber-400" }
+};
 
-function tab7ExtractYoutubeId(url) {
+var TAB7_LEVEL_META = {
+  national: { label: "ระดับชาติ / นานาชาติ", badge: "bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 border-amber-400", dot: "bg-amber-500" },
+  regional: { label: "ระดับภูมิภาค / สสวท.", badge: "bg-purple-50 text-purple-700 border-purple-200", dot: "bg-purple-600" },
+  province: { label: "ระดับจังหวัด", badge: "bg-blue-50 text-blue-700 border-blue-200", dot: "bg-blue-600" },
+  district: { label: "ระดับเขตพื้นที่ฯ", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", dot: "bg-emerald-600" },
+  school: { label: "ระดับสถานศึกษา", badge: "bg-slate-100 text-slate-700 border-slate-200", dot: "bg-slate-500" }
+};
+
+var tab7Awards = [];
+var tab7CurrentCat = 'all';
+var tab7ViewMode = 'grid3'; // 'grid2' | 'grid3' | 'timeline'
+var tab7DrawerImages = [];
+var tab7DetailItem = null;
+var tab7DetailImgIndex = 0;
+
+// แปลงลิงก์แชร์ Google Drive ให้เป็นลิงก์รูปภาพโดยตรงอัตโนมัติ
+function tab7ConvertImageUrl(rawUrl) {
+  const url = (rawUrl || '').trim();
+  if (!url) return '';
+  const matchFile = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (matchFile) return `https://lh3.googleusercontent.com/d/${matchFile[1]}`;
+  const matchIdParam = url.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?.*id=([a-zA-Z0-9_-]+)/);
+  if (matchIdParam) return `https://lh3.googleusercontent.com/d/${matchIdParam[1]}`;
+  return url;
+}
+
+// ดึงรหัสวิดีโอ YouTube จากลิงก์
+function tab7ExtractYouTubeId(url) {
   if (!url) return null;
-  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-  const match = url.match(regExp);
-  return (match && match[2].length === 11) ? match[2] : null;
+  const reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+  const m = url.match(reg);
+  return m ? m[1] : null;
+}
+
+function tab7NormalizeItem(item) {
+  let imgs = [];
+  if (Array.isArray(item.images)) {
+    imgs = item.images.map(tab7ConvertImageUrl).filter(Boolean);
+  } else if (item.image && item.image.trim() !== '') {
+    imgs = [tab7ConvertImageUrl(item.image)];
+  }
+  return {
+    id: item.id || ('aw-' + Date.now() + Math.random().toString(36).slice(2, 6)),
+    title: item.title || 'รางวัลเกียรติยศ',
+    category: TAB7_CAT_META[item.category] ? item.category : 'teacher',
+    level: TAB7_LEVEL_META[item.level] ? item.level : 'district',
+    org: item.org || item.organization || '',
+    year: String(item.year || '2569'),
+    date: item.date || '',
+    refNo: item.refNo || '',
+    pinned: !!item.pinned,
+    audience: parseInt(item.audience, 10) || 0,
+    hours: parseFloat(item.hours) || 0,
+    desc: item.desc || item.description || '',
+    docUrl: item.docUrl || item.url || item.link || '',
+    mediaUrl: item.mediaUrl || '',
+    images: imgs
+  };
 }
 
 async function tab7Init() {
   if (window.DPAS) {
-    tab7Items = await window.DPAS.loadDoc('tab7_awards', TAB7_DEFAULT_ITEMS);
+    const loaded = await window.DPAS.loadDoc('tab7_awards', TAB7_DEFAULT_AWARDS);
+    if (Array.isArray(loaded)) {
+      tab7Awards = loaded.map(tab7NormalizeItem);
+    } else {
+      tab7Awards = TAB7_DEFAULT_AWARDS.map(tab7NormalizeItem);
+    }
+  } else {
+    tab7Awards = TAB7_DEFAULT_AWARDS.map(tab7NormalizeItem);
   }
-  if (!Array.isArray(tab7Items)) {
-    tab7Items = JSON.parse(JSON.stringify(TAB7_DEFAULT_ITEMS));
-  }
+  tab7PopulateYearFilter();
   tab7UpdateStats();
-  tab7RenderGallery();
+  tab7RenderView();
 }
 
 async function tab7SaveToCloud() {
   if (!window.DPAS) return;
-  const res = await window.DPAS.saveDoc('tab7_awards', tab7Items);
+  const res = await window.DPAS.saveDoc('tab7_awards', tab7Awards);
   if (typeof Swal !== 'undefined') {
     Swal.fire({
       toast: true, position: 'top-end',
       icon: res.success ? 'success' : 'warning',
-      title: res.success ? 'บันทึกผลงานลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
+      title: res.success ? 'บันทึกรางวัลลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
       showConfirmButton: false, timer: 1800
     });
   }
 }
 
-function tab7UpdateStats() {
-  const awardsCount = tab7Items.filter(i => i.category === 'award').length;
-  const speakersCount = tab7Items.filter(i => i.category === 'speaker').length;
-  const innovCount = tab7Items.filter(i => i.category === 'innovation').length;
+function tab7PopulateYearFilter() {
+  const select = document.getElementById('tab7YearFilter');
+  if (!select) return;
+  const currentVal = select.value || 'all';
+  const years = [...new Set(tab7Awards.map(a => a.year).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+  select.innerHTML = `<option value="all">ทุกปี พ.ศ.</option>` + years.map(y => `<option value="${y}">พ.ศ. ${y}</option>`).join('');
+  if (years.includes(currentVal)) select.value = currentVal;
+}
 
-  document.getElementById('tab7CountAwards').innerText = `${awardsCount} รายการ`;
-  document.getElementById('tab7CountSpeakers').innerText = `${speakersCount} ครั้ง`;
-  document.getElementById('tab7CountInnovations').innerText = `${innovCount} ผลงาน`;
-  document.getElementById('tab7BadgeCountAll').innerText = tab7Items.length;
+function tab7UpdateStats() {
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+  const teacherCount = tab7Awards.filter(a => a.category === 'teacher' || a.category === 'innovation').length;
+  const speakerCount = tab7Awards.filter(a => a.category === 'speaker').length;
+  const studentCount = tab7Awards.filter(a => a.category === 'student').length;
+  const totalAudience = tab7Awards.reduce((s, a) => s + (parseInt(a.audience, 10) || 0), 0);
+
+  setTxt('tab7StatAll', `${tab7Awards.length} รายการ`);
+  setTxt('tab7StatTeacher', `${teacherCount} รางวัล`);
+  setTxt('tab7StatSpeaker', `${speakerCount} ครั้ง`);
+  setTxt('tab7StatAudience', `${totalAudience.toLocaleString()} คน`);
+  setTxt('tab7StatStudent', `${studentCount} รางวัล`);
 }
 
 function tab7FilterCategory(cat) {
-  tab7CurrentCategory = cat;
-  document.querySelectorAll('.tab7-filter-btn').forEach(btn => {
-    btn.className = "tab7-filter-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0";
+  tab7CurrentCat = cat;
+  document.querySelectorAll('.tab7-cat-btn').forEach(b => {
+    b.className = "tab7-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0";
   });
-  const activeBtn = document.getElementById(`tab7Filter-${cat}`);
-  if (activeBtn) {
-    activeBtn.className = "tab7-filter-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0";
-  }
-  tab7RenderGallery();
+  const active = document.getElementById(`tab7CatBtn-${cat}`);
+  if (active) active.className = "tab7-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0";
+  tab7RenderView();
 }
 
-function tab7RenderGallery() {
-  const container = document.getElementById('awardsGalleryGrid');
+function tab7SetViewMode(mode) {
+  tab7ViewMode = mode;
+  ['grid2', 'grid3', 'timeline'].forEach(m => {
+    const btn = document.getElementById(`tab7ViewBtn-${m}`);
+    if (!btn) return;
+    const hideOnMobile = m === 'grid2' ? 'hidden md:flex ' : 'flex ';
+    if (m === mode) {
+      btn.className = hideOnMobile + "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition items-center gap-1";
+    } else {
+      btn.className = hideOnMobile + "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition items-center gap-1";
+    }
+  });
+  tab7RenderView();
+}
+
+function tab7GetFilteredList() {
+  const q = (document.getElementById('tab7SearchInput')?.value || '').toLowerCase().trim();
+  const yr = document.getElementById('tab7YearFilter')?.value || 'all';
+  const lvl = document.getElementById('tab7LevelFilter')?.value || 'all';
+
+  let list = tab7Awards.filter(item => {
+    if (tab7CurrentCat !== 'all' && item.category !== tab7CurrentCat) return false;
+    if (yr !== 'all' && item.year !== yr) return false;
+    if (lvl !== 'all' && item.level !== lvl) return false;
+    if (q) {
+      const hay = `${item.title} ${item.org} ${item.refNo} ${item.desc} ${item.date}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  // เรียงปักหมุดขึ้นบนสุด ตามด้วยปี พ.ศ. ล่าสุด
+  list.sort((a, b) => {
+    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+    return (b.year || '').localeCompare(a.year || '');
+  });
+  return list;
+}
+
+function tab7RenderView() {
+  const container = document.getElementById('tab7AwardsContainer');
   if (!container) return;
-  let filtered = tab7Items;
 
-  if (tab7CurrentCategory !== 'all') {
-    filtered = filtered.filter(i => i.category === tab7CurrentCategory);
-  }
+  const list = tab7GetFilteredList();
+  const countEl = document.getElementById('tab7VisibleCount');
+  if (countEl) countEl.innerText = `แสดง ${list.length} จาก ${tab7Awards.length} รายการ`;
 
-  if (filtered.length === 0) {
+  if (list.length === 0) {
     container.innerHTML = `
-      <div class="md:col-span-2 bg-white rounded-3xl p-10 border border-slate-200 text-center text-slate-400 space-y-2">
+      <div class="bg-white rounded-3xl p-12 border border-slate-200 text-center text-slate-400 space-y-2">
         <i class="fa-solid fa-trophy text-3xl text-slate-300"></i>
-        <p class="font-medium text-xs">ไม่พบผลงานในหมวดหมู่นี้</p>
+        <p class="text-xs font-medium">ไม่พบรายการรางวัลหรือภารกิจวิทยากรที่ตรงกับตัวกรอง</p>
       </div>
     `;
     return;
   }
 
-  container.innerHTML = filtered.map(item => {
-    let catBadge = "bg-amber-50 text-amber-700 border-amber-200";
-    let catIcon = "fa-medal";
-    let catName = "รางวัลเกียรติยศ";
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
 
-    if (item.category === 'speaker') {
-      catBadge = "bg-cyan-50 text-cyan-700 border-cyan-200";
-      catIcon = "fa-chalkboard-user";
-      catName = "ภารกิจวิทยากร";
-    } else if (item.category === 'innovation') {
-      catBadge = "bg-indigo-50 text-indigo-700 border-indigo-200";
-      catIcon = "fa-lightbulb";
-      catName = "ผลงานเด่น & นวัตกรรม";
-    }
+  if (tab7ViewMode === 'timeline') {
+    const groups = {};
+    list.forEach(item => {
+      const y = item.year || 'ไม่ระบุปี';
+      if (!groups[y]) groups[y] = [];
+      groups[y].push(item);
+    });
+    const sortedYears = Object.keys(groups).sort((a, b) => b.localeCompare(a));
 
-    const ytId = tab7ExtractYoutubeId(item.youtube);
-    const hasDrive = item.drive && item.drive.trim() !== "" && item.drive !== "#";
-    const imagesCount = item.images ? item.images.length : 0;
-
-    return `
-      <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-xs flex flex-col justify-between hover:border-indigo-300 hover:shadow-md transition-all duration-200">
-        <div class="space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${catBadge} flex items-center gap-1">
-                <i class="fa-solid ${catIcon}"></i> ${catName}
+    container.innerHTML = `
+      <div class="space-y-6">
+        ${sortedYears.map(year => `
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3.5 py-1 rounded-full bg-slate-900 text-white text-xs font-extrabold font-display shadow-xs">
+                <i class="fa-regular fa-calendar-check text-amber-400 mr-1.5"></i>ปี พ.ศ. ${year}
               </span>
-              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-semibold border border-slate-200">
-                ${item.level}
-              </span>
+              <div class="flex-1 h-px bg-slate-200"></div>
+              <span class="text-[11px] font-semibold text-slate-400">${groups[year].length} ผลงาน</span>
             </div>
 
-            <div class="flex items-center gap-1 shrink-0">
-              <button onclick="tab7EditItem('${item.id}')" title="แก้ไข"
-                      class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-500 hover:text-indigo-600 flex items-center justify-center text-xs transition">
-                <i class="fa-regular fa-pen-to-square"></i>
-              </button>
-              <button onclick="tab7DeleteItem('${item.id}')" title="ลบ"
-                      class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center text-xs transition">
-                <i class="fa-regular fa-trash-can"></i>
-              </button>
-            </div>
-          </div>
+            <div class="relative pl-5 sm:pl-7 border-l-2 border-indigo-200 space-y-3.5 ml-3">
+              ${groups[year].map(item => {
+                const cat = TAB7_CAT_META[item.category] || TAB7_CAT_META.teacher;
+                const lvl = TAB7_LEVEL_META[item.level] || TAB7_LEVEL_META.district;
+                const coverImg = item.images[0] || '';
+                return `
+                  <div onclick="tab7OpenDetailModal('${item.id}')"
+                       class="relative bg-white rounded-3xl p-4 border border-slate-200/90 hover:border-indigo-300 hover:shadow-md transition cursor-pointer flex flex-col sm:flex-row gap-4">
+                    <span class="absolute -left-[29px] sm:-left-[37px] top-6 w-3.5 h-3.5 rounded-full ${lvl.dot} ring-4 ring-white shadow-xs"></span>
 
-          <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${item.title}</h4>
+                    ${coverImg ? `
+                      <div class="w-full sm:w-44 h-32 rounded-2xl bg-slate-50 border border-slate-100 p-1.5 shrink-0 flex items-center justify-center overflow-hidden">
+                        <img src="${coverImg}" loading="lazy" class="w-full h-full object-contain rounded-xl" alt="${item.title}">
+                      </div>
+                    ` : ''}
 
-          <div class="text-[11px] text-slate-500 space-y-1">
-            <div class="flex items-center gap-1.5">
-              <i class="fa-solid fa-building-columns text-slate-400 w-3.5"></i>
-              <span>${item.organizer}</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <i class="fa-regular fa-calendar text-slate-400 w-3.5"></i>
-              <span>${item.date}</span>
-            </div>
-          </div>
+                    <div class="flex-1 min-w-0 space-y-1.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          ${item.pinned ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold"><i class="fa-solid fa-crown mr-1"></i>เด่น</span>` : ''}
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${lvl.badge}">${lvl.label}</span>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${cat.badge}">${cat.label}</span>
+                          <span class="text-[10px] text-slate-400 font-medium">${item.date || ''}</span>
+                        </div>
+                        <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+                          <button type="button" onclick="tab7EditAward('${item.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center text-xs"><i class="fa-regular fa-pen-to-square"></i></button>
+                          <button type="button" onclick="tab7DeleteAward('${item.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white flex items-center justify-center text-xs"><i class="fa-regular fa-trash-can"></i></button>
+                        </div>
+                      </div>
 
-          <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-2xl border border-slate-100">
-            ${item.desc}
-          </p>
-
-          ${ytId ? `
-            <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-xs aspect-video bg-black">
-              <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${ytId}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          ` : ''}
-
-          ${imagesCount > 0 ? `
-            <div class="space-y-1 pt-1">
-              <span class="text-[10px] text-slate-400 font-semibold block">รูปภาพประกอบ (${imagesCount} รูป):</span>
-              <div class="grid grid-cols-3 gap-2">
-                ${item.images.map(img => `
-                  <div class="relative rounded-xl overflow-hidden border border-slate-200 h-20 bg-slate-900 group cursor-pointer" onclick="tab7OpenLightbox('${img}')">
-                    <img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-200 opacity-90 group-hover:opacity-100" alt="รูปผลงาน">
-                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent flex items-center justify-center transition">
-                      <i class="fa-solid fa-magnifying-glass-plus text-white text-xs opacity-0 group-hover:opacity-100"></i>
+                      <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug">${item.title}</h4>
+                      <div class="text-[11px] text-slate-500 flex items-center gap-3 flex-wrap">
+                        <span><i class="fa-solid fa-building-columns text-indigo-400 mr-1"></i>${item.org || '-'}</span>
+                        ${item.refNo ? `<span class="font-mono text-[10px] bg-slate-100 px-2 py-0.5 rounded text-slate-600">เลขที่: ${item.refNo}</span>` : ''}
+                        ${item.category === 'speaker' && item.audience > 0 ? `<span class="text-cyan-700 font-bold"><i class="fa-solid fa-users mr-1"></i>${item.audience} คน</span>` : ''}
+                      </div>
+                      <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${item.desc}</p>
                     </div>
                   </div>
-                `).join('')}
-              </div>
+                `;
+              }).join('')}
             </div>
-          ` : ''}
-        </div>
-
-        <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-          ${hasDrive ? `
-            <a href="${item.drive}" target="_blank" 
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold border border-emerald-200 transition">
-              <i class="fa-brands fa-google-drive text-emerald-600"></i> ดูไฟล์ Google Drive
-            </a>
-          ` : `<span class="text-[11px] text-slate-400 italic">ไม่มีลิงก์เอกสารภายนอก</span>`}
-          
-          <span class="text-[10px] text-slate-400 font-medium">โรงเรียนวัดควนเนียง</span>
-        </div>
+          </div>
+        `).join('')}
       </div>
     `;
-  }).join('');
+    return;
+  }
+
+  // Uniform Equal-Height Grid View (2 or 3 cols)
+  const gridColsClass = tab7ViewMode === 'grid2'
+    ? 'grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch text-xs'
+    : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch text-xs';
+
+  container.innerHTML = `
+    <div class="${gridColsClass}">
+      ${list.map(item => {
+        const cat = TAB7_CAT_META[item.category] || TAB7_CAT_META.teacher;
+        const lvl = TAB7_LEVEL_META[item.level] || TAB7_LEVEL_META.district;
+        const coverImg = item.images[0] || '';
+        const extraImgs = item.images.length > 1 ? item.images.length - 1 : 0;
+        const hasYoutube = !!tab7ExtractYouTubeId(item.mediaUrl);
+
+        return `
+          <article class="bg-white rounded-3xl border ${item.pinned ? 'border-amber-300 ring-1 ring-amber-200/70' : 'border-slate-200/90'} shadow-xs hover:shadow-md hover:border-indigo-300 transition-all duration-200 overflow-hidden flex flex-col h-full group">
+            <!-- กรอบภาพความสูงเท่ากันทุกใบ (h-52) แสดงภาพเต็มไม่ตัดขอบ -->
+            <div onclick="tab7OpenDetailModal('${item.id}')"
+                 class="relative h-52 w-full shrink-0 border-b border-slate-100 cursor-pointer overflow-hidden flex items-center justify-center ${coverImg ? 'bg-slate-50 p-2' : `bg-gradient-to-br ${cat.soft}`}">
+              ${coverImg ? `
+                <img src="${coverImg}" loading="lazy" alt="${item.title}"
+                     class="w-full h-full object-contain rounded-xl transition duration-300 group-hover:scale-[1.02]">
+              ` : `
+                <div class="flex flex-col items-center gap-2 text-center px-4">
+                  <div class="w-14 h-14 rounded-2xl bg-white/85 shadow-xs flex items-center justify-center ${cat.iconColor} text-2xl">
+                    <i class="fa-solid ${cat.icon}"></i>
+                  </div>
+                  <span class="text-[11px] font-semibold text-slate-400">ยังไม่ได้แนบภาพเกียรติบัตร/รางวัล</span>
+                </div>
+              `}
+
+              <!-- ป้ายระดับรางวัล + ปักหมุด -->
+              <div class="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap max-w-[78%]">
+                ${item.pinned ? `
+                  <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 text-[10px] font-extrabold shadow-xs">
+                    <i class="fa-solid fa-crown"></i>
+                  </span>
+                ` : ''}
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border shadow-xs backdrop-blur-md ${lvl.badge}">
+                  ${lvl.label}
+                </span>
+              </div>
+
+              <!-- ป้ายจำนวนภาพเพิ่มเติม / วิดีโอ YouTube -->
+              <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1.5">
+                ${hasYoutube ? `
+                  <span class="px-2 py-0.5 rounded-full bg-rose-600/90 text-white text-[10px] font-bold backdrop-blur-xs flex items-center gap-1">
+                    <i class="fa-brands fa-youtube"></i> คลิป
+                  </span>
+                ` : ''}
+                ${extraImgs > 0 ? `
+                  <span class="px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-bold backdrop-blur-xs">
+                    +${extraImgs} ภาพ
+                  </span>
+                ` : ''}
+              </div>
+
+              <!-- ปุ่มแก้ไข/ลบ (เฉพาะโหมดแก้ไข) -->
+              <div class="edit-control ${isEditMode ? '' : 'hidden'} absolute top-3 right-3 flex items-center gap-1" onclick="event.stopPropagation()">
+                <button type="button" onclick="tab7EditAward('${item.id}')" title="แก้ไข"
+                        class="w-7 h-7 rounded-lg bg-white/95 hover:bg-indigo-600 text-slate-600 hover:text-white shadow-sm border border-slate-200 flex items-center justify-center text-[11px] transition">
+                  <i class="fa-regular fa-pen-to-square"></i>
+                </button>
+                <button type="button" onclick="tab7DeleteAward('${item.id}')" title="ลบ"
+                        class="w-7 h-7 rounded-lg bg-white/95 hover:bg-rose-600 text-slate-500 hover:text-white shadow-sm border border-slate-200 flex items-center justify-center text-[11px] transition">
+                  <i class="fa-regular fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- เนื้อหาการ์ด (จัดความสูงเท่ากันทุกใบ) -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 text-[10px]">
+                  <span class="px-2 py-0.5 rounded-md font-bold border ${cat.badge}">
+                    <i class="fa-solid ${cat.icon} mr-1"></i>${cat.label}
+                  </span>
+                  <span class="text-slate-400 font-semibold shrink-0">พ.ศ. ${item.year || '-'}</span>
+                </div>
+
+                <!-- หัวข้อ (ล็อก 2 บรรทัด) -->
+                <h4 onclick="tab7OpenDetailModal('${item.id}')"
+                    class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 min-h-[2.6rem] cursor-pointer hover:text-indigo-600 transition" title="${item.title}">
+                  ${item.title}
+                </h4>
+
+                <!-- หน่วยงาน & เลขที่อ้างอิง -->
+                <div class="text-[11px] text-slate-500 space-y-1">
+                  <div class="truncate"><i class="fa-solid fa-building-columns text-indigo-400 mr-1.5 w-3"></i>${item.org || '-'}</div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="truncate text-[10px] text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${item.date || '-'}</span>
+                    ${item.refNo ? `
+                      <button type="button" onclick="event.stopPropagation(); tab7QuickCopyRef('${item.refNo.replace(/'/g, "\\'")}')" title="คลิกเพื่อคัดลอกเลขที่อ้างอิง"
+                              class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 font-mono text-[9.5px] font-semibold shrink-0 transition">
+                        <i class="fa-regular fa-copy mr-0.5"></i>${item.refNo}
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+
+                <!-- คำอธิบายย่อ (ล็อก 3 บรรทัด) -->
+                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 min-h-[3.6rem] bg-slate-50/80 p-2.5 rounded-2xl border border-slate-100">
+                  ${item.desc || '-'}
+                </p>
+              </div>
+
+              <!-- Footer -->
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                ${item.category === 'speaker' && item.audience > 0 ? `
+                  <span class="px-2.5 py-1 rounded-xl bg-cyan-50 text-cyan-700 border border-cyan-100 text-[10px] font-bold">
+                    <i class="fa-solid fa-users mr-1"></i>${item.audience} คน${item.hours > 0 ? ` • ${item.hours} ชม.` : ''}
+                  </span>
+                ` : `
+                  <span class="text-[10px] text-slate-400 font-medium">
+                    ${item.docUrl && item.docUrl !== 'https://drive.google.com' ? '<i class="fa-brands fa-google-drive text-emerald-500 mr-1"></i>มีเอกสารแนบ' : '<i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>บันทึกหลักฐานแล้ว'}
+                  </span>
+                `}
+
+                <button type="button" onclick="tab7OpenDetailModal('${item.id}')"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-[11px] font-bold transition ml-auto">
+                  <span>ดูรายละเอียด</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function tab7QuickCopyRef(refText) {
+  navigator.clipboard.writeText(refText);
+  Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: `คัดลอกเลขที่ "${refText}" แล้ว`, showConfirmButton: false, timer: 1600 });
+}
+
+// --- SLIDE-OVER DRAWER LOGIC ---
+function tab7ToggleSpeakerFields() {
+  const cat = document.getElementById('tab7InputCategory').value;
+  document.getElementById('tab7SpeakerImpactBox').classList.toggle('hidden', cat !== 'speaker');
+}
+
+function tab7SwitchImgSourceMode(mode) {
+  const bUp = document.getElementById('tab7ImgSrcBtn-upload');
+  const bUrl = document.getElementById('tab7ImgSrcBtn-url');
+  const pUp = document.getElementById('tab7ImgSrcPanel-upload');
+  const pUrl = document.getElementById('tab7ImgSrcPanel-url');
+
+  if (mode === 'url') {
+    bUrl.className = "px-3 py-1.5 rounded-lg bg-indigo-600 text-white shadow-2xs transition flex items-center gap-1.5";
+    bUp.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5";
+    pUrl.classList.remove('hidden');
+    pUp.classList.add('hidden');
+  } else {
+    bUp.className = "px-3 py-1.5 rounded-lg bg-indigo-600 text-white shadow-2xs transition flex items-center gap-1.5";
+    bUrl.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5";
+    pUp.classList.remove('hidden');
+    pUrl.classList.add('hidden');
+  }
 }
 
 function tab7OpenDrawer() {
-  document.getElementById('tab7FormEditId').value = "";
-  document.getElementById('tab7DrawerHeading').innerText = "บันทึกผลงาน / รางวัล / ภารกิจวิทยากร";
-  document.getElementById('tab7InputTitle').value = "";
-  document.getElementById('tab7InputCategory').value = "award";
-  document.getElementById('tab7InputLevel').value = "";
-  document.getElementById('tab7InputOrganizer').value = "";
-  document.getElementById('tab7InputDate').value = "";
-  document.getElementById('tab7InputYoutube').value = "";
-  document.getElementById('tab7InputDrive').value = "";
-  document.getElementById('tab7InputDesc').value = "";
-
-  tab7TempImages = [];
-  tab7RenderFormImagesPreview();
-
-  const drawer = document.getElementById('tab7ItemDrawer');
-  drawer.classList.remove('hidden');
-  drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('tab7EditId').value = '';
+  document.getElementById('tab7DrawerTitle').innerText = 'บันทึกรางวัล / ภารกิจวิทยากรใหม่';
+  document.getElementById('tab7InputPinned').checked = false;
+  document.getElementById('tab7InputTitle').value = '';
+  document.getElementById('tab7InputCategory').value = 'speaker';
+  document.getElementById('tab7InputLevel').value = 'district';
+  document.getElementById('tab7InputAudience').value = '';
+  document.getElementById('tab7InputHours').value = '';
+  document.getElementById('tab7InputOrg').value = '';
+  document.getElementById('tab7InputYear').value = String(new Date().getFullYear() + 543);
+  document.getElementById('tab7InputDate').value = '';
+  document.getElementById('tab7InputRefNo').value = '';
+  document.getElementById('tab7InputDesc').value = '';
+  document.getElementById('tab7InputDocUrl').value = '';
+  document.getElementById('tab7InputMediaUrl').value = '';
+  document.getElementById('tab7InputImgUrl').value = '';
+  tab7DrawerImages = [];
+  tab7ToggleSpeakerFields();
+  tab7SwitchImgSourceMode('upload');
+  tab7RenderDrawerGallery();
+  document.getElementById('tab7DrawerBackdrop').classList.remove('hidden');
 }
 
-function tab7CloseDrawer() {
-  document.getElementById('tab7ItemDrawer').classList.add('hidden');
-}
-
-function tab7EditItem(id) {
-  const item = tab7Items.find(i => i.id === id);
+function tab7EditAward(id) {
+  const item = tab7Awards.find(a => a.id === id);
   if (!item) return;
-
-  document.getElementById('tab7FormEditId').value = item.id;
-  document.getElementById('tab7DrawerHeading').innerText = "แก้ไขข้อมูลผลงาน / รางวัล";
+  document.getElementById('tab7EditId').value = item.id;
+  document.getElementById('tab7DrawerTitle').innerText = 'แก้ไขข้อมูลรางวัล / วิทยากร';
+  document.getElementById('tab7InputPinned').checked = !!item.pinned;
   document.getElementById('tab7InputTitle').value = item.title;
   document.getElementById('tab7InputCategory').value = item.category;
   document.getElementById('tab7InputLevel').value = item.level;
-  document.getElementById('tab7InputOrganizer').value = item.organizer;
+  document.getElementById('tab7InputAudience').value = item.audience || '';
+  document.getElementById('tab7InputHours').value = item.hours || '';
+  document.getElementById('tab7InputOrg').value = item.org;
+  document.getElementById('tab7InputYear').value = item.year;
   document.getElementById('tab7InputDate').value = item.date;
-  document.getElementById('tab7InputYoutube').value = item.youtube || '';
-  document.getElementById('tab7InputDrive').value = item.drive || '';
+  document.getElementById('tab7InputRefNo').value = item.refNo;
   document.getElementById('tab7InputDesc').value = item.desc;
-
-  tab7TempImages = item.images ? [...item.images] : [];
-  tab7RenderFormImagesPreview();
-
-  const drawer = document.getElementById('tab7ItemDrawer');
-  drawer.classList.remove('hidden');
-  drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('tab7InputDocUrl').value = item.docUrl;
+  document.getElementById('tab7InputMediaUrl').value = item.mediaUrl;
+  document.getElementById('tab7InputImgUrl').value = '';
+  tab7DrawerImages = [...item.images];
+  tab7ToggleSpeakerFields();
+  tab7RenderDrawerGallery();
+  document.getElementById('tab7DrawerBackdrop').classList.remove('hidden');
 }
 
-// อัปโหลดหลายภาพขึ้น Google Drive ทีละไฟล์พร้อมแสดงความคืบหน้า
-async function tab7HandleMultiImages(input) {
-  if (!input.files || input.files.length === 0 || !window.DPAS) return;
-  const files = Array.from(input.files);
+function tab7CloseDrawer() {
+  document.getElementById('tab7DrawerBackdrop').classList.add('hidden');
+}
 
-  Swal.fire({
-    title: `กำลังอัปโหลดภาพ (0/${files.length})...`,
-    allowOutsideClick: false,
-    didOpen: () => Swal.showLoading()
-  });
+function tab7RenderDrawerGallery() {
+  const box = document.getElementById('tab7DrawerGalleryPreview');
+  const hint = document.getElementById('tab7ImgCountHint');
+  if (hint) hint.innerText = `${tab7DrawerImages.length} / 4 ภาพ`;
+  if (!box) return;
 
-  for (let i = 0; i < files.length; i++) {
-    Swal.update({ title: `กำลังอัปโหลดภาพ (${i + 1}/${files.length})...` });
-    const res = await window.DPAS.uploadFile(files[i], 'Tab7_Awards', true);
-    if (res && res.success) {
-      tab7TempImages.push(res.url);
-      tab7RenderFormImagesPreview();
-    }
+  if (tab7DrawerImages.length === 0) {
+    box.innerHTML = `<div class="col-span-full p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-[11px] text-slate-400">ยังไม่มีภาพแนบ (สามารถอัปโหลดหรือวางลิงก์ URL ด้านบนได้)</div>`;
+    return;
   }
 
-  input.value = "";
-  Swal.close();
-}
-
-async function tab7UploadDocFile(input) {
-  if (!input.files || !input.files[0] || !window.DPAS) return;
-  Swal.fire({ title: 'กำลังอัปโหลดเอกสารขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-  const res = await window.DPAS.uploadFile(input.files[0], 'Tab7_Awards_Docs', false);
-  Swal.close();
-
-  if (res && res.success) {
-    document.getElementById('tab7InputDrive').value = res.viewUrl || res.url;
-    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปโหลดเอกสารและใส่ลิงก์แล้ว!', showConfirmButton: false, timer: 2000 });
-  } else {
-    Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
-  }
-}
-
-function tab7RenderFormImagesPreview() {
-  const container = document.getElementById('tab7FormImgsPreviewGrid');
-  const clearBtn = document.getElementById('tab7BtnClearImgs');
-
-  clearBtn.classList.toggle('hidden', tab7TempImages.length === 0);
-
-  container.innerHTML = tab7TempImages.map((img, idx) => `
-    <div class="relative rounded-xl overflow-hidden border border-slate-200 h-16 group bg-slate-900">
-      <img src="${img}" class="w-full h-full object-cover">
-      <button type="button" onclick="tab7RemoveSingleFormImg(${idx})" title="ลบภาพนี้"
-              class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 hover:bg-rose-600 text-white flex items-center justify-center text-[10px] transition">
+  box.innerHTML = tab7DrawerImages.map((url, idx) => `
+    <div class="relative rounded-xl border border-slate-200 bg-slate-50 p-1 h-24 flex items-center justify-center overflow-hidden">
+      <img src="${url}" class="w-full h-full object-contain rounded-lg" alt="ภาพ ${idx + 1}" onerror="this.src='https://img.icons8.com/color/96/broken-image.png'">
+      ${idx === 0 ? `<span class="absolute bottom-1 left-1 px-1.5 py-0.2 rounded bg-indigo-600 text-white text-[8px] font-bold">หน้าปก</span>` : ''}
+      <button type="button" onclick="tab7RemoveDrawerImg(${idx})" title="ลบรูปนี้"
+              class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-[9px] shadow-sm">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
   `).join('');
 }
 
-function tab7RemoveSingleFormImg(index) {
-  tab7TempImages.splice(index, 1);
-  tab7RenderFormImagesPreview();
+function tab7RemoveDrawerImg(idx) {
+  tab7DrawerImages.splice(idx, 1);
+  tab7RenderDrawerGallery();
 }
 
-function tab7ClearAllImages() {
-  tab7TempImages = [];
-  document.getElementById('tab7FileInput').value = "";
-  tab7RenderFormImagesPreview();
+function tab7AddImageByUrl() {
+  const input = document.getElementById('tab7InputImgUrl');
+  const raw = (input.value || '').trim();
+  if (!raw) {
+    Swal.fire('กรุณาวางลิงก์ URL รูปภาพ', '', 'warning');
+    return;
+  }
+  if (tab7DrawerImages.length >= 4) {
+    Swal.fire('ครบ 4 ภาพแล้ว', 'กรุณาลบภาพเดิมออกก่อนเพิ่มภาพใหม่', 'info');
+    return;
+  }
+  const converted = tab7ConvertImageUrl(raw);
+  tab7DrawerImages.push(converted);
+  input.value = '';
+  tab7RenderDrawerGallery();
+  Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'เพิ่มลิงก์รูปภาพเรียบร้อยแล้ว!', showConfirmButton: false, timer: 1500 });
 }
 
-async function tab7SaveAwardItem() {
+async function tab7HandleImagesUpload(input) {
+  if (!input.files || !input.files.length || !window.DPAS) return;
+  const remain = 4 - tab7DrawerImages.length;
+  if (remain <= 0) {
+    Swal.fire('ครบจำนวนสูงสุด 4 ภาพแล้ว', '', 'info');
+    input.value = '';
+    return;
+  }
+  const files = Array.from(input.files).slice(0, remain);
+  Swal.fire({ title: `กำลังอัปโหลด ${files.length} ภาพขึ้น Drive...`, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+  for (const file of files) {
+    const res = await window.DPAS.uploadFile(file, 'Tab7_Awards', true);
+    if (res && res.success && res.url) {
+      tab7DrawerImages.push(res.url);
+    }
+  }
+  Swal.close();
+  input.value = '';
+  tab7RenderDrawerGallery();
+}
+
+async function tab7UploadDocFile(input) {
+  if (!input.files?.[0] || !window.DPAS) return;
+  Swal.fire({ title: 'กำลังอัปโหลดเอกสาร PDF ขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  const res = await window.DPAS.uploadFile(input.files[0], 'Tab7_Awards_Docs', false);
+  Swal.close();
+  input.value = '';
+  if (res?.success) {
+    document.getElementById('tab7InputDocUrl').value = res.viewUrl || res.url;
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปโหลดเอกสารและใส่ลิงก์แล้ว!', showConfirmButton: false, timer: 1800 });
+  } else {
+    Swal.fire('อัปโหลดไม่สำเร็จ', res?.message || 'เกิดข้อผิดพลาด', 'error');
+  }
+}
+
+async function tab7SaveAward() {
   const title = document.getElementById('tab7InputTitle').value.trim();
-  const category = document.getElementById('tab7InputCategory').value;
-  const level = document.getElementById('tab7InputLevel').value.trim();
-  const organizer = document.getElementById('tab7InputOrganizer').value.trim();
-  const date = document.getElementById('tab7InputDate').value.trim();
-  const youtube = document.getElementById('tab7InputYoutube').value.trim();
-  const drive = document.getElementById('tab7InputDrive').value.trim();
-  const desc = document.getElementById('tab7InputDesc').value.trim();
-  const editId = document.getElementById('tab7FormEditId').value;
-
   if (!title) {
-    alert("กรุณาระบุชื่อผลงาน / รางวัล / ภารกิจวิทยากร");
-    document.getElementById('tab7InputTitle').focus();
+    Swal.fire('กรุณาระบุชื่อรางวัลหรือหัวข้อวิทยากร', '', 'warning');
     return;
   }
 
+  const category = document.getElementById('tab7InputCategory').value;
+  const dataObj = {
+    title,
+    category,
+    level: document.getElementById('tab7InputLevel').value,
+    org: document.getElementById('tab7InputOrg').value.trim(),
+    year: document.getElementById('tab7InputYear').value.trim() || String(new Date().getFullYear() + 543),
+    date: document.getElementById('tab7InputDate').value.trim(),
+    refNo: document.getElementById('tab7InputRefNo').value.trim(),
+    pinned: document.getElementById('tab7InputPinned').checked,
+    audience: category === 'speaker' ? (parseInt(document.getElementById('tab7InputAudience').value, 10) || 0) : 0,
+    hours: category === 'speaker' ? (parseFloat(document.getElementById('tab7InputHours').value) || 0) : 0,
+    desc: document.getElementById('tab7InputDesc').value.trim(),
+    docUrl: document.getElementById('tab7InputDocUrl').value.trim(),
+    mediaUrl: document.getElementById('tab7InputMediaUrl').value.trim(),
+    images: [...tab7DrawerImages]
+  };
+
+  const editId = document.getElementById('tab7EditId').value;
   if (editId) {
-    const item = tab7Items.find(i => i.id === editId);
-    if (item) {
-      item.title = title;
-      item.category = category;
-      item.level = level;
-      item.organizer = organizer;
-      item.date = date;
-      item.youtube = youtube;
-      item.drive = drive;
-      item.desc = desc;
-      item.images = [...tab7TempImages];
-    }
+    const idx = tab7Awards.findIndex(a => a.id === editId);
+    if (idx >= 0) tab7Awards[idx] = { ...tab7Awards[idx], ...dataObj };
   } else {
-    tab7Items.unshift({
-      id: "item-" + Date.now(),
-      title: title,
-      category: category,
-      level: level,
-      organizer: organizer,
-      date: date,
-      youtube: youtube,
-      drive: drive,
-      desc: desc,
-      images: [...tab7TempImages]
-    });
+    tab7Awards.unshift({ id: 'aw-' + Date.now(), ...dataObj });
   }
 
-  tab7UpdateStats();
-  tab7RenderGallery();
   tab7CloseDrawer();
-  await tab7SaveToCloud();
-}
-
-async function tab7DeleteItem(id) {
-  if (!confirm("คุณต้องการลบผลงานนี้ใช่หรือไม่?")) return;
-  tab7Items = tab7Items.filter(i => i.id !== id);
+  tab7PopulateYearFilter();
   tab7UpdateStats();
-  tab7RenderGallery();
+  tab7RenderView();
   await tab7SaveToCloud();
 }
 
-function tab7OpenLightbox(imgSrc) {
-  if (!imgSrc) return;
-  document.getElementById('tab7LightboxImg').src = imgSrc;
-  document.getElementById('tab7LightboxModal').classList.remove('hidden');
-}
-
-function tab7CloseLightbox() {
-  document.getElementById('tab7LightboxModal').classList.add('hidden');
+async function tab7DeleteAward(id) {
+  if (!confirm('ต้องการลบรายการรางวัล/วิทยากรนี้ใช่หรือไม่?')) return;
+  tab7Awards = tab7Awards.filter(a => a.id !== id);
+  tab7PopulateYearFilter();
+  tab7UpdateStats();
+  tab7RenderView();
+  await tab7SaveToCloud();
 }
 
 async function tab7ResetDefaultData() {
-  if (!confirm("ต้องการคืนค่าเริ่มต้นของคลังผลงานและรางวัลทั้งหมดใช่หรือไม่?")) return;
-  tab7Items = JSON.parse(JSON.stringify(TAB7_DEFAULT_ITEMS));
+  if (!confirm('ต้องการคืนค่าเริ่มต้นของรายการรางวัลและวิทยากรทั้งหมดใช่หรือไม่?')) return;
+  tab7Awards = TAB7_DEFAULT_AWARDS.map(tab7NormalizeItem);
+  tab7PopulateYearFilter();
   tab7UpdateStats();
-  tab7RenderGallery();
+  tab7RenderView();
   await tab7SaveToCloud();
 }
+
+// --- DETAIL MODAL (FULL IMAGE GALLERY + YOUTUBE + COPY SUMMARY) ---
+function tab7OpenDetailModal(id) {
+  const item = tab7Awards.find(a => a.id === id);
+  if (!item) return;
+  tab7DetailItem = item;
+  tab7DetailImgIndex = 0;
+
+  const cat = TAB7_CAT_META[item.category] || TAB7_CAT_META.teacher;
+  const lvl = TAB7_LEVEL_META[item.level] || TAB7_LEVEL_META.district;
+
+  document.getElementById('tab7DetailPinnedBadge').classList.toggle('hidden', !item.pinned);
+
+  const lvlBadge = document.getElementById('tab7DetailLevelBadge');
+  lvlBadge.className = `px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${lvl.badge}`;
+  lvlBadge.innerText = lvl.label;
+
+  const catBadge = document.getElementById('tab7DetailCatBadge');
+  catBadge.className = `px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${cat.badge}`;
+  catBadge.innerHTML = `<i class="fa-solid ${cat.icon} mr-1"></i>${cat.label}`;
+
+  document.getElementById('tab7DetailTitle').innerText = item.title;
+  document.getElementById('tab7DetailOrg').innerText = item.org || '-';
+  document.getElementById('tab7DetailDate').innerText = `${item.date || '-'} (พ.ศ. ${item.year || '-'})`;
+  document.getElementById('tab7DetailDesc').innerText = item.desc || '-';
+
+  // Ref No.
+  const refRow = document.getElementById('tab7DetailRefRow');
+  if (item.refNo) {
+    document.getElementById('tab7DetailRefNo').innerText = item.refNo;
+    refRow.classList.remove('hidden');
+  } else {
+    refRow.classList.add('hidden');
+  }
+
+  // Speaker Impact
+  const spStrip = document.getElementById('tab7DetailSpeakerStrip');
+  if (item.category === 'speaker' && (item.audience > 0 || item.hours > 0)) {
+    document.getElementById('tab7DetailAudienceVal').innerText = `${item.audience.toLocaleString()} คน`;
+    document.getElementById('tab7DetailHoursVal').innerText = `${item.hours} ชั่วโมง`;
+    spStrip.classList.remove('hidden');
+  } else {
+    spStrip.classList.add('hidden');
+  }
+
+  // Smart YouTube Embed
+  const ytId = tab7ExtractYouTubeId(item.mediaUrl);
+  const vidSec = document.getElementById('tab7DetailVideoSection');
+  const ytFrame = document.getElementById('tab7DetailYoutubeFrame');
+  if (ytId) {
+    ytFrame.src = `https://www.youtube.com/embed/${ytId}`;
+    vidSec.classList.remove('hidden');
+  } else {
+    ytFrame.src = '';
+    vidSec.classList.add('hidden');
+  }
+
+  // Action Buttons
+  const docBtn = document.getElementById('tab7DetailDocBtn');
+  if (item.docUrl && item.docUrl !== '#') {
+    docBtn.href = item.docUrl;
+    docBtn.classList.remove('hidden');
+  } else {
+    docBtn.classList.add('hidden');
+  }
+
+  const mediaBtn = document.getElementById('tab7DetailMediaBtn');
+  if (item.mediaUrl && item.mediaUrl !== '#') {
+    mediaBtn.href = item.mediaUrl;
+    mediaBtn.classList.remove('hidden');
+  } else {
+    mediaBtn.classList.add('hidden');
+  }
+
+  tab7RenderDetailGallery();
+  document.getElementById('tab7DetailModal').classList.remove('hidden');
+}
+
+function tab7RenderDetailGallery() {
+  const sec = document.getElementById('tab7DetailImageSection');
+  const mainImg = document.getElementById('tab7DetailMainImg');
+  const prevBtn = document.getElementById('tab7PrevImgBtn');
+  const nextBtn = document.getElementById('tab7NextImgBtn');
+  const counter = document.getElementById('tab7DetailImgCounter');
+  const thumbs = document.getElementById('tab7DetailThumbs');
+
+  const imgs = tab7DetailItem?.images || [];
+  if (!imgs.length) {
+    sec.classList.add('hidden');
+    return;
+  }
+
+  sec.classList.remove('hidden');
+  mainImg.src = imgs[tab7DetailImgIndex];
+
+  const multi = imgs.length > 1;
+  prevBtn.classList.toggle('hidden', !multi);
+  nextBtn.classList.toggle('hidden', !multi);
+  counter.classList.toggle('hidden', !multi);
+  if (multi) counter.innerText = `${tab7DetailImgIndex + 1} / ${imgs.length}`;
+
+  thumbs.innerHTML = multi ? imgs.map((u, i) => `
+    <button type="button" onclick="tab7SelectDetailImg(${i})"
+            class="w-16 h-12 rounded-xl border-2 p-0.5 bg-slate-100 shrink-0 overflow-hidden transition ${i === tab7DetailImgIndex ? 'border-indigo-600 ring-2 ring-indigo-200' : 'border-slate-200 opacity-70 hover:opacity-100'}">
+      <img src="${u}" class="w-full h-full object-contain rounded-lg" alt="thumb ${i + 1}">
+    </button>
+  `).join('') : '';
+}
+
+function tab7SelectDetailImg(idx) { tab7DetailImgIndex = idx; tab7RenderDetailGallery(); }
+
+function tab7StepDetailImg(step) {
+  const imgs = tab7DetailItem?.images || [];
+  if (!imgs.length) return;
+  tab7DetailImgIndex = (tab7DetailImgIndex + step + imgs.length) % imgs.length;
+  tab7RenderDetailGallery();
+}
+
+function tab7CopyDetailRefNo() {
+  if (!tab7DetailItem?.refNo) return;
+  tab7QuickCopyRef(tab7DetailItem.refNo);
+}
+
+function tab7CopyAwardSummary() {
+  if (!tab7DetailItem) return;
+  const item = tab7DetailItem;
+  const lvl = (TAB7_LEVEL_META[item.level] || TAB7_LEVEL_META.district).label;
+  const lines = [
+    `ผลงาน/รางวัล: ${item.title}`,
+    `ระดับ: ${lvl}`,
+    `หน่วยงาน: ${item.org || '-'}`,
+    `วันที่: ${item.date || '-'} (พ.ศ. ${item.year || '-'})`,
+    item.refNo ? `เลขที่เอกสาร/เกียรติบัตร: ${item.refNo}` : null,
+    item.category === 'speaker' && item.audience > 0 ? `ผู้เข้ารับการอบรม: ${item.audience} คน (${item.hours} ชั่วโมง)` : null,
+    `รายละเอียด: ${item.desc || '-'}`
+  ].filter(Boolean).join('\n');
+
+  navigator.clipboard.writeText(lines);
+  Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'คัดลอกสรุปผลงานพร้อมวางใน SAR แล้ว!', showConfirmButton: false, timer: 2000 });
+}
+
+function tab7CloseDetailModal() {
+  const ytFrame = document.getElementById('tab7DetailYoutubeFrame');
+  if (ytFrame) ytFrame.src = ''; // หยุดวิดีโอเมื่อปิดหน้าต่าง
+  tab7DetailItem = null;
+  document.getElementById('tab7DetailModal').classList.add('hidden');
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    tab7CloseDrawer();
+    tab7CloseDetailModal();
+  }
+});
 
 tab7Init();
 </script>
