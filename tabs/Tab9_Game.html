@@ -1,4 +1,4 @@
-<!-- ================= TAB 9: คลังเกมการเรียนรู้ (KUAN-NIANG ARCADE + GITHUB AUTO-SYNC) ================= -->
+<!-- ================= TAB 9: คลังเกมการเรียนรู้ (KUAN-NIANG ARCADE + FULL AUTO-TITLE SYNC) ================= -->
 <div id="tab9-arcade-content" class="space-y-5 font-sans">
 
   <!-- 1. HEADER & TOOLBAR -->
@@ -17,13 +17,13 @@
           </span>
         </div>
         <p class="text-xs text-slate-500 mt-0.5">
-          ดึงรายการเกมอัตโนมัติต่อเนื่องจากคลังต้นทาง (Game1, Game2, ...) เมื่ออัปโหลดเกมใหม่ และแก้ไขชื่อ ข้อมูล หรือเพิ่มเกมอื่นเพิ่มเติมได้อิสระ
+          ดึงรายการและชื่อเกมจริงจากไฟล์ต้นทาง (Game1, Game2, ...) อัตโนมัติเมื่ออัปโหลดเกมใหม่ และแก้ไขชื่อ ข้อมูล หรือเพิ่มเกมอื่นเพิ่มเติมได้อิสระ
         </p>
       </div>
 
       <div class="flex items-center flex-wrap gap-2 shrink-0">
         <!-- ค้นหา -->
-        <div class="relative flex-1 sm:w-48">
+        <div class="relative flex-1 sm:w-44">
           <input type="text" id="tab9SearchInput" oninput="tab9RenderGrid()" placeholder="ค้นหาชื่อเกม, ชั้น, ไฟล์..."
                  class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-[11px]"></i>
@@ -41,19 +41,25 @@
           </button>
         </div>
 
-        <!-- ปุ่มซิงก์เกมใหม่จาก GitHub ทันที (แสดงเฉพาะโหมดแก้ไข) -->
-        <button type="button" onclick="tab9SyncFromGitHub(false)" title="ตรวจสอบและดึงเกมใหม่จาก GitHub ทันที"
+        <!-- ปุ่มซิงก์เกมใหม่จาก GitHub (โหมดแก้ไข) -->
+        <button type="button" onclick="tab9SyncFromGitHub(false, 'none')" title="ตรวจสอบและดึงเกมใหม่จาก GitHub ทันที"
                 class="edit-control hidden px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl text-xs font-bold transition border border-emerald-200 flex items-center gap-1.5">
           <i id="tab9ManualSyncIcon" class="fa-solid fa-arrows-rotate text-[11px]"></i> ซิงก์เกมใหม่
         </button>
 
-        <!-- ปุ่มตั้งค่าคลังต้นทาง (เฉพาะโหมดแก้ไข) -->
+        <!-- ปุ่มดึงชื่อจริงจากไฟล์เกมทั้งหมด (โหมดแก้ไข) -->
+        <button type="button" onclick="tab9PromptRefreshTitles()" title="ดึงชื่อจริงจากไฟล์ HTML ของเกมทั้งหมดมาอัปเดต"
+                class="edit-control hidden px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-bold transition border border-indigo-200 flex items-center gap-1.5">
+          <i class="fa-solid fa-wand-magic-sparkles text-[11px]"></i> ดึงชื่อจากไฟล์
+        </button>
+
+        <!-- ปุ่มตั้งค่าคลังต้นทาง (โหมดแก้ไข) -->
         <button type="button" onclick="tab9OpenConfigDrawer()" title="ตั้งค่าคลัง GitHub ต้นทางและการดึงข้อมูลอัตโนมัติ"
                 class="edit-control hidden w-9 h-9 bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 rounded-xl text-xs transition border border-slate-200 flex items-center justify-center">
           <i class="fa-solid fa-gear"></i>
         </button>
 
-        <!-- เพิ่มเกมใหม่เอง (เฉพาะโหมดแก้ไข) -->
+        <!-- เพิ่มเกมใหม่เอง (โหมดแก้ไข) -->
         <button type="button" onclick="tab9OpenDrawer()"
                 class="edit-control hidden px-4 py-2 bg-gradient-to-r from-pink-600 to-indigo-600 hover:from-pink-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold shadow-md shadow-pink-500/20 transition flex items-center gap-1.5 active:scale-95">
           <i class="fa-solid fa-circle-plus text-sm"></i> เพิ่มเกมอื่น
@@ -150,7 +156,7 @@
           </div>
           <div class="min-w-0">
             <h4 id="tab9DrawerHeading" class="text-sm font-bold text-slate-900 font-display truncate">เพิ่มเกมการเรียนรู้ใหม่</h4>
-            <p id="tab9DrawerSubtext" class="text-[10px] text-slate-500">ปรับเปลี่ยนชื่อ ข้อมูล รูปปก หรือกำหนดลิงก์เองได้อิสระ</p>
+            <p id="tab9DrawerSubtext" class="text-[10px] text-slate-500">ปรับเปลี่ยนชื่อ ข้อมูล รูปปก หรือดึงชื่อจากไฟล์ต้นทางได้อิสระ</p>
           </div>
         </div>
         <button type="button" onclick="tab9CloseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
@@ -166,7 +172,7 @@
         <div id="tab9OriginNoticeBox" class="hidden p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-between gap-2 text-[11px]">
           <div class="flex items-center gap-2 min-w-0">
             <i class="fa-brands fa-github text-sm shrink-0"></i>
-            <span class="truncate">ซิงก์อัตโนมัติจากไฟล์: <strong id="tab9OriginFileText" class="font-mono"></strong></span>
+            <span class="truncate">ซิงก์จากไฟล์: <strong id="tab9OriginFileText" class="font-mono"></strong></span>
           </div>
           <span class="px-2 py-0.5 rounded-full bg-white text-emerald-700 font-bold text-[10px] border border-emerald-200 shrink-0">แก้ชื่อได้ไม่โดนทับ</span>
         </div>
@@ -197,14 +203,20 @@
             </div>
             <div class="col-span-3">
               <label class="text-[10px] text-slate-500 font-semibold block mb-1">URL เกม (รองรับทุกลิงก์เว็บเกม)</label>
-              <input type="url" id="tab9InputUrl" placeholder="https://mind-soponwit41.github.io/my-arcade-games/game1.html"
+              <input type="url" id="tab9InputUrl" placeholder="https://mind-soponwit41.github.io/my-arcade-games/Game1.html"
                      class="w-full p-2 bg-white border border-indigo-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-[11px]">
             </div>
           </div>
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">ชื่อเกมการเรียนรู้ *</label>
+          <div class="flex items-center justify-between mb-1">
+            <label class="font-bold text-slate-700">ชื่อเกมการเรียนรู้ *</label>
+            <button type="button" onclick="tab9FetchTitleIntoDrawer()"
+                    class="px-2 py-0.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[10px] font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-wand-magic-sparkles text-[9px]"></i> ดึงชื่อจากไฟล์เกมนี้
+            </button>
+          </div>
           <input type="text" id="tab9InputTitle" placeholder="เช่น Cyber Gatekeeper ด่านตรวจคนเข้าเมืองไซเบอร์"
                  class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white font-semibold">
         </div>
@@ -277,7 +289,7 @@
           </div>
           <div class="min-w-0">
             <h4 class="text-sm font-bold text-slate-900 font-display truncate">ตั้งค่าการดึงเกมอัตโนมัติจาก GitHub</h4>
-            <p class="text-[10px] text-slate-500">เชื่อมคลังต้นทางเพื่อดึงไฟล์เกมใหม่ขึ้นมาแสดงทันที</p>
+            <p class="text-[10px] text-slate-500">เชื่อมคลังต้นทางเพื่อดึงไฟล์และชื่อเกมจริงขึ้นมาแสดงทันที</p>
           </div>
         </div>
         <button type="button" onclick="tab9CloseConfigDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
@@ -335,7 +347,7 @@
         <div class="pt-3 border-t border-slate-100">
           <button type="button" onclick="tab9ResetDefaultData()"
                   class="w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-xs transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-triangle-exclamation"></i> รีเซ็ตคลังเกมทั้งหมดเป็นค่าเริ่มต้น
+            <i class="fa-solid fa-triangle-exclamation"></i> ล้างรายการและซิงก์ใหม่ทั้งหมดจาก GitHub
           </button>
         </div>
       </div>
@@ -413,7 +425,7 @@
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 9 ARCADE + GITHUB AUTO-SYNC ENGINE ================= -->
+<!-- ================= JAVASCRIPT: TAB 9 ARCADE + FULL AUTO-TITLE SYNC ENGINE ================= -->
 <script>
 var TAB9_DEFAULT_CONFIG = {
   repoOwner: "Mind-Soponwit41",
@@ -428,26 +440,6 @@ var TAB9_CAT_META = {
   cyber: { label: "ไซเบอร์ & สืบค้นข้อมูล", icon: "fa-shield-halved", badge: "bg-cyan-50 text-cyan-700 border-cyan-200", soft: "from-cyan-50 via-sky-50 to-cyan-100/80", color: "text-cyan-500" },
   ai: { label: "ปัญญาประดิษฐ์ (AI)", icon: "fa-robot", badge: "bg-purple-50 text-purple-700 border-purple-200", soft: "from-purple-50 via-fuchsia-50 to-purple-100/80", color: "text-purple-500" },
   integrated: { label: "คณิต / ไทย / วิทย์", icon: "fa-shapes", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", soft: "from-emerald-50 via-teal-50 to-emerald-100/80", color: "text-emerald-500" }
-};
-
-// ข้อมูลตั้งต้นสำหรับเกมที่รู้จักล่วงหน้า (ใช้จับคู่เมื่อซิงก์เจอ Game1..Game16 หรือใช้เป็นข้อมูลสำรองหากออฟไลน์)
-var TAB9_KNOWN_PRESETS = {
-  1: { title: "KidSearch Detective (นักสืบสืบค้นข้อมูล)", category: "cyber", grade: "ป.4–ป.6 • ว 4.2", desc: "ฝึกทักษะการใช้คำค้นหา (Keywords) และการประเมินความน่าเชื่อถือของข้อมูลบนอินเทอร์เน็ต" },
-  2: { title: "Cyber Gatekeeper (ด่านตรวจคนเข้าเมืองไซเบอร์)", category: "cyber", grade: "ป.4 • ว 4.2 ป.4/5", desc: "สวมบทเจ้าหน้าที่ตรวจคนเข้าเมืองไซเบอร์ แยกแยะข่าวปลอม ลิงก์อันตราย และปกป้องข้อมูลส่วนตัว" },
-  3: { title: "Robo-Sorter (โรงงานคัดแยกอัจฉริยะ)", category: "coding", grade: "ป.4 • ว 4.2 ป.4/1", desc: "ฝึกออกแบบขั้นตอนวิธี (Algorithm) และเงื่อนไขการคัดแยกสินค้าในโรงงานหุ่นยนต์อัตโนมัติ" },
-  4: { title: "Scratch Algorithm Quest (ตะลุยด่านโค้ดดิ้ง)", category: "coding", grade: "ป.4 • ว 4.2 ป.4/2", desc: "เรียงลำดับบล็อกคำสั่ง วนซ้ำ และเงื่อนไขเพื่อพาตัวละครผ่านอุปสรรคทีละด่าน" },
-  5: { title: "Monster Diner (ครัวมอนสเตอร์ฝึกเมาส์)", category: "integrated", grade: "อ.2–ป.2", desc: "เกมจำลองร้านอาหารฝึกทักษะการใช้เมาส์ คลิก ลากวาง และความคล่องแคล่วสำหรับน้องประถมต้น" },
-  6: { title: "ไตรยางศ์ มาสเตอร์ (อักษร 3 หมู่)", category: "integrated", grade: "ป.4–ป.6 • ภาษาไทย", desc: "เกมแยกอักษรสูง กลาง ต่ำ พร้อมบทเรียนอินเทอร์แอคทีฟและคำศัพท์กว่า 120 คำ" },
-  7: { title: "Binary Code Breaker (ถอดรหัสเลขฐานสอง)", category: "coding", grade: "ป.5–ป.6", desc: "เรียนรู้หลักการแทนข้อมูลในคอมพิวเตอร์ด้วยเลขฐานสอง 0 และ 1 ผ่านภารกิจถอดรหัสลับ" },
-  8: { title: "SUPER ADVENTURE (ผจญภัยตะลุยด่าน)", category: "coding", grade: "ป.3–ป.6", desc: "เกมผจญภัยสไตล์ Platformer ตอบคำถามวิทยาการคำนวณและตรรกะเพื่อเก็บเหรียญผ่านด่าน" },
-  9: { title: "TERRA ARCHITECT (สถาปนิกจำลองโลก)", category: "integrated", grade: "ป.4–ป.6 • วิทยาศาสตร์", desc: "สื่อจำลองวิทยาศาสตร์โลกและสิ่งแวดล้อม วัฏจักรน้ำ ลม และเปลือกโลกแบบโต้ตอบ" },
-  10: { title: "Convenience Store Math (ร้านสะดวกซื้อคณิตคิดเร็ว)", category: "integrated", grade: "ป.2–ป.5 • คณิตศาสตร์", desc: "จำลองการเป็นแคชเชียร์คิดเงิน ทอนเงิน และคำนวณส่วนลดในชีวิตประจำวัน" },
-  11: { title: "AI Prompt Lab (ห้องทดลองสั่งงาน AI)", category: "ai", grade: "ป.5–ป.6", desc: "ฝึกทักษะการตั้งคำถามและเขียนคำสั่ง (Prompt) ให้ AI ช่วยแก้ปัญหาอย่างสร้างสรรค์" },
-  12: { title: "Logic Pet House (นักสืบตรรกะจัดบ้านเพื่อนสัตว์)", category: "coding", grade: "ป.4 • ว 4.2 ป.4/1", desc: "ฝึกคิดเชิงตรรกะและเงื่อนไขเพื่อจัดห้องพักให้เพื่อนสัตว์แต่ละตัวตามคำใบ้" },
-  13: { title: "Cyber Pipeline (ท่อส่งข้อมูลอัจฉริยะ)", category: "coding", grade: "ป.5–ป.6", desc: "วางแผนเชื่อมต่อเส้นทางท่อส่งข้อมูลให้ครบทุกจุดอย่างมีประสิทธิภาพสูงสุด" },
-  14: { title: "Password Guardian (ผู้พิทักษ์รหัสผ่าน)", category: "cyber", grade: "ป.4–ป.6", desc: "เรียนรู้วิธีสร้างรหัสผ่านที่ปลอดภัยและป้องกันการโจมตีทางไซเบอร์เบื้องต้น" },
-  15: { title: "AI Image Classifier (ฝึก AI แยกแยะภาพ)", category: "ai", grade: "ป.5–ป.6", desc: "ทำความเข้าใจหลักการเรียนรู้ของเครื่อง (Machine Learning) ผ่านการสอน AI คัดแยกข้อมูล" },
-  16: { title: "Digital Citizen Quiz (พลเมืองดิจิทัลรุ่นใหม่)", category: "cyber", grade: "ป.4–ป.6", desc: "ทดสอบความรู้ด้านมารยาทออนไลน์ ลิขสิทธิ์ และการป้องกันการกลั่นแกล้งทางไซเบอร์" }
 };
 
 var tab9Store = {
@@ -480,9 +472,9 @@ function tab9ConvertDriveImgUrl(url) {
 
 function tab9GuessCategory(text) {
   const s = (text || '').toLowerCase();
-  if (/cyber|ไซเบอร์|search|สืบค้น|password|digital|พลเมือง|phish|gatekeeper/.test(s)) return 'cyber';
-  if (/\bai\b|prompt|ปัญญาประดิษฐ์|classifier|machine/.test(s)) return 'ai';
-  if (/math|คณิต|ไทย|ไตรยางศ์|terra|วิทย์|diner|store|ร้าน|โลก|อักษร/.test(s)) return 'integrated';
+  if (/cyber|ไซเบอร์|search|สืบค้น|password|รหัสผ่าน|digital|พลเมือง|phish|gatekeeper|ปลอดภัย|ข่าวปลอม/.test(s)) return 'cyber';
+  if (/\bai\b|prompt|ปัญญาประดิษฐ์|classifier|machine|เอไอ/.test(s)) return 'ai';
+  if (/math|คณิต|ไทย|ไตรยางศ์|terra|วิทย์|diner|store|ร้าน|โลก|อักษร|คำ|เลข|บวก|ลบ|คูณ|หาร|เกษตร/.test(s)) return 'integrated';
   return 'coding';
 }
 
@@ -491,35 +483,17 @@ function tab9ParseGameNumber(filename) {
   return m ? parseInt(m[1], 10) : null;
 }
 
-function tab9BuildDefaultGames() {
-  const base = tab9EnsureTrailingSlash(tab9Store.config.baseUrl);
-  return Object.keys(TAB9_KNOWN_PRESETS).map(k => {
-    const num = parseInt(k, 10);
-    const p = TAB9_KNOWN_PRESETS[num];
-    return {
-      id: `g-${num}`,
-      number: num,
-      title: p.title,
-      category: p.category,
-      grade: p.grade,
-      desc: p.desc,
-      url: `${base}game${num}.html`,
-      source: 'github',
-      sourceFile: `game${num}.html`,
-      customUrl: false,
-      image: '',
-      plays: 0
-    };
-  });
-}
-
 function tab9NormalizeGame(g, idx) {
   const num = Number(g.number) || (idx + 1);
   const base = tab9EnsureTrailingSlash(tab9Store.config.baseUrl);
   const url = (g.url || `${base}game${num}.html`).trim();
   let sourceFile = g.sourceFile || '';
   if (!sourceFile && url.toLowerCase().startsWith(base.toLowerCase())) {
-    sourceFile = url.slice(base.length).split(/[?#]/)[0];
+    try {
+      sourceFile = decodeURIComponent(url.slice(base.length).split(/[?#]/)[0]);
+    } catch (_) {
+      sourceFile = url.slice(base.length).split(/[?#]/)[0];
+    }
   }
   return {
     id: g.id || ('g-' + Date.now() + '-' + idx),
@@ -532,6 +506,7 @@ function tab9NormalizeGame(g, idx) {
     source: g.source || (sourceFile ? 'github' : 'manual'),
     sourceFile,
     customUrl: !!g.customUrl,
+    userEdited: !!g.userEdited,
     image: tab9ConvertDriveImgUrl(g.image || ''),
     plays: Number(g.plays) || 0
   };
@@ -559,39 +534,57 @@ function tab9SetSyncStatus(state, text) {
   }
 }
 
-// ดึง <title> จากหน้าเกม HTML ที่อัปขึ้น GitHub Pages เพื่อตั้งชื่อเกมใหม่อัตโนมัติ
-async function tab9FetchRemoteHtmlTitle(url) {
+// ดึงชื่อเกมจริงจาก <title> หรือ <h1> และ meta description ของไฟล์ HTML ต้นทาง
+async function tab9FetchRemoteHtmlMeta(url) {
   try {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 3000);
-    const res = await fetch(url, { signal: ctrl.signal });
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    const cacheBust = url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
+    const res = await fetch(cacheBust, { signal: ctrl.signal });
     clearTimeout(timer);
-    if (!res.ok) return '';
+    if (!res.ok) return { title: '', desc: '' };
     const html = await res.text();
-    const m = html.match(/<title[^>]*>([^<]+)<\/title>/i);
-    if (m && m[1]) {
-      return m[1].replace(/\s+/g, ' ').trim();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+
+    let title = (doc.querySelector('title')?.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!title || /^(document|untitled|index|game|html)$/i.test(title)) {
+      const h1 = (doc.querySelector('h1')?.textContent || '').replace(/\s+/g, ' ').trim();
+      if (h1) title = h1;
     }
-  } catch (_) {}
-  return '';
+    const desc = (doc.querySelector('meta[name="description"]')?.getAttribute('content') || '').replace(/\s+/g, ' ').trim();
+    return { title, desc };
+  } catch (_) {
+    return { title: '', desc: '' };
+  }
 }
 
-// ================= CORE ENGINE: AUTO-SYNC FROM GITHUB REPO =================
-async function tab9SyncFromGitHub(silent = true) {
+// ฟังก์ชันช่วยรันโหลดไฟล์แบบขนานทีละชุด (batch) เพื่อให้ดึง 20+ เกมเสร็จภายใน 1-2 วินาที
+async function tab9RunInBatches(items, batchSize, workerFn) {
+  const results = [];
+  for (let i = 0; i < items.length; i += batchSize) {
+    const slice = items.slice(i, i + batchSize);
+    const batchRes = await Promise.all(slice.map(workerFn));
+    results.push(...batchRes);
+  }
+  return results;
+}
+
+// ================= CORE ENGINE: AUTO-SYNC & AUTO-TITLE FROM GITHUB =================
+// refreshMode: 'none' (ดึงเฉพาะเกมใหม่), 'unedited' (อัปเดตชื่อเกมที่ยังไม่เคยแก้เอง), 'all' (ดึงชื่อจริงจากไฟล์ทับทุกเกม)
+async function tab9SyncFromGitHub(silent = true, refreshMode = 'none') {
   if (tab9IsSyncing) return;
   const cfg = tab9Store.config;
   if (!cfg.repoOwner || !cfg.repoName) return;
 
-  // ป้องกันการเรียก GitHub API ถี่เกินไปเมื่อเปิดแท็บซ้ำภายใน 60 วินาที (ยกเว้นผู้ใช้กดปุ่มซิงก์เอง)
   const cacheKey = `tab9_gh_sync_${cfg.repoOwner}_${cfg.repoName}`;
   const lastSyncTs = Number(sessionStorage.getItem(cacheKey) || 0);
-  if (silent && Date.now() - lastSyncTs < 60000) {
+  if (silent && refreshMode === 'none' && tab9Store.games.length > 0 && Date.now() - lastSyncTs < 60000) {
     tab9SetSyncStatus('ok', `ซิงก์ล่าสุดจาก ${cfg.repoName}`);
     return;
   }
 
   tab9IsSyncing = true;
-  tab9SetSyncStatus('syncing', 'กำลังตรวจสอบเกมใหม่จาก GitHub...');
+  tab9SetSyncStatus('syncing', refreshMode === 'none' ? 'กำลังตรวจสอบเกมใหม่จาก GitHub...' : 'กำลังดึงชื่อจริงจากไฟล์เกมทั้งหมด...');
   const syncIcon = document.getElementById('tab9ManualSyncIcon');
   if (syncIcon) syncIcon.classList.add('fa-spin');
 
@@ -600,7 +593,7 @@ async function tab9SyncFromGitHub(silent = true) {
     const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github.v3+json' } });
 
     if (!res.ok) {
-      throw new Error(res.status === 403 ? 'GitHub API เกินโควตาชั่วคราว' : `เชื่อมต่อคลังไม่สำเร็จ (${res.status})`);
+      throw new Error(res.status === 403 ? 'GitHub API เกินโควตาชั่วคราว (ลองใหม่ภายหลัง)' : `เชื่อมต่อคลังไม่สำเร็จ (${res.status})`);
     }
 
     const files = await res.json();
@@ -609,7 +602,6 @@ async function tab9SyncFromGitHub(silent = true) {
     const baseUrl = tab9EnsureTrailingSlash(cfg.baseUrl);
     const ignoredSet = new Set((tab9Store.ignoredFiles || []).map(f => f.toLowerCase()));
 
-    // คัดกรองเฉพาะไฟล์ .html ที่เป็นเกม (ตัด index.html, 404.html, template ออก)
     let htmlFiles = files.filter(f => {
       if (f.type !== 'file') return false;
       const lower = f.name.toLowerCase();
@@ -619,7 +611,6 @@ async function tab9SyncFromGitHub(silent = true) {
       return true;
     });
 
-    // เรียงลำดับไฟล์ Game1, Game2, ... มาก่อน แล้วตามด้วยไฟล์ชื่ออื่น
     htmlFiles.sort((a, b) => {
       const na = tab9ParseGameNumber(a.name);
       const nb = tab9ParseGameNumber(b.name);
@@ -630,7 +621,11 @@ async function tab9SyncFromGitHub(silent = true) {
     });
 
     let addedCount = 0;
+    let updatedTitleCount = 0;
     let updatedUrlCount = 0;
+
+    // เตรียมรายการงานที่ต้องดึง <title> จากไฟล์จริง
+    const fetchJobs = [];
 
     for (const file of htmlFiles) {
       const lowerName = file.name.toLowerCase();
@@ -639,74 +634,116 @@ async function tab9SyncFromGitHub(silent = true) {
       const exactUrl = `${baseUrl}${encodeURIComponent(file.name)}`;
       const parsedNum = tab9ParseGameNumber(file.name);
 
-      // ค้นหาว่ามีเกมนี้อยู่ในระบบแล้วหรือไม่ (เทียบจากชื่อไฟล์แบบไม่สนตัวเล็ก-ใหญ่ หรือ URL)
       const existing = tab9Store.games.find(g => {
         if (g.sourceFile && g.sourceFile.toLowerCase() === lowerName) return true;
-        if (g.url && g.url.toLowerCase().endsWith('/' + lowerName)) return true;
+        if (g.url) {
+          try {
+            const decodedEnd = decodeURIComponent(g.url.split(/[?#]/)[0]).toLowerCase();
+            if (decodedEnd.endsWith('/' + lowerName)) return true;
+          } catch (_) {
+            if (g.url.toLowerCase().endsWith('/' + lowerName)) return true;
+          }
+        }
         return false;
       });
 
       if (existing) {
-        // คงชื่อ คำอธิบาย หมวดหมู่ และรูปปกที่ผู้ใช้แก้ไขไว้ทั้งหมด
-        // อัปเดตเฉพาะชื่อไฟล์และ URL ให้ตรงตัวพิมพ์เล็ก-ใหญ่บน GitHub จริง (แก้ปัญหา 404)
         if (!existing.customUrl && (existing.url !== exactUrl || existing.sourceFile !== file.name)) {
           existing.url = exactUrl;
           existing.sourceFile = file.name;
           existing.source = 'github';
           updatedUrlCount++;
         }
+        const shouldRefreshTitle =
+          refreshMode === 'all' ||
+          (refreshMode === 'unedited' && !existing.userEdited);
+
+        if (shouldRefreshTitle) {
+          fetchJobs.push({ type: 'update', game: existing, file, exactUrl });
+        }
         continue;
       }
 
-      // พบเกมใหม่จากต้นทาง -> สร้างรายการใหม่อัตโนมัติ
+      // เกมใหม่ที่ยังไม่เคยมีในระบบ
       const assignedNum = parsedNum !== null ? parsedNum : tab9GetNextGameNumber();
-      const preset = parsedNum !== null ? TAB9_KNOWN_PRESETS[parsedNum] : null;
-      const remoteTitle = preset ? '' : await tab9FetchRemoteHtmlTitle(exactUrl);
-      const cleanFileTitle = file.name.replace(/\.html$/i, '').replace(/[_-]+/g, ' ');
-      const finalTitle = preset ? preset.title : (remoteTitle || `ภารกิจเกมที่ ${assignedNum} (${cleanFileTitle})`);
+      fetchJobs.push({ type: 'new', assignedNum, file, exactUrl });
+    }
 
-      tab9Store.games.push({
-        id: 'gh-' + assignedNum + '-' + Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 4),
-        number: assignedNum,
-        title: finalTitle,
-        category: preset ? preset.category : tab9GuessCategory(finalTitle + ' ' + file.name),
-        grade: preset ? preset.grade : 'ป.1–ป.6 • วิทยาการคำนวณ',
-        desc: preset ? preset.desc : `เกมการเรียนรู้แบบอินเทอร์แอคทีฟ (ซิงก์อัตโนมัติจากไฟล์ ${file.name}) สามารถกดแก้ไขชื่อและรายละเอียดเพิ่มเติมได้ในโหมดแก้ไข`,
-        url: exactUrl,
-        source: 'github',
-        sourceFile: file.name,
-        customUrl: false,
-        image: '',
-        plays: 0
+    // ดึง <title> จากไฟล์เกมจริงแบบขนาน (ทีละ 6 ไฟล์)
+    if (fetchJobs.length > 0) {
+      await tab9RunInBatches(fetchJobs, 6, async (job) => {
+        const meta = await tab9FetchRemoteHtmlMeta(job.exactUrl);
+        const cleanFileTitle = job.file.name.replace(/\.html$/i, '').replace(/[_-]+/g, ' ');
+
+        if (job.type === 'new') {
+          const finalTitle = meta.title || `ภารกิจเกมที่ ${job.assignedNum} (${cleanFileTitle})`;
+          const finalDesc = meta.desc || `เกมการเรียนรู้แบบอินเทอร์แอคทีฟ (ดึงชื่ออัตโนมัติจากไฟล์ ${job.file.name})`;
+          tab9Store.games.push({
+            id: 'gh-' + job.assignedNum + '-' + Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 5),
+            number: job.assignedNum,
+            title: finalTitle,
+            category: tab9GuessCategory(finalTitle + ' ' + job.file.name),
+            grade: 'ป.1–ป.6 • วิทยาการคำนวณ',
+            desc: finalDesc,
+            url: job.exactUrl,
+            source: 'github',
+            sourceFile: job.file.name,
+            customUrl: false,
+            userEdited: false,
+            image: '',
+            plays: 0
+          });
+          addedCount++;
+        } else if (job.type === 'update') {
+          const newTitle = meta.title || job.game.title;
+          if (newTitle && newTitle !== job.game.title) {
+            job.game.title = newTitle;
+            updatedTitleCount++;
+          }
+          // อัปเดตหมวดหมู่และคำอธิบายตามชื่อไฟล์จริงเมื่อสั่งดึงทับทั้งหมดหรือยังไม่เคยแก้ไขเอง
+          if (refreshMode === 'all' || !job.game.userEdited) {
+            job.game.category = tab9GuessCategory(newTitle + ' ' + job.file.name);
+            if (meta.desc) {
+              job.game.desc = meta.desc;
+            } else if (refreshMode === 'all') {
+              job.game.desc = `เกมการเรียนรู้แบบอินเทอร์แอคทีฟ (ดึงชื่ออัตโนมัติจากไฟล์ ${job.file.name})`;
+            }
+            if (refreshMode === 'all') job.game.userEdited = false;
+          }
+        }
       });
-      addedCount++;
     }
 
     sessionStorage.setItem(cacheKey, String(Date.now()));
     const timeStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
     tab9SetSyncStatus('ok', `ซิงก์ต้นทางแล้ว (${htmlFiles.length} ไฟล์ • ${timeStr} น.)`);
 
-    if (addedCount > 0 || updatedUrlCount > 0) {
+    if (addedCount > 0 || updatedTitleCount > 0 || updatedUrlCount > 0) {
       tab9UpdateStats();
       tab9RenderGrid();
       await tab9SaveToCloud(true);
 
-      if (typeof Swal !== 'undefined' && addedCount > 0) {
-        Swal.fire({
-          toast: true, position: 'top-end', icon: 'success',
-          title: `พบและดึงเกมใหม่ ${addedCount} เกมจาก GitHub แล้ว!`,
-          showConfirmButton: false, timer: 2800
-        });
+      if (typeof Swal !== 'undefined') {
+        const msgParts = [];
+        if (addedCount > 0) msgParts.push(`เพิ่มใหม่ ${addedCount} เกม`);
+        if (updatedTitleCount > 0) msgParts.push(`อัปเดตชื่อจากไฟล์ ${updatedTitleCount} เกม`);
+        if (msgParts.length > 0) {
+          Swal.fire({
+            toast: true, position: 'top-end', icon: 'success',
+            title: msgParts.join(' • '),
+            showConfirmButton: false, timer: 2800
+          });
+        }
       }
     } else if (!silent && typeof Swal !== 'undefined') {
       Swal.fire({
         toast: true, position: 'top-end', icon: 'info',
-        title: `ข้อมูลเป็นปัจจุบันแล้ว (พบทั้งหมด ${htmlFiles.length} ไฟล์ในคลัง)`,
+        title: `ชื่อและรายการเกมเป็นปัจจุบันแล้ว (${htmlFiles.length} ไฟล์)`,
         showConfirmButton: false, timer: 2200
       });
     }
   } catch (err) {
-    tab9SetSyncStatus('error', 'ใช้ข้อมูลจาก Cloud (GitHub ออฟไลน์)');
+    tab9SetSyncStatus('error', 'ใช้ข้อมูลจาก Cloud (เชื่อมต่อ GitHub ไม่ได้)');
     if (!silent && typeof Swal !== 'undefined') {
       Swal.fire('ซิงก์ไม่สำเร็จ', err.message, 'warning');
     }
@@ -716,11 +753,55 @@ async function tab9SyncFromGitHub(silent = true) {
   }
 }
 
+// ถามตัวเลือกก่อนดึงชื่อจริงจากไฟล์มาอัปเดตเกมที่มีอยู่แล้ว (เช่น เกม 1-16)
+async function tab9PromptRefreshTitles() {
+  const res = await Swal.fire({
+    title: 'ดึงชื่อจริงจากไฟล์เกมทั้งหมด',
+    html: '<p class="text-xs text-slate-600 leading-relaxed">ระบบจะอ่านชื่อจริงจากไฟล์ <b>.html</b> บน GitHub Pages มาอัปเดตให้ทุกเกม (เหมือนเกม 17–20) โดยยังคงเก็บรูปปกและยอดเข้าเล่นเดิมไว้</p>',
+    icon: 'question',
+    showDenyButton: true,
+    showCancelButton: true,
+    confirmButtonText: 'ดึงทับทุกเกม (1–ล่าสุด)',
+    denyButtonText: 'เฉพาะเกมที่ยังไม่เคยแก้ชื่อ',
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#4f46e5',
+    denyButtonColor: '#059669'
+  });
+
+  if (res.isConfirmed) {
+    await tab9SyncFromGitHub(false, 'all');
+  } else if (res.isDenied) {
+    await tab9SyncFromGitHub(false, 'unedited');
+  }
+}
+
+// ดึงชื่อจากไฟล์เกมเดี่ยวมาใส่ในช่องชื่อเกมของ Drawer ทันที
+async function tab9FetchTitleIntoDrawer() {
+  const url = (document.getElementById('tab9InputUrl').value || '').trim();
+  if (!url) {
+    Swal.fire('กรุณากรอก URL เกมก่อน', '', 'warning');
+    return;
+  }
+  Swal.fire({ title: 'กำลังอ่านชื่อจากไฟล์เกม...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  const meta = await tab9FetchRemoteHtmlMeta(url);
+  Swal.close();
+
+  if (meta.title) {
+    document.getElementById('tab9InputTitle').value = meta.title;
+    document.getElementById('tab9InputCategory').value = tab9GuessCategory(meta.title + ' ' + url);
+    if (meta.desc && !document.getElementById('tab9InputDesc').value.trim()) {
+      document.getElementById('tab9InputDesc').value = meta.desc;
+    }
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'ดึงชื่อเกมสำเร็จแล้ว!', showConfirmButton: false, timer: 1800 });
+  } else {
+    Swal.fire('ไม่สามารถอ่านชื่อจากลิงก์นี้ได้', 'ตรวจสอบว่าลิงก์เปิดใช้งานได้จริงและมีแท็ก title ในไฟล์ HTML', 'info');
+  }
+}
+
 async function tab9Init() {
   if (window.DPAS) {
     const loaded = await window.DPAS.loadDoc('tab9_games', null);
     if (Array.isArray(loaded) && loaded.length) {
-      // รองรับข้อมูลรูปแบบเก่า (Array)
       tab9Store = {
         config: { ...TAB9_DEFAULT_CONFIG },
         ignoredFiles: [],
@@ -736,19 +817,17 @@ async function tab9Init() {
       tab9Store = {
         config: { ...TAB9_DEFAULT_CONFIG },
         ignoredFiles: [],
-        games: tab9BuildDefaultGames()
+        games: []
       };
     }
-  } else {
-    tab9Store.games = tab9BuildDefaultGames();
   }
 
   tab9UpdateStats();
   tab9RenderGrid();
 
-  // อัปเดตอัตโนมัติจากคลัง GitHub ต้นทางทันทีเมื่อเปิดแท็บ
-  if (tab9Store.config.autoSync) {
-    tab9SyncFromGitHub(true);
+  // หากยังไม่มีเกมเลย หรือเปิด Auto-Sync ไว้ ให้ดึงจาก GitHub ทันที
+  if (tab9Store.games.length === 0 || tab9Store.config.autoSync) {
+    await tab9SyncFromGitHub(true, 'none');
   }
 }
 
@@ -838,8 +917,8 @@ function tab9RenderGrid() {
   if (list.length === 0) {
     container.innerHTML = `
       <div class="col-span-full bg-white rounded-3xl p-12 border border-slate-200 text-center text-slate-400 space-y-2">
-        <i class="fa-solid fa-gamepad text-3xl text-slate-300"></i>
-        <p class="text-xs font-medium">ไม่พบเกมที่ตรงกับคำค้นหา</p>
+        <i class="fa-solid ${tab9IsSyncing ? 'fa-spinner fa-spin text-indigo-500' : 'fa-gamepad text-slate-300'} text-3xl"></i>
+        <p class="text-xs font-medium">${tab9IsSyncing ? 'กำลังดึงรายการและชื่อเกมจากคลัง GitHub...' : 'ไม่พบเกมที่ตรงกับคำค้นหา'}</p>
       </div>
     `;
     return;
@@ -883,7 +962,7 @@ function tab9RenderGrid() {
                 </span>
                 ${g.source === 'github' ? `
                   <span title="ซิงก์อัตโนมัติจาก ${g.sourceFile || 'GitHub'}" class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[9px] font-mono border border-slate-200">
-                    <i class="fa-brands fa-github mr-0.5"></i>Auto
+                    <i class="fa-brands fa-github mr-0.5"></i>${g.sourceFile || 'Auto'}
                   </span>
                 ` : ''}
               </div>
@@ -1066,6 +1145,7 @@ async function tab9SaveGame() {
         desc: document.getElementById('tab9InputDesc').value.trim(),
         url,
         customUrl: old.customUrl || urlChanged,
+        userEdited: true,
         image: tab9TempCoverImg
       };
     }
@@ -1081,6 +1161,7 @@ async function tab9SaveGame() {
       source: 'manual',
       sourceFile: '',
       customUrl: true,
+      userEdited: true,
       image: tab9TempCoverImg,
       plays: 0
     });
@@ -1097,7 +1178,6 @@ async function tab9DeleteGame(id) {
   if (!g) return;
   if (!confirm(`ต้องการลบเกม "${g.title}" ออกจากคลังใช่หรือไม่?`)) return;
 
-  // หากเป็นเกมที่ซิงก์มาจาก GitHub ให้บันทึกชื่อไฟล์ไว้ใน ignoredFiles เพื่อไม่ให้ถูกดึงกลับมาซ้ำ
   if (g.sourceFile) {
     const lower = g.sourceFile.toLowerCase();
     if (!tab9Store.ignoredFiles.includes(lower)) {
@@ -1140,7 +1220,7 @@ async function tab9SaveConfigDrawer() {
 
   tab9CloseConfigDrawer();
   await tab9SaveToCloud(true);
-  await tab9SyncFromGitHub(false);
+  await tab9SyncFromGitHub(false, 'none');
 }
 
 async function tab9ClearIgnoredFiles() {
@@ -1148,21 +1228,21 @@ async function tab9ClearIgnoredFiles() {
   document.getElementById('tab9CfgIgnoredCount').innerText = '0 ไฟล์';
   tab9CloseConfigDrawer();
   await tab9SaveToCloud(true);
-  await tab9SyncFromGitHub(false);
+  await tab9SyncFromGitHub(false, 'none');
 }
 
 async function tab9ResetDefaultData() {
-  if (!confirm('ต้องการรีเซ็ตข้อมูลคลังเกมทั้งหมดกลับเป็นค่าเริ่มต้นและซิงก์ใหม่จาก GitHub ใช่หรือไม่?')) return;
+  if (!confirm('ต้องการล้างรายการเดิมและดึงเกมทั้งหมดพร้อมชื่อจริงใหม่จาก GitHub ใช่หรือไม่?')) return;
   tab9Store = {
     config: { ...TAB9_DEFAULT_CONFIG },
     ignoredFiles: [],
-    games: tab9BuildDefaultGames()
+    games: []
   };
   tab9CloseConfigDrawer();
   tab9UpdateStats();
   tab9RenderGrid();
   await tab9SaveToCloud(true);
-  await tab9SyncFromGitHub(false);
+  await tab9SyncFromGitHub(false, 'all');
 }
 
 // --- INLINE PLAY MODAL ---
