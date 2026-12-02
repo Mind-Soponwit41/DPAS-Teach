@@ -1,277 +1,292 @@
-<!-- ================= TAB 4: ว.PA (FIREBASE + DRIVE API) ================= -->
-<div id="tab-pa" class="space-y-4">
-  
-  <!-- Top Bar: Header & Controls -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 gap-3">
-    <div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <h3 class="text-base font-bold text-slate-900 font-display">รายงานผลการปฏิบัติงานตามมาตรฐานตำแหน่ง (ว.PA)</h3>
-        <span id="tab4StatusBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 shadow-xs">
-          <i class="fa-solid fa-clock-rotate-left mr-1"></i> เตรียมความพร้อมล่วงหน้า
-        </span>
-        <span class="text-xs bg-indigo-50 text-indigo-700 font-bold px-2.5 py-0.5 rounded-full border border-indigo-200">
-          กรอบมาตรฐาน ว9/2564
-        </span>
-      </div>
-      <p class="text-xs text-slate-500 mt-0.5">วางแผนข้อตกลงในการพัฒนางาน (PA 1/ส) เตรียมพร้อมสู่ตำแหน่งครู (ค.ศ.1)</p>
-    </div>
+<!-- ================= TAB 4: ข้อตกลงในการพัฒนางาน (ว.PA / PA 1/ส) [VIEW-ONLY & FULL IMAGE] ================= -->
+<div id="tab-wpa-master" class="space-y-5 font-sans">
 
-    <!-- Right Controls -->
-    <div class="flex items-center gap-2 flex-wrap self-start sm:self-auto">
-      <button onclick="tab4ResetDefaultData()" title="รีเซ็ตกลับเป็นข้อมูลแม่แบบเริ่มต้น" 
-              class="px-3 py-1.5 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 rounded-xl text-xs font-semibold transition border border-slate-200 flex items-center gap-1.5 shadow-xs">
-        <i class="fa-solid fa-rotate-left text-[11px]"></i> คืนค่าเริ่มต้น
-      </button>
-
-      <div class="flex items-center gap-2.5 bg-white px-3 py-1.5 rounded-2xl border border-slate-200/90 shadow-xs">
-        <span class="text-xs font-semibold text-slate-700 flex items-center gap-1">
-          <i class="fa-solid fa-eye text-indigo-500"></i> เปิดดู ว.PA:
-        </span>
-        <label class="relative inline-flex items-center cursor-pointer">
-          <input type="checkbox" id="tab4VisibilityToggle" class="sr-only peer" onchange="tab4ToggleVisibility(this.checked)">
-          <div class="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
-        </label>
-      </div>
-    </div>
-  </div>
-
-  <!-- VIEW 1: LOCKED VIEW -->
-  <div id="tab4LockedView" class="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm text-center space-y-4 transition">
-    <div class="w-16 h-16 rounded-3xl bg-amber-50 text-amber-600 border border-amber-200/60 flex items-center justify-center mx-auto text-2xl shadow-inner">
-      <i class="fa-solid fa-user-clock"></i>
-    </div>
-    
-    <div class="max-w-md mx-auto space-y-2">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100/80 text-amber-800">
-        <i class="fa-solid fa-shield-halved"></i> อยู่ระหว่างการเตรียมความพร้อมและพัฒนาอย่างเข้ม
-      </div>
-      <h4 class="text-base font-bold text-slate-900">ยังไม่เข้าสู่รอบการประเมิน ว.PA ตามเกณฑ์ ก.ค.ศ.</h4>
-      <p class="text-xs text-slate-500 leading-relaxed">
-        เนื่องจากปัจจุบันดำรงตำแหน่ง <strong>"ครูผู้ช่วย"</strong> การประเมินผลการปฏิบัติงานหลักจึงยึดตามเกณฑ์
-        <span class="text-indigo-600 font-semibold">การเตรียมความพร้อมและพัฒนาอย่างเข้ม (37 + 18 ตัวชี้วัด)</span> 
-        ซึ่งสามารถตรวจดูรายละเอียดและหลักฐานได้ในแถบที่ 3
-      </p>
-    </div>
-
-    <div class="bg-slate-50 rounded-2xl p-4 max-w-lg mx-auto border border-slate-200 text-left text-xs space-y-1.5 text-slate-600">
-      <div class="font-bold text-slate-800 flex items-center gap-2">
-        <i class="fa-solid fa-circle-info text-indigo-500"></i> ชี้แจงสำหรับคณะกรรมการและผู้ตรวจประเมิน:
-      </div>
-      <p class="text-[11px] text-slate-500 leading-normal">
-        ระบบเปิดให้วางกรอบประเด็นท้าทาย (C-ALADIN MODEL) และจัดเตรียมร่องรอย 15 ตัวชี้วัดล่วงหน้า เพื่อเตรียมความพร้อมสู่การเข้าสู่ตำแหน่งครู (ค.ศ.1) ในรอบถัดไป
-      </p>
-    </div>
-
-    <button onclick="tab4ForceUnlock()" 
-            class="px-5 py-2.5 bg-slate-900 hover:bg-indigo-600 text-white rounded-xl text-xs font-bold transition shadow-sm inline-flex items-center gap-2">
-      <i class="fa-solid fa-eye"></i> เปิดดูข้อมูล ว.PA ที่เตรียมไว้ล่วงหน้า (Preview & Edit Mode)
-    </button>
-  </div>
-
-  <!-- VIEW 2: ACTIVE CONTENT -->
-  <div id="tab4ActiveView" class="hidden space-y-4">
-    
-    <!-- Challenge Card -->
-    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-indigo-500/20 space-y-4 relative overflow-hidden group">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <span class="text-[10px] font-bold uppercase tracking-wider bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 px-3 py-1 rounded-full backdrop-blur-sm flex items-center gap-1.5">
-          <i class="fa-solid fa-fire text-amber-400"></i> ส่วนที่ 2: ข้อตกลงในการพัฒนางานที่เป็นประเด็นท้าทาย (PA 1/ส)
-        </span>
-        <button onclick="tab4OpenEditChallengeModal()" 
-                class="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-bold transition backdrop-blur-sm flex items-center gap-1.5 border border-white/15 shadow-xs">
-          <i class="fa-solid fa-pen-to-square"></i> แก้ไขประเด็นท้าทาย
+  <!-- 1. TOP MASTER BAR: สลับส่วนที่ 1 (15 ตัวชี้วัด) / ส่วนที่ 2 (ประเด็นท้าทาย) + ค้นหา + สลับมุมมอง -->
+  <div class="bg-white p-3 sm:p-4 rounded-3xl border border-slate-200/90 shadow-xs space-y-3">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <!-- Switcher ส่วนที่ 1 & ส่วนที่ 2 -->
+      <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl">
+        <button type="button" onclick="wpaSwitchSection('part1')" id="wpaSecBtn-part1"
+                class="flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs">
+          <i class="fa-solid fa-list-check text-sm"></i>
+          <span>ส่วนที่ 1: มาตรฐานตำแหน่ง (15)</span>
+        </button>
+        <button type="button" onclick="wpaSwitchSection('part2')" id="wpaSecBtn-part2"
+                class="flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-sparkles text-sm"></i>
+          <span>ส่วนที่ 2: ประเด็นท้าทาย (Challenge)</span>
         </button>
       </div>
 
+      <!-- Search + View Switcher + Reset (Edit Mode Only) -->
+      <div class="flex items-center flex-wrap gap-2">
+        <div id="wpaSearchWrap" class="relative flex-1 sm:w-60">
+          <input type="text" id="wpaSearchInput" oninput="wpaRenderItems()" placeholder="ค้นหารหัส, ตัวชี้วัด, หลักฐาน..."
+                 class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-[11px]"></i>
+        </div>
+
+        <!-- View Mode Switcher: Grid / List -->
+        <div id="wpaViewModeWrap" class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
+          <button type="button" id="wpaViewBtn-grid" onclick="wpaSetViewMode('grid')" title="มุมมองการ์ด (2 คอลัมน์)"
+                  class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1">
+            <i class="fa-solid fa-grip"></i><span class="hidden sm:inline text-[11px]">การ์ด</span>
+          </button>
+          <button type="button" id="wpaViewBtn-list" onclick="wpaSetViewMode('list')" title="มุมมองรายการ"
+                  class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1">
+            <i class="fa-solid fa-list"></i><span class="hidden sm:inline text-[11px]">รายการ</span>
+          </button>
+        </div>
+
+        <!-- ปุ่มคืนค่าเริ่มต้น (เฉพาะโหมดแก้ไข) -->
+        <button type="button" onclick="wpaResetDefaultData()" title="คืนค่าข้อมูล ว.PA กลับเป็นค่าเริ่มต้น"
+                class="edit-control hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition border border-rose-200 flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-rotate-left text-[11px]"></i> คืนค่าเริ่มต้น
+        </button>
+      </div>
+    </div>
+
+    <!-- Header Summary Strip -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100">
       <div>
-        <h4 id="tab4ChallengeTitle" class="text-sm sm:text-base font-bold leading-snug text-white"></h4>
-        <p id="tab4ChallengeDesc" class="text-xs text-indigo-100/90 mt-1.5 leading-relaxed font-light"></p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-[11px]">
-        <div class="bg-white/10 rounded-2xl p-3 backdrop-blur-sm border border-white/10">
-          <div class="text-indigo-200 text-[10px] flex items-center gap-1 font-semibold">
-            <i class="fa-solid fa-bullseye text-amber-400"></i> กลุ่มเป้าหมาย
-          </div>
-          <div id="tab4ChallengeTarget" class="font-bold text-white mt-1 leading-snug"></div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h3 id="wpaHeaderTitle" class="text-sm sm:text-base font-bold text-slate-900 font-display">
+            ข้อตกลงในการพัฒนางาน (ว.PA / PA 1/ส) — 3 ด้าน 15 ตัวชี้วัด
+          </h3>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+            ร่างเตรียมความพร้อมสู่ ค.ศ. 1
+          </span>
         </div>
-        <div class="bg-white/10 rounded-2xl p-3 backdrop-blur-sm border border-white/10">
-          <div class="text-indigo-200 text-[10px] flex items-center gap-1 font-semibold">
-            <i class="fa-solid fa-chart-line text-emerald-400"></i> ผลลัพธ์เชิงปริมาณ
-          </div>
-          <div id="tab4ChallengeQuant" class="font-bold text-white mt-1 leading-snug"></div>
-        </div>
-        <div class="bg-white/10 rounded-2xl p-3 backdrop-blur-sm border border-white/10">
-          <div class="text-indigo-200 text-[10px] flex items-center gap-1 font-semibold">
-            <i class="fa-solid fa-star text-amber-300"></i> ผลลัพธ์เชิงคุณภาพ
-          </div>
-          <div id="tab4ChallengeQual" class="font-bold text-white mt-1 leading-snug"></div>
-        </div>
+        <p id="wpaHeaderSubtitle" class="text-[11px] text-slate-500 mt-0.5">
+          ร่องรอยหลักฐานการปฏิบัติงานตามมาตรฐานตำแหน่งครู (เกณฑ์ ก.ค.ศ. ว9/2564)
+        </p>
       </div>
-    </div>
-
-    <!-- Filter Pills & Expand All -->
-    <div class="flex items-center justify-between flex-wrap gap-2 pt-1">
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs max-w-full">
-        <button onclick="tab4FilterDomain('all')" id="tab4FilterBtn-all" class="tab4-filter-btn px-3 py-1 rounded-full font-bold transition bg-indigo-600 text-white shadow-xs shrink-0">
-          ทั้งหมด (15)
-        </button>
-        <button onclick="tab4FilterDomain('domain1')" id="tab4FilterBtn-domain1" class="tab4-filter-btn px-3 py-1 rounded-full font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">
-          ด้านที่ 1: การจัดการเรียนรู้ (8)
-        </button>
-        <button onclick="tab4FilterDomain('domain2')" id="tab4FilterBtn-domain2" class="tab4-filter-btn px-3 py-1 rounded-full font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">
-          ด้านที่ 2: ส่งเสริมสนับสนุน (4)
-        </button>
-        <button onclick="tab4FilterDomain('domain3')" id="tab4FilterBtn-domain3" class="tab4-filter-btn px-3 py-1 rounded-full font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">
-          ด้านที่ 3: พัฒนาวิชาชีพ (3)
-        </button>
+      <div class="flex items-center gap-2 flex-wrap shrink-0 text-[11px]">
+        <span id="wpaSummaryImgBadge" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 flex items-center gap-1">
+          <i class="fa-solid fa-image"></i> แนบภาพแล้ว 0/15
+        </span>
+        <span id="wpaSummaryDriveBadge" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 flex items-center gap-1">
+          <i class="fa-brands fa-google-drive"></i> ลิงก์ Drive 0/15
+        </span>
       </div>
-
-      <div class="flex items-center gap-2 text-xs ml-auto shrink-0">
-        <button onclick="tab4ToggleAllAccordions(true)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold transition text-[11px] flex items-center gap-1">
-          <i class="fa-solid fa-angles-down text-[10px]"></i> ขยายทั้งหมด
-        </button>
-        <button onclick="tab4ToggleAllAccordions(false)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold transition text-[11px] flex items-center gap-1">
-          <i class="fa-solid fa-angles-up text-[10px]"></i> ยุบทั้งหมด
-        </button>
-      </div>
-    </div>
-
-    <!-- Accordion Target for 15 Indicators -->
-    <div id="paDynamicContainer" class="space-y-3.5 text-xs">
-      <!-- Generated dynamically via JS -->
     </div>
   </div>
 
-  <!-- ================= MODAL 1: แก้ไขตัวชี้วัด & แนบไฟล์หลักฐาน ================= -->
-  <div id="tab4EditIndicatorModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl w-full max-w-xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
-      <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-        <div>
-          <span id="modalIndCodeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700"></span>
-          <h4 id="modalIndNameTitle" class="text-sm sm:text-base font-bold text-slate-900 mt-1 leading-snug"></h4>
+  <!-- ================= PART 1: งานตามมาตรฐานตำแหน่ง 3 ด้าน 15 ตัวชี้วัด ================= -->
+  <div id="wpaPart1Section" class="space-y-4">
+    <!-- 2. DOMAIN PROGRESS CARDS (3 ด้านหลัก) -->
+    <div id="wpaDomainCardsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <!-- 3. SMART EVIDENCE FILTER CHIPS -->
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs max-w-full">
+        <button type="button" onclick="wpaSetEvidenceFilter('all')" id="wpaEvFilter-all"
+                class="wpa-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-xs shrink-0">
+          ทั้งหมด
+        </button>
+        <button type="button" onclick="wpaSetEvidenceFilter('has-image')" id="wpaEvFilter-has-image"
+                class="wpa-ev-chip px-3 py-1.5 rounded-xl font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shrink-0">
+          <i class="fa-solid fa-image text-indigo-500 mr-1"></i> มีรูปภาพแล้ว
+        </button>
+        <button type="button" onclick="wpaSetEvidenceFilter('has-drive')" id="wpaEvFilter-has-drive"
+                class="wpa-ev-chip px-3 py-1.5 rounded-xl font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shrink-0">
+          <i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> มีไฟล์ Drive
+        </button>
+        <button type="button" onclick="wpaSetEvidenceFilter('missing-image')" id="wpaEvFilter-missing-image"
+                class="wpa-ev-chip px-3 py-1.5 rounded-xl font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shrink-0">
+          <i class="fa-regular fa-image text-amber-500 mr-1"></i> ยังไม่มีรูปแนบ
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 text-[11px] text-slate-500 font-medium ml-auto">
+        <span id="wpaVisibleCountText">แสดง 0 รายการ</span>
+        <button type="button" id="wpaClearDomainBtn" onclick="wpaFilterDomain('all')"
+                class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold hover:bg-indigo-100 transition">
+          <i class="fa-solid fa-xmark mr-1"></i> แสดงทุกด้าน
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. EVIDENCE CARDS / LIST CONTAINER -->
+    <div id="wpaDynamicContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+
+  <!-- ================= PART 2: ประเด็นท้าทาย (CHALLENGE ISSUE) ================= -->
+  <div id="wpaPart2Section" class="hidden space-y-4">
+    <div id="wpaChallengeContainer" class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+
+  <!-- ================= SLIDE-OVER DRAWER 1: แก้ไขตัวชี้วัด ว.PA (15 ข้อ) ================= -->
+  <div id="wpaEditDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="wpaCloseDrawer()">
+    <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Drawer Header -->
+      <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-start justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <span id="wpaDrawerCodeBadge" class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[10px] font-bold"></span>
+          <h4 id="wpaDrawerTitle" class="text-sm font-bold text-slate-900 font-display mt-1 leading-snug"></h4>
         </div>
-        <button onclick="tab4CloseModal('tab4EditIndicatorModal')" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center text-xs transition">
+        <button type="button" onclick="wpaCloseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-xs">
-        <input type="hidden" id="modalIndCode">
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
+        <input type="hidden" id="wpaDrawerEditCode">
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">ระดับคุณภาพผลการปฏิบัติงาน:</label>
-          <select id="modalIndStatus" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none font-medium text-xs focus:ring-2 focus:ring-indigo-500">
-            <option value="ระดับ 4 (ริเริ่ม พัฒนา)">ระดับ 4 (ริเริ่ม พัฒนา เหนือกว่าเกณฑ์มาตรฐาน)</option>
-            <option value="ระดับ 3 (ปฏิบัติได้ตามมาตรฐาน)">ระดับ 3 (ปฏิบัติได้ตามมาตรฐานที่ ก.ค.ศ. กำหนด)</option>
-            <option value="ระดับ 2 (ต่ำกว่าเกณฑ์ กำลังพัฒนา)">ระดับ 2 (ต่ำกว่าเกณฑ์ กำลังพัฒนา)</option>
-            <option value="ระดับ 1 (ต้องได้รับการส่งเสริม)">ระดับ 1 (ต้องได้รับการส่งเสริม)</option>
-          </select>
+          <label class="block font-bold text-slate-700 mb-1.5">งาน (Tasks) / ผลการปฏิบัติงานที่คาดหวังและดำเนินการจริง:</label>
+          <textarea id="wpaDrawerResultInput" rows="4" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none text-xs focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed" placeholder="บรรยายลักษณะงานและผลลัพธ์ที่เกิดขึ้นกับผู้เรียน..."></textarea>
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">ผลการดำเนินงาน / กระบวนการปฏิบัติงานจริง:</label>
-          <textarea id="modalIndResult" rows="3" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500 leading-relaxed" placeholder="ระบุการปฏิบัติงานตามตัวชี้วัด ว.PA..."></textarea>
+          <label class="block font-bold text-slate-700 mb-1.5">ร่องรอย / เอกสารหลักฐานอ้างอิง:</label>
+          <input type="text" id="wpaDrawerEvidenceInput" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500 focus:bg-white" placeholder="เช่น แผนการจัดการเรียนรู้, สื่อ Interactive, บันทึกหลังสอน">
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">รายการเอกสารอ้างอิง / แหล่งข้อมูล:</label>
-          <input type="text" id="modalIndEvidence" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500" placeholder="เช่น แผนการสอน Active Learning, สื่อ C-ALADIN, ปพ.5">
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">
-            <i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> ลิงก์ไฟล์หลักฐาน (Google Drive URL หรืออัปโหลดไฟล์เอกสาร):
+          <label class="block font-bold text-slate-700 mb-1.5">
+            <i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> ลิงก์ไฟล์หลักฐาน (Google Drive URL หรืออัปโหลด PDF):
           </label>
           <div class="flex items-center gap-2">
-            <input type="url" id="modalIndLink" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500" placeholder="https://drive.google.com/...">
+            <input type="url" id="wpaDrawerLinkInput" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500 focus:bg-white" placeholder="https://drive.google.com/...">
             <label class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold cursor-pointer transition shrink-0 flex items-center gap-1">
               <i class="fa-solid fa-file-arrow-up"></i> อัปโหลดเอกสาร
-              <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" class="hidden" onchange="tab4HandleDocFile(this)">
+              <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" class="hidden" onchange="wpaHandleDocFile(this, 'wpaDrawerLinkInput')">
             </label>
           </div>
         </div>
 
-        <div class="space-y-2 pt-2 border-t border-slate-100">
-          <label class="block font-bold text-slate-700 flex items-center justify-between">
-            <span><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพถ่ายร่องรอยหลักฐานกิจกรรม:</span>
-            <span class="text-[10px] text-slate-400 font-normal">อัปโหลดลง Google Drive อัตโนมัติ</span>
-          </label>
-          
-          <div class="flex items-center gap-2">
-            <label class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold cursor-pointer transition flex items-center gap-1.5 border border-slate-200">
-              <i class="fa-solid fa-arrow-up-from-bracket text-emerald-600"></i> เลือกรูปภาพ
-              <input type="file" id="modalIndFileInput" accept="image/*" class="hidden" onchange="tab4ProcessIndicatorImage(this)">
+        <!-- อัปโหลดภาพ หรือวางลิงก์ URL ภาพ (แสดงเต็มสัดส่วนไม่ตัดขอบ) -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-slate-700"><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพถ่ายร่องรอยหลักฐาน:</label>
+            <span class="text-[10px] text-slate-400">อัปโหลดลง Drive หรือวางลิงก์ภาพ</span>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-from-bracket"></i> เลือกรูปภาพ
+              <input type="file" id="wpaDrawerFileInput" accept="image/*" class="hidden" onchange="wpaHandleImageFile(this)">
             </label>
-            <button type="button" onclick="tab4RemoveIndicatorImage()" id="modalIndRemoveImgBtn" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
-              <i class="fa-regular fa-trash-can mr-1"></i> ลบรูป
+            <button type="button" onclick="wpaRemoveDrawerImage()" id="wpaDrawerRemoveImgBtn" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
+              <i class="fa-regular fa-trash-can mr-1"></i> ลบรูปภาพ
             </button>
           </div>
 
-          <div id="modalIndImgPreviewBox" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 max-h-48 bg-slate-900/5">
-            <img id="modalIndImgPreview" src="" class="w-full h-48 object-contain" alt="Preview">
+          <div class="flex items-center gap-2">
+            <input type="url" id="wpaDrawerImgUrlInput" placeholder="หรือวาง URL รูปภาพ / ลิงก์แชร์ Google Drive"
+                   class="flex-1 p-2 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
+            <button type="button" onclick="wpaApplyDrawerImgUrl()" class="px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shrink-0">
+              ใช้ลิงก์นี้
+            </button>
+          </div>
+
+          <div id="wpaDrawerImgPreviewBox" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-2">
+            <img id="wpaDrawerImgPreview" src="" class="w-full h-auto max-h-72 object-contain mx-auto rounded-xl" alt="ภาพตัวอย่างหลักฐาน">
           </div>
         </div>
       </div>
 
-      <div class="p-4 border-t border-slate-100 flex items-center justify-end gap-2 bg-slate-50">
-        <button onclick="tab4CloseModal('tab4EditIndicatorModal')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">
-          ยกเลิก
-        </button>
-        <button onclick="tab4SaveIndicatorData()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-          <i class="fa-solid fa-check"></i> บันทึกข้อมูล
+      <!-- Drawer Footer -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2 shrink-0">
+        <button type="button" onclick="wpaCloseDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
+        <button type="button" onclick="wpaSaveDrawer()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกข้อมูล
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL 2: แก้ไขประเด็นท้าทาย ================= -->
-  <div id="tab4EditChallengeModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl w-full max-w-xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
-      <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-        <h4 class="text-sm sm:text-base font-bold text-slate-900">แก้ไขข้อตกลงในการพัฒนางานที่เป็นประเด็นท้าทาย (PA 1/ส)</h4>
-        <button onclick="tab4CloseModal('tab4EditChallengeModal')" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center text-xs transition">
+  <!-- ================= SLIDE-OVER DRAWER 2: แก้ไขประเด็นท้าทาย (ส่วนที่ 2) ================= -->
+  <div id="wpaChallengeDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="wpaCloseChallengeDrawer()">
+    <div class="bg-white w-full max-w-xl h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="p-4 sm:p-5 border-b border-slate-100 bg-amber-50/70 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm shrink-0">
+            <i class="fa-solid fa-sparkles"></i>
+          </div>
+          <div class="min-w-0">
+            <h4 class="text-sm font-bold text-slate-900 font-display truncate">แก้ไขประเด็นท้าทายในการพัฒนาผลลัพธ์การเรียนรู้</h4>
+            <p class="text-[10px] text-slate-500">ส่วนที่ 2 ของแบบข้อตกลง ว.PA (PA 1/ส)</p>
+          </div>
+        </div>
+        <button type="button" onclick="wpaCloseChallengeDrawer()" class="w-8 h-8 rounded-full bg-white hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs transition border border-slate-200">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-xs">
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
         <div>
-          <label class="block font-bold text-slate-700 mb-1">ชื่อประเด็นท้าทาย:</label>
-          <input type="text" id="modalChTitle" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
+          <label class="block font-bold text-slate-700 mb-1">ชื่อประเด็นท้าทาย *</label>
+          <input type="text" id="wpaChTitleInput" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-amber-400 font-semibold">
         </div>
         <div>
-          <label class="block font-bold text-slate-700 mb-1">สภาพปัญหาและวิธีดำเนินการ:</label>
-          <textarea id="modalChDesc" rows="3" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
+          <label class="block font-bold text-slate-700 mb-1">1. สภาพปัญหาของผู้เรียนและการจัดการเรียนรู้:</label>
+          <textarea id="wpaChProblemInput" rows="3" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-amber-400 leading-relaxed"></textarea>
         </div>
         <div>
-          <label class="block font-bold text-slate-700 mb-1">กลุ่มเป้าหมาย:</label>
-          <input type="text" id="modalChTarget" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
+          <label class="block font-bold text-slate-700 mb-1">2. วิธีการดำเนินการให้บรรลุผล:</label>
+          <textarea id="wpaChMethodInput" rows="4" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-amber-400 leading-relaxed"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">3.1 ผลลัพธ์เชิงปริมาณ:</label>
+            <textarea id="wpaChQuantInput" rows="3" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-amber-400 leading-relaxed"></textarea>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">3.2 ผลลัพธ์เชิงคุณภาพ:</label>
+            <textarea id="wpaChQualInput" rows="3" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-amber-400 leading-relaxed"></textarea>
+          </div>
         </div>
         <div>
-          <label class="block font-bold text-slate-700 mb-1">ผลลัพธ์เชิงปริมาณ:</label>
-          <input type="text" id="modalChQuant" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
+          <label class="block font-bold text-slate-700 mb-1"><i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> ลิงก์เอกสารประเด็นท้าทาย (PA 1/ส / นวัตกรรม PDF):</label>
+          <div class="flex items-center gap-2">
+            <input type="url" id="wpaChLinkInput" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-amber-400">
+            <label class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold cursor-pointer transition shrink-0 flex items-center gap-1">
+              <i class="fa-solid fa-file-arrow-up"></i> PDF
+              <input type="file" accept=".pdf,.doc,.docx" class="hidden" onchange="wpaHandleDocFile(this, 'wpaChLinkInput')">
+            </label>
+          </div>
         </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">ผลลัพธ์เชิงคุณภาพ:</label>
-          <input type="text" id="modalChQual" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <label class="block font-bold text-slate-700"><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพประกอบนวัตกรรม / ประเด็นท้าทาย:</label>
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-from-bracket"></i> เลือกรูปภาพ
+              <input type="file" accept="image/*" class="hidden" onchange="wpaHandleChallengeImage(this)">
+            </label>
+            <button type="button" id="wpaChRemoveImgBtn" onclick="wpaRemoveChallengeImage()" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
+              <i class="fa-regular fa-trash-can mr-1"></i> ลบรูปภาพ
+            </button>
+          </div>
+          <div id="wpaChImgPreviewBox" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-2">
+            <img id="wpaChImgPreview" src="" class="w-full h-auto max-h-64 object-contain mx-auto rounded-xl" alt="ภาพประเด็นท้าทาย">
+          </div>
         </div>
       </div>
 
-      <div class="p-4 border-t border-slate-100 flex items-center justify-end gap-2 bg-slate-50">
-        <button onclick="tab4CloseModal('tab4EditChallengeModal')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
-        <button onclick="tab4SaveChallengeData()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-          <i class="fa-solid fa-check"></i> บันทึกประเด็นท้าทาย
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-2 shrink-0">
+        <button type="button" onclick="wpaCloseChallengeDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold">ยกเลิก</button>
+        <button type="button" onclick="wpaSaveChallengeDrawer()" class="px-5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกประเด็นท้าทาย
         </button>
       </div>
     </div>
   </div>
 
-  <!-- LIGHTBOX / ZOOM IMAGE MODAL -->
-  <div id="tab4ImageModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="tab4CloseModal('tab4ImageModal')">
-    <div class="relative max-w-4xl max-h-[90vh] flex items-center justify-center" onclick="event.stopPropagation()">
-      <img id="tab4ModalImg" src="" class="max-w-full max-h-[85vh] rounded-2xl object-contain shadow-2xl" alt="Enlarged view">
-      <button onclick="tab4CloseModal('tab4ImageModal')" class="absolute -top-3 -right-3 w-9 h-9 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-sm backdrop-blur-md transition shadow-lg">
+  <!-- ================= LIGHTBOX MODAL (ขยายดูภาพเต็มจอ) ================= -->
+  <div id="wpaImageModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="wpaCloseImageModal()">
+    <div class="relative max-w-5xl max-h-[92vh] flex flex-col items-center justify-center gap-2" onclick="event.stopPropagation()">
+      <img id="wpaModalImg" src="" class="max-w-full max-h-[84vh] rounded-2xl object-contain shadow-2xl bg-black/30" alt="ภาพขยายหลักฐาน ว.PA">
+      <div id="wpaModalCaption" class="text-xs text-slate-200 font-medium bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-md"></div>
+      <button type="button" onclick="wpaCloseImageModal()" class="absolute -top-3 -right-3 w-9 h-9 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-sm backdrop-blur-md transition shadow-lg">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -279,59 +294,98 @@
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 4 LOGIC ENGINE (FIREBASE + DRIVE API) ================= -->
+<!-- ================= JAVASCRIPT: TAB 4 WPA ENGINE ================= -->
 <script>
-var TAB4_DEFAULT_DATA = {
+var WPA_DEFAULT_DATA = {
+  domains: [
+    { id: "domain1", name: "ด้านที่ 1 การจัดการเรียนรู้", icon: "fa-chalkboard-user", color: "indigo", count: 8 },
+    { id: "domain2", name: "ด้านที่ 2 ส่งเสริมและสนับสนุนฯ", icon: "fa-hand-holding-heart", color: "emerald", count: 4 },
+    { id: "domain3", name: "ด้านที่ 3 พัฒนาตนเองและวิชาชีพ", icon: "fa-book-open-reader", color: "amber", count: 3 }
+  ],
+  items: [
+    // ด้านที่ 1: การจัดการเรียนรู้ (8 ตัวชี้วัด)
+    { code: "1.1", domain: "domain1", title: "สร้างและหรือพัฒนาหลักสูตร", result: "วิเคราะห์มาตรฐานการเรียนรู้และตัวชี้วัดกลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี จัดทำรายวิชาวิทยาการคำนวณ อ.1–ป.6 ให้สอดคล้องกับบริบทสถานศึกษาและผู้เรียน", evidence: "หลักสูตรสถานศึกษา, โครงสร้างรายวิชา, คำอธิบายรายวิชา", link: "https://drive.google.com", image: "" },
+    { code: "1.2", domain: "domain1", title: "ออกแบบการจัดการเรียนรู้", result: "ออกแบบหน่วยการเรียนรู้และแผนการจัดการเรียนรู้เชิงรุก (Active Learning) โดยใช้นวัตกรรม C-ALADIN MODEL เพื่อพัฒนาทักษะการคิดเชิงคำนวณ", evidence: "แผนการจัดการเรียนรู้ Active Learning, กำหนดการสอน", link: "https://drive.google.com", image: "" },
+    { code: "1.3", domain: "domain1", title: "จัดกิจกรรมการเรียนรู้", result: "จัดกิจกรรมการเรียนรู้ที่เน้นผู้เรียนเป็นสำคัญ ผสานกิจกรรม Unplugged Coding, บอร์ดเกม และการเขียนโปรแกรม Scratch ให้นักเรียนได้ลงมือปฏิบัติจริง", evidence: "ภาพถ่ายการจัดกิจกรรมการเรียนรู้, บันทึกหลังแผนการสอน", link: "https://drive.google.com", image: "" },
+    { code: "1.4", domain: "domain1", title: "สร้างและหรือพัฒนาสื่อ นวัตกรรม เทคโนโลยี และแหล่งเรียนรู้", result: "พัฒนาสื่อนวัตกรรมเกมการศึกษา HTML5 (Kuan-Niang Arcade 16 ภารกิจ) และสื่อ Interactive Web Apps เพื่อช่วยให้นักเรียนเรียนรู้ได้อย่างสนุกสนาน", evidence: "คลังเกม Kuan-Niang Arcade, สื่อใบงานดิจิทัล", link: "https://mind-soponwit41.github.io/my-arcade-games/", image: "" },
+    { code: "1.5", domain: "domain1", title: "วัดและประเมินผลการเรียนรู้", result: "วัดและประเมินผลตามสภาพจริงด้วยเครื่องมือที่หลากหลาย เช่น แบบประเมินชิ้นงาน Rubric Score, แบบทดสอบออนไลน์ และสังเกตพฤติกรรมการทำงานกลุ่ม", evidence: "ปพ.5, แบบประเมินชิ้นงาน, คลังข้อสอบดิจิทัล", link: "https://drive.google.com", image: "" },
+    { code: "1.6", domain: "domain1", title: "ศึกษา วิเคราะห์ และสังเคราะห์ เพื่อแก้ปัญหาหรือพัฒนาการเรียนรู้", result: "จัดทำวิจัยในชั้นเรียนเรื่องการพัฒนาทักษะการคิดเชิงคำนวณโดยใช้ C-ALADIN MODEL เพื่อแก้ปัญหาการคิดวิเคราะห์เป็นขั้นตอนของนักเรียนชั้น ป.5–ป.6", evidence: "เล่มรายงานวิจัยในชั้นเรียน, บันทึกการวิเคราะห์ผู้เรียน", link: "https://drive.google.com", image: "" },
+    { code: "1.7", domain: "domain1", title: "จัดบรรยากาศที่ส่งเสริมและพัฒนาผู้เรียน", result: "จัดสภาพแวดล้อมห้องปฏิบัติการคอมพิวเตอร์ให้สะอาด ปลอดภัย มีป้ายนิเทศความรู้ และสร้างบรรยากาศเชิงบวกที่เปิดโอกาสให้นักเรียนกล้าซักถามและลงมือทำ", evidence: "ภาพถ่ายบรรยากาศห้องปฏิบัติการคอมพิวเตอร์, กฎกติกาห้องเรียน", link: "https://drive.google.com", image: "" },
+    { code: "1.8", domain: "domain1", title: "อบรมและพัฒนาคุณลักษณะที่ดีของผู้เรียน", result: "ปลูกฝังคุณธรรม จริยธรรม มารยาทในการใช้เทคโนโลยีสารสนเทศอย่างปลอดภัย (Cyber Security) และความรับผิดชอบต่ออุปกรณ์ส่วนรวม", evidence: "บันทึกกิจกรรมโฮมรูม, แบบประเมินคุณลักษณะอันพึงประสงค์", link: "https://drive.google.com", image: "" },
+
+    // ด้านที่ 2: การส่งเสริมและสนับสนุนการจัดการเรียนรู้ (4 ตัวชี้วัด)
+    { code: "2.1", domain: "domain2", title: "จัดทำข้อมูลสารสนเทศของผู้เรียนและรายวิชา", result: "จัดทำระบบบันทึกคะแนนและสารสนเทศผู้เรียนดิจิทัล (ปพ.5 / ปพ.6 และ LikhitTH) เพื่อติดตามพัฒนาการของผู้เรียนเป็นรายบุคคลอย่างเป็นระบบ", evidence: "ระบบ ปพ.5 ดิจิทัล, ข้อมูลสารสนเทศผู้เรียนรายบุคคล", link: "https://drive.google.com", image: "" },
+    { code: "2.2", domain: "domain2", title: "ดำเนินการตามระบบดูแลช่วยเหลือผู้เรียน", result: "ออกเยี่ยมบ้านนักเรียนครบ 100%, คัดกรองนักเรียนผ่านแบบประเมิน SDQ และประสานความร่วมมือกับผู้ปกครองในการดูแลช่วยเหลือนักเรียนอย่างใกล้ชิด", evidence: "รายงานการเยี่ยมบ้านนักเรียน, แบบประเมิน SDQ", link: "https://drive.google.com", image: "" },
+    { code: "2.3", domain: "domain2", title: "ปฏิบัติงานวิชาการ และงานอื่น ๆ ของสถานศึกษา", result: "ปฏิบัติหน้าที่ครบทั้ง 4 ฝ่ายบริหาร (หัวหน้าห้องปฏิบัติการคอมพิวเตอร์, งานพัสดุ, งานวารสาร/เว็บไซต์โรงเรียน และเวรยามประจำวัน)", evidence: "คำสั่งมอบหมายภาระงาน 4 ฝ่าย, วารสารโรงเรียน", link: "https://drive.google.com", image: "" },
+    { code: "2.4", domain: "domain2", title: "ประสานความร่วมมือกับผู้ปกครอง ภาคีเครือข่าย และหรือสถานประกอบการ", result: "สื่อสารและประชาสัมพันธ์กิจกรรมผ่านเพจ Facebook โรงเรียนวัดควนเนียง และร่วมกิจกรรมพัฒนาชุมชนร่วมกับคณะกรรมการสถานศึกษาและผู้ปกครอง", evidence: "ภาพกิจกรรมร่วมกับผู้ปกครองและชุมชน, เพจโรงเรียน", link: "https://drive.google.com", image: "" },
+
+    // ด้านที่ 3: การพัฒนาตนเองและวิชาชีพ (3 ตัวชี้วัด)
+    { code: "3.1", domain: "domain3", title: "พัฒนาตนเองอย่างเป็นระบบและต่อเนื่อง", result: "จัดทำแผนพัฒนาตนเองรายบุคคล (ID PLAN) และเข้ารับการอบรมด้านปัญญาประดิษฐ์ (AI Literacy) และวิทยาการคำนวณอย่างต่อเนื่องเกินเกณฑ์ที่กำหนด", evidence: "เล่ม ID PLAN, เกียรติบัตรการอบรมสะสม", link: "https://drive.google.com", image: "" },
+    { code: "3.2", domain: "domain3", title: "มีส่วนร่วมในการแลกเปลี่ยนเรียนรู้ทางวิชาชีพ (PLC)", result: "เข้าร่วมชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC) โรงเรียนวัดควนเนียง แลกเปลี่ยนแนวทางการใช้ AI และเกมการศึกษาเพื่อยกระดับคุณภาพการเรียนรู้", evidence: "สมุดบันทึกชั่วโมง PLC, ภาพถ่ายกิจกรรมวง PLC", link: "https://drive.google.com", image: "" },
+    { code: "3.3", domain: "domain3", title: "นำความรู้ ความสามารถ ทักษะที่ได้จากการพัฒนาตนเองและวิชาชีพมาใช้", result: "นำองค์ความรู้มาพัฒนาสื่อนวัตกรรมและขยายผลในบทบาทวิทยากรแกนนำ AI Literacy ให้แก่ครูและโรงเรียนเครือข่ายในพื้นที่ภาคใต้", evidence: "หนังสือเชิญวิทยากร สสวท., คู่มืออบรม AI เพื่อนคู่คิด", link: "https://drive.google.com", image: "" }
+  ],
   challenge: {
-    title: "การพัฒนาทักษะการคิดเชิงคำนวณ (Computational Thinking) ด้วยนวัตกรรม C-ALADIN MODEL ผ่านการจัดการเรียนรู้แบบ Active Learning",
-    desc: "แก้ปัญหาผู้เรียนระดับประถมศึกษาที่ยังขาดทักษะการคิดเชิงนามธรรมและการแก้ปัญหาเชิงตรรกะ ด้วยกระบวนการ C-ALADIN MODEL บูรณาการเกมคิดโค้ดดิ้ง Unplugged และสื่อ Interactive Web Apps บนคอมพิวเตอร์อย่างเป็นระบบ",
-    target: "นักเรียนชั้นประถมศึกษาปีที่ 6 โรงเรียนวัดควนเนียง จำนวน 60 คน",
-    quant: "ร้อยละ 80 ของนักเรียนมีผลสัมฤทธิ์ทางการคิดเชิงคำนวณผ่านเกณฑ์ 70% ขึ้นไป",
-    qual: "นักเรียนสามารถคิดวิเคราะห์ แยกย่อยปัญหา ออกแบบอัลกอริทึมแก้ปัญหาจริงได้"
-  },
-  indicators: [
-    { code: "1.1", domain: "domain1", title: "การสร้างและหรือพัฒนาหลักสูตร", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "วิเคราะห์หลักสูตรแกนกลางฯ และจัดทำโครงสร้างรายวิชาวิทยาการคำนวณ บูรณาการทักษะศตวรรษที่ 21 และ AI Literacy สอดคล้องกับบริบทชุมชนควนเนียง", evidence: "หลักสูตรกลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี, กำหนดการสอน", link: "https://drive.google.com", image: "" },
-    { code: "1.2", domain: "domain1", title: "การออกแบบการจัดการเรียนรู้", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "ออกแบบแผนการจัดการเรียนรู้ Active Learning โดยใช้นวัตกรรม C-ALADIN MODEL เน้นการเรียนรู้ผ่านการลงมือปฏิบัติ (Learning by Doing)", evidence: "เล่มแผนการจัดการเรียนรู้ Active Learning รายวิชาเทคโนโลยี (วิทยาการคำนวณ)", link: "https://drive.google.com", image: "" },
-    { code: "1.3", domain: "domain1", title: "การจัดกิจกรรมการเรียนรู้", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "จัดกิจกรรมการเรียนรู้ที่กระตุ้นให้ผู้เรียนฝึกแก้ปัญหา ทั้งการเล่นการ์ดเกม Unplugged และการเขียนคำสั่งควบคุมหุ่นยนต์/โปรแกรม Scratch", evidence: "ภาพถ่ายกิจกรรมการเรียนรู้ในห้องคอมพิวเตอร์, ใบงานกิจกรรม", link: "https://drive.google.com", image: "" },
-    { code: "1.4", domain: "domain1", title: "การสร้างและหรือพัฒนาสื่อ นวัตกรรม เทคโนโลยี และแหล่งเรียนรู้", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "สร้างสรรค์สื่อ Interactive Web Apps วิทยาการคำนวณ C-ALADIN ใช้งานได้ทั้งบนคอมพิวเตอร์และแท็บเล็ต ได้รับรางวัล Best Practice เขตพื้นที่", evidence: "ลิงก์เว็บแอปพลิเคชัน C-ALADIN, โล่/เกียรติบัตรรางวัล Best Practice", link: "https://drive.google.com", image: "" },
-    { code: "1.5", domain: "domain1", title: "การวัดและประเมินผลการเรียนรู้", status: "ระดับ 3 (ปฏิบัติได้ตามมาตรฐาน)", result: "วัดและประเมินผลตามสภาพจริงด้วยรูบริกส์ (Rubric Scores) การประเมินผลงานโปรเจกต์ และแบบทดสอบทักษะกระบวนการคิดเชิงคำนวณ", evidence: "แบบประเมิน Rubric, แบบบันทึกคะแนน ปพ.5, คลังข้อสอบ", link: "https://drive.google.com", image: "" },
-    { code: "1.6", domain: "domain1", title: "การศึกษา วิเคราะห์ สังเคราะห์ เพื่อแก้ไขปัญหาหรือพัฒนาการเรียนรู้", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "จัดทำวิจัยปฏิบัติการในชั้นเรียน เรื่องการพัฒนาทักษะการคิดเชิงคำนวณด้วย C-ALADIN MODEL เพื่อแก้ปัญหานักเรียนที่มีข้อจำกัดด้านการคิดตรรกะ", evidence: "เล่มงานวิจัยในชั้นเรียน (Classroom Action Research)", link: "https://drive.google.com", image: "" },
-    { code: "1.7", domain: "domain1", title: "การจัดบรรยากาศที่ส่งเสริมและพัฒนาผู้เรียน", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "ปรับปรุงห้องปฏิบัติการคอมพิวเตอร์ให้ปลอดภัย มีสุขลักษณะที่ดี มีพื้นที่กิจกรรมกลุ่ม Co-working Space และส่งเสริมการทดลองอย่างอิสระ", evidence: "ภาพบรรยากาศห้องปฏิบัติการคอมพิวเตอร์, ป้ายข้อตกลงห้องเรียน", link: "https://drive.google.com", image: "" },
-    { code: "1.8", domain: "domain1", title: "การอบรมและพัฒนาคุณลักษณะที่ดีของผู้เรียน", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "ปลูกฝังคุณธรรม จริยธรรมการใช้เทคโนโลยีสารสนเทศ (Digital Citizenship) มารยาทในโลกไซเบอร์ และการรักษาความปลอดภัยของข้อมูลส่วนตัว", evidence: "บันทึกการอบรมคุณธรรมประจำสัปดาห์, ภาพกิจกรรมโฮมรูม", link: "https://drive.google.com", image: "" },
-    { code: "2.1", domain: "domain2", title: "การจัดทำข้อมูลสารสนเทศของผู้เรียนและรายวิชา", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "จัดทำระบบสารสนเทศคะแนน ผลการเรียนรู้ และข้อมูลสถิติการเข้าเรียนผ่านระบบดิจิทัล รายงานข้อมูลสะท้อนกลับแก่นักเรียนอย่างรวดเร็ว", evidence: "ระบบแดชบอร์ดสารสนเทศนักเรียน, ไฟล์ชีตบันทึกผลการเรียน", link: "https://drive.google.com", image: "" },
-    { code: "2.2", domain: "domain2", title: "การดำเนินการตามระบบดูแลช่วยเหลือนักเรียน", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "ประสานงานเยี่ยมบ้านนักเรียนชั้น ป.6 ครบ 100% บันทึกคัดกรองพฤติกรรม SDQ และให้การช่วยเหลือกลุ่มเสี่ยงร่วมกับผู้ปกครอง", evidence: "รายงานสรุปการเยี่ยมบ้านนักเรียน, แบบสรุปผลการคัดกรอง SDQ", link: "https://drive.google.com", image: "" },
-    { code: "2.3", domain: "domain2", title: "การปฏิบัติงานทางวิชาการ และงานอื่นๆ ของสถานศึกษา", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "ร่วมขับเคลื่อนงาน 4 ฝ่าย โดยเฉพาะงานฝ่ายงบประมาณ (พัสดุ), ฝ่ายบริหารทั่วไป (โสตทัศนูปกรณ์และเครือข่าย) และสารสนเทศโรงเรียน", evidence: "คำสั่งมอบหมายภารกิจโรงเรียนวัดควนเนียง, รายงานผลการดำเนินงานฝ่าย", link: "https://drive.google.com", image: "" },
-    { code: "2.4", domain: "domain2", title: "การประสานความร่วมมือกับผู้ปกครอง ภาคีเครือข่าย และชุมชน", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "สร้างเครือข่ายความร่วมมือผ่านการประชุมผู้ปกครอง และช่องทางแฟนเพจ Facebook โรงเรียนวัดควนเนียง สื่อสารกิจกรรมการเรียนรู้ต่อเนื่อง", evidence: "ภาพการประชุมผู้ปกครอง, แฟนเพจ Facebook โรงเรียนวัดควนเนียง", link: "https://drive.google.com", image: "" },
-    { code: "3.1", domain: "domain3", title: "การพัฒนาตนเองอย่างเป็นระบบและต่อเนื่อง", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "เข้ารับการอบรมพัฒนาทักษะ AI Literacy, Canva Education และการเขียนโปรแกรมอย่างต่อเนื่อง พร้อมนำความรู้มาเป็นวิทยากรถ่ายทอด", evidence: "เล่ม ID PLAN, วุฒิบัตรวิทยากร AI สสวท., เกียรติบัตรการอบรม", link: "https://drive.google.com", image: "" },
-    { code: "3.2", domain: "domain3", title: "การมีส่วนร่วมในการแลกเปลี่ยนเรียนรู้ทางวิชาชีพ (PLC)", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "เข้าร่วมและเป็นผู้นำกลุ่ม PLC คณะครูโรงเรียนวัดควนเนียง แลกเปลี่ยนประเด็นการจัดกิจกรรม Active Learning และแนวทางแก้ปัญหาการคิดเชิงคำนวณ", evidence: "สมุดบันทึกชั่วโมง PLC, บันทึกข้อตกลงและการสะท้อนคิดหลังการสอน", link: "https://drive.google.com", image: "" },
-    { code: "3.3", domain: "domain3", title: "การนำความรู้ ความสามารถ ทักษะ มาใช้ในการพัฒนานวัตกรรม", status: "ระดับ 4 (ริเริ่ม พัฒนา)", result: "นำองค์ความรู้ด้าน AI และการพัฒนาซอฟต์แวร์ มาสร้างสรรค์เป็นเครื่องมือช่วยสอน บอร์ดเกมการศึกษา และเว็บแอปพลิเคชันเพื่อประโยชน์ของผู้เรียน", evidence: "ชุดนวัตกรรมการเรียนรู้ C-ALADIN, สื่อภาพยนตร์สั้น 'เมล็ดพันธุ์'", link: "https://drive.google.com", image: "" }
-  ]
+    title: "การพัฒนาทักษะการคิดเชิงคำนวณและการแก้ปัญหาอย่างเป็นขั้นตอน รายวิชาวิทยาการคำนวณ ชั้นประถมศึกษาปีที่ 4–6 โดยใช้นวัตกรรม C-ALADIN MODEL ร่วมกับคลังเกม Interactive Web Apps",
+    problem: "นักเรียนระดับชั้นประถมศึกษาตอนปลายบางส่วนยังขาดทักษะการคิดวิเคราะห์แยกแยะปัญหาเป็นขั้นตอนย่อย (Decomposition) และยังไม่สามารถเชื่อมโยงตรรกะอัลกอริทึมไปสู่การเขียนโปรแกรมเบื้องต้นได้อย่างคล่องแคล่ว รวมถึงขาดความกระตือรือร้นเมื่อเรียนด้วยรูปแบบบรรยายแบบเดิม",
+    method: "1. วิเคราะห์หลักสูตรและออกแบบชุดกิจกรรมการเรียนรู้เชิงรุกตามรูปแบบ C-ALADIN MODEL\n2. พัฒนาสื่อเกมการศึกษา HTML5 แบบโต้ตอบ (Interactive Web Apps) และบอร์ดเกม Unplugged Coding ให้สอดคล้องกับตัวชี้วัด ว 4.2\n3. นำไปจัดกิจกรรมการเรียนรู้ในห้องปฏิบัติการคอมพิวเตอร์โดยใช้แนวทางคำถามนำแบบ Socratic Questioning\n4. แลกเปลี่ยนเรียนรู้ในวง PLC เพื่อปรับปรุงสื่อและประเมินผลพัฒนาการของผู้เรียนก่อน-หลังเรียน",
+    quant: "นักเรียนชั้น ป.4–ป.6 ร้อยละ 80 ขึ้นไป มีผลสัมฤทธิ์ทางการเรียนและคะแนนทักษะการคิดเชิงคำนวณผ่านเกณฑ์ที่สถานศึกษากำหนด (ร้อยละ 70 ขึ้นไป) และมีคะแนนหลังเรียนสูงกว่าก่อนเรียน",
+    qual: "นักเรียนมีความสนุกสนาน กระตือรือร้นในการเรียนรู้ สามารถวางแผนแก้ปัญหาอย่างเป็นระบบ ทำงานร่วมกับผู้อื่นได้ดี และสร้างชิ้นงานการเขียนโปรแกรมเบื้องต้นได้ด้วยตนเอง",
+    link: "https://drive.google.com",
+    image: ""
+  }
 };
 
-var tab4Data = null;
-var tab4CurrentDomain = 'all';
-var tab4EditingImgUrl = "";
+var WPA_DOMAIN_COLORS = {
+  indigo: { bg: 'bg-indigo-50', text: 'text-indigo-600', border: 'border-indigo-500', bar: 'bg-indigo-600', ring: 'ring-indigo-200', strip: 'border-l-indigo-500' },
+  emerald: { bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-500', bar: 'bg-emerald-600', ring: 'ring-emerald-200', strip: 'border-l-emerald-500' },
+  amber: { bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-500', bar: 'bg-amber-500', ring: 'ring-amber-200', strip: 'border-l-amber-500' }
+};
 
-async function tab4Init() {
-  if (window.DPAS) {
-    tab4Data = await window.DPAS.loadDoc('tab4_wpa', TAB4_DEFAULT_DATA);
-  }
-  if (!tab4Data || !tab4Data.challenge || !tab4Data.indicators) {
-    tab4Data = JSON.parse(JSON.stringify(TAB4_DEFAULT_DATA));
-  }
+var wpaCurrentSection = 'part1';
+var wpaCurrentDomain = 'all';
+var wpaEvidenceFilter = 'all';
+var wpaViewMode = 'grid';
+var wpaDataStore = null;
+var wpaDrawerImgUrl = '';
+var wpaChallengeTempImg = '';
 
-  const isVisible = localStorage.getItem('kru_wpa_visible') === 'true' || (window.AppState && window.AppState.isPAEnabled);
-  const toggle = document.getElementById('tab4VisibilityToggle');
-  if (toggle) toggle.checked = isVisible;
-  tab4ApplyVisibility(isVisible);
-
-  tab4RenderChallenge();
-  tab4RenderIndicators();
+function wpaConvertDriveImgUrl(url) {
+  const u = (url || '').trim();
+  if (!u) return '';
+  const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m1 && m1[1]) return `https://drive.google.com/thumbnail?id=${m1[1]}&sz=w1200`;
+  const m2 = u.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
+  if (m2 && m2[1]) return `https://drive.google.com/thumbnail?id=${m2[1]}&sz=w1200`;
+  return u;
 }
 
-async function tab4SaveToCloud() {
+function wpaHasValidDrive(link) {
+  return !!(link && link.trim() !== '' && link.trim() !== '#' && link.trim() !== 'https://drive.google.com');
+}
+
+function wpaHasImage(img) {
+  return !!(img && img.trim() !== '');
+}
+
+async function wpaInitData() {
+  if (window.DPAS) {
+    const loaded = await window.DPAS.loadDoc('tab4_wpa', WPA_DEFAULT_DATA);
+    if (loaded && Array.isArray(loaded.items) && loaded.items.length > 0) {
+      wpaDataStore = {
+        domains: WPA_DEFAULT_DATA.domains,
+        items: loaded.items,
+        challenge: { ...WPA_DEFAULT_DATA.challenge, ...(loaded.challenge || {}) }
+      };
+    }
+  }
+  if (!wpaDataStore) {
+    wpaDataStore = JSON.parse(JSON.stringify(WPA_DEFAULT_DATA));
+  }
+}
+
+async function wpaSaveToCloud() {
   if (!window.DPAS) return;
-  const res = await window.DPAS.saveDoc('tab4_wpa', tab4Data);
+  const res = await window.DPAS.saveDoc('tab4_wpa', wpaDataStore);
   if (typeof Swal !== 'undefined') {
     Swal.fire({
       toast: true, position: 'top-end',
@@ -342,299 +396,482 @@ async function tab4SaveToCloud() {
   }
 }
 
-function tab4ToggleVisibility(checked) {
-  localStorage.setItem('kru_wpa_visible', checked ? 'true' : 'false');
-  tab4ApplyVisibility(checked);
-}
+function wpaSwitchSection(sec) {
+  wpaCurrentSection = sec;
+  const b1 = document.getElementById('wpaSecBtn-part1');
+  const b2 = document.getElementById('wpaSecBtn-part2');
+  const p1 = document.getElementById('wpaPart1Section');
+  const p2 = document.getElementById('wpaPart2Section');
+  const searchWrap = document.getElementById('wpaSearchWrap');
+  const viewWrap = document.getElementById('wpaViewModeWrap');
 
-function tab4ForceUnlock() {
-  const toggle = document.getElementById('tab4VisibilityToggle');
-  if (toggle) {
-    toggle.checked = true;
-    tab4ToggleVisibility(true);
-  }
-}
-
-function tab4ApplyVisibility(isVisible) {
-  const lockedView = document.getElementById('tab4LockedView');
-  const activeView = document.getElementById('tab4ActiveView');
-  const badge = document.getElementById('tab4StatusBadge');
-
-  if (isVisible) {
-    lockedView.classList.add('hidden');
-    activeView.classList.remove('hidden');
-    badge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shadow-xs";
-    badge.innerHTML = '<i class="fa-solid fa-circle-check mr-1 text-emerald-600"></i> เปิดโหมดพรีวิว ว.PA';
+  if (sec === 'part1') {
+    b1.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
+    b2.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+    p1.classList.remove('hidden');
+    p2.classList.add('hidden');
+    searchWrap.classList.remove('hidden');
+    viewWrap.classList.remove('hidden');
   } else {
-    lockedView.classList.remove('hidden');
-    activeView.classList.add('hidden');
-    badge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 shadow-xs";
-    badge.innerHTML = '<i class="fa-solid fa-clock-rotate-left mr-1"></i> เตรียมความพร้อมล่วงหน้า';
+    b2.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-amber-600 shadow-xs";
+    b1.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+    p2.classList.remove('hidden');
+    p1.classList.add('hidden');
+    searchWrap.classList.add('hidden');
+    viewWrap.classList.add('hidden');
+    wpaRenderChallenge();
   }
 }
 
-function tab4RenderChallenge() {
-  const ch = tab4Data.challenge;
-  document.getElementById('tab4ChallengeTitle').innerText = ch.title;
-  document.getElementById('tab4ChallengeDesc').innerText = ch.desc;
-  document.getElementById('tab4ChallengeTarget').innerText = ch.target;
-  document.getElementById('tab4ChallengeQuant').innerText = ch.quant;
-  document.getElementById('tab4ChallengeQual').innerText = ch.qual;
+function wpaRenderHeader() {
+  const items = wpaDataStore.items || [];
+  const total = items.length;
+  const imgCount = items.filter(i => wpaHasImage(i.image)).length;
+  const driveCount = items.filter(i => wpaHasValidDrive(i.link)).length;
+  document.getElementById('wpaSummaryImgBadge').innerHTML = `<i class="fa-solid fa-image"></i> แนบภาพแล้ว ${imgCount}/${total}`;
+  document.getElementById('wpaSummaryDriveBadge').innerHTML = `<i class="fa-brands fa-google-drive"></i> ลิงก์ Drive ${driveCount}/${total}`;
 }
 
-function tab4RenderIndicators() {
-  const container = document.getElementById('paDynamicContainer');
-  let items = tab4Data.indicators;
-  if (tab4CurrentDomain !== 'all') {
-    items = items.filter(i => i.domain === tab4CurrentDomain);
-  }
+function wpaRenderDomainCards() {
+  const container = document.getElementById('wpaDomainCardsGrid');
+  const items = wpaDataStore.items || [];
 
-  container.innerHTML = items.map(item => {
-    const isLevel4 = (item.status || '').includes('4');
-    const badgeColor = isLevel4 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200';
-    const hasImage = item.image && item.image.trim() !== "";
-    const hasLink = item.link && item.link.trim() !== "" && item.link !== "#";
+  container.innerHTML = wpaDataStore.domains.map(d => {
+    const inDom = items.filter(i => i.domain === d.id);
+    const total = inDom.length;
+    const ready = inDom.filter(i => wpaHasImage(i.image) || wpaHasValidDrive(i.link)).length;
+    const pct = total > 0 ? Math.round((ready / total) * 100) : 0;
+    const isActive = wpaCurrentDomain === d.id;
+    const c = WPA_DOMAIN_COLORS[d.color] || WPA_DOMAIN_COLORS.indigo;
 
     return `
-      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden transition-all duration-200 hover:border-indigo-300">
-        <div class="p-3.5 sm:p-4 flex items-start justify-between gap-3 cursor-pointer select-none bg-white hover:bg-slate-50/80 transition"
-             onclick="tab4ToggleAccordion('pa-content-${item.code}', 'pa-icon-${item.code}')">
-          <div class="flex items-start gap-2.5 flex-1">
-            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold border border-indigo-200 shrink-0 mt-0.5">
-              ตัวชี้วัดที่ ${item.code}
-            </span>
-            <div>
-              <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${item.title}</h4>
-              <div class="flex items-center gap-2 mt-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeColor}">
-                  <i class="fa-solid fa-check-circle mr-1"></i>${item.status}
-                </span>
-                ${hasImage ? `<span class="text-[10px] text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100 flex items-center gap-1"><i class="fa-solid fa-image"></i> มีรูปภาพ</span>` : ''}
-                ${hasLink ? `<span class="text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 flex items-center gap-1"><i class="fa-brands fa-google-drive"></i> มีลิงก์ Drive</span>` : ''}
-              </div>
-            </div>
+      <button type="button" onclick="wpaFilterDomain('${isActive ? 'all' : d.id}')"
+              class="text-left p-3.5 rounded-2xl bg-white border transition-all duration-200 flex flex-col justify-between gap-2.5 hover:shadow-md ${isActive ? `${c.border} ring-2 ${c.ring} shadow-sm` : 'border-slate-200/90 hover:border-slate-300'}">
+        <div class="flex items-center justify-between gap-2">
+          <div class="w-9 h-9 rounded-xl ${c.bg} ${c.text} flex items-center justify-center text-sm shrink-0">
+            <i class="fa-solid ${d.icon}"></i>
           </div>
-
-          <div class="flex items-center gap-2 shrink-0">
-            <button onclick="event.stopPropagation(); tab4OpenEditIndicatorModal('${item.code}')" 
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-indigo-600 hover:text-indigo-800 text-[11px] font-semibold transition border border-slate-200 flex items-center gap-1">
-              <i class="fa-regular fa-pen-to-square"></i>
-              <span class="hidden sm:inline">แก้ไข</span>
-            </button>
-            <div id="pa-icon-${item.code}" class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500 transition-transform duration-200">
-              <i class="fa-solid fa-chevron-down text-[10px]"></i>
-            </div>
+          <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${total} ตัวชี้วัด</span>
+        </div>
+        <div>
+          <div class="font-bold text-slate-800 text-xs font-display leading-snug">${d.name}</div>
+          <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1">
+            <span>ความพร้อมหลักฐาน</span>
+            <span class="font-bold ${c.text}">${ready}/${total} ข้อ</span>
+          </div>
+          <div class="w-full bg-slate-100 h-1.5 rounded-full mt-1 overflow-hidden">
+            <div class="${c.bar} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
           </div>
         </div>
+      </button>
+    `;
+  }).join('');
 
-        <div id="pa-content-${item.code}" class="hidden border-t border-slate-100 p-4 bg-slate-50/60 space-y-3">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="md:col-span-2 space-y-2">
-              <div>
-                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">ผลการดำเนินงาน / วิธีปฏิบัติงาน:</span>
-                <p class="text-xs text-slate-700 mt-1 leading-relaxed bg-white p-3 rounded-xl border border-slate-200/80">
-                  ${item.result || '<span class="text-slate-400">ยังไม่มีการบันทึกข้อมูล</span>'}
-                </p>
-              </div>
-              <div>
-                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">เอกสารหลักฐานอ้างอิง:</span>
-                <p class="text-xs text-slate-600 mt-1 flex items-center gap-1.5 bg-white p-2.5 rounded-xl border border-slate-200/80">
-                  <i class="fa-regular fa-folder-open text-indigo-500 shrink-0"></i>
-                  <span>${item.evidence || '<span class="text-slate-400">ยังไม่ได้ระบุเอกสารอ้างอิง</span>'}</span>
-                </p>
-              </div>
-              <div class="pt-1 flex items-center gap-2">
-                ${hasLink ? `
-                  <a href="${item.link}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition">
-                    <i class="fa-brands fa-google-drive"></i> เปิดไฟล์ใน Google Drive
-                  </a>
-                ` : `<span class="text-[11px] text-slate-400 italic">ไม่มีลิงก์เอกสารภายนอก</span>`}
-              </div>
-            </div>
+  const clearBtn = document.getElementById('wpaClearDomainBtn');
+  if (clearBtn) clearBtn.classList.toggle('hidden', wpaCurrentDomain === 'all');
+}
 
-            <div class="md:col-span-1">
-              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">ภาพถ่ายร่องรอยผลงาน:</span>
-              ${hasImage ? `
-                <div class="relative rounded-xl overflow-hidden border border-slate-200 group bg-slate-900 cursor-pointer h-36" 
-                     onclick="tab4OpenImageModal('${item.image}')">
-                  <img src="${item.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-95 group-hover:opacity-100" alt="หลักฐาน ว.PA ${item.code}">
-                  <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent flex items-center justify-center transition">
-                    <span class="px-2 py-1 bg-black/60 rounded-md text-[10px] text-white backdrop-blur-xs flex items-center gap-1">
-                      <i class="fa-solid fa-magnifying-glass-plus"></i> คลิกเพื่อขยาย
-                    </span>
-                  </div>
-                </div>
-              ` : `
-                <div class="rounded-xl border border-dashed border-slate-300 bg-white h-36 flex flex-col items-center justify-center text-slate-400 text-xs gap-1">
-                  <i class="fa-regular fa-image text-xl text-slate-300"></i>
-                  <span>ไม่มีภาพแนบ</span>
-                </div>
-              `}
-            </div>
-          </div>
-        </div>
+function wpaFilterDomain(domainId) {
+  wpaCurrentDomain = domainId;
+  wpaRenderDomainCards();
+  wpaRenderItems();
+}
+
+function wpaSetEvidenceFilter(filterKey) {
+  wpaEvidenceFilter = filterKey;
+  document.querySelectorAll('.wpa-ev-chip').forEach(btn => {
+    btn.className = "wpa-ev-chip px-3 py-1.5 rounded-xl font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shrink-0";
+  });
+  const active = document.getElementById(`wpaEvFilter-${filterKey}`);
+  if (active) active.className = "wpa-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-xs shrink-0";
+  wpaRenderItems();
+}
+
+function wpaSetViewMode(mode) {
+  wpaViewMode = mode;
+  const gBtn = document.getElementById('wpaViewBtn-grid');
+  const lBtn = document.getElementById('wpaViewBtn-list');
+  const container = document.getElementById('wpaDynamicContainer');
+  if (mode === 'grid') {
+    gBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    lBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
+    container.className = "grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs";
+  } else {
+    lBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    gBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
+    container.className = "grid grid-cols-1 gap-4 text-xs";
+  }
+  wpaRenderItems();
+}
+
+function wpaRenderItems() {
+  const container = document.getElementById('wpaDynamicContainer');
+  if (!container) return;
+
+  const search = (document.getElementById('wpaSearchInput')?.value || '').toLowerCase().trim();
+  let filtered = wpaDataStore.items || [];
+
+  if (wpaCurrentDomain !== 'all') filtered = filtered.filter(i => i.domain === wpaCurrentDomain);
+  if (wpaEvidenceFilter === 'has-image') filtered = filtered.filter(i => wpaHasImage(i.image));
+  else if (wpaEvidenceFilter === 'has-drive') filtered = filtered.filter(i => wpaHasValidDrive(i.link));
+  else if (wpaEvidenceFilter === 'missing-image') filtered = filtered.filter(i => !wpaHasImage(i.image));
+
+  if (search) {
+    filtered = filtered.filter(item =>
+      item.code.toLowerCase().includes(search) ||
+      item.title.toLowerCase().includes(search) ||
+      (item.result || '').toLowerCase().includes(search) ||
+      (item.evidence || '').toLowerCase().includes(search)
+    );
+  }
+
+  const countText = document.getElementById('wpaVisibleCountText');
+  if (countText) countText.innerText = `แสดง ${filtered.length} จาก ${wpaDataStore.items.length} ตัวชี้วัด`;
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="col-span-full bg-white rounded-3xl p-10 border border-slate-200 text-center text-slate-400 space-y-2">
+        <i class="fa-solid fa-folder-open text-3xl text-slate-300"></i>
+        <p class="font-medium text-xs">ไม่พบตัวชี้วัด ว.PA ที่ตรงกับตัวกรอง</p>
       </div>
+    `;
+    return;
+  }
+
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
+
+  container.innerHTML = filtered.map(item => {
+    const domMeta = wpaDataStore.domains.find(d => d.id === item.domain) || wpaDataStore.domains[0];
+    const c = WPA_DOMAIN_COLORS[domMeta.color] || WPA_DOMAIN_COLORS.indigo;
+    const hasImg = wpaHasImage(item.image);
+    const hasLink = item.link && item.link.trim() !== '' && item.link !== '#';
+
+    return `
+      <article class="bg-white rounded-3xl border border-slate-200/90 border-l-4 ${c.strip} shadow-xs hover:shadow-md transition-all duration-200 p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-lg ${c.bg} ${c.text} text-[11px] font-extrabold font-display">
+                PA ${item.code}
+              </span>
+              <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                ${domMeta.name}
+              </span>
+            </div>
+
+            <button type="button" onclick="wpaOpenDrawer('${item.code}')"
+                    class="edit-control ${isEditMode ? '' : 'hidden'} px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200 flex items-center gap-1 shrink-0 transition">
+              <i class="fa-regular fa-pen-to-square"></i> แก้ไขหลักฐาน
+            </button>
+          </div>
+
+          <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug font-display">
+            ${item.title}
+          </h4>
+
+          ${hasImg ? `
+            <div class="rounded-2xl border border-slate-200/80 bg-slate-50/90 p-2 group cursor-pointer relative overflow-hidden"
+                 onclick="wpaOpenImageModal('${item.image}', 'PA ${item.code} ${item.title.replace(/'/g, "\\'")}')">
+              <img src="${item.image}" loading="lazy"
+                   class="w-full h-auto max-h-[380px] object-contain mx-auto rounded-xl transition duration-300 group-hover:scale-[1.01]"
+                   alt="หลักฐาน PA ${item.code}">
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold backdrop-blur-xs opacity-85 group-hover:opacity-100 transition flex items-center gap-1">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> ขยายเต็มจอ
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="bg-slate-50/80 p-3 rounded-2xl border border-slate-100 space-y-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">งาน (Tasks) และผลลัพธ์การดำเนินการ</span>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              ${item.result || '<span class="text-slate-400 italic">ยังไม่มีการบันทึกรายละเอียด</span>'}
+            </p>
+          </div>
+
+          <div class="flex items-start gap-2 text-[11px] text-slate-600 px-1">
+            <i class="fa-regular fa-folder-open ${c.text} mt-0.5 shrink-0"></i>
+            <span><strong class="text-slate-700">ร่องรอยหลักฐาน:</strong> ${item.evidence || '<span class="text-slate-400">-</span>'}</span>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+          <div class="text-[10px]">
+            ${hasImg
+              ? `<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold border border-indigo-100"><i class="fa-solid fa-image mr-1"></i>มีภาพหลักฐาน</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-400 font-medium">ยังไม่มีภาพแนบ</span>`
+            }
+          </div>
+
+          ${hasLink ? `
+            <a href="${item.link}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition">
+              <i class="fa-brands fa-google-drive text-emerald-600"></i> เปิดเอกสารแนบ
+            </a>
+          ` : `<span class="text-[10px] text-slate-400 italic">ไม่มีลิงก์ไฟล์ภายนอก</span>`}
+        </div>
+      </article>
     `;
   }).join('');
 }
 
-function tab4FilterDomain(domainId) {
-  tab4CurrentDomain = domainId;
-  document.querySelectorAll('.tab4-filter-btn').forEach(btn => {
-    btn.className = "tab4-filter-btn px-3 py-1 rounded-full font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0";
-  });
-  const activeBtn = document.getElementById(`tab4FilterBtn-${domainId}`);
-  if (activeBtn) {
-    activeBtn.className = "tab4-filter-btn px-3 py-1 rounded-full font-bold transition bg-indigo-600 text-white shadow-xs shrink-0";
-  }
-  tab4RenderIndicators();
+// --- RENDER PART 2: CHALLENGE ISSUE ---
+function wpaRenderChallenge() {
+  const container = document.getElementById('wpaChallengeContainer');
+  if (!container) return;
+  const ch = wpaDataStore.challenge || WPA_DEFAULT_DATA.challenge;
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
+  const hasImg = wpaHasImage(ch.image);
+  const hasLink = ch.link && ch.link.trim() !== '' && ch.link !== '#';
+
+  container.innerHTML = `
+    <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+      <div class="space-y-1.5">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[10px] font-bold border border-white/25">
+          <i class="fa-solid fa-sparkles"></i> ส่วนที่ 2: ข้อตกลงในการพัฒนางานที่เป็นประเด็นท้าทาย (PA 1/ส)
+        </span>
+        <h4 class="text-base sm:text-lg font-extrabold font-display leading-snug">${ch.title}</h4>
+      </div>
+      <button type="button" onclick="wpaOpenChallengeDrawer()"
+              class="edit-control ${isEditMode ? '' : 'hidden'} px-3.5 py-2 rounded-xl bg-white text-amber-700 hover:bg-amber-50 text-xs font-bold shadow-sm shrink-0 transition flex items-center gap-1.5">
+        <i class="fa-regular fa-pen-to-square"></i> แก้ไขประเด็นท้าทาย
+      </button>
+    </div>
+
+    <div class="p-5 sm:p-6 space-y-5 text-xs">
+      ${hasImg ? `
+        <div onclick="wpaOpenImageModal('${ch.image}', '${ch.title.replace(/'/g, "\\'")}')"
+             class="rounded-2xl border border-slate-200 bg-slate-50 p-2.5 cursor-pointer relative group">
+          <img src="${ch.image}" class="w-full h-auto max-h-[420px] object-contain mx-auto rounded-xl" alt="ภาพประกอบประเด็นท้าทาย">
+          <span class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold">
+            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>ขยายเต็มจอ
+          </span>
+        </div>
+      ` : ''}
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-1.5">
+          <h5 class="font-bold text-slate-900 font-display flex items-center gap-2 text-xs sm:text-sm">
+            <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-xs">1</span>
+            สภาพปัญหาของผู้เรียนและการจัดการเรียนรู้
+          </h5>
+          <p class="text-slate-600 leading-relaxed whitespace-pre-line pl-8">${ch.problem || '-'}</p>
+        </div>
+
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-1.5">
+          <h5 class="font-bold text-slate-900 font-display flex items-center gap-2 text-xs sm:text-sm">
+            <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs">2</span>
+            วิธีการดำเนินการให้บรรลุผล
+          </h5>
+          <p class="text-slate-600 leading-relaxed whitespace-pre-line pl-8">${ch.method || '-'}</p>
+        </div>
+
+        <div class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-200/70 space-y-1.5">
+          <h5 class="font-bold text-emerald-900 font-display flex items-center gap-2 text-xs sm:text-sm">
+            <i class="fa-solid fa-chart-column text-emerald-600"></i> 3.1 ผลลัพธ์เชิงปริมาณ
+          </h5>
+          <p class="text-slate-700 leading-relaxed whitespace-pre-line">${ch.quant || '-'}</p>
+        </div>
+
+        <div class="bg-indigo-50/50 p-4 rounded-2xl border border-indigo-200/70 space-y-1.5">
+          <h5 class="font-bold text-indigo-900 font-display flex items-center gap-2 text-xs sm:text-sm">
+            <i class="fa-solid fa-star text-indigo-600"></i> 3.2 ผลลัพธ์เชิงคุณภาพ
+          </h5>
+          <p class="text-slate-700 leading-relaxed whitespace-pre-line">${ch.qual || '-'}</p>
+        </div>
+      </div>
+
+      ${hasLink ? `
+        <div class="pt-3 border-t border-slate-100 flex justify-end">
+          <a href="${ch.link}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition">
+            <i class="fa-brands fa-google-drive"></i> เปิดเอกสารประเด็นท้าทาย (PA 1/ส / นวัตกรรม)
+          </a>
+        </div>
+      ` : ''}
+    </div>
+  `;
 }
 
-function tab4ToggleAccordion(contentId, iconId) {
-  const content = document.getElementById(contentId);
-  const icon = document.getElementById(iconId);
-  if (!content) return;
-  const isHidden = content.classList.toggle('hidden');
-  icon.classList.toggle('rotate-180', !isHidden);
-}
-
-function tab4ToggleAllAccordions(expand) {
-  tab4Data.indicators.forEach(item => {
-    const content = document.getElementById(`pa-content-${item.code}`);
-    const icon = document.getElementById(`pa-icon-${item.code}`);
-    if (content && icon) {
-      content.classList.toggle('hidden', !expand);
-      icon.classList.toggle('rotate-180', expand);
-    }
-  });
-}
-
-function tab4OpenEditIndicatorModal(code) {
-  const item = tab4Data.indicators.find(i => i.code === code);
+// --- DRAWER 1: INDICATOR EDIT ---
+function wpaOpenDrawer(code) {
+  const item = wpaDataStore.items.find(i => i.code === code);
   if (!item) return;
+  document.getElementById('wpaDrawerEditCode').value = item.code;
+  document.getElementById('wpaDrawerCodeBadge').innerText = `ตัวชี้วัด PA ${item.code}`;
+  document.getElementById('wpaDrawerTitle').innerText = item.title;
+  document.getElementById('wpaDrawerResultInput').value = item.result || '';
+  document.getElementById('wpaDrawerEvidenceInput').value = item.evidence || '';
+  document.getElementById('wpaDrawerLinkInput').value = item.link || '';
+  document.getElementById('wpaDrawerImgUrlInput').value = '';
+  wpaDrawerImgUrl = item.image || '';
+  wpaUpdateDrawerImgPreview();
+  document.getElementById('wpaEditDrawerBackdrop').classList.remove('hidden');
+}
 
-  document.getElementById('modalIndCode').value = item.code;
-  document.getElementById('modalIndCodeBadge').innerText = `ตัวชี้วัดที่ ${item.code}`;
-  document.getElementById('modalIndNameTitle').innerText = item.title;
-  document.getElementById('modalIndStatus').value = item.status;
-  document.getElementById('modalIndResult').value = item.result || '';
-  document.getElementById('modalIndEvidence').value = item.evidence || '';
-  document.getElementById('modalIndLink').value = item.link || '';
+function wpaCloseDrawer() { document.getElementById('wpaEditDrawerBackdrop').classList.add('hidden'); }
 
-  tab4EditingImgUrl = item.image || "";
-  const previewBox = document.getElementById('modalIndImgPreviewBox');
-  const previewImg = document.getElementById('modalIndImgPreview');
-  const removeBtn = document.getElementById('modalIndRemoveImgBtn');
-
-  if (tab4EditingImgUrl) {
-    previewImg.src = tab4EditingImgUrl;
-    previewBox.classList.remove('hidden');
-    removeBtn.classList.remove('hidden');
+function wpaUpdateDrawerImgPreview() {
+  const box = document.getElementById('wpaDrawerImgPreviewBox');
+  const img = document.getElementById('wpaDrawerImgPreview');
+  const rmBtn = document.getElementById('wpaDrawerRemoveImgBtn');
+  if (wpaDrawerImgUrl) {
+    img.src = wpaDrawerImgUrl;
+    box.classList.remove('hidden');
+    rmBtn.classList.remove('hidden');
   } else {
-    previewImg.src = '';
-    previewBox.classList.add('hidden');
-    removeBtn.classList.add('hidden');
+    img.src = '';
+    box.classList.add('hidden');
+    rmBtn.classList.add('hidden');
   }
-
-  document.getElementById('tab4EditIndicatorModal').classList.remove('hidden');
 }
 
-async function tab4SaveIndicatorData() {
-  const code = document.getElementById('modalIndCode').value;
-  const item = tab4Data.indicators.find(i => i.code === code);
-  if (!item) return;
-
-  item.status = document.getElementById('modalIndStatus').value;
-  item.result = document.getElementById('modalIndResult').value.trim();
-  item.evidence = document.getElementById('modalIndEvidence').value.trim();
-  item.link = document.getElementById('modalIndLink').value.trim();
-  item.image = tab4EditingImgUrl;
-
-  tab4CloseModal('tab4EditIndicatorModal');
-  tab4RenderIndicators();
-  await tab4SaveToCloud();
+function wpaApplyDrawerImgUrl() {
+  const raw = (document.getElementById('wpaDrawerImgUrlInput').value || '').trim();
+  if (!raw) return;
+  wpaDrawerImgUrl = wpaConvertDriveImgUrl(raw);
+  document.getElementById('wpaDrawerImgUrlInput').value = '';
+  wpaUpdateDrawerImgPreview();
 }
 
-async function tab4ProcessIndicatorImage(input) {
-  if (!input.files || !input.files[0] || !window.DPAS) return;
+function wpaRemoveDrawerImage() {
+  wpaDrawerImgUrl = '';
+  document.getElementById('wpaDrawerFileInput').value = '';
+  wpaUpdateDrawerImgPreview();
+}
+
+async function wpaHandleImageFile(input) {
+  if (!input.files?.[0] || !window.DPAS) return;
   Swal.fire({ title: 'กำลังอัปโหลดภาพขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
   const res = await window.DPAS.uploadFile(input.files[0], 'Tab4_WPA', true);
   Swal.close();
-
-  if (res && res.success) {
-    tab4EditingImgUrl = res.url;
-    document.getElementById('modalIndImgPreview').src = tab4EditingImgUrl;
-    document.getElementById('modalIndImgPreviewBox').classList.remove('hidden');
-    document.getElementById('modalIndRemoveImgBtn').classList.remove('hidden');
-  } else {
-    Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
-  }
+  input.value = '';
+  if (res?.success) { wpaDrawerImgUrl = res.url; wpaUpdateDrawerImgPreview(); }
+  else Swal.fire('อัปโหลดไม่สำเร็จ', res?.message || 'เกิดข้อผิดพลาด', 'error');
 }
 
-async function tab4HandleDocFile(input) {
-  if (!input.files || !input.files[0] || !window.DPAS) return;
+async function wpaHandleDocFile(input, targetInputId) {
+  if (!input.files?.[0] || !window.DPAS) return;
   Swal.fire({ title: 'กำลังอัปโหลดเอกสารขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
   const res = await window.DPAS.uploadFile(input.files[0], 'Tab4_WPA_Docs', false);
   Swal.close();
+  input.value = '';
+  if (res?.success) {
+    document.getElementById(targetInputId).value = res.viewUrl || res.url;
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปโหลดเอกสารแล้ว!', showConfirmButton: false, timer: 1800 });
+  } else Swal.fire('อัปโหลดไม่สำเร็จ', res?.message || 'เกิดข้อผิดพลาด', 'error');
+}
 
-  if (res && res.success) {
-    document.getElementById('modalIndLink').value = res.viewUrl || res.url;
-    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปโหลดเอกสารและใส่ลิงก์แล้ว!', showConfirmButton: false, timer: 2000 });
+async function wpaSaveDrawer() {
+  const code = document.getElementById('wpaDrawerEditCode').value;
+  const item = wpaDataStore.items.find(i => i.code === code);
+  if (!item) return;
+  item.result = document.getElementById('wpaDrawerResultInput').value.trim();
+  item.evidence = document.getElementById('wpaDrawerEvidenceInput').value.trim();
+  item.link = document.getElementById('wpaDrawerLinkInput').value.trim();
+  item.image = wpaDrawerImgUrl;
+
+  wpaCloseDrawer();
+  wpaRenderHeader();
+  wpaRenderDomainCards();
+  wpaRenderItems();
+  await wpaSaveToCloud();
+}
+
+// --- DRAWER 2: CHALLENGE ISSUE EDIT ---
+function wpaOpenChallengeDrawer() {
+  const ch = wpaDataStore.challenge || WPA_DEFAULT_DATA.challenge;
+  document.getElementById('wpaChTitleInput').value = ch.title || '';
+  document.getElementById('wpaChProblemInput').value = ch.problem || '';
+  document.getElementById('wpaChMethodInput').value = ch.method || '';
+  document.getElementById('wpaChQuantInput').value = ch.quant || '';
+  document.getElementById('wpaChQualInput').value = ch.qual || '';
+  document.getElementById('wpaChLinkInput').value = ch.link || '';
+  wpaChallengeTempImg = ch.image || '';
+  wpaUpdateChallengeImgPreview();
+  document.getElementById('wpaChallengeDrawerBackdrop').classList.remove('hidden');
+}
+
+function wpaCloseChallengeDrawer() { document.getElementById('wpaChallengeDrawerBackdrop').classList.add('hidden'); }
+
+function wpaUpdateChallengeImgPreview() {
+  const box = document.getElementById('wpaChImgPreviewBox');
+  const img = document.getElementById('wpaChImgPreview');
+  const btn = document.getElementById('wpaChRemoveImgBtn');
+  if (wpaChallengeTempImg) {
+    img.src = wpaChallengeTempImg;
+    box.classList.remove('hidden');
+    btn.classList.remove('hidden');
   } else {
-    Swal.fire('อัปโหลดไม่สำเร็จ', (res && res.message) || 'เกิดข้อผิดพลาด', 'error');
+    img.src = '';
+    box.classList.add('hidden');
+    btn.classList.add('hidden');
   }
 }
 
-function tab4RemoveIndicatorImage() {
-  tab4EditingImgUrl = "";
-  document.getElementById('modalIndFileInput').value = "";
-  document.getElementById('modalIndImgPreview').src = "";
-  document.getElementById('modalIndImgPreviewBox').classList.add('hidden');
-  document.getElementById('modalIndRemoveImgBtn').classList.add('hidden');
+function wpaRemoveChallengeImage() { wpaChallengeTempImg = ''; wpaUpdateChallengeImgPreview(); }
+
+async function wpaHandleChallengeImage(input) {
+  if (!input.files?.[0] || !window.DPAS) return;
+  Swal.fire({ title: 'กำลังอัปโหลดภาพขึ้น Drive...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  const res = await window.DPAS.uploadFile(input.files[0], 'Tab4_WPA', true);
+  Swal.close();
+  input.value = '';
+  if (res?.success) { wpaChallengeTempImg = res.url; wpaUpdateChallengeImgPreview(); }
+  else Swal.fire('อัปโหลดไม่สำเร็จ', res?.message || 'เกิดข้อผิดพลาด', 'error');
 }
 
-function tab4OpenEditChallengeModal() {
-  const ch = tab4Data.challenge;
-  document.getElementById('modalChTitle').value = ch.title;
-  document.getElementById('modalChDesc').value = ch.desc;
-  document.getElementById('modalChTarget').value = ch.target;
-  document.getElementById('modalChQuant').value = ch.quant;
-  document.getElementById('modalChQual').value = ch.qual;
-  document.getElementById('tab4EditChallengeModal').classList.remove('hidden');
-}
-
-async function tab4SaveChallengeData() {
-  tab4Data.challenge = {
-    title: document.getElementById('modalChTitle').value.trim(),
-    desc: document.getElementById('modalChDesc').value.trim(),
-    target: document.getElementById('modalChTarget').value.trim(),
-    quant: document.getElementById('modalChQuant').value.trim(),
-    qual: document.getElementById('modalChQual').value.trim()
+async function wpaSaveChallengeDrawer() {
+  const title = document.getElementById('wpaChTitleInput').value.trim();
+  if (!title) { Swal.fire('กรุณาระบุชื่อประเด็นท้าทาย', '', 'warning'); return; }
+  wpaDataStore.challenge = {
+    title,
+    problem: document.getElementById('wpaChProblemInput').value.trim(),
+    method: document.getElementById('wpaChMethodInput').value.trim(),
+    quant: document.getElementById('wpaChQuantInput').value.trim(),
+    qual: document.getElementById('wpaChQualInput').value.trim(),
+    link: document.getElementById('wpaChLinkInput').value.trim(),
+    image: wpaChallengeTempImg
   };
-
-  tab4CloseModal('tab4EditChallengeModal');
-  tab4RenderChallenge();
-  await tab4SaveToCloud();
+  wpaCloseChallengeDrawer();
+  wpaRenderChallenge();
+  await wpaSaveToCloud();
 }
 
-function tab4OpenImageModal(imgSrc) {
+// --- LIGHTBOX & RESET ---
+function wpaOpenImageModal(imgSrc, caption = '') {
   if (!imgSrc) return;
-  document.getElementById('tab4ModalImg').src = imgSrc;
-  document.getElementById('tab4ImageModal').classList.remove('hidden');
+  document.getElementById('wpaModalImg').src = imgSrc;
+  const cap = document.getElementById('wpaModalCaption');
+  cap.innerText = caption;
+  cap.classList.toggle('hidden', !caption);
+  document.getElementById('wpaImageModal').classList.remove('hidden');
 }
 
-function tab4CloseModal(modalId) {
-  const modal = document.getElementById(modalId);
-  if (modal) modal.classList.add('hidden');
+function wpaCloseImageModal() { document.getElementById('wpaImageModal').classList.add('hidden'); }
+
+async function wpaResetDefaultData() {
+  if (!confirm('ต้องการคืนค่าเริ่มต้นของข้อมูล ว.PA ทั้งหมด (15 ตัวชี้วัด และประเด็นท้าทาย) ใช่หรือไม่?')) return;
+  wpaDataStore = JSON.parse(JSON.stringify(WPA_DEFAULT_DATA));
+  wpaRenderHeader();
+  wpaRenderDomainCards();
+  wpaRenderItems();
+  wpaRenderChallenge();
+  await wpaSaveToCloud();
 }
 
-async function tab4ResetDefaultData() {
-  if (!confirm("คุณต้องการคืนค่าเริ่มต้นของข้อตกลง ว.PA ทั้งหมดใช่หรือไม่?")) return;
-  tab4Data = JSON.parse(JSON.stringify(TAB4_DEFAULT_DATA));
-  tab4RenderChallenge();
-  tab4RenderIndicators();
-  await tab4SaveToCloud();
-}
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    wpaCloseImageModal();
+    wpaCloseDrawer();
+    wpaCloseChallengeDrawer();
+  }
+});
 
-tab4Init();
+(async function initTab4WPA() {
+  await wpaInitData();
+  wpaRenderHeader();
+  wpaRenderDomainCards();
+  wpaRenderItems();
+  wpaRenderChallenge();
+})();
 </script>
