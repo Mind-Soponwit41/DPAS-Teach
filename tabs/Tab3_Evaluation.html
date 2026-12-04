@@ -322,7 +322,42 @@ var EVAL_DOMAIN_COLORS = {
   amber: { bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-500', bar: 'bg-amber-500', ring: 'ring-amber-200', strip: 'border-l-amber-500' },
   purple: { bg: 'bg-purple-50', text: 'text-purple-600', border: 'border-purple-500', bar: 'bg-purple-600', ring: 'ring-purple-200', strip: 'border-l-purple-500' }
 };
+// ตรึงแผงแก้ไขให้อยู่กับหน้าจอจริง (100dvh) และทำให้แถบปุ่มบันทึกด้านล่างลอยติดขอบจอเสมอ
+(function tab3PinSaveControls() {
+  const tabRoot = document.getElementById('tab3-evaluation-content')
+    || document.getElementById('tab-eval-master')
+    || document.querySelector('#tab-3, [id*="eval"]');
+  if (!tabRoot) return;
 
+  // 1. ย้าย Modal/Drawer แบบ fixed ขึ้นไปติด document.body และล็อกความสูงเท่าหน้าจอจริง
+  tabRoot.querySelectorAll('.fixed.inset-0').forEach((overlay) => {
+    if (overlay.id) {
+      document.querySelectorAll(`body > #${overlay.id}`).forEach((dup) => dup.remove());
+    }
+    overlay.style.zIndex = '90';
+    const panel = overlay.querySelector('.h-full');
+    if (panel) {
+      panel.style.height = '100dvh';
+      panel.style.maxHeight = '100dvh';
+    }
+    document.body.appendChild(overlay);
+  });
+
+  // 2. หากมีปุ่ม "บันทึก" อยู่ท้ายหน้า (นอก Modal) ให้ตรึงแบบ sticky ติดขอบล่างหน้าจอขณะเลื่อน
+  tabRoot.querySelectorAll('button').forEach((btn) => {
+    const label = (btn.textContent || '').trim();
+    if (label.includes('บันทึก') && !btn.closest('.fixed')) {
+      const bar = btn.closest('div');
+      if (bar && bar !== tabRoot) {
+        bar.style.position = 'sticky';
+        bar.style.bottom = '14px';
+        bar.style.zIndex = '40';
+        bar.classList.add('shadow-lg', 'backdrop-blur-md');
+      }
+    }
+  });
+})();
+  
 function evalHasValidDrive(link) {
   return !!(link && link.trim() !== "" && link.trim() !== "#" && link.trim() !== "https://drive.google.com");
 }
