@@ -1,8 +1,8 @@
-<!-- ================= TAB 8: การเผยแพร่ผลงาน & สื่อนวัตกรรม (FULL FEATURE EDITION) ================= -->
+<!-- ================= TAB 8: การเผยแพร่ผลงาน & สื่อนวัตกรรม (AUTO-IMPORT DRIVE + FALLBACK + PORTAL) ================= -->
 <div id="tab8-dissemination-content" class="space-y-5 font-sans">
 
   <!-- 1. HEADER & TOOLBAR -->
-  <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-xs space-y-4">
+  <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -29,7 +29,7 @@
         <!-- สลับมุมมอง 2 / 3 ช่อง -->
         <div class="hidden md:inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
           <button type="button" id="tab8ColsBtn-2" onclick="tab8SetGridCols(2)" title="แสดงแถวละ 2 การ์ด"
-                  class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1">
+                  class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1">
             <i class="fa-solid fa-table-columns"></i><span class="text-[11px]">2 ช่อง</span>
           </button>
           <button type="button" id="tab8ColsBtn-3" onclick="tab8SetGridCols(3)" title="แสดงแถวละ 3 การ์ด"
@@ -100,7 +100,7 @@
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
     <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-semibold max-w-full">
       <button type="button" onclick="tab8FilterCat('all')" id="tab8CatBtn-all"
-              class="tab8-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0">
+              class="tab8-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-sm transition shrink-0">
         ทั้งหมด
       </button>
       <button type="button" onclick="tab8FilterCat('webapp')" id="tab8CatBtn-webapp"
@@ -123,7 +123,7 @@
 
     <div class="flex items-center gap-2 shrink-0 ml-auto">
       <button type="button" id="tab8ActiveTagChip" onclick="tab8FilterByTag('')"
-              class="hidden px-2.5 py-1 rounded-xl bg-indigo-600 text-white text-[11px] font-bold flex items-center gap-1.5 shadow-xs transition hover:bg-indigo-700">
+              class="hidden px-2.5 py-1 rounded-xl bg-indigo-600 text-white text-[11px] font-bold flex items-center gap-1.5 shadow-sm transition hover:bg-indigo-700">
         <span id="tab8ActiveTagText">#tag</span>
         <i class="fa-solid fa-xmark text-[10px]"></i>
       </button>
@@ -137,11 +137,11 @@
   </div>
 
   <!-- ================= 5. SLIDE-OVER DRAWER: เพิ่ม/แก้ไขผลงานเผยแพร่ ================= -->
-  <div id="tab8DrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="tab8CloseDrawer()">
-    <div class="bg-white w-full max-w-xl h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
-      <!-- Drawer Header -->
+  <div id="tab8DrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end" onclick="tab8CloseDrawer()">
+    <div class="bg-white w-full max-w-xl h-[100dvh] max-h-[100dvh] shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Drawer Header (มีปุ่มบันทึกด่วนด้านบน) -->
       <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0 border border-indigo-100">
             <i class="fa-solid fa-share-nodes"></i>
           </div>
@@ -150,9 +150,14 @@
             <p class="text-[10px] text-slate-500">รองรับลิงก์เว็บแอป, วารสาร PDF, วิดีโอ YouTube/Facebook และรูปภาพสูงสุด 12 ภาพ</p>
           </div>
         </div>
-        <button type="button" onclick="tab8CloseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="tab8SaveItem()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
+            <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก
+          </button>
+          <button type="button" onclick="tab8CloseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
 
       <!-- Drawer Body -->
@@ -215,7 +220,7 @@
 
         <!-- ลิงก์เผยแพร่หลัก (รองรับ Web App, PDF, Facebook, Canva, Drive) -->
         <div class="p-3.5 rounded-2xl bg-indigo-50/50 border border-indigo-200/80 space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <label class="font-bold text-slate-800 flex items-center gap-1.5">
               <i class="fa-solid fa-globe text-indigo-600"></i>
               <span>ลิงก์ผลงาน / เว็บแอป / ไฟล์วารสาร PDF</span>
@@ -235,7 +240,7 @@
 
         <!-- ลิงก์วิดีโอ YouTube / Facebook (เล่นบนการ์ดได้ทันที) -->
         <div class="p-3.5 rounded-2xl bg-rose-50/50 border border-rose-200/80 space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <label class="font-bold text-slate-800 flex items-center gap-1.5">
               <i class="fa-brands fa-youtube text-rose-600"></i>
               <i class="fa-brands fa-facebook text-blue-600"></i>
@@ -248,7 +253,7 @@
                  class="w-full p-2.5 bg-white border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-rose-400">
         </div>
 
-        <!-- ระบบแนบรูปภาพ 2 ช่องทาง (อัปโหลดขึ้น Drive หรือ วางทีเดียวหลาย URL สูงสุด 12 ภาพ) -->
+        <!-- ระบบแนบรูปภาพ 2 ช่องทาง (อัปโหลดขึ้น Drive หรือ วางหลาย URL — ดูดรูปโซเชียลเก็บถาวรอัตโนมัติ) -->
         <div class="space-y-3 pt-3 border-t border-slate-100">
           <div class="flex items-center justify-between">
             <label class="font-bold text-slate-700"><i class="fa-solid fa-images text-indigo-600 mr-1"></i> ภาพหน้าปก / ตัวอย่างหน้าจอ / วารสาร (สูงสุด 12 ภาพ):</label>
@@ -260,12 +265,15 @@
               <i class="fa-solid fa-cloud-arrow-up"></i> อัปโหลดภาพขึ้น Drive
               <input type="file" id="tab8FileInput" accept="image/*" multiple class="hidden" onchange="tab8HandleImagesUpload(this)">
             </label>
+            <button type="button" id="tab8RemoveAllImgBtn" onclick="tab8ClearAllDrawerImages()" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
+              <i class="fa-regular fa-trash-can mr-1"></i> ล้างรูปทั้งหมด
+            </button>
             <span class="text-[10px] text-slate-400">หรือวางลิงก์รูปภาพทีละหลายลิงก์ด้านล่าง</span>
           </div>
 
           <div class="space-y-2">
             <textarea id="tab8InputImgUrlDirect" rows="3"
-                      placeholder="วาง URL รูปภาพได้ทีละหลายลิงก์ (ขึ้นบรรทัดใหม่ทีละลิงก์ หรือคั่นด้วยเครื่องหมาย , )&#10;รองรับทั้งลิงก์เว็บทั่วไปและลิงก์แชร์ Google Drive"
+                      placeholder="วาง URL รูปภาพได้ทีละหลายลิงก์ (ขึ้นบรรทัดใหม่ทีละลิงก์ หรือคั่นด้วยเครื่องหมาย , )&#10;รองรับลิงก์เว็บทั่วไป, Google Drive, path ./ และลิงก์รูปสดจาก Facebook (ดูดเก็บลง Drive อัตโนมัติ)"
                       class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed"></textarea>
             <div class="flex justify-end">
               <button type="button" onclick="tab8AddImageByUrl()"
@@ -290,8 +298,8 @@
   </div>
 
   <!-- ================= 6. LIVE PREVIEW MODAL (ทดลองใช้ Web App / อ่านวารสาร PDF) ================= -->
-  <div id="tab8LivePreviewModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5" onclick="tab8CloseLivePreview()">
-    <div class="bg-white rounded-3xl w-full max-w-6xl h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+  <div id="tab8LivePreviewModal" class="hidden fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5" onclick="tab8CloseLivePreview()">
+    <div class="bg-white rounded-3xl w-full max-w-6xl h-[92dvh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
       <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs shrink-0">
@@ -305,7 +313,7 @@
 
         <div class="flex items-center gap-2 shrink-0">
           <a id="tab8PreviewNewTabBtn" href="#" target="_blank" rel="noopener noreferrer"
-             class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-xs">
+             class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             <span class="hidden sm:inline">เปิดแท็บใหม่เต็มจอ</span>
           </a>
@@ -316,15 +324,19 @@
         </div>
       </div>
 
-      <div class="flex-1 bg-slate-100 relative">
+      <div class="flex-1 bg-slate-100 relative min-h-0">
         <iframe id="tab8LivePreviewIframe" src="" class="w-full h-full border-0 bg-white"
                 allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe>
+      </div>
+
+      <div class="px-4 py-2 bg-slate-50 border-t border-slate-200 text-[10px] text-slate-500 flex items-center justify-between gap-2 shrink-0">
+        <span><i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>หากหน้าเว็บปลายทางไม่แสดงผลในกรอบ (บางเว็บไซต์ไม่อนุญาตให้ฝัง) กรุณากดปุ่ม <b>เปิดแท็บใหม่เต็มจอ</b> ด้านบน</span>
       </div>
     </div>
   </div>
 
   <!-- ================= 7. QR CODE MODAL ประจำผลงาน ================= -->
-  <div id="tab8QrModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="tab8CloseQrModal()">
+  <div id="tab8QrModal" class="hidden fixed inset-0 z-[95] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="tab8CloseQrModal()">
     <div class="bg-white rounded-3xl w-full max-w-sm p-6 text-center space-y-4 shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between">
         <h4 class="text-sm font-bold text-slate-900 font-display flex items-center gap-2">
@@ -355,8 +367,8 @@
   </div>
 
   <!-- ================= 8. DETAIL & FULL GALLERY MODAL ================= -->
-  <div id="tab8DetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="tab8CloseDetailModal()">
-    <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+  <div id="tab8DetailModal" class="hidden fixed inset-0 z-[95] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="tab8CloseDetailModal()">
+    <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[92dvh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
       <!-- Header -->
       <div class="p-4 border-b border-slate-100 flex items-start justify-between gap-3 bg-slate-50 shrink-0">
         <div class="min-w-0 space-y-1">
@@ -374,16 +386,17 @@
 
         <div id="tab8DetailImageSection" class="hidden space-y-2">
           <div class="relative rounded-2xl bg-slate-900/95 p-2 flex items-center justify-center min-h-[240px]">
-            <img id="tab8DetailMainImg" src="" class="max-w-full max-h-[54vh] object-contain rounded-xl" alt="ภาพผลงาน">
+            <img id="tab8DetailMainImg" src="" referrerpolicy="no-referrer" onerror="tab8HandleImgError(this)"
+                 class="max-w-full max-h-[54vh] object-contain rounded-xl" alt="ภาพผลงาน">
             <button type="button" id="tab8PrevImgBtn" onclick="tab8StepDetailImg(-1)"
-                    class="hidden absolute left-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition">
+                    class="hidden absolute left-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition z-10">
               <i class="fa-solid fa-chevron-left text-xs"></i>
             </button>
             <button type="button" id="tab8NextImgBtn" onclick="tab8StepDetailImg(1)"
-                    class="hidden absolute right-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition">
+                    class="hidden absolute right-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition z-10">
               <i class="fa-solid fa-chevron-right text-xs"></i>
             </button>
-            <span id="tab8DetailImgCounter" class="hidden absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-black/65 text-white text-[10px] font-bold"></span>
+            <span id="tab8DetailImgCounter" class="hidden absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-black/65 text-white text-[10px] font-bold z-10"></span>
           </div>
           <div id="tab8DetailThumbs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
         </div>
@@ -427,7 +440,7 @@
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 8 DISSEMINATION ENGINE ================= -->
+<!-- ================= JAVASCRIPT: TAB 8 DISSEMINATION ENGINE (AUTO-IMPORT DRIVE + FALLBACK + PORTAL) ================= -->
 <script>
 var TAB8_MAX_IMAGES = 12;
 
@@ -507,45 +520,139 @@ var tab8DetailItem = null;
 var tab8DetailImgIndex = 0;
 var tab8CurrentQrUrl = '';
 
-// --- ตัวแปลงลิงก์ภาพ Google Drive ---
+function tab8EscHtml(str) {
+  return String(str == null ? '' : str).replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[m]));
+}
+
+function tab8SafeHref(url) {
+  const u = (url || '').trim();
+  if (/^(https?:\/\/|\.\/)/i.test(u)) return u;
+  return '';
+}
+
+async function tab8CopyText(text, successTitle) {
+  if (!text) return;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: successTitle, showConfirmButton: false, timer: 1600 });
+  } catch (err) {
+    Swal.fire({ toast: true, position: 'top-end', icon: 'error', title: 'คัดลอกไม่สำเร็จ', showConfirmButton: false, timer: 1800 });
+  }
+}
+
+// ย้าย Modal และ Drawer ทั้งหมดของ Tab 8 ไปติดที่ document.body โดยตรง เพื่อให้แสดงกึ่งกลางหน้าจอจริงเสมอ
+function tab8MountModalsToBody() {
+  const modalIds = [
+    'tab8DrawerBackdrop',
+    'tab8LivePreviewModal',
+    'tab8QrModal',
+    'tab8DetailModal'
+  ];
+  const root = document.getElementById('tab8-dissemination-content');
+  modalIds.forEach(id => {
+    document.querySelectorAll('body > #' + id).forEach(oldEl => oldEl.remove());
+    const el = root ? root.querySelector('#' + id) : document.getElementById(id);
+    if (el && el.parentElement !== document.body) {
+      document.body.appendChild(el);
+    }
+  });
+}
+
+function tab8ExtractDriveId(url) {
+  const u = (url || '').trim();
+  if (!u) return '';
+  if (window.DPAS && typeof window.DPAS.extractDriveFileId === 'function') {
+    return window.DPAS.extractDriveFileId(u);
+  }
+  const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m1 && m1[1]) return m1[1];
+  const m2 = u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:.*&)?id=([a-zA-Z0-9_-]+)/);
+  if (m2 && m2[1]) return m2[1];
+  const m3 = u.match(/lh[3-6]\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+  if (m3 && m3[1]) return m3[1];
+  return '';
+}
+
+function tab8IsExpiringUrl(url) {
+  if (window.DPAS && typeof window.DPAS.isExpiringSocialUrl === 'function') {
+    return window.DPAS.isExpiringSocialUrl(url);
+  }
+  return /(fbcdn\.net|scontent|cdninstagram\.com|tiktokcdn\.com)/i.test(url || '');
+}
+
+// --- ตัวแปลงลิงก์ภาพ Google Drive เป็นลิงก์ตรง lh3 ---
 function tab8ConvertDriveImgUrl(url) {
   const u = (url || '').trim();
   if (!u) return '';
-  const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if (m1 && m1[1]) return `https://drive.google.com/thumbnail?id=${m1[1]}&sz=w1200`;
-  const m2 = u.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
-  if (m2 && m2[1]) return `https://drive.google.com/thumbnail?id=${m2[1]}&sz=w1200`;
+  if (window.DPAS && typeof window.DPAS.toDriveDirectUrl === 'function') {
+    return window.DPAS.toDriveDirectUrl(u);
+  }
+  const id = tab8ExtractDriveId(u);
+  if (id) return `https://lh3.googleusercontent.com/d/${id}`;
   return u;
 }
 
-// --- ตัวตรวจจับแพลตฟอร์มอัตโนมัติ (Smart Platform Badges) ---
-function tab8DetectPlatform(url) {
-  const u = (url || '').trim();
-  if (!u || u === '#') return null;
-  if (/github\.io|github\.com/i.test(u)) return { name: 'GitHub Pages', icon: 'fa-brands fa-github', cls: 'bg-slate-900 text-white border-slate-800', canEmbed: true };
-  if (/drive\.google\.com/i.test(u)) return { name: 'Google Drive / PDF', icon: 'fa-brands fa-google-drive', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', canEmbed: /\/file\/d\//.test(u) };
-  if (/canva\.com/i.test(u)) return { name: 'Canva', icon: 'fa-solid fa-palette', cls: 'bg-cyan-50 text-cyan-700 border-cyan-200', canEmbed: true };
-  if (/youtube\.com|youtu\.be/i.test(u)) return { name: 'YouTube', icon: 'fa-brands fa-youtube', cls: 'bg-rose-50 text-rose-700 border-rose-200', canEmbed: true };
-  if (/facebook\.com|fb\.watch/i.test(u)) return { name: 'Facebook', icon: 'fa-brands fa-facebook', cls: 'bg-blue-50 text-blue-700 border-blue-200', canEmbed: false };
-  if (/\.pdf(\?|$)/i.test(u)) return { name: 'PDF Document', icon: 'fa-regular fa-file-pdf', cls: 'bg-rose-50 text-rose-700 border-rose-200', canEmbed: true };
-  return { name: 'Website / Web App', icon: 'fa-solid fa-globe', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200', canEmbed: true };
+function tab8ResetImgState(imgEl) {
+  if (!imgEl) return;
+  delete imgEl.dataset.retried;
+  delete imgEl.dataset.fallbackShown;
+  imgEl.classList.remove('hidden');
+  imgEl.parentNode?.querySelectorAll('.tab8-img-error').forEach(el => el.remove());
 }
 
-// --- ตัวสร้างลิงก์ Embed สำหรับ Live Preview Modal (Web App / PDF) ---
-function tab8BuildLivePreviewUrl(url) {
-  const u = (url || '').trim();
-  const driveMatch = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if (driveMatch && driveMatch[1]) {
-    return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+function tab8HandleImgError(imgEl) {
+  if (!imgEl) return;
+  const src = imgEl.getAttribute('src') || '';
+  const id = tab8ExtractDriveId(src);
+
+  // ลองสลับระหว่าง lh3 กับ thumbnail อัตโนมัติ 1 ครั้งสำหรับไฟล์ Google Drive
+  if (id && !imgEl.dataset.retried) {
+    imgEl.dataset.retried = '1';
+    imgEl.src = src.includes('googleusercontent.com')
+      ? `https://drive.google.com/thumbnail?id=${id}&sz=w1200`
+      : `https://lh3.googleusercontent.com/d/${id}`;
+    return;
   }
-  const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-  if (ytMatch && ytMatch[1]) {
-    return `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
+
+  if (imgEl.dataset.fallbackShown) return;
+  imgEl.dataset.fallbackShown = '1';
+  const isExpiredSocial = tab8IsExpiringUrl(src);
+  const isCompact = imgEl.dataset.compact === '1';
+  imgEl.classList.add('hidden');
+
+  const box = document.createElement('div');
+  if (isCompact) {
+    box.className = 'tab8-img-error flex flex-col items-center justify-center gap-0.5 text-center p-1 w-full h-full rounded-lg bg-slate-100 border border-dashed border-slate-300 text-slate-500';
+    box.innerHTML = `
+      <i class="fa-solid fa-link-slash text-xs text-rose-400"></i>
+      <span class="text-[9px] font-bold leading-tight">${isExpiredSocial ? 'ลิงก์หมดอายุ' : 'โหลดภาพไม่ได้'}</span>
+    `;
+  } else {
+    box.className = 'tab8-img-error flex flex-col items-center justify-center gap-1.5 text-center p-4 w-full h-full min-h-[160px] rounded-xl bg-slate-100 border border-dashed border-slate-300 text-slate-500';
+    box.innerHTML = `
+      <i class="fa-solid fa-link-slash text-xl text-rose-400"></i>
+      <span class="text-xs font-bold text-slate-600">${isExpiredSocial ? 'ลิงก์ภาพจากโซเชียลหมดอายุแล้ว' : 'ไม่สามารถโหลดภาพนี้ได้'}</span>
+      <span class="text-[10px] text-slate-400 leading-snug">${isExpiredSocial ? 'กรุณาลบออกแล้ววางลิงก์สดใหม่ (ระบบจะดูดเข้า Drive ให้) หรือกดอัปโหลดไฟล์ภาพแทน' : 'ตรวจสอบการแชร์ไฟล์ Google Drive (ทุกคนที่มีลิงก์) หรืออัปโหลดภาพใหม่'}</span>
+    `;
   }
-  if (/canva\.com\/design\//i.test(u) && !u.includes('embed')) {
-    return u.includes('?') ? `${u}&embed` : `${u}?embed`;
-  }
-  return u;
+  imgEl.parentNode?.insertBefore(box, imgEl.nextSibling);
 }
 
 // --- ตัวสร้าง Embed Iframe สำหรับวิดีโอ YouTube / Facebook ---
@@ -562,18 +669,64 @@ function tab8GetVideoEmbedInfo(url) {
   return null;
 }
 
+// --- ตัวตรวจจับแพลตฟอร์มอัตโนมัติ (Smart Platform Badges) ---
+function tab8DetectPlatform(url) {
+  const u = tab8SafeHref(url);
+  if (!u || u === '#') return null;
+  if (/github\.io/i.test(u)) return { name: 'GitHub Pages', icon: 'fa-brands fa-github', cls: 'bg-slate-900 text-white border-slate-800', canEmbed: true };
+  if (/github\.com/i.test(u)) return { name: 'GitHub Repo', icon: 'fa-brands fa-github', cls: 'bg-slate-900 text-white border-slate-800', canEmbed: false };
+  if (/drive\.google\.com/i.test(u)) {
+    const isFile = !!tab8ExtractDriveId(u) && !/\/drive\/folders\//i.test(u);
+    return { name: 'Google Drive / PDF', icon: 'fa-brands fa-google-drive', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', canEmbed: isFile };
+  }
+  if (/canva\.com/i.test(u)) return { name: 'Canva', icon: 'fa-solid fa-palette', cls: 'bg-cyan-50 text-cyan-700 border-cyan-200', canEmbed: /canva\.com\/design\//i.test(u) };
+  if (/youtube\.com|youtu\.be/i.test(u)) return { name: 'YouTube', icon: 'fa-brands fa-youtube', cls: 'bg-rose-50 text-rose-700 border-rose-200', canEmbed: !!tab8GetVideoEmbedInfo(u) };
+  if (/facebook\.com|fb\.watch/i.test(u)) return { name: 'Facebook', icon: 'fa-brands fa-facebook', cls: 'bg-blue-50 text-blue-700 border-blue-200', canEmbed: false };
+  if (/\.pdf(\?|$)/i.test(u)) return { name: 'PDF Document', icon: 'fa-regular fa-file-pdf', cls: 'bg-rose-50 text-rose-700 border-rose-200', canEmbed: true };
+  return { name: 'Website / Web App', icon: 'fa-solid fa-globe', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200', canEmbed: true };
+}
+
+// --- ตัวสร้างลิงก์ Embed สำหรับ Live Preview Modal (Web App / PDF) ---
+function tab8BuildLivePreviewUrl(url) {
+  const u = tab8SafeHref(url);
+  if (!u) return '';
+  const driveId = tab8ExtractDriveId(u);
+  if (driveId && /drive\.google\.com/i.test(u) && !/\/drive\/folders\//i.test(u)) {
+    return `https://drive.google.com/file/d/${driveId}/preview`;
+  }
+  const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  if (ytMatch && ytMatch[1]) {
+    return `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
+  }
+  if (/canva\.com\/design\//i.test(u) && !/[?&]embed(=|&|$)/i.test(u)) {
+    return u.includes('?') ? `${u}&embed` : `${u}?embed`;
+  }
+  return u;
+}
+
+function tab8ParseTags(raw) {
+  let list = [];
+  if (Array.isArray(raw)) list = raw;
+  else if (typeof raw === 'string' && raw.trim()) list = raw.split(',');
+  const seen = new Set();
+  const out = [];
+  list.forEach(t => {
+    const clean = String(t || '').replace(/^#/, '').trim();
+    const key = clean.toLowerCase();
+    if (clean && !seen.has(key)) {
+      seen.add(key);
+      out.push(clean);
+    }
+  });
+  return out;
+}
+
 function tab8NormalizeItem(item) {
   let imgs = [];
   if (Array.isArray(item.images)) {
     imgs = item.images.map(tab8ConvertDriveImgUrl).filter(Boolean);
   } else if (item.image && item.image.trim()) {
     imgs = [tab8ConvertDriveImgUrl(item.image)];
-  }
-  let tags = [];
-  if (Array.isArray(item.tags)) {
-    tags = item.tags.map(t => String(t).replace(/^#/, '').trim()).filter(Boolean);
-  } else if (typeof item.tags === 'string' && item.tags.trim()) {
-    tags = item.tags.split(',').map(t => t.replace(/^#/, '').trim()).filter(Boolean);
   }
   return {
     id: item.id || ('dis-' + Date.now() + Math.random().toString(36).slice(2, 5)),
@@ -585,13 +738,14 @@ function tab8NormalizeItem(item) {
     desc: item.desc || '',
     url: (item.url || item.link || '').trim(),
     videoUrl: (item.videoUrl || '').trim(),
-    tags,
+    tags: tab8ParseTags(item.tags),
     images: imgs,
     clicks: Number(item.clicks) || 0
   };
 }
 
 async function tab8Init() {
+  tab8MountModalsToBody();
   if (window.DPAS) {
     const loaded = await window.DPAS.loadDoc('tab8_dissemination', TAB8_DEFAULT_ITEMS);
     tab8Items = Array.isArray(loaded) ? loaded.map(tab8NormalizeItem) : TAB8_DEFAULT_ITEMS.map(tab8NormalizeItem);
@@ -608,8 +762,8 @@ async function tab8SaveToCloud(silent = false) {
   if (!silent && typeof Swal !== 'undefined') {
     Swal.fire({
       toast: true, position: 'top-end',
-      icon: res.success ? 'success' : 'warning',
-      title: res.success ? 'บันทึกข้อมูลการเผยแพร่ลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
+      icon: res && res.success ? 'success' : 'warning',
+      title: res && res.success ? 'บันทึกข้อมูลการเผยแพร่ลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
       showConfirmButton: false, timer: 1800
     });
   }
@@ -629,7 +783,7 @@ function tab8FilterCat(cat) {
     b.className = "tab8-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0";
   });
   const active = document.getElementById(`tab8CatBtn-${cat}`);
-  if (active) active.className = "tab8-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0";
+  if (active) active.className = "tab8-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-sm transition shrink-0";
   tab8RenderGrid();
 }
 
@@ -653,11 +807,11 @@ function tab8SetGridCols(cols) {
   const b3 = document.getElementById('tab8ColsBtn-3');
   if (cols === 2) {
     grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch text-xs";
-    b2.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    b2.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1";
     b3.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
   } else {
     grid.className = "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch text-xs";
-    b3.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    b3.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1";
     b2.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
   }
 }
@@ -698,7 +852,10 @@ function tab8UpdateCardImageDOM(itemId) {
   const imgEl = document.getElementById(`tab8CardImgEl-${itemId}`);
   const counterEl = document.getElementById(`tab8CardImgCounter-${itemId}`);
   const dotsWrap = document.getElementById(`tab8CardDots-${itemId}`);
-  if (imgEl) imgEl.src = item.images[idx];
+  if (imgEl) {
+    tab8ResetImgState(imgEl);
+    imgEl.src = item.images[idx];
+  }
   if (counterEl) counterEl.innerText = `${idx + 1} / ${item.images.length}`;
   if (dotsWrap) {
     Array.from(dotsWrap.children).forEach((dot, i) => {
@@ -718,12 +875,12 @@ function tab8ToggleCardMedia(itemId, showType) {
   if (showType === 'video') {
     vidEl.classList.remove('hidden');
     imgEl.classList.add('hidden');
-    if (btnV) btnV.className = "px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold shadow-2xs transition";
+    if (btnV) btnV.className = "px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold shadow-sm transition";
     if (btnI) btnI.className = "px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-semibold transition";
   } else {
     imgEl.classList.remove('hidden');
     vidEl.classList.add('hidden');
-    if (btnI) btnI.className = "px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold shadow-2xs transition";
+    if (btnI) btnI.className = "px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold shadow-sm transition";
     if (btnV) btnV.className = "px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-semibold transition";
   }
 }
@@ -733,29 +890,32 @@ function tab8BuildImageCarouselHTML(item, startHidden = false) {
   const curIdx = Math.min(tab8CardImgIndex[item.id] || 0, imgs.length - 1);
   tab8CardImgIndex[item.id] = curIdx;
   const multi = imgs.length > 1;
+  const safeId = tab8EscHtml(item.id);
+  const safeTitle = tab8EscHtml(item.title);
 
   return `
-    <div id="tab8CardImg-${item.id}" onclick="tab8OpenDetailModal('${item.id}')"
+    <div id="tab8CardImg-${safeId}" data-id="${safeId}" onclick="tab8OpenDetailModal(this.dataset.id)"
          class="${startHidden ? 'hidden' : ''} relative w-full h-full bg-slate-50 p-2 cursor-pointer flex items-center justify-center group select-none">
-      <img id="tab8CardImgEl-${item.id}" src="${imgs[curIdx]}" loading="lazy" alt="${item.title}"
+      <img id="tab8CardImgEl-${safeId}" src="${tab8EscHtml(imgs[curIdx])}" loading="lazy" alt="${safeTitle}"
+           referrerpolicy="no-referrer" onerror="tab8HandleImgError(this)"
            class="w-full h-full object-contain rounded-xl transition duration-200">
       ${multi ? `
-        <button type="button" onclick="tab8StepCardImage(event, '${item.id}', -1)" title="ภาพก่อนหน้า"
-                class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-indigo-600 text-white flex items-center justify-center shadow-md backdrop-blur-xs transition active:scale-90">
+        <button type="button" data-id="${safeId}" onclick="tab8StepCardImage(event, this.dataset.id, -1)" title="ภาพก่อนหน้า"
+                class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-indigo-600 text-white flex items-center justify-center shadow-md backdrop-blur-sm transition active:scale-90 z-10">
           <i class="fa-solid fa-chevron-left text-xs"></i>
         </button>
-        <button type="button" onclick="tab8StepCardImage(event, '${item.id}', 1)" title="ภาพถัดไป"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-indigo-600 text-white flex items-center justify-center shadow-md backdrop-blur-xs transition active:scale-90">
+        <button type="button" data-id="${safeId}" onclick="tab8StepCardImage(event, this.dataset.id, 1)" title="ภาพถัดไป"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-indigo-600 text-white flex items-center justify-center shadow-md backdrop-blur-sm transition active:scale-90 z-10">
           <i class="fa-solid fa-chevron-right text-xs"></i>
         </button>
-        <span id="tab8CardImgCounter-${item.id}"
-              class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-bold backdrop-blur-xs pointer-events-none">
+        <span id="tab8CardImgCounter-${safeId}"
+              class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-bold backdrop-blur-sm pointer-events-none z-10">
           ${curIdx + 1} / ${imgs.length}
         </span>
-        <div id="tab8CardDots-${item.id}" onclick="event.stopPropagation()"
-             class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2 py-1 rounded-full bg-white/85 backdrop-blur-xs shadow-xs border border-slate-200/80">
+        <div id="tab8CardDots-${safeId}" onclick="event.stopPropagation()"
+             class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2 py-1 rounded-full bg-white/85 backdrop-blur-sm shadow-sm border border-slate-200/80 z-10">
           ${imgs.map((_, i) => `
-            <button type="button" onclick="tab8JumpCardImage(event, '${item.id}', ${i})" title="ภาพที่ ${i + 1}"
+            <button type="button" data-id="${safeId}" onclick="tab8JumpCardImage(event, this.dataset.id, ${i})" title="ภาพที่ ${i + 1}"
                     class="${i === curIdx ? 'w-4 h-1.5 rounded-full bg-indigo-600' : 'w-1.5 h-1.5 rounded-full bg-slate-400/70 hover:bg-slate-600'} transition-all"></button>
           `).join('')}
         </div>
@@ -798,19 +958,22 @@ function tab8RenderGrid() {
 
   container.innerHTML = list.map(item => {
     const catM = TAB8_CAT_META[item.category] || TAB8_CAT_META.webapp;
-    const platform = tab8DetectPlatform(item.url);
+    const safeUrl = tab8SafeHref(item.url);
+    const platform = tab8DetectPlatform(safeUrl);
     const videoInfo = tab8GetVideoEmbedInfo(item.videoUrl);
     const hasImg = item.images && item.images.length > 0;
-    const hasUrl = !!(item.url && item.url !== '#');
+    const hasUrl = !!(safeUrl && safeUrl !== '#');
     const canLivePreview = hasUrl && platform && platform.canEmbed;
+    const safeId = tab8EscHtml(item.id);
+    const safeTitle = tab8EscHtml(item.title);
 
     return `
-      <article class="bg-white rounded-3xl border ${item.featured ? 'border-amber-300 ring-1 ring-amber-200/70' : 'border-slate-200/90'} shadow-xs hover:shadow-md transition overflow-hidden flex flex-col h-full">
+      <article class="bg-white rounded-3xl border ${item.featured ? 'border-amber-300 ring-1 ring-amber-200/70' : 'border-slate-200/90'} shadow-sm hover:shadow-md transition overflow-hidden flex flex-col h-full">
         <!-- MEDIA ZONE (สะอาดตา 100% ไม่มีป้ายบังวิดีโอหรือภาพ) -->
         <div class="relative h-60 w-full shrink-0 border-b border-slate-100 overflow-hidden bg-slate-50">
           ${videoInfo ? `
-            <div id="tab8CardVid-${item.id}" class="w-full h-full bg-slate-950">
-              <iframe src="${videoInfo.embedUrl}" class="w-full h-full border-0"
+            <div id="tab8CardVid-${safeId}" class="w-full h-full bg-slate-950">
+              <iframe src="${tab8EscHtml(videoInfo.embedUrl)}" class="w-full h-full border-0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowfullscreen loading="lazy"></iframe>
             </div>
@@ -818,8 +981,8 @@ function tab8RenderGrid() {
           ` : hasImg ? `
             ${tab8BuildImageCarouselHTML(item, false)}
           ` : `
-            <div onclick="tab8OpenDetailModal('${item.id}')" class="w-full h-full bg-gradient-to-br ${catM.soft} flex flex-col items-center justify-center gap-2 cursor-pointer px-4 text-center">
-              <div class="w-14 h-14 rounded-2xl bg-white/85 shadow-xs flex items-center justify-center ${catM.color} text-2xl">
+            <div data-id="${safeId}" onclick="tab8OpenDetailModal(this.dataset.id)" class="w-full h-full bg-gradient-to-br ${catM.soft} flex flex-col items-center justify-center gap-2 cursor-pointer px-4 text-center">
+              <div class="w-14 h-14 rounded-2xl bg-white/85 shadow-sm flex items-center justify-center ${catM.color} text-2xl">
                 <i class="fa-solid ${catM.icon}"></i>
               </div>
               <span class="text-[11px] font-semibold text-slate-400">${catM.label}</span>
@@ -832,11 +995,11 @@ function tab8RenderGrid() {
           <div class="px-4 py-2 bg-slate-50/90 border-b border-slate-100 flex items-center justify-between text-[10px]">
             <span class="text-slate-400 font-semibold"><i class="fa-solid fa-photo-film mr-1"></i>สลับสื่อแสดงผล:</span>
             <div class="flex items-center gap-1">
-              <button type="button" id="tab8CardBtnVid-${item.id}" onclick="tab8ToggleCardMedia('${item.id}', 'video')"
-                      class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold shadow-2xs transition">
+              <button type="button" id="tab8CardBtnVid-${safeId}" data-id="${safeId}" onclick="tab8ToggleCardMedia(this.dataset.id, 'video')"
+                      class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold shadow-sm transition">
                 <i class="fa-solid fa-play mr-1"></i>วิดีโอ
               </button>
-              <button type="button" id="tab8CardBtnImg-${item.id}" onclick="tab8ToggleCardMedia('${item.id}', 'image')"
+              <button type="button" id="tab8CardBtnImg-${safeId}" data-id="${safeId}" onclick="tab8ToggleCardMedia(this.dataset.id, 'image')"
                       class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-semibold transition">
                 <i class="fa-regular fa-image mr-1"></i>ภาพ (${item.images.length})
               </button>
@@ -851,7 +1014,7 @@ function tab8RenderGrid() {
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${item.featured ? `
-                  <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow-2xs inline-flex items-center gap-1">
+                  <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow-sm inline-flex items-center gap-1">
                     <i class="fa-solid fa-crown text-[9px]"></i> เด่น
                   </span>
                 ` : ''}
@@ -866,11 +1029,11 @@ function tab8RenderGrid() {
               </div>
 
               <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center gap-1 shrink-0">
-                <button type="button" onclick="tab8EditItem('${item.id}')" title="แก้ไข"
+                <button type="button" data-id="${safeId}" onclick="tab8EditItem(this.dataset.id)" title="แก้ไข"
                         class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center text-[10px] transition">
                   <i class="fa-regular fa-pen-to-square"></i>
                 </button>
-                <button type="button" onclick="tab8DeleteItem('${item.id}')" title="ลบ"
+                <button type="button" data-id="${safeId}" onclick="tab8DeleteItem(this.dataset.id)" title="ลบ"
                         class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white flex items-center justify-center text-[10px] transition">
                   <i class="fa-regular fa-trash-can"></i>
                 </button>
@@ -878,31 +1041,31 @@ function tab8RenderGrid() {
             </div>
 
             <!-- ชื่อผลงาน -->
-            <h4 onclick="tab8OpenDetailModal('${item.id}')"
-                class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 min-h-[2.6rem] cursor-pointer hover:text-indigo-600 transition" title="${item.title}">
-              ${item.title}
+            <h4 data-id="${safeId}" onclick="tab8OpenDetailModal(this.dataset.id)"
+                class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 min-h-[2.6rem] cursor-pointer hover:text-indigo-600 transition" title="${safeTitle}">
+              ${safeTitle}
             </h4>
 
             <!-- Reach & Live Click Counter -->
             <div class="flex items-center justify-between gap-2 text-[10px] text-slate-500 flex-wrap">
-              ${item.reach ? `<span class="truncate font-semibold"><i class="fa-solid fa-users text-indigo-400 mr-1"></i>${item.reach}</span>` : `<span>${item.date || ''}</span>`}
+              ${item.reach ? `<span class="truncate font-semibold"><i class="fa-solid fa-users text-indigo-400 mr-1"></i>${tab8EscHtml(item.reach)}</span>` : `<span>${tab8EscHtml(item.date || '')}</span>`}
               <span class="shrink-0 font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-100">
-                <i class="fa-solid fa-eye mr-1"></i><span id="tab8ClickCount-${item.id}">${item.clicks || 0} ครั้ง</span>
+                <i class="fa-solid fa-eye mr-1"></i><span id="tab8ClickCount-${safeId}">${item.clicks || 0} ครั้ง</span>
               </span>
             </div>
 
             <!-- คำอธิบาย -->
             <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 min-h-[3.6rem]">
-              ${item.desc || '-'}
+              ${tab8EscHtml(item.desc || '-')}
             </p>
 
             <!-- Clickable Tags -->
             ${item.tags && item.tags.length ? `
               <div class="flex items-center gap-1 flex-wrap pt-0.5">
                 ${item.tags.slice(0, 4).map(t => `
-                  <button type="button" onclick="tab8FilterByTag('${t.replace(/'/g, "\\'")}')"
+                  <button type="button" data-tag="${tab8EscHtml(t)}" onclick="tab8FilterByTag(this.dataset.tag)"
                           class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 text-[10px] font-semibold transition">
-                    #${t}
+                    #${tab8EscHtml(t)}
                   </button>
                 `).join('')}
               </div>
@@ -913,26 +1076,26 @@ function tab8RenderGrid() {
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-1.5 flex-wrap">
             <div class="flex items-center gap-1.5 flex-wrap">
               ${canLivePreview ? `
-                <button type="button" onclick="tab8OpenLivePreview('${item.id}')"
-                        class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-2xs transition flex items-center gap-1">
+                <button type="button" data-id="${safeId}" onclick="tab8OpenLivePreview(this.dataset.id)"
+                        class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-sm transition flex items-center gap-1">
                   <i class="fa-solid fa-play text-[9px]"></i> ทดลองใช้ / อ่าน
                 </button>
               ` : hasUrl ? `
-                <a href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="tab8RecordClick('${item.id}')"
-                   class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-2xs transition inline-flex items-center gap-1">
+                <a href="${tab8EscHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" data-id="${safeId}" onclick="tab8RecordClick(this.dataset.id)"
+                   class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-sm transition inline-flex items-center gap-1">
                   <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> เปิดช่องทาง
                 </a>
               ` : ''}
 
               ${hasUrl ? `
-                <button type="button" onclick="tab8OpenQrModal('${item.id}')" title="แสดง QR Code สแกนเปิดบนมือถือ"
+                <button type="button" data-id="${safeId}" onclick="tab8OpenQrModal(this.dataset.id)" title="แสดง QR Code สแกนเปิดบนมือถือ"
                         class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 flex items-center justify-center text-xs transition">
                   <i class="fa-solid fa-qrcode"></i>
                 </button>
               ` : ''}
             </div>
 
-            <button type="button" onclick="tab8OpenDetailModal('${item.id}')"
+            <button type="button" data-id="${safeId}" onclick="tab8OpenDetailModal(this.dataset.id)"
                     class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition ml-auto">
               <span>รายละเอียด</span>
               <i class="fa-solid fa-arrow-right text-[9px]"></i>
@@ -947,13 +1110,15 @@ function tab8RenderGrid() {
 // --- LIVE PREVIEW MODAL ---
 function tab8OpenLivePreview(itemId) {
   const item = tab8Items.find(i => i.id === itemId);
-  if (!item || !item.url) return;
+  if (!item) return;
+  const safeUrl = tab8SafeHref(item.url);
+  if (!safeUrl) return;
   tab8RecordClick(itemId);
 
-  const previewUrl = tab8BuildLivePreviewUrl(item.url);
+  const previewUrl = tab8BuildLivePreviewUrl(safeUrl);
   document.getElementById('tab8PreviewTitle').innerText = item.title;
-  document.getElementById('tab8PreviewSubUrl').innerText = item.url;
-  document.getElementById('tab8PreviewNewTabBtn').href = item.url;
+  document.getElementById('tab8PreviewSubUrl').innerText = safeUrl;
+  document.getElementById('tab8PreviewNewTabBtn').href = safeUrl;
   document.getElementById('tab8LivePreviewIframe').src = previewUrl;
   document.getElementById('tab8LivePreviewModal').classList.remove('hidden');
 }
@@ -966,21 +1131,21 @@ function tab8CloseLivePreview() {
 // --- QR CODE MODAL ---
 function tab8OpenQrModal(itemId) {
   const item = tab8Items.find(i => i.id === itemId);
-  if (!item || !item.url) return;
-  tab8CurrentQrUrl = item.url;
+  if (!item) return;
+  const safeUrl = tab8SafeHref(item.url);
+  if (!safeUrl) return;
+  tab8CurrentQrUrl = safeUrl;
   document.getElementById('tab8QrTitle').innerText = item.title;
-  document.getElementById('tab8QrUrlText').innerText = item.url;
-  document.getElementById('tab8QrOpenBtn').href = item.url;
-  document.getElementById('tab8QrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(item.url)}`;
+  document.getElementById('tab8QrUrlText').innerText = safeUrl;
+  document.getElementById('tab8QrOpenBtn').href = safeUrl;
+  document.getElementById('tab8QrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(safeUrl)}`;
   document.getElementById('tab8QrModal').classList.remove('hidden');
 }
 
 function tab8CloseQrModal() { document.getElementById('tab8QrModal').classList.add('hidden'); }
 
 function tab8CopyQrLink() {
-  if (!tab8CurrentQrUrl) return;
-  navigator.clipboard.writeText(tab8CurrentQrUrl);
-  Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'คัดลอกลิงก์ผลงานแล้ว!', showConfirmButton: false, timer: 1600 });
+  tab8CopyText(tab8CurrentQrUrl, 'คัดลอกลิงก์ผลงานแล้ว!');
 }
 
 // --- DRAWER LOGIC ---
@@ -1026,6 +1191,8 @@ function tab8OpenDrawer() {
   document.getElementById('tab8InputUrl').value = '';
   document.getElementById('tab8InputVideoUrl').value = '';
   document.getElementById('tab8InputImgUrlDirect').value = '';
+  const fileIn = document.getElementById('tab8FileInput');
+  if (fileIn) fileIn.value = '';
   tab8DrawerImages = [];
   tab8UpdatePlatformBadge();
   tab8UpdateVideoDetectBadge();
@@ -1048,6 +1215,8 @@ function tab8EditItem(id) {
   document.getElementById('tab8InputUrl').value = item.url || '';
   document.getElementById('tab8InputVideoUrl').value = item.videoUrl || '';
   document.getElementById('tab8InputImgUrlDirect').value = '';
+  const fileIn = document.getElementById('tab8FileInput');
+  if (fileIn) fileIn.value = '';
   tab8DrawerImages = [...(item.images || [])];
   tab8UpdatePlatformBadge();
   tab8UpdateVideoDetectBadge();
@@ -1060,7 +1229,9 @@ function tab8CloseDrawer() { document.getElementById('tab8DrawerBackdrop').class
 function tab8RenderDrawerGallery() {
   const box = document.getElementById('tab8DrawerGalleryPreview');
   const hint = document.getElementById('tab8ImgCountHint');
+  const rmAllBtn = document.getElementById('tab8RemoveAllImgBtn');
   if (hint) hint.innerText = `${tab8DrawerImages.length} / ${TAB8_MAX_IMAGES} ภาพ`;
+  if (rmAllBtn) rmAllBtn.classList.toggle('hidden', tab8DrawerImages.length === 0);
   if (!box) return;
 
   if (tab8DrawerImages.length === 0) {
@@ -1070,9 +1241,11 @@ function tab8RenderDrawerGallery() {
 
   box.innerHTML = tab8DrawerImages.map((u, i) => `
     <div class="relative rounded-xl border border-slate-200 bg-slate-50 p-1 h-24 flex items-center justify-center overflow-hidden">
-      <img src="${u}" class="w-full h-full object-contain rounded-lg" alt="ภาพ ${i + 1}">
+      <img src="${tab8EscHtml(u)}" referrerpolicy="no-referrer" data-compact="1" onerror="tab8HandleImgError(this)"
+           class="w-full h-full object-contain rounded-lg" alt="ภาพ ${i + 1}">
+      <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-slate-900/70 text-white text-[9px] font-bold z-10">${i + 1}</span>
       <button type="button" onclick="tab8RemoveDrawerImg(${i})" title="ลบรูปนี้"
-              class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-[9px] shadow-sm">
+              class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center text-[9px] shadow-sm transition z-10">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -1084,24 +1257,88 @@ function tab8RemoveDrawerImg(idx) {
   tab8RenderDrawerGallery();
 }
 
-function tab8AddImageByUrl() {
+function tab8ClearAllDrawerImages() {
+  tab8DrawerImages = [];
+  const fileIn = document.getElementById('tab8FileInput');
+  if (fileIn) fileIn.value = '';
+  tab8RenderDrawerGallery();
+}
+
+async function tab8AddImageByUrl() {
   const input = document.getElementById('tab8InputImgUrlDirect');
   const rawText = (input.value || '').trim();
-  if (!rawText) { Swal.fire('กรุณาวางลิงก์รูปภาพ', '', 'warning'); return; }
+  if (!rawText) {
+    Swal.fire('กรุณาวางลิงก์รูปภาพ', '', 'warning');
+    return false;
+  }
 
-  const urls = rawText.split(/[\n,]+/).map(u => u.trim()).filter(u => /^https?:\/\//i.test(u));
+  const urls = rawText
+    .split(/[\n,]+/)
+    .map(u => u.trim())
+    .filter(u => /^(https?:\/\/|\.\/)/i.test(u));
+
   if (!urls.length) {
-    Swal.fire('ไม่พบลิงก์ที่ถูกต้อง', 'ลิงก์รูปภาพต้องขึ้นต้นด้วย http:// หรือ https://', 'warning');
-    return;
+    Swal.fire('ไม่พบลิงก์ที่ถูกต้อง', 'ลิงก์รูปภาพต้องขึ้นต้นด้วย http://, https:// หรือ ./', 'warning');
+    return false;
   }
 
   const remain = TAB8_MAX_IMAGES - tab8DrawerImages.length;
-  if (remain <= 0) { Swal.fire(`ครบสูงสุด ${TAB8_MAX_IMAGES} ภาพแล้ว`, '', 'info'); return; }
+  if (remain <= 0) {
+    Swal.fire(`ครบสูงสุด ${TAB8_MAX_IMAGES} ภาพแล้ว`, '', 'info');
+    return false;
+  }
 
-  const toAdd = urls.slice(0, remain).map(tab8ConvertDriveImgUrl);
-  tab8DrawerImages.push(...toAdd);
-  input.value = '';
+  const candidates = urls.slice(0, remain);
+  const hasSocialUrl = candidates.some(u => tab8IsExpiringUrl(u)) && window.DPAS && typeof window.DPAS.importImageFromUrl === 'function';
+
+  if (hasSocialUrl) {
+    Swal.fire({
+      title: 'กำลังนำเข้ารูปจากโซเชียลขึ้น Drive...',
+      html: '<p class="text-xs text-slate-600">บันทึกถาวรลงโฟลเดอร์ <b>Tab8_Dissemination</b> เพื่อกันลิงก์หมดอายุ (403)</p>',
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading()
+    });
+  }
+
+  const added = [];
+  const failed = [];
+
+  for (const rawUrl of candidates) {
+    if (hasSocialUrl && tab8IsExpiringUrl(rawUrl)) {
+      const res = await window.DPAS.importImageFromUrl(rawUrl, 'Tab8_Dissemination');
+      if (res && res.success && res.url) added.push(res.url);
+      else failed.push({ url: rawUrl, reason: (res && res.message) || 'นำเข้าไม่สำเร็จ' });
+    } else {
+      added.push(tab8ConvertDriveImgUrl(rawUrl));
+    }
+  }
+
+  if (hasSocialUrl) Swal.close();
+
+  tab8DrawerImages.push(...added);
+  input.value = failed.map(f => f.url).join('\n');
   tab8RenderDrawerGallery();
+
+  if (failed.length > 0) {
+    await Swal.fire({
+      icon: 'warning',
+      title: `นำเข้าได้ ${added.length} ภาพ (ไม่สำเร็จ ${failed.length} ภาพ)`,
+      html: `<div class="text-left text-xs text-slate-600 space-y-1 max-h-40 overflow-y-auto">${failed.map((f, i) => `<div>• รูปที่ ${i + 1}: ${tab8EscHtml(f.reason)}</div>`).join('')}</div><p class="text-[11px] text-slate-500 mt-2">สำหรับลิงก์ที่ค้างอยู่ในช่อง แนะนำให้บันทึกรูปลงเครื่องแล้วกด "อัปโหลดภาพขึ้น Drive" แทนครับ</p>`,
+      confirmButtonColor: '#4f46e5'
+    });
+    return false;
+  }
+
+  if (added.length > 0) {
+    Swal.fire({
+      toast: true, position: 'top-end', icon: 'success',
+      title: hasSocialUrl
+        ? `บันทึกรูปถาวรลง Drive แล้ว ${added.length} ภาพ!`
+        : (urls.length > remain ? `เพิ่มได้ ${added.length} ภาพ (ครบโควตา ${TAB8_MAX_IMAGES} ภาพ)` : `เพิ่มรูปแล้ว ${added.length} ภาพ`),
+      showConfirmButton: false, timer: 2400
+    });
+  }
+  return true;
 }
 
 async function tab8HandleImagesUpload(input) {
@@ -1111,13 +1348,20 @@ async function tab8HandleImagesUpload(input) {
 
   const files = Array.from(input.files).slice(0, remain);
   Swal.fire({ title: `กำลังอัปโหลด ${files.length} ภาพขึ้น Drive...`, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+  let failCount = 0;
   for (const f of files) {
     const res = await window.DPAS.uploadFile(f, 'Tab8_Dissemination', true);
     if (res?.success && res.url) tab8DrawerImages.push(res.url);
+    else failCount++;
   }
   Swal.close();
   input.value = '';
   tab8RenderDrawerGallery();
+
+  if (failCount > 0) {
+    Swal.fire('อัปโหลดไม่สำเร็จบางรายการ', `มีภาพที่อัปโหลดไม่สำเร็จ ${failCount} ไฟล์`, 'warning');
+  }
 }
 
 async function tab8UploadDocPdf(input) {
@@ -1137,8 +1381,14 @@ async function tab8SaveItem() {
   const title = document.getElementById('tab8InputTitle').value.trim();
   if (!title) { Swal.fire('กรุณาระบุชื่อผลงานหรือช่องทางเผยแพร่', '', 'warning'); return; }
 
-  const rawTags = document.getElementById('tab8InputTags').value || '';
-  const tags = rawTags.split(',').map(t => t.replace(/^#/, '').trim()).filter(Boolean);
+  // หากวาง URL รูปภาพค้างไว้ในช่องแต่ลืมกดปุ่มเพิ่มภาพ ให้นำเข้าอัตโนมัติก่อนบันทึก
+  const pendingUrls = (document.getElementById('tab8InputImgUrlDirect')?.value || '').trim();
+  if (pendingUrls) {
+    const ok = await tab8AddImageByUrl();
+    if (!ok) return;
+  }
+
+  const tags = tab8ParseTags(document.getElementById('tab8InputTags').value || '');
 
   const payload = {
     featured: document.getElementById('tab8InputFeatured').checked,
@@ -1169,7 +1419,18 @@ async function tab8SaveItem() {
 }
 
 async function tab8DeleteItem(id) {
-  if (!confirm('ต้องการลบผลงานเผยแพร่นี้ใช่หรือไม่?')) return;
+  const item = tab8Items.find(i => i.id === id);
+  const result = await Swal.fire({
+    icon: 'warning',
+    title: 'ลบผลงานเผยแพร่นี้ใช่หรือไม่?',
+    text: item ? item.title : '',
+    showCancelButton: true,
+    confirmButtonText: 'ลบรายการ',
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#e11d48'
+  });
+  if (!result.isConfirmed) return;
+
   tab8Items = tab8Items.filter(i => i.id !== id);
   tab8UpdateStats();
   tab8RenderGrid();
@@ -1177,13 +1438,25 @@ async function tab8DeleteItem(id) {
 }
 
 async function tab8ResetDefaultData() {
-  if (!confirm('ต้องการคืนค่าเริ่มต้นของข้อมูลการเผยแพร่ผลงานทั้งหมดใช่หรือไม่?')) return;
+  const result = await Swal.fire({
+    icon: 'warning',
+    title: 'คืนค่าเริ่มต้นใช่หรือไม่?',
+    text: 'ต้องการคืนค่าเริ่มต้นของข้อมูลการเผยแพร่ผลงานทั้งหมดใช่หรือไม่?',
+    showCancelButton: true,
+    confirmButtonText: 'คืนค่าเริ่มต้น',
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#e11d48'
+  });
+  if (!result.isConfirmed) return;
+
   tab8Items = TAB8_DEFAULT_ITEMS.map(tab8NormalizeItem);
   tab8CardImgIndex = {};
   tab8ActiveTag = '';
-  tab8FilterByTag('');
+  document.getElementById('tab8ActiveTagChip')?.classList.add('hidden');
+  const searchIn = document.getElementById('tab8SearchInput');
+  if (searchIn) searchIn.value = '';
   tab8UpdateStats();
-  tab8RenderGrid();
+  tab8FilterCat('all'); // อัปเดตปุ่มหมวดหมู่และเรนเดอร์ครั้งเดียว
   await tab8SaveToCloud();
 }
 
@@ -1195,7 +1468,8 @@ function tab8OpenDetailModal(id) {
   tab8DetailImgIndex = Math.min(tab8CardImgIndex[id] || 0, Math.max(0, (item.images || []).length - 1));
 
   const catM = TAB8_CAT_META[item.category] || TAB8_CAT_META.webapp;
-  const platform = tab8DetectPlatform(item.url);
+  const safeUrl = tab8SafeHref(item.url);
+  const platform = tab8DetectPlatform(safeUrl);
 
   document.getElementById('tab8DetailBadges').innerHTML = `
     ${item.featured ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold"><i class="fa-solid fa-crown mr-1"></i>ผลงานเด่น</span>` : ''}
@@ -1209,20 +1483,23 @@ function tab8OpenDetailModal(id) {
   document.getElementById('tab8DetailDesc').innerText = item.desc || '-';
 
   document.getElementById('tab8DetailTagsRow').innerHTML = (item.tags || []).map(t => `
-    <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">#${t}</span>
+    <button type="button" data-tag="${tab8EscHtml(t)}" onclick="tab8FilterTagFromDetail(this.dataset.tag)"
+            class="px-2.5 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 text-[11px] font-semibold transition">
+      #${tab8EscHtml(t)}
+    </button>
   `).join('');
 
-  const hasUrl = !!(item.url && item.url !== '#');
+  const hasUrl = !!(safeUrl && safeUrl !== '#');
   document.getElementById('tab8DetailCopyUrlBtn').classList.toggle('hidden', !hasUrl);
   document.getElementById('tab8DetailPreviewBtn').classList.toggle('hidden', !(hasUrl && platform && platform.canEmbed));
   const openLink = document.getElementById('tab8DetailOpenLink');
   openLink.classList.toggle('hidden', !hasUrl);
-  if (hasUrl) openLink.href = item.url;
+  if (hasUrl) openLink.href = safeUrl;
 
   const vidSec = document.getElementById('tab8DetailVideoSection');
   const vidInfo = tab8GetVideoEmbedInfo(item.videoUrl);
   if (vidInfo) {
-    vidSec.innerHTML = `<iframe src="${vidInfo.embedUrl}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    vidSec.innerHTML = `<iframe src="${tab8EscHtml(vidInfo.embedUrl)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
     vidSec.classList.remove('hidden');
   } else {
     vidSec.innerHTML = '';
@@ -1233,13 +1510,20 @@ function tab8OpenDetailModal(id) {
   document.getElementById('tab8DetailModal').classList.remove('hidden');
 }
 
+function tab8FilterTagFromDetail(tag) {
+  tab8CloseDetailModal();
+  tab8FilterByTag(tag);
+}
+
 function tab8RenderDetailGallery() {
   const sec = document.getElementById('tab8DetailImageSection');
   const imgs = (tab8DetailItem && tab8DetailItem.images) || [];
   if (!imgs.length) { sec.classList.add('hidden'); return; }
 
   sec.classList.remove('hidden');
-  document.getElementById('tab8DetailMainImg').src = imgs[tab8DetailImgIndex];
+  const mainImg = document.getElementById('tab8DetailMainImg');
+  tab8ResetImgState(mainImg);
+  mainImg.src = imgs[tab8DetailImgIndex];
 
   const multi = imgs.length > 1;
   document.getElementById('tab8PrevImgBtn').classList.toggle('hidden', !multi);
@@ -1248,10 +1532,13 @@ function tab8RenderDetailGallery() {
   counter.classList.toggle('hidden', !multi);
   if (multi) counter.innerText = `${tab8DetailImgIndex + 1} / ${imgs.length}`;
 
-  document.getElementById('tab8DetailThumbs').innerHTML = multi ? imgs.map((u, i) => `
+  const thumbs = document.getElementById('tab8DetailThumbs');
+  thumbs.classList.toggle('hidden', !multi);
+  thumbs.innerHTML = multi ? imgs.map((u, i) => `
     <button type="button" onclick="tab8SelectDetailImg(${i})"
             class="w-16 h-12 rounded-xl border-2 p-0.5 bg-slate-100 shrink-0 overflow-hidden transition ${i === tab8DetailImgIndex ? 'border-indigo-600 ring-2 ring-indigo-200' : 'border-slate-200 opacity-70 hover:opacity-100'}">
-      <img src="${u}" class="w-full h-full object-contain rounded-lg" alt="thumb ${i + 1}">
+      <img src="${tab8EscHtml(u)}" referrerpolicy="no-referrer" data-compact="1" onerror="tab8HandleImgError(this)"
+           class="w-full h-full object-contain rounded-lg" alt="thumb ${i + 1}">
     </button>
   `).join('') : '';
 }
@@ -1259,7 +1546,7 @@ function tab8RenderDetailGallery() {
 function tab8SelectDetailImg(idx) { tab8DetailImgIndex = idx; tab8RenderDetailGallery(); }
 function tab8StepDetailImg(step) {
   const imgs = (tab8DetailItem && tab8DetailItem.images) || [];
-  if (!imgs.length) return;
+  if (imgs.length <= 1) return;
   tab8DetailImgIndex = (tab8DetailImgIndex + step + imgs.length) % imgs.length;
   tab8RenderDetailGallery();
 }
@@ -1282,9 +1569,8 @@ function tab8CountClickFromDetail() {
 }
 
 function tab8CopyDetailUrl() {
-  if (!tab8DetailItem?.url) return;
-  navigator.clipboard.writeText(tab8DetailItem.url);
-  Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'คัดลอกลิงก์เผยแพร่แล้ว!', showConfirmButton: false, timer: 1600 });
+  const safeUrl = tab8SafeHref(tab8DetailItem?.url);
+  tab8CopyText(safeUrl, 'คัดลอกลิงก์เผยแพร่แล้ว!');
 }
 
 function tab8CopyDetailSummary() {
@@ -1292,18 +1578,25 @@ function tab8CopyDetailSummary() {
   const i = tab8DetailItem;
   const cat = (TAB8_CAT_META[i.category] || TAB8_CAT_META.webapp).label;
   const summary = `การเผยแพร่ผลงาน: ${i.title}\nประเภท: ${cat}\nกลุ่มเป้าหมาย/การเข้าถึง: ${i.reach || '-'}\nวันที่เผยแพร่: ${i.date || '-'}\nรายละเอียด: ${i.desc || '-'}${i.url ? `\nลิงก์อ้างอิง: ${i.url}` : ''}`;
-  navigator.clipboard.writeText(summary);
-  Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'คัดลอกสรุปการเผยแพร่เรียบร้อยแล้ว!', showConfirmButton: false, timer: 1800 });
+  tab8CopyText(summary, 'คัดลอกสรุปการเผยแพร่เรียบร้อยแล้ว!');
 }
 
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    tab8CloseDrawer();
-    tab8CloseLivePreview();
-    tab8CloseQrModal();
-    tab8CloseDetailModal();
-  }
-});
+if (!window.__tab8KeydownBound) {
+  window.__tab8KeydownBound = true;
+  window.addEventListener('keydown', (e) => {
+    const detailOpen = !document.getElementById('tab8DetailModal')?.classList.contains('hidden');
+    if (e.key === 'Escape') {
+      tab8CloseDrawer();
+      tab8CloseLivePreview();
+      tab8CloseQrModal();
+      tab8CloseDetailModal();
+    } else if (detailOpen && e.key === 'ArrowLeft') {
+      tab8StepDetailImg(-1);
+    } else if (detailOpen && e.key === 'ArrowRight') {
+      tab8StepDetailImg(1);
+    }
+  });
+}
 
 tab8Init();
 </script>
