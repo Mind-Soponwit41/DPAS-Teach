@@ -1,13 +1,13 @@
-<!-- ================= TAB 3: คลังร่องรอยและหลักฐานการปฏิบัติงาน (ว26/2561) [MULTI-IMAGE URL + VIEWPORT DRAWER] ================= -->
+<!-- ================= TAB 3: คลังร่องรอยและหลักฐานการปฏิบัติงาน (ว26/2561) [AUTO-IMPORT DRIVE + MULTI-IMAGE + FALLBACK] ================= -->
 <div id="tab-evaluation-master" class="space-y-5 font-sans">
 
   <!-- 1. TOP MASTER BAR: สลับองค์ประกอบ 1 / 2 + ค้นหา + สลับมุมมอง -->
-  <div class="bg-white p-3 rounded-3xl border border-slate-200/90 shadow-xs space-y-3">
+  <div class="bg-white p-3 rounded-3xl border border-slate-200/90 shadow-sm space-y-3">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <!-- Switcher องค์ประกอบ 1 & 2 -->
       <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl">
         <button type="button" onclick="evalSwitchMainTab('comp1')" id="evalTabBtn-comp1"
-                class="flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs">
+                class="flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-sm">
           <i class="fa-solid fa-user-shield text-sm"></i>
           <span>องค์ประกอบที่ 1: การปฏิบัติตน (37)</span>
         </button>
@@ -29,7 +29,7 @@
         <!-- View Mode Switcher: Grid / List -->
         <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
           <button type="button" id="evalViewBtn-grid" onclick="evalSetViewMode('grid')" title="มุมมองการ์ด (2 คอลัมน์)"
-                  class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1">
+                  class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1">
             <i class="fa-solid fa-grip"></i><span class="hidden sm:inline text-[11px]">การ์ด</span>
           </button>
           <button type="button" id="evalViewBtn-list" onclick="evalSetViewMode('list')" title="มุมมองรายการ"
@@ -76,7 +76,7 @@
   <div class="flex items-center justify-between flex-wrap gap-2">
     <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs max-w-full">
       <button type="button" onclick="evalSetEvidenceFilter('all')" id="evalEvFilter-all"
-              class="eval-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-xs shrink-0">
+              class="eval-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-sm shrink-0">
         ทั้งหมด
       </button>
       <button type="button" onclick="evalSetEvidenceFilter('has-image')" id="evalEvFilter-has-image"
@@ -108,7 +108,7 @@
   </div>
 
   <!-- 5. SLIDE-OVER EDIT DRAWER (ย้ายขึ้น body อัตโนมัติ + ล็อกความสูง 100dvh + ปุ่มบันทึกบน/ล่าง) -->
-  <div id="evalEditDrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-xs flex justify-end transition-opacity" onclick="evalCloseDrawer()">
+  <div id="evalEditDrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end transition-opacity" onclick="evalCloseDrawer()">
     <div id="evalEditDrawerPanel" class="bg-white w-full max-w-xl h-[100dvh] max-h-[100dvh] shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
       <!-- Drawer Header (มีปุ่มบันทึกด่วนด้านบนด้วย) -->
       <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-start justify-between gap-3 shrink-0">
@@ -117,7 +117,7 @@
           <h4 id="drawerIndTitle" class="text-sm font-bold text-slate-900 font-display mt-1 leading-snug line-clamp-2"></h4>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" onclick="evalSaveDrawer()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center gap-1.5 active:scale-95">
+          <button type="button" onclick="evalSaveDrawer()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 active:scale-95">
             <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก
           </button>
           <button type="button" onclick="evalCloseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs transition">
@@ -153,7 +153,7 @@
           </div>
         </div>
 
-        <!-- ระบบแนบภาพถ่ายหลักฐาน 2 ช่องทาง (อัปโหลดขึ้น Drive หรือ วางลิงก์ URL สูงสุด 12 ภาพ) -->
+        <!-- ระบบแนบภาพถ่ายหลักฐาน 2 ช่องทาง (อัปโหลดขึ้น Drive หรือ วางลิงก์ URL สูงสุด 12 ภาพ — ดูดลิงก์โซเชียลเก็บถาวรอัตโนมัติ) -->
         <div class="space-y-3 pt-3 border-t border-slate-100">
           <div class="flex items-center justify-between">
             <label class="font-bold text-slate-700"><i class="fa-solid fa-images text-indigo-600 mr-1"></i> ภาพถ่ายร่องรอยหลักฐาน (สูงสุด 12 ภาพ):</label>
@@ -172,10 +172,10 @@
             <span class="text-[10px] text-slate-400">หรือวางลิงก์รูปภาพด้านล่าง</span>
           </div>
 
-          <!-- ช่องทางที่ 2: วางลิงก์ที่อยู่ภาพ (รองรับทีละหลายลิงก์ + แปลงลิงก์แชร์ Google Drive อัตโนมัติ) -->
+          <!-- ช่องทางที่ 2: วางลิงก์ที่อยู่ภาพ (รองรับหลายลิงก์ + ดูดรูป Facebook/โซเชียลเข้า Drive ถาวรอัตโนมัติ) -->
           <div class="space-y-2">
             <textarea id="drawerImgUrlInput" rows="3"
-                      placeholder="วาง URL รูปภาพได้ทีละหลายลิงก์ (ขึ้นบรรทัดใหม่ทีละลิงก์ หรือคั่นด้วยเครื่องหมาย , )&#10;รองรับทั้งลิงก์เว็บทั่วไปและลิงก์แชร์ Google Drive"
+                      placeholder="วาง URL รูปภาพได้ทีละหลายลิงก์ (ขึ้นบรรทัดใหม่ทีละลิงก์ หรือคั่นด้วยเครื่องหมาย , )&#10;รองรับลิงก์เว็บทั่วไป, Google Drive และลิงก์รูปสดจาก Facebook (ดูดเก็บลง Drive อัตโนมัติ)"
                       class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed"></textarea>
             <div class="flex justify-end">
               <button type="button" onclick="evalAddImageByUrl()"
@@ -203,10 +203,11 @@
   </div>
 
   <!-- 6. LIGHTBOX MODAL (ขยายดูภาพเต็มจอ + เลื่อนดูหลายภาพในตัวชี้วัดเดียวกัน) -->
-  <div id="evalImageModal" class="hidden fixed inset-0 z-[95] bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="evalCloseImageModal()">
+  <div id="evalImageModal" class="hidden fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="evalCloseImageModal()">
     <div class="relative w-full max-w-5xl max-h-[94vh] flex flex-col items-center justify-center gap-3" onclick="event.stopPropagation()">
       <div class="relative w-full flex items-center justify-center">
-        <img id="evalModalImg" src="" class="max-w-full max-h-[76vh] rounded-2xl object-contain shadow-2xl bg-black/30" alt="ภาพขยายหลักฐาน">
+        <img id="evalModalImg" src="" referrerpolicy="no-referrer" onerror="evalHandleImgError(this)"
+             class="max-w-full max-h-[76vh] rounded-2xl object-contain shadow-2xl bg-black/30" alt="ภาพขยายหลักฐาน">
 
         <button type="button" id="evalModalPrevBtn" onclick="evalStepModalImg(-1)" title="ภาพก่อนหน้า"
                 class="hidden absolute left-2 sm:left-4 w-10 h-10 rounded-full bg-white/15 hover:bg-indigo-600 text-white flex items-center justify-center backdrop-blur-md transition shadow-lg">
@@ -234,7 +235,7 @@
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 3 EVIDENCE GALLERY ENGINE (MULTI-IMAGE + URL + PORTAL) ================= -->
+<!-- ================= JAVASCRIPT: TAB 3 EVIDENCE GALLERY ENGINE (AUTO-IMPORT DRIVE + MULTI-IMAGE + FALLBACK) ================= -->
 <script>
 var EVAL_MAX_IMAGES = 12;
 
@@ -366,7 +367,23 @@ var EVAL_DOMAIN_COLORS = {
   purple: { bg: 'bg-purple-50', text: 'text-purple-600', border: 'border-purple-500', bar: 'bg-purple-600', ring: 'ring-purple-200', strip: 'border-l-purple-500' }
 };
 
-// ย้าย Drawer และ Lightbox ไปติดที่ document.body โดยตรง เพื่อให้แสดงพอดีหน้าจอจริง (100dvh) เสมอ ไม่ไหลไปล่างสุด
+function evalEscHtml(str) {
+  return String(str == null ? '' : str).replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[m]));
+}
+
+function evalSafeHref(url) {
+  const u = (url || '').trim();
+  if (/^(https?:\/\/|\.\/)/i.test(u)) return u;
+  return '';
+}
+
+// ย้าย Drawer และ Lightbox ไปติดที่ document.body โดยตรง เพื่อให้แสดงพอดีหน้าจอจริง (100dvh) เสมอ
 function evalMountModalsToBody() {
   const modalIds = ['evalEditDrawerBackdrop', 'evalImageModal'];
   const root = document.getElementById('tab-evaluation-master');
@@ -379,15 +396,84 @@ function evalMountModalsToBody() {
   });
 }
 
-// แปลงลิงก์แชร์ Google Drive ให้แสดงผลเป็นรูปภาพได้ทันที
+function evalExtractDriveId(url) {
+  const u = (url || '').trim();
+  if (!u) return '';
+  if (window.DPAS && typeof window.DPAS.extractDriveFileId === 'function') {
+    return window.DPAS.extractDriveFileId(u);
+  }
+  const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m1 && m1[1]) return m1[1];
+  const m2 = u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:.*&)?id=([a-zA-Z0-9_-]+)/);
+  if (m2 && m2[1]) return m2[1];
+  const m3 = u.match(/lh[3-6]\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+  if (m3 && m3[1]) return m3[1];
+  return '';
+}
+
+function evalIsExpiringUrl(url) {
+  if (window.DPAS && typeof window.DPAS.isExpiringSocialUrl === 'function') {
+    return window.DPAS.isExpiringSocialUrl(url);
+  }
+  return /(fbcdn\.net|scontent|cdninstagram\.com|tiktokcdn\.com)/i.test(url || '');
+}
+
+// แปลงลิงก์แชร์ Google Drive ให้เป็นลิงก์ตรง lh3.googleusercontent.com/d/{id}
 function evalConvertDriveImgUrl(url) {
   const u = (url || '').trim();
   if (!u) return '';
-  const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if (m1 && m1[1]) return `https://drive.google.com/thumbnail?id=${m1[1]}&sz=w1200`;
-  const m2 = u.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
-  if (m2 && m2[1]) return `https://drive.google.com/thumbnail?id=${m2[1]}&sz=w1200`;
+  if (window.DPAS && typeof window.DPAS.toDriveDirectUrl === 'function') {
+    return window.DPAS.toDriveDirectUrl(u);
+  }
+  const id = evalExtractDriveId(u);
+  if (id) return `https://lh3.googleusercontent.com/d/${id}`;
   return u;
+}
+
+function evalResetImgState(imgEl) {
+  if (!imgEl) return;
+  delete imgEl.dataset.retried;
+  delete imgEl.dataset.fallbackShown;
+  imgEl.classList.remove('hidden');
+  imgEl.parentNode?.querySelectorAll('.eval-img-error').forEach(el => el.remove());
+}
+
+function evalHandleImgError(imgEl) {
+  if (!imgEl) return;
+  const src = imgEl.getAttribute('src') || '';
+  const id = evalExtractDriveId(src);
+
+  // ลองสลับระหว่าง lh3 กับ thumbnail อัตโนมัติ 1 ครั้งสำหรับไฟล์ Google Drive
+  if (id && !imgEl.dataset.retried) {
+    imgEl.dataset.retried = '1';
+    imgEl.src = src.includes('googleusercontent.com')
+      ? `https://drive.google.com/thumbnail?id=${id}&sz=w1200`
+      : `https://lh3.googleusercontent.com/d/${id}`;
+    return;
+  }
+
+  if (imgEl.dataset.fallbackShown) return;
+  imgEl.dataset.fallbackShown = '1';
+  const isExpiredSocial = evalIsExpiringUrl(src);
+  const isCompact = imgEl.dataset.compact === '1';
+  imgEl.classList.add('hidden');
+
+  const box = document.createElement('div');
+  if (isCompact) {
+    box.className = 'eval-img-error flex flex-col items-center justify-center gap-0.5 text-center p-1 w-full h-full rounded-lg bg-slate-100 border border-dashed border-slate-300 text-slate-500';
+    box.innerHTML = `
+      <i class="fa-solid fa-link-slash text-xs text-rose-400"></i>
+      <span class="text-[9px] font-bold leading-tight">${isExpiredSocial ? 'ลิงก์หมดอายุ' : 'โหลดภาพไม่ได้'}</span>
+    `;
+  } else {
+    box.className = 'eval-img-error flex flex-col items-center justify-center gap-1.5 text-center p-6 w-full min-h-[160px] rounded-xl bg-slate-100 border border-dashed border-slate-300 text-slate-500';
+    box.innerHTML = `
+      <i class="fa-solid fa-link-slash text-xl text-rose-400"></i>
+      <span class="text-xs font-bold text-slate-600">${isExpiredSocial ? 'ลิงก์ภาพจากโซเชียลหมดอายุแล้ว' : 'ไม่สามารถโหลดภาพนี้ได้'}</span>
+      <span class="text-[10px] text-slate-400 leading-snug">${isExpiredSocial ? 'กรุณาลบออกแล้ววางลิงก์สดใหม่ (ระบบจะดูดเข้า Drive ให้) หรือกดอัปโหลดไฟล์ภาพแทน' : 'ตรวจสอบการแชร์ไฟล์ Google Drive (ทุกคนที่มีลิงก์) หรืออัปโหลดภาพใหม่'}</span>
+    `;
+  }
+  imgEl.parentNode?.insertBefore(box, imgEl.nextSibling);
 }
 
 // ดึงรายการรูปภาพทั้งหมดของตัวชี้วัด (รองรับทั้งรูปแบบเก่า image เดี่ยว และรูปแบบใหม่ images หลายรูป)
@@ -427,7 +513,7 @@ async function evalInitData() {
         const found = (evalDataStore[k].domains || []).find(d => d.id === defD.id);
         return found ? { ...defD, ...found, icon: defD.icon, color: defD.color } : defD;
       });
-      // แปลงข้อมูลรูปเก่าให้รองรับ array images โดยไม่ทำลายข้อมูลเดิม
+      // แปลงข้อมูลรูปเก่าให้รองรับ array images และเปลี่ยนลิงก์ Drive เป็น lh3 โดยไม่ทำลายข้อมูลเดิม
       (evalDataStore[k].items || []).forEach(it => {
         const imgs = evalGetItemImages(it);
         it.images = imgs;
@@ -461,10 +547,10 @@ function evalSwitchMainTab(tabKey) {
   const btn2 = document.getElementById('evalTabBtn-comp2');
 
   if (tabKey === 'comp1') {
-    btn1.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
+    btn1.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-sm";
     btn2.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
   } else {
-    btn2.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
+    btn2.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-sm";
     btn1.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
   }
 
@@ -509,7 +595,7 @@ function evalRenderDomainCards() {
           <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${total} ข้อ</span>
         </div>
         <div>
-          <div class="font-bold text-slate-800 text-[11px] font-display leading-snug line-clamp-1">${d.name}</div>
+          <div class="font-bold text-slate-800 text-[11px] font-display leading-snug line-clamp-1">${evalEscHtml(d.name)}</div>
           <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1">
             <span>หลักฐานแนบ</span>
             <span class="font-bold ${c.text}">${readyCount}/${total}</span>
@@ -539,7 +625,7 @@ function evalSetEvidenceFilter(filterKey) {
   });
   const active = document.getElementById(`evalEvFilter-${filterKey}`);
   if (active) {
-    active.className = "eval-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-xs shrink-0";
+    active.className = "eval-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-sm shrink-0";
   }
   evalRenderItems();
 }
@@ -551,11 +637,11 @@ function evalSetViewMode(mode) {
   const container = document.getElementById('evalDynamicContainer');
 
   if (mode === 'grid') {
-    gridBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    gridBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1";
     listBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
     container.className = "grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs";
   } else {
-    listBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    listBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1";
     gridBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
     container.className = "grid grid-cols-1 gap-4 text-xs";
   }
@@ -595,7 +681,10 @@ function evalUpdateCardImgDOM(code, imgs) {
   const imgEl = document.getElementById(`evalCardImgEl-${key}`);
   const counterEl = document.getElementById(`evalCardCounter-${key}`);
   const dotsWrap = document.getElementById(`evalCardDots-${key}`);
-  if (imgEl) imgEl.src = imgs[idx];
+  if (imgEl) {
+    evalResetImgState(imgEl);
+    imgEl.src = imgs[idx];
+  }
   if (counterEl) counterEl.innerText = `${idx + 1} / ${imgs.length}`;
   if (dotsWrap) {
     Array.from(dotsWrap.children).forEach((dot, i) => {
@@ -660,24 +749,25 @@ function evalRenderItems() {
     const key = evalSafeKey(item.code);
     const curIdx = hasImg ? Math.min(evalCardImgIndex[key] || 0, imgs.length - 1) : 0;
     if (hasImg) evalCardImgIndex[key] = curIdx;
-    const hasLink = item.link && item.link.trim() !== "" && item.link !== "#";
+    const safeLink = evalSafeHref(item.link);
+    const safeCode = evalEscHtml(item.code);
 
     return `
-      <article class="bg-white rounded-3xl border border-slate-200/90 border-l-4 ${c.strip} shadow-xs hover:shadow-md transition-all duration-200 p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+      <article class="bg-white rounded-3xl border border-slate-200/90 border-l-4 ${c.strip} shadow-sm hover:shadow-md transition-all duration-200 p-4 sm:p-5 flex flex-col justify-between gap-3.5">
         <div class="space-y-3">
           <!-- Card Header -->
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="px-2.5 py-0.5 rounded-lg ${c.bg} ${c.text} text-[11px] font-extrabold font-display">
-                ${item.code}
+                ${safeCode}
               </span>
               <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
-                ${domMeta.name}
+                ${evalEscHtml(domMeta.name)}
               </span>
             </div>
 
             <!-- ปุ่มแก้ไขหลักฐาน (แสดงเฉพาะโหมดแก้ไข) -->
-            <button type="button" onclick="evalOpenDrawer('${item.code}')"
+            <button type="button" onclick="evalOpenDrawer('${safeCode}')"
                     class="edit-control ${isEditMode ? '' : 'hidden'} px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200 flex items-center gap-1 shrink-0 transition">
               <i class="fa-regular fa-pen-to-square"></i> แก้ไขหลักฐาน
             </button>
@@ -685,40 +775,41 @@ function evalRenderItems() {
 
           <!-- Indicator Title -->
           <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug font-display">
-            ${item.title}
+            ${evalEscHtml(item.title)}
           </h4>
 
-          <!-- Full Image Display / Multi-Image Carousel (ไม่ครอป ไม่ย่อเพี้ยน) -->
+          <!-- Full Image Display / Multi-Image Carousel (ไม่ครอป ไม่ย่อเพี้ยน + Fallback) -->
           ${hasImg ? `
             <div class="rounded-2xl border border-slate-200/80 bg-slate-50/90 p-2 group cursor-pointer relative overflow-hidden select-none"
-                 onclick="evalOpenImageModalByCode('${item.code}')">
-              <img id="evalCardImgEl-${key}" src="${imgs[curIdx]}" loading="lazy"
+                 onclick="evalOpenImageModalByCode('${safeCode}')">
+              <img id="evalCardImgEl-${key}" src="${evalEscHtml(imgs[curIdx])}" loading="lazy"
+                   referrerpolicy="no-referrer" onerror="evalHandleImgError(this)"
                    class="w-full h-auto max-h-[380px] object-contain mx-auto rounded-xl transition duration-200"
-                   alt="หลักฐาน ${item.code}">
+                   alt="หลักฐาน ${safeCode}">
 
               ${multiImg ? `
-                <button type="button" onclick="evalStepCardImg(event, '${item.code}', -1)" title="ภาพก่อนหน้า"
-                        class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-indigo-600 text-white flex items-center justify-center shadow-md backdrop-blur-xs transition active:scale-90">
+                <button type="button" onclick="evalStepCardImg(event, '${safeCode}', -1)" title="ภาพก่อนหน้า"
+                        class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-indigo-600 text-white flex items-center justify-center shadow-md backdrop-blur-sm transition active:scale-90 z-10">
                   <i class="fa-solid fa-chevron-left text-xs"></i>
                 </button>
-                <button type="button" onclick="evalStepCardImg(event, '${item.code}', 1)" title="ภาพถัดไป"
-                        class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-indigo-600 text-white flex items-center justify-center shadow-md backdrop-blur-xs transition active:scale-90">
+                <button type="button" onclick="evalStepCardImg(event, '${safeCode}', 1)" title="ภาพถัดไป"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-indigo-600 text-white flex items-center justify-center shadow-md backdrop-blur-sm transition active:scale-90 z-10">
                   <i class="fa-solid fa-chevron-right text-xs"></i>
                 </button>
                 <div id="evalCardDots-${key}" onclick="event.stopPropagation()"
-                     class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2 py-1 rounded-full bg-white/85 backdrop-blur-xs shadow-xs border border-slate-200/80">
+                     class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2 py-1 rounded-full bg-white/85 backdrop-blur-sm shadow-sm border border-slate-200/80 z-10">
                   ${imgs.map((_, i) => `
-                    <button type="button" onclick="evalJumpCardImg(event, '${item.code}', ${i})" title="ภาพที่ ${i + 1}"
+                    <button type="button" onclick="evalJumpCardImg(event, '${safeCode}', ${i})" title="ภาพที่ ${i + 1}"
                             class="${i === curIdx ? 'w-4 h-1.5 rounded-full bg-indigo-600' : 'w-1.5 h-1.5 rounded-full bg-slate-400/70 hover:bg-slate-600'} transition-all"></button>
                   `).join('')}
                 </div>
                 <span id="evalCardCounter-${key}"
-                      class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-bold backdrop-blur-xs pointer-events-none">
+                      class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-bold backdrop-blur-sm pointer-events-none z-10">
                   ${curIdx + 1} / ${imgs.length}
                 </span>
               ` : ''}
 
-              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold backdrop-blur-xs opacity-85 group-hover:opacity-100 transition flex items-center gap-1 pointer-events-none">
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold backdrop-blur-sm opacity-85 group-hover:opacity-100 transition flex items-center gap-1 pointer-events-none z-10">
                 <i class="fa-solid fa-magnifying-glass-plus"></i> ขยาย
               </div>
             </div>
@@ -728,14 +819,14 @@ function evalRenderItems() {
           <div class="bg-slate-50/80 p-3 rounded-2xl border border-slate-100 space-y-1">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">${labelText}</span>
             <p class="text-xs text-slate-700 leading-relaxed">
-              ${item.result || '<span class="text-slate-400 italic">ยังไม่มีการบันทึกรายละเอียด</span>'}
+              ${item.result ? evalEscHtml(item.result) : '<span class="text-slate-400 italic">ยังไม่มีการบันทึกรายละเอียด</span>'}
             </p>
           </div>
 
           <!-- Evidence Text -->
           <div class="flex items-start gap-2 text-[11px] text-slate-600 px-1">
             <i class="fa-regular fa-folder-open ${c.text} mt-0.5 shrink-0"></i>
-            <span><strong class="text-slate-700">เอกสารอ้างอิง:</strong> ${item.evidence || '<span class="text-slate-400">-</span>'}</span>
+            <span><strong class="text-slate-700">เอกสารอ้างอิง:</strong> ${item.evidence ? evalEscHtml(item.evidence) : '<span class="text-slate-400">-</span>'}</span>
           </div>
         </div>
 
@@ -748,8 +839,8 @@ function evalRenderItems() {
             }
           </div>
 
-          ${hasLink ? `
-            <a href="${item.link}" target="_blank" rel="noopener noreferrer"
+          ${safeLink ? `
+            <a href="${evalEscHtml(safeLink)}" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition">
               <i class="fa-brands fa-google-drive text-emerald-600"></i> เปิดเอกสาร Drive
             </a>
@@ -802,10 +893,11 @@ function evalRenderDrawerGallery() {
 
   box.innerHTML = evalDrawerImages.map((u, i) => `
     <div class="relative rounded-xl border border-slate-200 bg-slate-50 p-1 h-24 flex items-center justify-center overflow-hidden">
-      <img src="${u}" class="w-full h-full object-contain rounded-lg" alt="ภาพหลักฐาน ${i + 1}">
-      <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-slate-900/70 text-white text-[9px] font-bold">${i + 1}</span>
+      <img src="${evalEscHtml(u)}" referrerpolicy="no-referrer" data-compact="1" onerror="evalHandleImgError(this)"
+           class="w-full h-full object-contain rounded-lg" alt="ภาพหลักฐาน ${i + 1}">
+      <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-slate-900/70 text-white text-[9px] font-bold z-10">${i + 1}</span>
       <button type="button" onclick="evalRemoveDrawerImg(${i})" title="ลบรูปนี้"
-              class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center text-[9px] shadow-sm transition">
+              class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center text-[9px] shadow-sm transition z-10">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -824,12 +916,12 @@ function evalClearAllDrawerImages() {
   evalRenderDrawerGallery();
 }
 
-function evalAddImageByUrl() {
+async function evalAddImageByUrl() {
   const input = document.getElementById('drawerImgUrlInput');
   const rawText = (input.value || '').trim();
   if (!rawText) {
     Swal.fire('กรุณาวางลิงก์รูปภาพ', '', 'warning');
-    return;
+    return false;
   }
 
   const urls = rawText
@@ -839,23 +931,69 @@ function evalAddImageByUrl() {
 
   if (!urls.length) {
     Swal.fire('ไม่พบลิงก์ที่ถูกต้อง', 'ลิงก์รูปภาพต้องขึ้นต้นด้วย http:// หรือ https://', 'warning');
-    return;
+    return false;
   }
 
   const remain = EVAL_MAX_IMAGES - evalDrawerImages.length;
   if (remain <= 0) {
     Swal.fire(`ครบสูงสุด ${EVAL_MAX_IMAGES} ภาพแล้ว`, '', 'info');
-    return;
+    return false;
   }
 
-  const toAdd = urls.slice(0, remain).map(evalConvertDriveImgUrl);
-  evalDrawerImages.push(...toAdd);
-  input.value = '';
+  const candidates = urls.slice(0, remain);
+  const hasSocialUrl = candidates.some(u => evalIsExpiringUrl(u)) && window.DPAS && typeof window.DPAS.importImageFromUrl === 'function';
+
+  if (hasSocialUrl) {
+    Swal.fire({
+      title: 'กำลังนำเข้ารูปจากโซเชียลขึ้น Drive...',
+      html: '<p class="text-xs text-slate-600">ระบบกำลังดูดไฟล์ภาพมาเก็บถาวรในโฟลเดอร์ <b>Tab3_Evaluation</b> เพื่อกันลิงก์หมดอายุ (403)</p>',
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading()
+    });
+  }
+
+  const added = [];
+  const failed = [];
+
+  for (const rawUrl of candidates) {
+    if (hasSocialUrl && evalIsExpiringUrl(rawUrl)) {
+      const res = await window.DPAS.importImageFromUrl(rawUrl, 'Tab3_Evaluation');
+      if (res && res.success && res.url) {
+        added.push(res.url);
+      } else {
+        failed.push({ url: rawUrl, reason: (res && res.message) || 'นำเข้าไม่สำเร็จ' });
+      }
+    } else {
+      added.push(evalConvertDriveImgUrl(rawUrl));
+    }
+  }
+
+  if (hasSocialUrl) Swal.close();
+
+  evalDrawerImages.push(...added);
+  input.value = failed.map(f => f.url).join('\n');
   evalRenderDrawerGallery();
 
-  if (urls.length > remain) {
-    Swal.fire({ toast: true, position: 'top-end', icon: 'info', title: `เพิ่มได้ ${toAdd.length} ภาพ (ครบโควตา ${EVAL_MAX_IMAGES} ภาพ)`, showConfirmButton: false, timer: 2200 });
+  if (failed.length > 0) {
+    await Swal.fire({
+      icon: 'warning',
+      title: `นำเข้าได้ ${added.length} ภาพ (ไม่สำเร็จ ${failed.length} ภาพ)`,
+      html: `<div class="text-left text-xs text-slate-600 space-y-1 max-h-40 overflow-y-auto">${failed.map((f, i) => `<div>• รูปที่ ${i + 1}: ${evalEscHtml(f.reason)}</div>`).join('')}</div><p class="text-[11px] text-slate-500 mt-2">สำหรับลิงก์ที่ค้างอยู่ในช่อง แนะนำให้บันทึกรูปลงเครื่องแล้วกด "อัปโหลดภาพขึ้น Drive" แทนครับ</p>`,
+      confirmButtonColor: '#4f46e5'
+    });
+    return false;
   }
+
+  if (added.length > 0) {
+    Swal.fire({
+      toast: true, position: 'top-end', icon: 'success',
+      title: hasSocialUrl
+        ? `บันทึกรูปถาวรลง Drive แล้ว ${added.length} ภาพ!`
+        : (urls.length > remain ? `เพิ่มได้ ${added.length} ภาพ (ครบโควตา ${EVAL_MAX_IMAGES} ภาพ)` : `เพิ่มรูปแล้ว ${added.length} ภาพ`),
+      showConfirmButton: false, timer: 2400
+    });
+  }
+  return true;
 }
 
 async function evalHandleImageFile(input) {
@@ -908,17 +1046,11 @@ async function evalSaveDrawer() {
   const item = evalDataStore[evalCurrentTab].items.find(i => i.code === code);
   if (!item) return;
 
-  // หากผู้ใช้พิมพ์ URL ค้างไว้ในช่องแต่ลืมกดปุ่ม "เพิ่มภาพจากลิงก์" ให้ดึงเข้าให้อัตโนมัติ
+  // หากวาง URL ค้างไว้ในช่องแต่ลืมกดปุ่ม "เพิ่มภาพจากลิงก์" ให้ดูดเข้า Drive / เพิ่มให้อัตโนมัติก่อนบันทึก
   const pendingUrlsText = (document.getElementById('drawerImgUrlInput')?.value || '').trim();
   if (pendingUrlsText) {
-    const extraUrls = pendingUrlsText
-      .split(/[\n,]+/)
-      .map(u => u.trim())
-      .filter(u => /^https?:\/\//i.test(u));
-    const remain = EVAL_MAX_IMAGES - evalDrawerImages.length;
-    if (extraUrls.length && remain > 0) {
-      evalDrawerImages.push(...extraUrls.slice(0, remain).map(evalConvertDriveImgUrl));
-    }
+    const ok = await evalAddImageByUrl();
+    if (!ok) return;
   }
 
   item.result = document.getElementById('drawerResultInput').value.trim();
@@ -959,7 +1091,9 @@ function evalOpenImageModalByCode(code) {
 
 function evalRenderModalImage() {
   if (!evalModalImages.length) return;
-  document.getElementById('evalModalImg').src = evalModalImages[evalModalImgIdx];
+  const mainImg = document.getElementById('evalModalImg');
+  evalResetImgState(mainImg);
+  mainImg.src = evalModalImages[evalModalImgIdx];
 
   const multi = evalModalImages.length > 1;
   document.getElementById('evalModalPrevBtn').classList.toggle('hidden', !multi);
@@ -975,7 +1109,7 @@ function evalRenderModalImage() {
     thumbs.innerHTML = evalModalImages.map((u, i) => `
       <button type="button" onclick="evalSelectModalImg(${i})"
               class="w-16 h-12 rounded-xl border-2 p-0.5 bg-white/10 shrink-0 overflow-hidden transition ${i === evalModalImgIdx ? 'border-indigo-400 ring-2 ring-indigo-400/50' : 'border-white/20 opacity-65 hover:opacity-100'}">
-        <img src="${u}" class="w-full h-full object-contain rounded-lg" alt="thumb ${i + 1}">
+        <img src="${evalEscHtml(u)}" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-lg" alt="thumb ${i + 1}">
       </button>
     `).join('');
   }
@@ -997,7 +1131,17 @@ function evalCloseImageModal() {
 }
 
 async function evalResetCurrentData() {
-  if (!confirm(`คุณต้องการรีเซ็ตข้อมูล "${evalDataStore[evalCurrentTab].title}" กลับเป็นค่าเริ่มต้นใช่หรือไม่?`)) return;
+  const result = await Swal.fire({
+    icon: 'warning',
+    title: 'คืนค่าเริ่มต้นใช่หรือไม่?',
+    text: `คุณต้องการรีเซ็ตข้อมูล "${evalDataStore[evalCurrentTab].title}" กลับเป็นค่าเริ่มต้นใช่หรือไม่?`,
+    showCancelButton: true,
+    confirmButtonText: 'คืนค่าเริ่มต้น',
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#e11d48'
+  });
+  if (!result.isConfirmed) return;
+
   evalDataStore[evalCurrentTab] = JSON.parse(JSON.stringify(EVAL_DEFAULT_DATA[evalCurrentTab]));
   evalCardImgIndex = {};
   evalRenderHeader();
@@ -1006,17 +1150,20 @@ async function evalResetCurrentData() {
   await evalSaveToCloud();
 }
 
-window.addEventListener('keydown', (e) => {
-  const modalOpen = !document.getElementById('evalImageModal')?.classList.contains('hidden');
-  if (e.key === 'Escape') {
-    evalCloseImageModal();
-    evalCloseDrawer();
-  } else if (modalOpen && e.key === 'ArrowLeft') {
-    evalStepModalImg(-1);
-  } else if (modalOpen && e.key === 'ArrowRight') {
-    evalStepModalImg(1);
-  }
-});
+if (!window.__tab3KeydownBound) {
+  window.__tab3KeydownBound = true;
+  window.addEventListener('keydown', (e) => {
+    const modalOpen = !document.getElementById('evalImageModal')?.classList.contains('hidden');
+    if (e.key === 'Escape') {
+      evalCloseImageModal();
+      evalCloseDrawer();
+    } else if (modalOpen && e.key === 'ArrowLeft') {
+      evalStepModalImg(-1);
+    } else if (modalOpen && e.key === 'ArrowRight') {
+      evalStepModalImg(1);
+    }
+  });
+}
 
 // เริ่มต้นทำงานทันทีเมื่อโหลดแท็บ
 (async function initTab3Evaluation() {
