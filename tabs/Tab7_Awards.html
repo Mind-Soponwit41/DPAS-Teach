@@ -1032,7 +1032,7 @@ function tab7RemoveDrawerImg(idx) {
   tab7RenderDrawerGallery();
 }
 
-function tab7AddImageByUrl() {
+async function tab7AddImageByUrl() {
   const input = document.getElementById('tab7InputImgUrlDirect');
   const rawText = (input.value || '').trim();
   if (!rawText) { Swal.fire('กรุณาวางลิงก์รูปภาพ', '', 'warning'); return; }
@@ -1053,13 +1053,56 @@ function tab7AddImageByUrl() {
     return;
   }
 
-  const toAdd = urls.slice(0, remain).map(tab7ConvertDriveImgUrl);
-  tab7DrawerImages.push(...toAdd);
-  input.value = '';
+  const candidates = urls.slice(0, remain);
+  const hasSocialUrl = window.DPAS && candidates.some(u => window.DPAS.isExpiringSocialUrl(u));
+
+  if (hasSocialUrl) {
+    Swal.fire({
+      title: 'กำลังนำเข้ารูปจากโซเชียลขึ้น Drive...',
+      html: '<p class="text-xs text-slate-600">ระบบกำลังดูดไฟล์ภาพมาเก็บถาวรในโฟลเดอร์ <b>Tab7_Awards</b> เพื่อกันลิงก์หมดอายุ (403)</p>',
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading()
+    });
+  }
+
+  const added = [];
+  const failed = [];
+
+  for (const rawUrl of candidates) {
+    if (window.DPAS && window.DPAS.isExpiringSocialUrl(rawUrl)) {
+      const res = await window.DPAS.importImageFromUrl(rawUrl, 'Tab7_Awards');
+      if (res && res.success && res.url) {
+        added.push(res.url);
+      } else {
+        failed.push({ url: rawUrl, reason: (res && res.message) || 'นำเข้าไม่สำเร็จ' });
+      }
+    } else if (window.DPAS) {
+      added.push(window.DPAS.toDriveDirectUrl(rawUrl));
+    } else {
+      added.push(tab7ConvertDriveImgUrl(rawUrl));
+    }
+  }
+
+  if (hasSocialUrl) Swal.close();
+
+  tab7DrawerImages.push(...added);
+  // คงเฉพาะลิงก์ที่ดึงไม่สำเร็จไว้ในช่อง เพื่อให้ตรวจสอบหรือลองใหม่ได้
+  input.value = failed.map(f => f.url).join('\n');
   tab7RenderDrawerGallery();
 
-  if (urls.length > remain) {
-    Swal.fire({ toast: true, position: 'top-end', icon: 'info', title: `เพิ่มได้ ${toAdd.length} ภาพ (ครบโควตา ${TAB7_MAX_IMAGES} ภาพ)`, showConfirmButton: false, timer: 2200 });
+  if (failed.length > 0) {
+    Swal.fire({
+      icon: 'warning',
+      title: `นำเข้าได้ ${added.length} ภาพ (ไม่สำเร็จ ${failed.length} ภาพ)`,
+      html: `<div class="text-left text-xs text-slate-600 space-y-1 max-h-40 overflow-y-auto">${failed.map((f, i) => `<div>• รูปที่ ${i + 1}: ${f.reason}</div>`).join('')}</div><p class="text-[11px] text-slate-500 mt-2">สำหรับลิงก์ที่ค้างอยู่ในช่อง แนะนำให้บันทึกรูปลงเครื่องแล้วกด "อัปโหลดภาพขึ้น Drive" แทนครับ</p>`,
+      confirmButtonColor: '#4f46e5'
+    });
+  } else if (added.length > 0) {
+    Swal.fire({
+      toast: true, position: 'top-end', icon: 'success',
+      title: hasSocialUrl ? `บันทึกรูปถาวรลง Drive แล้ว ${added.length} ภาพ!` : `เพิ่มรูปแล้ว ${added.length} ภาพ`,
+      showConfirmButton: false, timer: 2400
+    });
   }
 }
 
