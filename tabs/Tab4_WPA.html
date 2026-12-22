@@ -1,19 +1,19 @@
-<!-- ================= TAB 4: ข้อตกลงในการพัฒนางาน (ว.PA / PA 1/ส) [VIEW-ONLY & FULL IMAGE] ================= -->
+<!-- ================= TAB 4: ข้อตกลงในการพัฒนางาน (ว.PA / PA 1/ส) [AUTO-IMPORT DRIVE + FALLBACK + PORTAL] ================= -->
 <div id="tab-wpa-master" class="space-y-5 font-sans">
 
   <!-- 1. TOP MASTER BAR: สลับส่วนที่ 1 (15 ตัวชี้วัด) / ส่วนที่ 2 (ประเด็นท้าทาย) + ค้นหา + สลับมุมมอง -->
-  <div class="bg-white p-3 sm:p-4 rounded-3xl border border-slate-200/90 shadow-xs space-y-3">
+  <div class="bg-white p-3 sm:p-4 rounded-3xl border border-slate-200/90 shadow-sm space-y-3">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <!-- Switcher ส่วนที่ 1 & ส่วนที่ 2 -->
       <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl">
         <button type="button" onclick="wpaSwitchSection('part1')" id="wpaSecBtn-part1"
-                class="flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs">
+                class="flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-sm">
           <i class="fa-solid fa-list-check text-sm"></i>
           <span>ส่วนที่ 1: มาตรฐานตำแหน่ง (15)</span>
         </button>
         <button type="button" onclick="wpaSwitchSection('part2')" id="wpaSecBtn-part2"
                 class="flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
-          <i class="fa-solid fa-sparkles text-sm"></i>
+          <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
           <span>ส่วนที่ 2: ประเด็นท้าทาย (Challenge)</span>
         </button>
       </div>
@@ -29,7 +29,7 @@
         <!-- View Mode Switcher: Grid / List -->
         <div id="wpaViewModeWrap" class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
           <button type="button" id="wpaViewBtn-grid" onclick="wpaSetViewMode('grid')" title="มุมมองการ์ด (2 คอลัมน์)"
-                  class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1">
+                  class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1">
             <i class="fa-solid fa-grip"></i><span class="hidden sm:inline text-[11px]">การ์ด</span>
           </button>
           <button type="button" id="wpaViewBtn-list" onclick="wpaSetViewMode('list')" title="มุมมองรายการ"
@@ -83,7 +83,7 @@
     <div class="flex items-center justify-between flex-wrap gap-2">
       <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs max-w-full">
         <button type="button" onclick="wpaSetEvidenceFilter('all')" id="wpaEvFilter-all"
-                class="wpa-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-xs shrink-0">
+                class="wpa-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-sm shrink-0">
           ทั้งหมด
         </button>
         <button type="button" onclick="wpaSetEvidenceFilter('has-image')" id="wpaEvFilter-has-image"
@@ -117,23 +117,28 @@
 
   <!-- ================= PART 2: ประเด็นท้าทาย (CHALLENGE ISSUE) ================= -->
   <div id="wpaPart2Section" class="hidden space-y-4">
-    <div id="wpaChallengeContainer" class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden">
+    <div id="wpaChallengeContainer" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
       <!-- Rendered dynamically -->
     </div>
   </div>
 
   <!-- ================= SLIDE-OVER DRAWER 1: แก้ไขตัวชี้วัด ว.PA (15 ข้อ) ================= -->
-  <div id="wpaEditDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="wpaCloseDrawer()">
-    <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
-      <!-- Drawer Header -->
+  <div id="wpaEditDrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end" onclick="wpaCloseDrawer()">
+    <div class="bg-white w-full max-w-lg h-[100dvh] max-h-[100dvh] shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Drawer Header (มีปุ่มบันทึกด่วนด้านบน) -->
       <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-start justify-between gap-3 shrink-0">
-        <div class="min-w-0">
+        <div class="min-w-0 flex-1">
           <span id="wpaDrawerCodeBadge" class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[10px] font-bold"></span>
-          <h4 id="wpaDrawerTitle" class="text-sm font-bold text-slate-900 font-display mt-1 leading-snug"></h4>
+          <h4 id="wpaDrawerTitle" class="text-sm font-bold text-slate-900 font-display mt-1 leading-snug line-clamp-2"></h4>
         </div>
-        <button type="button" onclick="wpaCloseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="wpaSaveDrawer()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 active:scale-95">
+            <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก
+          </button>
+          <button type="button" onclick="wpaCloseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
 
       <!-- Drawer Body -->
@@ -163,11 +168,11 @@
           </div>
         </div>
 
-        <!-- อัปโหลดภาพ หรือวางลิงก์ URL ภาพ (แสดงเต็มสัดส่วนไม่ตัดขอบ) -->
+        <!-- อัปโหลดภาพ หรือวางลิงก์ URL ภาพ (ดูดรูป Facebook/โซเชียลเข้า Drive ถาวรอัตโนมัติ) -->
         <div class="space-y-2.5 pt-3 border-t border-slate-100">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <label class="font-bold text-slate-700"><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพถ่ายร่องรอยหลักฐาน:</label>
-            <span class="text-[10px] text-slate-400">อัปโหลดลง Drive หรือวางลิงก์ภาพ</span>
+            <span class="text-[10px] text-slate-400">อัปโหลดลง Drive หรือวางลิงก์รูปสด (ดูดเก็บถาวรอัตโนมัติ)</span>
           </div>
 
           <div class="flex items-center gap-2 flex-wrap">
@@ -181,7 +186,7 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <input type="url" id="wpaDrawerImgUrlInput" placeholder="หรือวาง URL รูปภาพ / ลิงก์แชร์ Google Drive"
+            <input type="url" id="wpaDrawerImgUrlInput" placeholder="วาง URL รูปภาพ, Google Drive หรือลิงก์รูปสดจาก Facebook"
                    class="flex-1 p-2 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
             <button type="button" onclick="wpaApplyDrawerImgUrl()" class="px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shrink-0">
               ใช้ลิงก์นี้
@@ -189,7 +194,8 @@
           </div>
 
           <div id="wpaDrawerImgPreviewBox" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-2">
-            <img id="wpaDrawerImgPreview" src="" class="w-full h-auto max-h-72 object-contain mx-auto rounded-xl" alt="ภาพตัวอย่างหลักฐาน">
+            <img id="wpaDrawerImgPreview" src="" referrerpolicy="no-referrer" onerror="wpaHandleImgError(this)"
+                 class="w-full h-auto max-h-72 object-contain mx-auto rounded-xl" alt="ภาพตัวอย่างหลักฐาน">
           </div>
         </div>
       </div>
@@ -197,7 +203,7 @@
       <!-- Drawer Footer -->
       <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2 shrink-0">
         <button type="button" onclick="wpaCloseDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
-        <button type="button" onclick="wpaSaveDrawer()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
+        <button type="button" onclick="wpaSaveDrawer()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 active:scale-95">
           <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกข้อมูล
         </button>
       </div>
@@ -205,21 +211,26 @@
   </div>
 
   <!-- ================= SLIDE-OVER DRAWER 2: แก้ไขประเด็นท้าทาย (ส่วนที่ 2) ================= -->
-  <div id="wpaChallengeDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="wpaCloseChallengeDrawer()">
-    <div class="bg-white w-full max-w-xl h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+  <div id="wpaChallengeDrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end" onclick="wpaCloseChallengeDrawer()">
+    <div class="bg-white w-full max-w-xl h-[100dvh] max-h-[100dvh] shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
       <div class="p-4 sm:p-5 border-b border-slate-100 bg-amber-50/70 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm shrink-0">
-            <i class="fa-solid fa-sparkles"></i>
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
           </div>
           <div class="min-w-0">
             <h4 class="text-sm font-bold text-slate-900 font-display truncate">แก้ไขประเด็นท้าทายในการพัฒนาผลลัพธ์การเรียนรู้</h4>
             <p class="text-[10px] text-slate-500">ส่วนที่ 2 ของแบบข้อตกลง ว.PA (PA 1/ส)</p>
           </div>
         </div>
-        <button type="button" onclick="wpaCloseChallengeDrawer()" class="w-8 h-8 rounded-full bg-white hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs transition border border-slate-200">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="wpaSaveChallengeDrawer()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5 active:scale-95">
+            <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก
+          </button>
+          <button type="button" onclick="wpaCloseChallengeDrawer()" class="w-8 h-8 rounded-full bg-white hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs transition border border-slate-200">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
 
       <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
@@ -255,26 +266,37 @@
             </label>
           </div>
         </div>
-        <div class="space-y-2 pt-3 border-t border-slate-100">
-          <label class="block font-bold text-slate-700"><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพประกอบนวัตกรรม / ประเด็นท้าทาย:</label>
+        <div class="space-y-2.5 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label class="block font-bold text-slate-700"><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพประกอบนวัตกรรม / ประเด็นท้าทาย:</label>
+            <span class="text-[10px] text-slate-400">อัปโหลดลง Drive หรือวางลิงก์รูปสด (ดูดเก็บถาวรอัตโนมัติ)</span>
+          </div>
           <div class="flex items-center gap-2 flex-wrap">
             <label class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
               <i class="fa-solid fa-arrow-up-from-bracket"></i> เลือกรูปภาพ
-              <input type="file" accept="image/*" class="hidden" onchange="wpaHandleChallengeImage(this)">
+              <input type="file" id="wpaChFileInput" accept="image/*" class="hidden" onchange="wpaHandleChallengeImage(this)">
             </label>
             <button type="button" id="wpaChRemoveImgBtn" onclick="wpaRemoveChallengeImage()" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
               <i class="fa-regular fa-trash-can mr-1"></i> ลบรูปภาพ
             </button>
           </div>
+          <div class="flex items-center gap-2">
+            <input type="url" id="wpaChImgUrlInput" placeholder="วาง URL รูปภาพ, Google Drive หรือลิงก์รูปสดจาก Facebook"
+                   class="flex-1 p-2 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-amber-400">
+            <button type="button" onclick="wpaApplyChallengeImgUrl()" class="px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shrink-0">
+              ใช้ลิงก์นี้
+            </button>
+          </div>
           <div id="wpaChImgPreviewBox" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-2">
-            <img id="wpaChImgPreview" src="" class="w-full h-auto max-h-64 object-contain mx-auto rounded-xl" alt="ภาพประเด็นท้าทาย">
+            <img id="wpaChImgPreview" src="" referrerpolicy="no-referrer" onerror="wpaHandleImgError(this)"
+                 class="w-full h-auto max-h-64 object-contain mx-auto rounded-xl" alt="ภาพประเด็นท้าทาย">
           </div>
         </div>
       </div>
 
       <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-2 shrink-0">
         <button type="button" onclick="wpaCloseChallengeDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold">ยกเลิก</button>
-        <button type="button" onclick="wpaSaveChallengeDrawer()" class="px-5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5">
+        <button type="button" onclick="wpaSaveChallengeDrawer()" class="px-5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5 active:scale-95">
           <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกประเด็นท้าทาย
         </button>
       </div>
@@ -282,11 +304,12 @@
   </div>
 
   <!-- ================= LIGHTBOX MODAL (ขยายดูภาพเต็มจอ) ================= -->
-  <div id="wpaImageModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="wpaCloseImageModal()">
-    <div class="relative max-w-5xl max-h-[92vh] flex flex-col items-center justify-center gap-2" onclick="event.stopPropagation()">
-      <img id="wpaModalImg" src="" class="max-w-full max-h-[84vh] rounded-2xl object-contain shadow-2xl bg-black/30" alt="ภาพขยายหลักฐาน ว.PA">
-      <div id="wpaModalCaption" class="text-xs text-slate-200 font-medium bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-md"></div>
-      <button type="button" onclick="wpaCloseImageModal()" class="absolute -top-3 -right-3 w-9 h-9 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-sm backdrop-blur-md transition shadow-lg">
+  <div id="wpaImageModal" class="hidden fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="wpaCloseImageModal()">
+    <div class="relative max-w-5xl max-h-[94vh] flex flex-col items-center justify-center gap-2" onclick="event.stopPropagation()">
+      <img id="wpaModalImg" src="" referrerpolicy="no-referrer" onerror="wpaHandleImgError(this)"
+           class="max-w-full max-h-[82vh] rounded-2xl object-contain shadow-2xl bg-black/30" alt="ภาพขยายหลักฐาน ว.PA">
+      <div id="wpaModalCaption" class="text-xs text-slate-200 font-medium bg-black/60 px-4 py-1.5 rounded-full backdrop-blur-md text-center"></div>
+      <button type="button" onclick="wpaCloseImageModal()" class="fixed top-4 right-4 w-10 h-10 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-base backdrop-blur-md transition shadow-lg">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -294,7 +317,7 @@
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 4 WPA ENGINE ================= -->
+<!-- ================= JAVASCRIPT: TAB 4 WPA ENGINE (AUTO-IMPORT DRIVE + FALLBACK + PORTAL) ================= -->
 <script>
 var WPA_DEFAULT_DATA = {
   domains: [
@@ -349,14 +372,133 @@ var wpaDataStore = null;
 var wpaDrawerImgUrl = '';
 var wpaChallengeTempImg = '';
 
+function wpaEscHtml(str) {
+  return String(str == null ? '' : str).replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[m]));
+}
+
+function wpaSafeHref(url) {
+  const u = (url || '').trim();
+  if (/^(https?:\/\/|\.\/)/i.test(u)) return u;
+  return '';
+}
+
+// ย้าย Drawer และ Lightbox ไปติดที่ document.body โดยตรง เพื่อให้แสดงพอดีหน้าจอจริง (100dvh) เสมอ
+function wpaMountModalsToBody() {
+  const modalIds = ['wpaEditDrawerBackdrop', 'wpaChallengeDrawerBackdrop', 'wpaImageModal'];
+  const root = document.getElementById('tab-wpa-master');
+  modalIds.forEach(id => {
+    document.querySelectorAll('body > #' + id).forEach(oldEl => oldEl.remove());
+    const el = root ? root.querySelector('#' + id) : document.getElementById(id);
+    if (el && el.parentElement !== document.body) {
+      document.body.appendChild(el);
+    }
+  });
+}
+
+function wpaExtractDriveId(url) {
+  const u = (url || '').trim();
+  if (!u) return '';
+  if (window.DPAS && typeof window.DPAS.extractDriveFileId === 'function') {
+    return window.DPAS.extractDriveFileId(u);
+  }
+  const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m1 && m1[1]) return m1[1];
+  const m2 = u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:.*&)?id=([a-zA-Z0-9_-]+)/);
+  if (m2 && m2[1]) return m2[1];
+  const m3 = u.match(/lh[3-6]\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+  if (m3 && m3[1]) return m3[1];
+  return '';
+}
+
+function wpaIsExpiringUrl(url) {
+  if (window.DPAS && typeof window.DPAS.isExpiringSocialUrl === 'function') {
+    return window.DPAS.isExpiringSocialUrl(url);
+  }
+  return /(fbcdn\.net|scontent|cdninstagram\.com|tiktokcdn\.com)/i.test(url || '');
+}
+
 function wpaConvertDriveImgUrl(url) {
   const u = (url || '').trim();
   if (!u) return '';
-  const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if (m1 && m1[1]) return `https://drive.google.com/thumbnail?id=${m1[1]}&sz=w1200`;
-  const m2 = u.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
-  if (m2 && m2[1]) return `https://drive.google.com/thumbnail?id=${m2[1]}&sz=w1200`;
+  if (window.DPAS && typeof window.DPAS.toDriveDirectUrl === 'function') {
+    return window.DPAS.toDriveDirectUrl(u);
+  }
+  const id = wpaExtractDriveId(u);
+  if (id) return `https://lh3.googleusercontent.com/d/${id}`;
   return u;
+}
+
+function wpaResetImgState(imgEl) {
+  if (!imgEl) return;
+  delete imgEl.dataset.retried;
+  delete imgEl.dataset.fallbackShown;
+  imgEl.classList.remove('hidden');
+  imgEl.parentNode?.querySelectorAll('.wpa-img-error').forEach(el => el.remove());
+}
+
+function wpaHandleImgError(imgEl) {
+  if (!imgEl) return;
+  const src = imgEl.getAttribute('src') || '';
+  const id = wpaExtractDriveId(src);
+
+  // ลองสลับระหว่าง lh3 กับ thumbnail อัตโนมัติ 1 ครั้งสำหรับไฟล์ Google Drive
+  if (id && !imgEl.dataset.retried) {
+    imgEl.dataset.retried = '1';
+    imgEl.src = src.includes('googleusercontent.com')
+      ? `https://drive.google.com/thumbnail?id=${id}&sz=w1200`
+      : `https://lh3.googleusercontent.com/d/${id}`;
+    return;
+  }
+
+  if (imgEl.dataset.fallbackShown) return;
+  imgEl.dataset.fallbackShown = '1';
+  const isExpiredSocial = wpaIsExpiringUrl(src);
+  imgEl.classList.add('hidden');
+
+  const box = document.createElement('div');
+  box.className = 'wpa-img-error flex flex-col items-center justify-center gap-1.5 text-center p-6 w-full min-h-[160px] rounded-xl bg-slate-100 border border-dashed border-slate-300 text-slate-500';
+  box.innerHTML = `
+    <i class="fa-solid fa-link-slash text-xl text-rose-400"></i>
+    <span class="text-xs font-bold text-slate-600">${isExpiredSocial ? 'ลิงก์ภาพจากโซเชียลหมดอายุแล้ว' : 'ไม่สามารถโหลดภาพนี้ได้'}</span>
+    <span class="text-[10px] text-slate-400 leading-snug">${isExpiredSocial ? 'กรุณาลบออกแล้ววางลิงก์สดใหม่ (ระบบจะดูดเข้า Drive ให้) หรือกดอัปโหลดไฟล์ภาพแทน' : 'ตรวจสอบการแชร์ไฟล์ Google Drive (ทุกคนที่มีลิงก์) หรืออัปโหลดภาพใหม่'}</span>
+  `;
+  imgEl.parentNode?.insertBefore(box, imgEl.nextSibling);
+}
+
+// ตัวช่วยนำเข้า URL รูปภาพ (รองรับลิงก์โซเชียลหมดอายุ, Google Drive และ path สั้น ./)
+async function wpaResolveImageUrlInput(rawUrl) {
+  const clean = (rawUrl || '').trim();
+  if (!clean) return { ok: false, url: '', reason: 'กรุณาวางลิงก์รูปภาพ' };
+  if (!/^(https?:\/\/|\.\/)/i.test(clean)) {
+    return { ok: false, url: '', reason: 'ลิงก์รูปภาพต้องขึ้นต้นด้วย http://, https:// หรือ ./' };
+  }
+
+  if (wpaIsExpiringUrl(clean) && window.DPAS && typeof window.DPAS.importImageFromUrl === 'function') {
+    Swal.fire({
+      title: 'กำลังนำเข้ารูปจากโซเชียลขึ้น Drive...',
+      html: '<p class="text-xs text-slate-600">บันทึกถาวรลงโฟลเดอร์ <b>Tab4_WPA</b> เพื่อกันลิงก์หมดอายุ (403)</p>',
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading()
+    });
+    const res = await window.DPAS.importImageFromUrl(clean, 'Tab4_WPA');
+    Swal.close();
+    if (res && res.success && res.url) {
+      return { ok: true, url: res.url, imported: true };
+    }
+    return {
+      ok: false,
+      url: '',
+      reason: (res && res.message) || 'กรุณาบันทึกรูปลงเครื่องแล้วกด "เลือกรูปภาพ" แทน'
+    };
+  }
+
+  return { ok: true, url: wpaConvertDriveImgUrl(clean), imported: false };
 }
 
 function wpaHasValidDrive(link) {
@@ -371,10 +513,15 @@ async function wpaInitData() {
   if (window.DPAS) {
     const loaded = await window.DPAS.loadDoc('tab4_wpa', WPA_DEFAULT_DATA);
     if (loaded && Array.isArray(loaded.items) && loaded.items.length > 0) {
+      const mergedChallenge = { ...WPA_DEFAULT_DATA.challenge, ...(loaded.challenge || {}) };
+      mergedChallenge.image = wpaConvertDriveImgUrl(mergedChallenge.image || '');
       wpaDataStore = {
         domains: WPA_DEFAULT_DATA.domains,
-        items: loaded.items,
-        challenge: { ...WPA_DEFAULT_DATA.challenge, ...(loaded.challenge || {}) }
+        items: loaded.items.map(it => ({
+          ...it,
+          image: wpaConvertDriveImgUrl(it.image || '')
+        })),
+        challenge: mergedChallenge
       };
     }
   }
@@ -389,8 +536,8 @@ async function wpaSaveToCloud() {
   if (typeof Swal !== 'undefined') {
     Swal.fire({
       toast: true, position: 'top-end',
-      icon: res.success ? 'success' : 'warning',
-      title: res.success ? 'บันทึกข้อมูล ว.PA ลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
+      icon: res && res.success ? 'success' : 'warning',
+      title: res && res.success ? 'บันทึกข้อมูล ว.PA ลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
       showConfirmButton: false, timer: 1800
     });
   }
@@ -406,14 +553,14 @@ function wpaSwitchSection(sec) {
   const viewWrap = document.getElementById('wpaViewModeWrap');
 
   if (sec === 'part1') {
-    b1.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
+    b1.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-sm";
     b2.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
     p1.classList.remove('hidden');
     p2.classList.add('hidden');
     searchWrap.classList.remove('hidden');
     viewWrap.classList.remove('hidden');
   } else {
-    b2.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-amber-600 shadow-xs";
+    b2.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-amber-600 shadow-sm";
     b1.className = "flex-1 lg:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
     p2.classList.remove('hidden');
     p1.classList.add('hidden');
@@ -454,7 +601,7 @@ function wpaRenderDomainCards() {
           <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${total} ตัวชี้วัด</span>
         </div>
         <div>
-          <div class="font-bold text-slate-800 text-xs font-display leading-snug">${d.name}</div>
+          <div class="font-bold text-slate-800 text-xs font-display leading-snug">${wpaEscHtml(d.name)}</div>
           <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1">
             <span>ความพร้อมหลักฐาน</span>
             <span class="font-bold ${c.text}">${ready}/${total} ข้อ</span>
@@ -483,7 +630,7 @@ function wpaSetEvidenceFilter(filterKey) {
     btn.className = "wpa-ev-chip px-3 py-1.5 rounded-xl font-semibold transition bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 shrink-0";
   });
   const active = document.getElementById(`wpaEvFilter-${filterKey}`);
-  if (active) active.className = "wpa-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-xs shrink-0";
+  if (active) active.className = "wpa-ev-chip px-3 py-1.5 rounded-xl font-bold transition bg-slate-900 text-white shadow-sm shrink-0";
   wpaRenderItems();
 }
 
@@ -493,11 +640,11 @@ function wpaSetViewMode(mode) {
   const lBtn = document.getElementById('wpaViewBtn-list');
   const container = document.getElementById('wpaDynamicContainer');
   if (mode === 'grid') {
-    gBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    gBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1";
     lBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
     container.className = "grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs";
   } else {
-    lBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    lBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1";
     gBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
     container.className = "grid grid-cols-1 gap-4 text-xs";
   }
@@ -544,38 +691,41 @@ function wpaRenderItems() {
     const domMeta = wpaDataStore.domains.find(d => d.id === item.domain) || wpaDataStore.domains[0];
     const c = WPA_DOMAIN_COLORS[domMeta.color] || WPA_DOMAIN_COLORS.indigo;
     const hasImg = wpaHasImage(item.image);
-    const hasLink = item.link && item.link.trim() !== '' && item.link !== '#';
+    const safeLink = wpaSafeHref(item.link);
+    const isDriveLink = /drive\.google\.com/i.test(safeLink);
+    const safeCode = wpaEscHtml(item.code);
 
     return `
-      <article class="bg-white rounded-3xl border border-slate-200/90 border-l-4 ${c.strip} shadow-xs hover:shadow-md transition-all duration-200 p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+      <article class="bg-white rounded-3xl border border-slate-200/90 border-l-4 ${c.strip} shadow-sm hover:shadow-md transition-all duration-200 p-4 sm:p-5 flex flex-col justify-between gap-3.5">
         <div class="space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="px-2.5 py-0.5 rounded-lg ${c.bg} ${c.text} text-[11px] font-extrabold font-display">
-                PA ${item.code}
+                PA ${safeCode}
               </span>
               <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
-                ${domMeta.name}
+                ${wpaEscHtml(domMeta.name)}
               </span>
             </div>
 
-            <button type="button" onclick="wpaOpenDrawer('${item.code}')"
+            <button type="button" onclick="wpaOpenDrawer('${safeCode}')"
                     class="edit-control ${isEditMode ? '' : 'hidden'} px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200 flex items-center gap-1 shrink-0 transition">
               <i class="fa-regular fa-pen-to-square"></i> แก้ไขหลักฐาน
             </button>
           </div>
 
           <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug font-display">
-            ${item.title}
+            ${wpaEscHtml(item.title)}
           </h4>
 
           ${hasImg ? `
             <div class="rounded-2xl border border-slate-200/80 bg-slate-50/90 p-2 group cursor-pointer relative overflow-hidden"
-                 onclick="wpaOpenImageModal('${item.image}', 'PA ${item.code} ${item.title.replace(/'/g, "\\'")}')">
-              <img src="${item.image}" loading="lazy"
+                 onclick="wpaOpenImageModalByCode('${safeCode}')">
+              <img src="${wpaEscHtml(item.image)}" loading="lazy"
+                   referrerpolicy="no-referrer" onerror="wpaHandleImgError(this)"
                    class="w-full h-auto max-h-[380px] object-contain mx-auto rounded-xl transition duration-300 group-hover:scale-[1.01]"
-                   alt="หลักฐาน PA ${item.code}">
-              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold backdrop-blur-xs opacity-85 group-hover:opacity-100 transition flex items-center gap-1">
+                   alt="หลักฐาน PA ${safeCode}">
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold backdrop-blur-sm opacity-85 group-hover:opacity-100 transition flex items-center gap-1 pointer-events-none">
                 <i class="fa-solid fa-magnifying-glass-plus"></i> ขยายเต็มจอ
               </div>
             </div>
@@ -584,13 +734,13 @@ function wpaRenderItems() {
           <div class="bg-slate-50/80 p-3 rounded-2xl border border-slate-100 space-y-1">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">งาน (Tasks) และผลลัพธ์การดำเนินการ</span>
             <p class="text-xs text-slate-700 leading-relaxed">
-              ${item.result || '<span class="text-slate-400 italic">ยังไม่มีการบันทึกรายละเอียด</span>'}
+              ${item.result ? wpaEscHtml(item.result) : '<span class="text-slate-400 italic">ยังไม่มีการบันทึกรายละเอียด</span>'}
             </p>
           </div>
 
           <div class="flex items-start gap-2 text-[11px] text-slate-600 px-1">
             <i class="fa-regular fa-folder-open ${c.text} mt-0.5 shrink-0"></i>
-            <span><strong class="text-slate-700">ร่องรอยหลักฐาน:</strong> ${item.evidence || '<span class="text-slate-400">-</span>'}</span>
+            <span><strong class="text-slate-700">ร่องรอยหลักฐาน:</strong> ${item.evidence ? wpaEscHtml(item.evidence) : '<span class="text-slate-400">-</span>'}</span>
           </div>
         </div>
 
@@ -602,10 +752,10 @@ function wpaRenderItems() {
             }
           </div>
 
-          ${hasLink ? `
-            <a href="${item.link}" target="_blank" rel="noopener noreferrer"
+          ${safeLink ? `
+            <a href="${wpaEscHtml(safeLink)}" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition">
-              <i class="fa-brands fa-google-drive text-emerald-600"></i> เปิดเอกสารแนบ
+              <i class="${isDriveLink ? 'fa-brands fa-google-drive' : 'fa-solid fa-arrow-up-right-from-square'} text-emerald-600"></i> ${isDriveLink ? 'เปิดเอกสารแนบ' : 'เปิดลิงก์ผลงาน'}
             </a>
           ` : `<span class="text-[10px] text-slate-400 italic">ไม่มีลิงก์ไฟล์ภายนอก</span>`}
         </div>
@@ -621,15 +771,16 @@ function wpaRenderChallenge() {
   const ch = wpaDataStore.challenge || WPA_DEFAULT_DATA.challenge;
   const isEditMode = !!(window.AppState && window.AppState.isEditMode);
   const hasImg = wpaHasImage(ch.image);
-  const hasLink = ch.link && ch.link.trim() !== '' && ch.link !== '#';
+  const safeLink = wpaSafeHref(ch.link);
+  const isDriveLink = /drive\.google\.com/i.test(safeLink);
 
   container.innerHTML = `
     <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-start justify-between gap-3">
       <div class="space-y-1.5">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[10px] font-bold border border-white/25">
-          <i class="fa-solid fa-sparkles"></i> ส่วนที่ 2: ข้อตกลงในการพัฒนางานที่เป็นประเด็นท้าทาย (PA 1/ส)
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-[10px] font-bold border border-white/25">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> ส่วนที่ 2: ข้อตกลงในการพัฒนางานที่เป็นประเด็นท้าทาย (PA 1/ส)
         </span>
-        <h4 class="text-base sm:text-lg font-extrabold font-display leading-snug">${ch.title}</h4>
+        <h4 class="text-base sm:text-lg font-extrabold font-display leading-snug">${wpaEscHtml(ch.title)}</h4>
       </div>
       <button type="button" onclick="wpaOpenChallengeDrawer()"
               class="edit-control ${isEditMode ? '' : 'hidden'} px-3.5 py-2 rounded-xl bg-white text-amber-700 hover:bg-amber-50 text-xs font-bold shadow-sm shrink-0 transition flex items-center gap-1.5">
@@ -639,10 +790,12 @@ function wpaRenderChallenge() {
 
     <div class="p-5 sm:p-6 space-y-5 text-xs">
       ${hasImg ? `
-        <div onclick="wpaOpenImageModal('${ch.image}', '${ch.title.replace(/'/g, "\\'")}')"
+        <div onclick="wpaOpenChallengeImageModal()"
              class="rounded-2xl border border-slate-200 bg-slate-50 p-2.5 cursor-pointer relative group">
-          <img src="${ch.image}" class="w-full h-auto max-h-[420px] object-contain mx-auto rounded-xl" alt="ภาพประกอบประเด็นท้าทาย">
-          <span class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold">
+          <img src="${wpaEscHtml(ch.image)}" loading="lazy"
+               referrerpolicy="no-referrer" onerror="wpaHandleImgError(this)"
+               class="w-full h-auto max-h-[420px] object-contain mx-auto rounded-xl" alt="ภาพประกอบประเด็นท้าทาย">
+          <span class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold pointer-events-none">
             <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>ขยายเต็มจอ
           </span>
         </div>
@@ -654,7 +807,7 @@ function wpaRenderChallenge() {
             <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-xs">1</span>
             สภาพปัญหาของผู้เรียนและการจัดการเรียนรู้
           </h5>
-          <p class="text-slate-600 leading-relaxed whitespace-pre-line pl-8">${ch.problem || '-'}</p>
+          <p class="text-slate-600 leading-relaxed whitespace-pre-line pl-8">${wpaEscHtml(ch.problem || '-')}</p>
         </div>
 
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-1.5">
@@ -662,29 +815,29 @@ function wpaRenderChallenge() {
             <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs">2</span>
             วิธีการดำเนินการให้บรรลุผล
           </h5>
-          <p class="text-slate-600 leading-relaxed whitespace-pre-line pl-8">${ch.method || '-'}</p>
+          <p class="text-slate-600 leading-relaxed whitespace-pre-line pl-8">${wpaEscHtml(ch.method || '-')}</p>
         </div>
 
         <div class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-200/70 space-y-1.5">
           <h5 class="font-bold text-emerald-900 font-display flex items-center gap-2 text-xs sm:text-sm">
             <i class="fa-solid fa-chart-column text-emerald-600"></i> 3.1 ผลลัพธ์เชิงปริมาณ
           </h5>
-          <p class="text-slate-700 leading-relaxed whitespace-pre-line">${ch.quant || '-'}</p>
+          <p class="text-slate-700 leading-relaxed whitespace-pre-line">${wpaEscHtml(ch.quant || '-')}</p>
         </div>
 
         <div class="bg-indigo-50/50 p-4 rounded-2xl border border-indigo-200/70 space-y-1.5">
           <h5 class="font-bold text-indigo-900 font-display flex items-center gap-2 text-xs sm:text-sm">
             <i class="fa-solid fa-star text-indigo-600"></i> 3.2 ผลลัพธ์เชิงคุณภาพ
           </h5>
-          <p class="text-slate-700 leading-relaxed whitespace-pre-line">${ch.qual || '-'}</p>
+          <p class="text-slate-700 leading-relaxed whitespace-pre-line">${wpaEscHtml(ch.qual || '-')}</p>
         </div>
       </div>
 
-      ${hasLink ? `
+      ${safeLink ? `
         <div class="pt-3 border-t border-slate-100 flex justify-end">
-          <a href="${ch.link}" target="_blank" rel="noopener noreferrer"
+          <a href="${wpaEscHtml(safeLink)}" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition">
-            <i class="fa-brands fa-google-drive"></i> เปิดเอกสารประเด็นท้าทาย (PA 1/ส / นวัตกรรม)
+            <i class="${isDriveLink ? 'fa-brands fa-google-drive' : 'fa-solid fa-arrow-up-right-from-square'}"></i> เปิดเอกสารประเด็นท้าทาย (PA 1/ส / นวัตกรรม)
           </a>
         </div>
       ` : ''}
@@ -703,6 +856,8 @@ function wpaOpenDrawer(code) {
   document.getElementById('wpaDrawerEvidenceInput').value = item.evidence || '';
   document.getElementById('wpaDrawerLinkInput').value = item.link || '';
   document.getElementById('wpaDrawerImgUrlInput').value = '';
+  const fileIn = document.getElementById('wpaDrawerFileInput');
+  if (fileIn) fileIn.value = '';
   wpaDrawerImgUrl = item.image || '';
   wpaUpdateDrawerImgPreview();
   document.getElementById('wpaEditDrawerBackdrop').classList.remove('hidden');
@@ -715,27 +870,42 @@ function wpaUpdateDrawerImgPreview() {
   const img = document.getElementById('wpaDrawerImgPreview');
   const rmBtn = document.getElementById('wpaDrawerRemoveImgBtn');
   if (wpaDrawerImgUrl) {
+    wpaResetImgState(img);
     img.src = wpaDrawerImgUrl;
     box.classList.remove('hidden');
     rmBtn.classList.remove('hidden');
   } else {
+    wpaResetImgState(img);
     img.src = '';
     box.classList.add('hidden');
     rmBtn.classList.add('hidden');
   }
 }
 
-function wpaApplyDrawerImgUrl() {
-  const raw = (document.getElementById('wpaDrawerImgUrlInput').value || '').trim();
-  if (!raw) return;
-  wpaDrawerImgUrl = wpaConvertDriveImgUrl(raw);
-  document.getElementById('wpaDrawerImgUrlInput').value = '';
+async function wpaApplyDrawerImgUrl() {
+  const input = document.getElementById('wpaDrawerImgUrlInput');
+  const raw = (input.value || '').trim();
+  if (!raw) return false;
+
+  const res = await wpaResolveImageUrlInput(raw);
+  if (!res.ok) {
+    Swal.fire('นำเข้าไม่สำเร็จ', res.reason, 'warning');
+    return false;
+  }
+
+  wpaDrawerImgUrl = res.url;
+  input.value = '';
   wpaUpdateDrawerImgPreview();
+  if (res.imported) {
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกรูปถาวรลง Drive แล้ว!', showConfirmButton: false, timer: 2000 });
+  }
+  return true;
 }
 
 function wpaRemoveDrawerImage() {
   wpaDrawerImgUrl = '';
-  document.getElementById('wpaDrawerFileInput').value = '';
+  const fileIn = document.getElementById('wpaDrawerFileInput');
+  if (fileIn) fileIn.value = '';
   wpaUpdateDrawerImgPreview();
 }
 
@@ -765,6 +935,14 @@ async function wpaSaveDrawer() {
   const code = document.getElementById('wpaDrawerEditCode').value;
   const item = wpaDataStore.items.find(i => i.code === code);
   if (!item) return;
+
+  // หากวาง URL ค้างไว้ในช่องแต่ลืมกดปุ่ม "ใช้ลิงก์นี้" ให้นำเข้าให้อัตโนมัติก่อนบันทึก
+  const pendingUrl = (document.getElementById('wpaDrawerImgUrlInput')?.value || '').trim();
+  if (pendingUrl) {
+    const ok = await wpaApplyDrawerImgUrl();
+    if (!ok) return;
+  }
+
   item.result = document.getElementById('wpaDrawerResultInput').value.trim();
   item.evidence = document.getElementById('wpaDrawerEvidenceInput').value.trim();
   item.link = document.getElementById('wpaDrawerLinkInput').value.trim();
@@ -786,6 +964,10 @@ function wpaOpenChallengeDrawer() {
   document.getElementById('wpaChQuantInput').value = ch.quant || '';
   document.getElementById('wpaChQualInput').value = ch.qual || '';
   document.getElementById('wpaChLinkInput').value = ch.link || '';
+  const urlIn = document.getElementById('wpaChImgUrlInput');
+  if (urlIn) urlIn.value = '';
+  const fileIn = document.getElementById('wpaChFileInput');
+  if (fileIn) fileIn.value = '';
   wpaChallengeTempImg = ch.image || '';
   wpaUpdateChallengeImgPreview();
   document.getElementById('wpaChallengeDrawerBackdrop').classList.remove('hidden');
@@ -798,17 +980,44 @@ function wpaUpdateChallengeImgPreview() {
   const img = document.getElementById('wpaChImgPreview');
   const btn = document.getElementById('wpaChRemoveImgBtn');
   if (wpaChallengeTempImg) {
+    wpaResetImgState(img);
     img.src = wpaChallengeTempImg;
     box.classList.remove('hidden');
     btn.classList.remove('hidden');
   } else {
+    wpaResetImgState(img);
     img.src = '';
     box.classList.add('hidden');
     btn.classList.add('hidden');
   }
 }
 
-function wpaRemoveChallengeImage() { wpaChallengeTempImg = ''; wpaUpdateChallengeImgPreview(); }
+async function wpaApplyChallengeImgUrl() {
+  const input = document.getElementById('wpaChImgUrlInput');
+  const raw = (input?.value || '').trim();
+  if (!raw) return false;
+
+  const res = await wpaResolveImageUrlInput(raw);
+  if (!res.ok) {
+    Swal.fire('นำเข้าไม่สำเร็จ', res.reason, 'warning');
+    return false;
+  }
+
+  wpaChallengeTempImg = res.url;
+  input.value = '';
+  wpaUpdateChallengeImgPreview();
+  if (res.imported) {
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกรูปถาวรลง Drive แล้ว!', showConfirmButton: false, timer: 2000 });
+  }
+  return true;
+}
+
+function wpaRemoveChallengeImage() {
+  wpaChallengeTempImg = '';
+  const fileIn = document.getElementById('wpaChFileInput');
+  if (fileIn) fileIn.value = '';
+  wpaUpdateChallengeImgPreview();
+}
 
 async function wpaHandleChallengeImage(input) {
   if (!input.files?.[0] || !window.DPAS) return;
@@ -823,6 +1032,13 @@ async function wpaHandleChallengeImage(input) {
 async function wpaSaveChallengeDrawer() {
   const title = document.getElementById('wpaChTitleInput').value.trim();
   if (!title) { Swal.fire('กรุณาระบุชื่อประเด็นท้าทาย', '', 'warning'); return; }
+
+  const pendingUrl = (document.getElementById('wpaChImgUrlInput')?.value || '').trim();
+  if (pendingUrl) {
+    const ok = await wpaApplyChallengeImgUrl();
+    if (!ok) return;
+  }
+
   wpaDataStore.challenge = {
     title,
     problem: document.getElementById('wpaChProblemInput').value.trim(),
@@ -838,9 +1054,23 @@ async function wpaSaveChallengeDrawer() {
 }
 
 // --- LIGHTBOX & RESET ---
+function wpaOpenImageModalByCode(code) {
+  const item = wpaDataStore.items.find(i => i.code === code);
+  if (!item || !item.image) return;
+  wpaOpenImageModal(item.image, `PA ${item.code} ${item.title}`);
+}
+
+function wpaOpenChallengeImageModal() {
+  const ch = wpaDataStore.challenge || WPA_DEFAULT_DATA.challenge;
+  if (!ch || !ch.image) return;
+  wpaOpenImageModal(ch.image, ch.title);
+}
+
 function wpaOpenImageModal(imgSrc, caption = '') {
   if (!imgSrc) return;
-  document.getElementById('wpaModalImg').src = imgSrc;
+  const img = document.getElementById('wpaModalImg');
+  wpaResetImgState(img);
+  img.src = imgSrc;
   const cap = document.getElementById('wpaModalCaption');
   cap.innerText = caption;
   cap.classList.toggle('hidden', !caption);
@@ -850,24 +1080,42 @@ function wpaOpenImageModal(imgSrc, caption = '') {
 function wpaCloseImageModal() { document.getElementById('wpaImageModal').classList.add('hidden'); }
 
 async function wpaResetDefaultData() {
-  if (!confirm('ต้องการคืนค่าเริ่มต้นของข้อมูล ว.PA ทั้งหมด (15 ตัวชี้วัด และประเด็นท้าทาย) ใช่หรือไม่?')) return;
+  const result = await Swal.fire({
+    icon: 'warning',
+    title: 'คืนค่าเริ่มต้นใช่หรือไม่?',
+    text: 'ต้องการคืนค่าเริ่มต้นของข้อมูล ว.PA ทั้งหมด (15 ตัวชี้วัด และประเด็นท้าทาย) ใช่หรือไม่?',
+    showCancelButton: true,
+    confirmButtonText: 'คืนค่าเริ่มต้น',
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#e11d48'
+  });
+  if (!result.isConfirmed) return;
+
   wpaDataStore = JSON.parse(JSON.stringify(WPA_DEFAULT_DATA));
+  wpaCurrentDomain = 'all';
+  wpaEvidenceFilter = 'all';
+  const searchInput = document.getElementById('wpaSearchInput');
+  if (searchInput) searchInput.value = '';
+  wpaSetEvidenceFilter('all');
   wpaRenderHeader();
   wpaRenderDomainCards();
-  wpaRenderItems();
   wpaRenderChallenge();
   await wpaSaveToCloud();
 }
 
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    wpaCloseImageModal();
-    wpaCloseDrawer();
-    wpaCloseChallengeDrawer();
-  }
-});
+if (!window.__tab4KeydownBound) {
+  window.__tab4KeydownBound = true;
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      wpaCloseImageModal();
+      wpaCloseDrawer();
+      wpaCloseChallengeDrawer();
+    }
+  });
+}
 
 (async function initTab4WPA() {
+  wpaMountModalsToBody();
   await wpaInitData();
   wpaRenderHeader();
   wpaRenderDomainCards();
