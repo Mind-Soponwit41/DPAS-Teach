@@ -17,7 +17,7 @@ const firebaseConfig = {
   measurementId: "G-ZD6RG7Z7H5"
 };
 
-// 2. นำ Web App URL (ที่ลงท้ายด้วย /exec) จาก Google Apps Script มาวางตรงนี้
+// 2. Web App URL (ที่ลงท้ายด้วย /exec) จาก Google Apps Script
 const DRIVE_API_URL = "https://script.google.com/macros/s/AKfycby8sQc0YlvYLXH3wXK5kLAaSR-eT9UXaZHmzZuAHMNOXErh-bXwbf9b7xXj_JGZmvaviw/exec";
 
 // เริ่มต้นเชื่อมต่อ Firebase Firestore
@@ -74,6 +74,46 @@ window.DPAS = {
     } catch (err) {
       console.error(`[DPAS] บันทึกลง Firebase (${docKey}) ล้มเหลว:`, err);
       return { success: false, message: err.message };
+    }
+  },
+
+  // ตรวจจับลิงก์ภาพจากโซเชียลมีเดียที่มีวันหมดอายุ (เช่น Facebook / Instagram / TikTok)
+  isExpiringSocialUrl(url) {
+    return /(fbcdn\.net|scontent|cdninstagram\.com|tiktokcdn\.com)/i.test(url || "");
+  },
+
+  // ดึง File ID จากลิงก์ Google Drive ทุกรูปแบบ
+  extractDriveFileId(url) {
+    const u = (url || "").trim();
+    if (!u) return "";
+    const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (m1 && m1[1]) return m1[1];
+    const m2 = u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:.*&)?id=([a-zA-Z0-9_-]+)/);
+    if (m2 && m2[1]) return m2[1];
+    const m3 = u.match(/lh[3-6]\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+    if (m3 && m3[1]) return m3[1];
+    return "";
+  },
+
+  // แปลงลิงก์ Google Drive เป็นลิงก์ตรง lh3 (ข้ามขั้นตอน redirect)
+  toDriveDirectUrl(url) {
+    const u = (url || "").trim();
+    const id = this.extractDriveFileId(u);
+    if (id) return `https://lh3.googleusercontent.com/d/${id}`;
+    return u;
+  },
+
+  // แปลงข้อความตอบกลับจาก Apps Script เป็น JSON อย่างปลอดภัย
+  async parseApiResponse(response) {
+    const rawText = await response.text();
+    try {
+      return JSON.parse(rawText);
+    } catch (e) {
+      console.error("[DPAS] Apps Script ตอบกลับไม่ใช่ JSON:", rawText.slice(0, 300));
+      return {
+        success: false,
+        message: "Apps Script ตอบกลับไม่ถูกต้อง (ตรวจสอบว่าได้ Deploy เป็น New version และเปิดสิทธิ์เข้าถึง Anyone แล้ว)"
+      };
     }
   },
 
@@ -156,10 +196,34 @@ window.DPAS = {
         })
       });
 
-      const result = await response.json();
-      return result;
+      return await this.parseApiResponse(response);
     } catch (err) {
       console.error("[DPAS] อัปโหลดขึ้น Drive ล้มเหลว:", err);
+      return { success: false, message: err.message };
+    }
+  },
+
+  // ส่งลิงก์รูปภาพภายนอก (เช่น Facebook CDN) ให้ Apps Script ดูดมาเก็บถาวรใน Google Drive
+  async importImageFromUrl(imageUrl, subFolder = "General") {
+    const cleanUrl = (imageUrl || "").trim();
+    if (!DRIVE_API_URL || DRIVE_API_URL.includes("ใส่_WEB_APP_URL")) {
+      return { success: false, message: "ยังไม่ได้ตั้งค่า DRIVE_API_URL ใน js/app-core.js" };
+    }
+
+    try {
+      const response = await fetch(DRIVE_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "importUrl",
+          subFolder: subFolder,
+          url: cleanUrl
+        })
+      });
+
+      return await this.parseApiResponse(response);
+    } catch (err) {
+      console.error("[DPAS] ดูดรูปจาก URL ล้มเหลว:", err);
       return { success: false, message: err.message };
     }
   }
