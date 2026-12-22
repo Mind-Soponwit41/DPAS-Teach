@@ -356,24 +356,31 @@
 </div>
 
 <!-- MODAL: แสดงตัวอย่างภาพเอกสารหลักฐาน -->
-<div id="previewDocModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePreviewModal()">
-  <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-100 transform transition-all" onclick="event.stopPropagation()">
-    <div class="flex items-center justify-between p-4 border-b border-slate-100 bg-slate-50">
-      <h3 id="modalDocTitle" class="text-sm font-bold text-slate-800 font-display flex items-center gap-2">
-        <i class="fa-solid fa-file-image text-brand-600"></i> แสดงภาพเอกสารหลักฐาน
+<div id="previewDocModal" class="fixed inset-0 z-[95] hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="closePreviewModal()">
+  <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-100" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between gap-2 p-4 border-b border-slate-100 bg-slate-50 shrink-0">
+      <h3 id="modalDocTitle" class="text-sm font-bold text-slate-800 font-display flex items-center gap-2 min-w-0">
+        <i class="fa-solid fa-file-image text-brand-600 shrink-0"></i>
+        <span id="modalDocTitleText" class="truncate">แสดงภาพเอกสารหลักฐาน</span>
       </h3>
-      <button type="button" onclick="closePreviewModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-xs transition">
+      <button type="button" onclick="closePreviewModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
-    <div class="p-4 bg-slate-900/5 flex items-center justify-center max-h-[75vh] overflow-auto">
-      <img id="modalDocImg" src="" alt="เอกสารหลักฐาน" class="max-h-[70vh] w-auto rounded-xl object-contain shadow-md border border-white">
+    <div class="flex-1 min-h-0 p-4 bg-slate-900/5 flex items-center justify-center overflow-auto">
+      <img id="modalDocImg" src="" alt="เอกสารหลักฐาน" class="max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-md border border-white">
     </div>
-    <div class="p-3 bg-white border-t border-slate-100 flex justify-between items-center text-xs">
+    <div class="p-3 bg-white border-t border-slate-100 flex flex-wrap justify-between items-center gap-2 text-xs shrink-0">
       <span class="text-slate-400 text-[11px]">ระบบจัดเก็บร่องรอยหลักฐานดิจิทัล โรงเรียนวัดควนเนียง</span>
-      <button type="button" onclick="closePreviewModal()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-medium transition">
-        ปิดหน้าต่าง
-      </button>
+      <div class="flex items-center gap-2 ml-auto">
+        <a id="modalDocOpenLink" href="#" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-brand-700 border border-indigo-200 rounded-xl font-semibold transition inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> เปิดภาพเต็ม
+        </a>
+        <button type="button" onclick="closePreviewModal()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-medium transition">
+          ปิดหน้าต่าง
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -389,13 +396,29 @@
     'img_doc_appoint', 'img_doc_license', 'img_doc_degree', 'img_doc_timetable', 'img_doc_assignment'
   ];
 
+  // ย้าย Modal ไปติดที่ document.body โดยตรง เพื่อให้แสดงกึ่งกลางหน้าจอจริงเสมอ
+  function tab2MountModalToBody() {
+    const tabPane = document.getElementById('tab-teaching');
+    const freshModal = tabPane ? tabPane.querySelector('#previewDocModal') : null;
+    if (freshModal) {
+      document.querySelectorAll('body > #previewDocModal').forEach((oldEl) => oldEl.remove());
+      document.body.appendChild(freshModal);
+    }
+  }
+
   function openPreviewModal(imgSrc, title) {
     const modal = document.getElementById('previewDocModal');
     const modalImg = document.getElementById('modalDocImg');
-    const modalTitle = document.getElementById('modalDocTitle');
+    const modalTitleText = document.getElementById('modalDocTitleText');
+    const modalOpenLink = document.getElementById('modalDocOpenLink');
     if (modal && modalImg) {
-      modalImg.src = imgSrc;
-      if (modalTitle) modalTitle.innerHTML = `<i class="fa-solid fa-file-image text-brand-600"></i> ${title || 'แสดงเอกสารหลักฐาน'}`;
+      modalImg.src = imgSrc || '';
+      if (modalTitleText) {
+        modalTitleText.textContent = title || 'แสดงภาพเอกสารหลักฐาน';
+      }
+      if (modalOpenLink) {
+        modalOpenLink.href = imgSrc || '#';
+      }
       modal.classList.remove('hidden');
     }
   }
@@ -405,9 +428,12 @@
     if (modal) modal.classList.add('hidden');
   }
 
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closePreviewModal();
-  });
+  if (!window.__tab2EscBound) {
+    window.__tab2EscBound = true;
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePreviewModal();
+    });
+  }
 
   // รวบรวมข้อมูลข้อความและ URL รูปภาพทั้งหมดของ Tab 2 เพื่อบันทึกขึ้น Firebase
   async function saveTab2TeachingData() {
@@ -476,6 +502,7 @@
   }
 
   async function initTab2Teaching() {
+    tab2MountModalToBody();
     if (window.DPAS) {
       const saved = await window.DPAS.loadDoc('tab2_teaching', null);
       if (saved) {
