@@ -44,7 +44,7 @@
   <!-- 5. DPAS Core (Firebase + Drive API) -->
   <script type="module" src="./js/app-core.js"></script>
 
-  <style>
+<style>
     html { transition: font-size 0.15s ease; }
     body { font-family: 'Sarabun', sans-serif; }
     h1, h2, h3, h4, h5, h6, .font-display { font-family: 'Prompt', sans-serif; }
@@ -57,12 +57,12 @@
     main > .tab-pane { display: none !important; }
     main > .tab-pane.active {
       display: block !important;
-      animation: tabFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: tabFadeIn 0.2s ease-out;
     }
 
     @keyframes tabFadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .nav-tab-btn { transition: all 0.2s ease; }
