@@ -1,8 +1,8 @@
-<!-- ================= TAB 9: คลังเกมการเรียนรู้ (KUAN-NIANG ARCADE + VIEWPORT PORTAL + BIG CONTROLS) ================= -->
+<!-- ================= TAB 9: คลังเกมการเรียนรู้ (KUAN-NIANG ARCADE + AUTO-IMPORT DRIVE + FALLBACK + PORTAL) ================= -->
 <div id="tab9-arcade-content" class="space-y-5 font-sans">
 
   <!-- 1. HEADER & TOOLBAR -->
-  <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-xs space-y-4">
+  <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -36,7 +36,7 @@
             <i class="fa-solid fa-table-columns"></i><span class="text-[11px]">2 ช่อง</span>
           </button>
           <button type="button" id="tab9ColsBtn-3" onclick="tab9SetGridCols(3)" title="แสดงแถวละ 3 เกม"
-                  class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1">
+                  class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1">
             <i class="fa-solid fa-grip"></i><span class="text-[11px]">3 ช่อง</span>
           </button>
         </div>
@@ -76,7 +76,7 @@
         <div class="min-w-0 leading-tight space-y-0.5">
           <div class="text-[10px] text-slate-400 font-medium">จำนวนเกมทั้งหมด</div>
           <div id="tab9StatTotal" class="font-extrabold text-slate-900 text-sm font-display">0 ภารกิจ</div>
-          <div id="tab9StatSourceBreakdown" class="text-[10px] text-slate-500 truncate">ซิงก์อัตโนมัติ 0 • เพิ่มเอง 0</div>
+          <div id="tab9StatSourceBreakdown" class="text-[10px] text-slate-500 truncate">ซิงก์ต้นทาง 0 • เพิ่มเอง 0</div>
         </div>
       </div>
 
@@ -116,7 +116,7 @@
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
     <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-semibold max-w-full">
       <button type="button" onclick="tab9FilterCat('all')" id="tab9CatBtn-all"
-              class="tab9-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0">
+              class="tab9-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-sm transition shrink-0">
         ทั้งหมด
       </button>
       <button type="button" onclick="tab9FilterCat('coding')" id="tab9CatBtn-coding"
@@ -146,11 +146,11 @@
   </div>
 
   <!-- ================= 5. SLIDE-OVER DRAWER 1: เพิ่ม / แก้ไขข้อมูลเกม (ย้ายขึ้น body อัตโนมัติ) ================= -->
-  <div id="tab9DrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="tab9CloseDrawer()">
-    <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
-      <!-- Drawer Header -->
+  <div id="tab9DrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end" onclick="tab9CloseDrawer()">
+    <div class="bg-white w-full max-w-lg h-[100dvh] max-h-[100dvh] shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Drawer Header (มีปุ่มบันทึกด่วนด้านบน) -->
       <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <div class="w-9 h-9 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-sm shrink-0 border border-pink-100">
             <i class="fa-solid fa-gamepad"></i>
           </div>
@@ -159,9 +159,14 @@
             <p id="tab9DrawerSubtext" class="text-[10px] text-slate-500">ปรับเปลี่ยนชื่อ ข้อมูล รูปปก หรือดึงชื่อจากไฟล์ต้นทางได้อิสระ</p>
           </div>
         </div>
-        <button type="button" onclick="tab9CloseDrawer()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-sm shrink-0 transition">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="tab9SaveGame()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
+            <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก
+          </button>
+          <button type="button" onclick="tab9CloseDrawer()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-sm shrink-0 transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
 
       <!-- Drawer Body -->
@@ -244,9 +249,12 @@
                     class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed"></textarea>
         </div>
 
-        <!-- ภาพปกเกม (อัปโหลดขึ้น Drive หรือวาง URL) -->
+        <!-- ภาพปกเกม (อัปโหลดขึ้น Drive หรือวาง URL — ดูดลิงก์โซเชียลเก็บถาวรอัตโนมัติ) -->
         <div class="space-y-2.5 pt-3 border-t border-slate-100">
-          <label class="block font-bold text-slate-700"><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพปกเกม (ไม่บังคับ — แสดงเต็มใบไม่ตัดขอบ):</label>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label class="block font-bold text-slate-700"><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพปกเกม (ไม่บังคับ — แสดงเต็มใบ):</label>
+            <span class="text-[10px] text-slate-400">อัปโหลด หรือวางลิงก์รูปสด (ดูดเก็บถาวรอัตโนมัติ)</span>
+          </div>
           <div class="flex items-center gap-2 flex-wrap">
             <label class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
               <i class="fa-solid fa-cloud-arrow-up"></i> อัปโหลดภาพปก
@@ -257,14 +265,15 @@
             </button>
           </div>
           <div class="flex items-center gap-2">
-            <input type="url" id="tab9InputImgUrl" placeholder="หรือวาง URL รูปภาพ / ลิงก์แชร์ Google Drive"
+            <input type="url" id="tab9InputImgUrl" placeholder="วาง URL รูปภาพ, Google Drive, path ./ หรือลิงก์รูปสดจาก Facebook"
                    class="flex-1 p-2 bg-slate-50 border border-slate-200 rounded-xl outline-none text-xs focus:ring-2 focus:ring-indigo-500">
             <button type="button" onclick="tab9ApplyImgUrl()" class="px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shrink-0">
               ใช้ลิงก์นี้
             </button>
           </div>
           <div id="tab9ImgPreviewBox" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-2">
-            <img id="tab9ImgPreview" src="" class="w-full h-auto max-h-48 object-contain mx-auto rounded-xl" alt="ตัวอย่างภาพปกเกม">
+            <img id="tab9ImgPreview" src="" referrerpolicy="no-referrer" onerror="tab9HandleImgError(this)"
+                 class="w-full h-auto max-h-48 object-contain mx-auto rounded-xl" alt="ตัวอย่างภาพปกเกม">
           </div>
         </div>
       </div>
@@ -280,8 +289,8 @@
   </div>
 
   <!-- ================= 6. SLIDE-OVER DRAWER 2: ตั้งค่าแหล่งต้นทาง GitHub Auto-Sync ================= -->
-  <div id="tab9ConfigDrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="tab9CloseConfigDrawer()">
-    <div class="bg-white w-full max-w-md h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+  <div id="tab9ConfigDrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end" onclick="tab9CloseConfigDrawer()">
+    <div class="bg-white w-full max-w-md h-[100dvh] max-h-[100dvh] shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
       <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center text-sm shrink-0">
@@ -362,8 +371,8 @@
   </div>
 
   <!-- ================= 7. VIEWPORT PLAY PREVIEW MODAL (แสดงเต็มจอปัจจุบันทันที + ปุ่มใหญ่ชัดเจน) ================= -->
-  <div id="tab9PlayModal" class="hidden fixed inset-0 z-[90] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-3" onclick="tab9ClosePlayModal()">
-    <div id="tab9PlayModalBox" class="bg-white rounded-3xl w-full max-w-[96vw] h-[94vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+  <div id="tab9PlayModal" class="hidden fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-3" onclick="tab9ClosePlayModal()">
+    <div id="tab9PlayModalBox" class="bg-white rounded-3xl w-full max-w-[96vw] h-[94dvh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
       <!-- Header พร้อมปุ่มใหญ่กดง่าย -->
       <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
         <div class="flex items-center gap-3 min-w-0 flex-1">
@@ -377,7 +386,7 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <!-- ปุ่มขยายเต็มจอ 100% (ใหญ่ชัดเจน) -->
+          <!-- ปุ่มขยายเต็มจอ 100% (ใหญ่ชัดเจน + fallback บน iOS) -->
           <button type="button" id="tab9PlayFullscreenBtn" onclick="tab9TogglePlayFullscreen()"
                   class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-sm active:scale-95">
             <i id="tab9PlayFullscreenIcon" class="fa-solid fa-expand text-sm"></i>
@@ -401,14 +410,14 @@
       </div>
 
       <!-- พื้นที่เล่นเกม -->
-      <div class="flex-1 bg-slate-900 relative">
-        <iframe id="tab9PlayIframe" src="" class="w-full h-full border-0 bg-white" allow="fullscreen; autoplay" allowfullscreen></iframe>
+      <div class="flex-1 bg-slate-900 relative min-h-0">
+        <iframe id="tab9PlayIframe" src="" class="w-full h-full border-0 bg-white" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe>
       </div>
     </div>
   </div>
 
   <!-- ================= 8. QR CODE MODAL ประจำเกม ================= -->
-  <div id="tab9QrModal" class="hidden fixed inset-0 z-[90] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="tab9CloseQrModal()">
+  <div id="tab9QrModal" class="hidden fixed inset-0 z-[95] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="tab9CloseQrModal()">
     <div class="bg-white rounded-3xl w-full max-w-sm p-6 text-center space-y-4 shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between">
         <h4 class="text-sm font-bold text-slate-900 font-display flex items-center gap-2">
@@ -440,7 +449,7 @@
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 9 ARCADE + VIEWPORT PORTAL ENGINE ================= -->
+<!-- ================= JAVASCRIPT: TAB 9 ARCADE + AUTO-IMPORT DRIVE + PORTAL ENGINE ================= -->
 <script>
 var TAB9_DEFAULT_CONFIG = {
   repoOwner: "Mind-Soponwit41",
@@ -468,8 +477,46 @@ var tab9GridCols = 3;
 var tab9TempCoverImg = '';
 var tab9CurrentQrUrl = '';
 var tab9IsSyncing = false;
+var tab9PlayCssFullscreen = false;
 
-// ย้าย Modal และ Drawer ทั้งหมดของ Tab 9 ไปติดกับ document.body เพื่อให้ position: fixed แสดงตรงหน้าจอจริงเสมอ (ไม่โดน transform ของ tab-pane ดึงไปกึ่งกลางหน้า)
+function tab9EscHtml(str) {
+  return String(str == null ? '' : str).replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[m]));
+}
+
+function tab9SafeHref(url) {
+  const u = (url || '').trim();
+  if (/^(https?:\/\/|\.\/)/i.test(u)) return u;
+  return '';
+}
+
+async function tab9CopyText(text, successTitle) {
+  if (!text) return;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: successTitle, showConfirmButton: false, timer: 1600 });
+  } catch (err) {
+    Swal.fire({ toast: true, position: 'top-end', icon: 'error', title: 'คัดลอกไม่สำเร็จ', showConfirmButton: false, timer: 1800 });
+  }
+}
+
+// ย้าย Modal และ Drawer ทั้งหมดของ Tab 9 ไปติดกับ document.body เพื่อให้ position: fixed แสดงตรงหน้าจอจริงเสมอ
 function tab9MountModalsToBody() {
   const modalIds = [
     'tab9DrawerBackdrop',
@@ -493,19 +540,79 @@ function tab9EnsureTrailingSlash(url) {
   return u.endsWith('/') ? u : (u + '/');
 }
 
+function tab9ExtractDriveId(url) {
+  const u = (url || '').trim();
+  if (!u) return '';
+  if (window.DPAS && typeof window.DPAS.extractDriveFileId === 'function') {
+    return window.DPAS.extractDriveFileId(u);
+  }
+  const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m1 && m1[1]) return m1[1];
+  const m2 = u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:.*&)?id=([a-zA-Z0-9_-]+)/);
+  if (m2 && m2[1]) return m2[1];
+  const m3 = u.match(/lh[3-6]\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+  if (m3 && m3[1]) return m3[1];
+  return '';
+}
+
+function tab9IsExpiringUrl(url) {
+  if (window.DPAS && typeof window.DPAS.isExpiringSocialUrl === 'function') {
+    return window.DPAS.isExpiringSocialUrl(url);
+  }
+  return /(fbcdn\.net|scontent|cdninstagram\.com|tiktokcdn\.com)/i.test(url || '');
+}
+
 function tab9ConvertDriveImgUrl(url) {
   const u = (url || '').trim();
   if (!u) return '';
-  const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if (m1 && m1[1]) return `https://drive.google.com/thumbnail?id=${m1[1]}&sz=w1200`;
-  const m2 = u.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
-  if (m2 && m2[1]) return `https://drive.google.com/thumbnail?id=${m2[1]}&sz=w1200`;
+  if (window.DPAS && typeof window.DPAS.toDriveDirectUrl === 'function') {
+    return window.DPAS.toDriveDirectUrl(u);
+  }
+  const id = tab9ExtractDriveId(u);
+  if (id) return `https://lh3.googleusercontent.com/d/${id}`;
   return u;
+}
+
+function tab9ResetImgState(imgEl) {
+  if (!imgEl) return;
+  delete imgEl.dataset.retried;
+  delete imgEl.dataset.fallbackShown;
+  imgEl.classList.remove('hidden');
+  imgEl.parentNode?.querySelectorAll('.tab9-img-error').forEach(el => el.remove());
+}
+
+function tab9HandleImgError(imgEl) {
+  if (!imgEl) return;
+  const src = imgEl.getAttribute('src') || '';
+  const id = tab9ExtractDriveId(src);
+
+  // ลองสลับระหว่าง lh3 กับ thumbnail อัตโนมัติ 1 ครั้งสำหรับไฟล์ Google Drive
+  if (id && !imgEl.dataset.retried) {
+    imgEl.dataset.retried = '1';
+    imgEl.src = src.includes('googleusercontent.com')
+      ? `https://drive.google.com/thumbnail?id=${id}&sz=w1200`
+      : `https://lh3.googleusercontent.com/d/${id}`;
+    return;
+  }
+
+  if (imgEl.dataset.fallbackShown) return;
+  imgEl.dataset.fallbackShown = '1';
+  const isExpiredSocial = tab9IsExpiringUrl(src);
+  imgEl.classList.add('hidden');
+
+  const box = document.createElement('div');
+  box.className = 'tab9-img-error flex flex-col items-center justify-center gap-1 text-center p-4 w-full h-full min-h-[120px] rounded-xl bg-slate-100 border border-dashed border-slate-300 text-slate-500';
+  box.innerHTML = `
+    <i class="fa-solid fa-link-slash text-lg text-rose-400"></i>
+    <span class="text-[11px] font-bold text-slate-600">${isExpiredSocial ? 'ลิงก์ภาพปกจากโซเชียลหมดอายุแล้ว' : 'ไม่สามารถโหลดภาพปกนี้ได้'}</span>
+    <span class="text-[10px] text-slate-400 leading-snug">${isExpiredSocial ? 'กรุณาวางลิงก์สดใหม่ (ระบบดูดเข้า Drive ให้) หรืออัปโหลดภาพปกแทน' : 'ตรวจสอบการแชร์ไฟล์ Drive หรืออัปโหลดภาพปกใหม่'}</span>
+  `;
+  imgEl.parentNode?.insertBefore(box, imgEl.nextSibling);
 }
 
 function tab9GuessCategory(text) {
   const s = (text || '').toLowerCase();
-  if (/cyber|ไซเบอร์|search|สืบค้น|password|รหัสผ่าน|digital|พลเมือง|phish|gatekeeper|ปลอดภัย|ข่าวปลอม/.test(s)) return 'cyber';
+  if (/cyber|ไซเบอร์|search|สืบค้น|password|รหัสผ่าน|digital|พลเมือง|phish|gatekeeper|ปลอดภัย|ข่าวปลอม|ด่านตรวจ|ดิจิทัล/.test(s)) return 'cyber';
   if (/\bai\b|prompt|ปัญญาประดิษฐ์|classifier|machine|เอไอ/.test(s)) return 'ai';
   if (/math|คณิต|ไทย|ไตรยางศ์|terra|วิทย์|diner|store|ร้าน|โลก|อักษร|คำ|เลข|บวก|ลบ|คูณ|หาร|เกษตร/.test(s)) return 'integrated';
   return 'coding';
@@ -516,8 +623,13 @@ function tab9ParseGameNumber(filename) {
   return m ? parseInt(m[1], 10) : null;
 }
 
+function tab9GetCacheKey(cfg = tab9Store.config) {
+  return `tab9_gh_sync_${cfg.repoOwner}_${cfg.repoName}`;
+}
+
 function tab9NormalizeGame(g, idx) {
-  const num = Number(g.number) || (idx + 1);
+  const parsed = Number(g.number);
+  const num = Number.isFinite(parsed) && parsed > 0 ? parsed : (idx + 1);
   const base = tab9EnsureTrailingSlash(tab9Store.config.baseUrl);
   const url = (g.url || `${base}game${num}.html`).trim();
   let sourceFile = g.sourceFile || '';
@@ -568,12 +680,13 @@ function tab9SetSyncStatus(state, text) {
 }
 
 async function tab9FetchRemoteHtmlMeta(url) {
+  const safeUrl = tab9SafeHref(url);
+  if (!safeUrl) return { title: '', desc: '' };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
   try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 5000);
-    const cacheBust = url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
+    const cacheBust = safeUrl + (safeUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
     const res = await fetch(cacheBust, { signal: ctrl.signal });
-    clearTimeout(timer);
     if (!res.ok) return { title: '', desc: '' };
     const html = await res.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -584,9 +697,14 @@ async function tab9FetchRemoteHtmlMeta(url) {
       if (h1) title = h1;
     }
     const desc = (doc.querySelector('meta[name="description"]')?.getAttribute('content') || '').replace(/\s+/g, ' ').trim();
-    return { title, desc };
+    return {
+      title: title.slice(0, 160),
+      desc: desc.slice(0, 320)
+    };
   } catch (_) {
     return { title: '', desc: '' };
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -605,7 +723,7 @@ async function tab9SyncFromGitHub(silent = true, refreshMode = 'none') {
   const cfg = tab9Store.config;
   if (!cfg.repoOwner || !cfg.repoName) return;
 
-  const cacheKey = `tab9_gh_sync_${cfg.repoOwner}_${cfg.repoName}`;
+  const cacheKey = tab9GetCacheKey(cfg);
   const lastSyncTs = Number(sessionStorage.getItem(cacheKey) || 0);
   if (silent && refreshMode === 'none' && tab9Store.games.length > 0 && Date.now() - lastSyncTs < 60000) {
     tab9SetSyncStatus('ok', `ซิงก์ล่าสุดจาก ${cfg.repoName}`);
@@ -654,6 +772,14 @@ async function tab9SyncFromGitHub(silent = true, refreshMode = 'none') {
     let updatedUrlCount = 0;
     const fetchJobs = [];
 
+    // ตัวนับเลขสำรองแบบไม่ซ้ำ กรณีมีไฟล์ใหม่หลายไฟล์ที่ไม่มีเลขต่อท้ายชื่อไฟล์
+    const usedNumbers = new Set(tab9Store.games.map(g => Number(g.number)).filter(n => Number.isFinite(n) && n > 0));
+    htmlFiles.forEach(f => {
+      const pn = tab9ParseGameNumber(f.name);
+      if (pn !== null && pn > 0 && !ignoredSet.has(f.name.toLowerCase())) usedNumbers.add(pn);
+    });
+    let nextFallbackNum = tab9GetNextGameNumber();
+
     for (const file of htmlFiles) {
       const lowerName = file.name.toLowerCase();
       if (ignoredSet.has(lowerName)) continue;
@@ -691,7 +817,16 @@ async function tab9SyncFromGitHub(silent = true, refreshMode = 'none') {
         continue;
       }
 
-      const assignedNum = parsedNum !== null ? parsedNum : tab9GetNextGameNumber();
+      let assignedNum;
+      if (parsedNum !== null && parsedNum > 0) {
+        assignedNum = parsedNum;
+      } else {
+        while (usedNumbers.has(nextFallbackNum)) nextFallbackNum++;
+        assignedNum = nextFallbackNum;
+        usedNumbers.add(assignedNum);
+        nextFallbackNum++;
+      }
+
       fetchJobs.push({ type: 'new', assignedNum, file, exactUrl });
     }
 
@@ -799,9 +934,9 @@ async function tab9PromptRefreshTitles() {
 }
 
 async function tab9FetchTitleIntoDrawer() {
-  const url = (document.getElementById('tab9InputUrl').value || '').trim();
+  const url = tab9SafeHref(document.getElementById('tab9InputUrl').value || '');
   if (!url) {
-    Swal.fire('กรุณากรอก URL เกมก่อน', '', 'warning');
+    Swal.fire('กรุณากรอก URL เกมที่ถูกต้อง', 'ลิงก์ต้องขึ้นต้นด้วย http://, https:// หรือ ./', 'warning');
     return;
   }
   Swal.fire({ title: 'กำลังอ่านชื่อจากไฟล์เกม...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
@@ -860,8 +995,8 @@ async function tab9SaveToCloud(silent = false) {
   if (!silent && typeof Swal !== 'undefined') {
     Swal.fire({
       toast: true, position: 'top-end',
-      icon: res.success ? 'success' : 'warning',
-      title: res.success ? 'บันทึกข้อมูลคลังเกมลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
+      icon: res && res.success ? 'success' : 'warning',
+      title: res && res.success ? 'บันทึกข้อมูลคลังเกมลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
       showConfirmButton: false, timer: 1800
     });
   }
@@ -888,7 +1023,7 @@ function tab9FilterCat(cat) {
     b.className = "tab9-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0";
   });
   const active = document.getElementById(`tab9CatBtn-${cat}`);
-  if (active) active.className = "tab9-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0";
+  if (active) active.className = "tab9-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-sm transition shrink-0";
   tab9RenderGrid();
 }
 
@@ -899,11 +1034,11 @@ function tab9SetGridCols(cols) {
   const b3 = document.getElementById('tab9ColsBtn-3');
   if (cols === 2) {
     grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch text-xs";
-    b2.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    b2.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1";
     b3.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
   } else {
     grid.className = "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch text-xs";
-    b3.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    b3.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1";
     b2.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
   }
 }
@@ -952,24 +1087,38 @@ function tab9RenderGrid() {
   container.innerHTML = list.map(g => {
     const m = TAB9_CAT_META[g.category] || TAB9_CAT_META.coding;
     const hasImg = !!(g.image && g.image.trim());
+    const safeId = tab9EscHtml(g.id);
+    const safeTitle = tab9EscHtml(g.title);
+    const safeUrl = tab9SafeHref(g.url);
+    const hasUrl = !!safeUrl;
+    const safeSourceFile = tab9EscHtml(g.sourceFile || 'Auto');
+
+    const coverInner = hasImg ? `
+      <img src="${tab9EscHtml(g.image)}" loading="lazy" alt="${safeTitle}"
+           referrerpolicy="no-referrer" onerror="tab9HandleImgError(this)"
+           class="w-full h-full object-contain rounded-xl transition duration-300 group-hover:scale-[1.03]">
+    ` : `
+      <div class="flex flex-col items-center justify-center gap-2 text-center px-4">
+        <div class="w-14 h-14 rounded-2xl bg-white/90 shadow-sm flex items-center justify-center ${m.color} text-2xl transition group-hover:scale-110">
+          <i class="fa-solid ${m.icon}"></i>
+        </div>
+        <span class="text-[11px] font-extrabold text-slate-500 font-display tracking-wide">MISSION #${g.number}</span>
+      </div>
+    `;
 
     return `
-      <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-indigo-300 transition overflow-hidden flex flex-col h-full group">
+      <article class="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-indigo-300 transition overflow-hidden flex flex-col h-full group">
         <!-- กรอบภาพปกเกม -->
-        <a href="${g.url}" target="_blank" rel="noopener noreferrer" onclick="tab9RecordPlay('${g.id}')"
-           class="relative h-44 w-full shrink-0 border-b border-slate-100 overflow-hidden flex items-center justify-center ${hasImg ? 'bg-slate-50 p-2' : `bg-gradient-to-br ${m.soft}`}">
-          ${hasImg ? `
-            <img src="${g.image}" loading="lazy" alt="${g.title}"
-                 class="w-full h-full object-contain rounded-xl transition duration-300 group-hover:scale-[1.03]">
-          ` : `
-            <div class="flex flex-col items-center justify-center gap-2 text-center px-4">
-              <div class="w-14 h-14 rounded-2xl bg-white/90 shadow-sm flex items-center justify-center ${m.color} text-2xl transition group-hover:scale-110">
-                <i class="fa-solid ${m.icon}"></i>
-              </div>
-              <span class="text-[11px] font-extrabold text-slate-500 font-display tracking-wide">MISSION #${g.number}</span>
-            </div>
-          `}
-        </a>
+        ${hasUrl ? `
+          <a href="${tab9EscHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" data-id="${safeId}" onclick="tab9RecordPlay(this.dataset.id)"
+             class="relative h-44 w-full shrink-0 border-b border-slate-100 overflow-hidden flex items-center justify-center ${hasImg ? 'bg-slate-50 p-2' : `bg-gradient-to-br ${m.soft}`}">
+            ${coverInner}
+          </a>
+        ` : `
+          <div class="relative h-44 w-full shrink-0 border-b border-slate-100 overflow-hidden flex items-center justify-center ${hasImg ? 'bg-slate-50 p-2' : `bg-gradient-to-br ${m.soft}`}">
+            ${coverInner}
+          </div>
+        `}
 
         <!-- เนื้อหาการ์ด -->
         <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
@@ -984,18 +1133,18 @@ function tab9RenderGrid() {
                   ${m.label}
                 </span>
                 ${g.source === 'github' ? `
-                  <span title="ซิงก์อัตโนมัติจาก ${g.sourceFile || 'GitHub'}" class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[9px] font-mono border border-slate-200">
-                    <i class="fa-brands fa-github mr-0.5"></i>${g.sourceFile || 'Auto'}
+                  <span title="ซิงก์อัตโนมัติจาก ${tab9EscHtml(g.sourceFile || 'GitHub')}" class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[9px] font-mono border border-slate-200 max-w-[120px] truncate">
+                    <i class="fa-brands fa-github mr-0.5"></i>${safeSourceFile}
                   </span>
                 ` : ''}
               </div>
 
               <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center gap-1 shrink-0">
-                <button type="button" onclick="tab9EditGame('${g.id}')" title="แก้ไขชื่อและข้อมูลเกม"
+                <button type="button" data-id="${safeId}" onclick="tab9EditGame(this.dataset.id)" title="แก้ไขชื่อและข้อมูลเกม"
                         class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center text-xs transition">
                   <i class="fa-regular fa-pen-to-square"></i>
                 </button>
-                <button type="button" onclick="tab9DeleteGame('${g.id}')" title="ลบเกม"
+                <button type="button" data-id="${safeId}" onclick="tab9DeleteGame(this.dataset.id)" title="ลบเกม"
                         class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white flex items-center justify-center text-xs transition">
                   <i class="fa-regular fa-trash-can"></i>
                 </button>
@@ -1003,40 +1152,44 @@ function tab9RenderGrid() {
             </div>
 
             <!-- ชื่อเกม -->
-            <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 min-h-[2.6rem]" title="${g.title}">
-              ${g.title}
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 min-h-[2.6rem]" title="${safeTitle}">
+              ${safeTitle}
             </h4>
 
             <!-- ระดับชั้น & ยอดเล่น -->
             <div class="flex items-center justify-between gap-2 text-[10px] text-slate-500">
-              <span class="truncate font-semibold"><i class="fa-solid fa-graduation-cap text-indigo-400 mr-1"></i>${g.grade || 'ป.1–ป.6'}</span>
+              <span class="truncate font-semibold"><i class="fa-solid fa-graduation-cap text-indigo-400 mr-1"></i>${tab9EscHtml(g.grade || 'ป.1–ป.6')}</span>
               <span class="shrink-0 font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-100">
-                <i class="fa-solid fa-play text-[8px] mr-1"></i><span id="tab9PlayCount-${g.id}">${g.plays || 0} ครั้ง</span>
+                <i class="fa-solid fa-play text-[8px] mr-1"></i><span id="tab9PlayCount-${safeId}">${g.plays || 0} ครั้ง</span>
               </span>
             </div>
 
             <!-- คำอธิบาย -->
             <p class="text-xs text-slate-600 leading-relaxed line-clamp-2 min-h-[2.4rem]">
-              ${g.desc || '-'}
+              ${tab9EscHtml(g.desc || '-')}
             </p>
           </div>
 
           <!-- Footer: ปุ่มใหญ่ชัดเจน (เข้าเล่นเกม + พรีวิวขยายจอ + QR Code) -->
           <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
-            <a href="${g.url}" target="_blank" rel="noopener noreferrer" onclick="tab9RecordPlay('${g.id}')"
-               class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-brand-700 hover:from-indigo-700 hover:to-brand-800 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95">
-              <i class="fa-solid fa-play text-[11px]"></i> เข้าเล่นเกม
-            </a>
+            ${hasUrl ? `
+              <a href="${tab9EscHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" data-id="${safeId}" onclick="tab9RecordPlay(this.dataset.id)"
+                 class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-brand-700 hover:from-indigo-700 hover:to-brand-800 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5 active:scale-95">
+                <i class="fa-solid fa-play text-[11px]"></i> เข้าเล่นเกม
+              </a>
 
-            <button type="button" onclick="tab9OpenPlayModal('${g.id}')" title="พรีวิวและขยายเล่นบนหน้าจอนี้"
-                    class="px-3.5 py-2.5 rounded-xl bg-pink-50 hover:bg-pink-600 text-pink-700 hover:text-white border border-pink-200 hover:border-pink-600 text-xs font-bold flex items-center justify-center gap-1.5 transition shrink-0 active:scale-95">
-              <i class="fa-solid fa-expand text-xs"></i> พรีวิว
-            </button>
+              <button type="button" data-id="${safeId}" onclick="tab9OpenPlayModal(this.dataset.id)" title="พรีวิวและขยายเล่นบนหน้าจอนี้"
+                      class="px-3.5 py-2.5 rounded-xl bg-pink-50 hover:bg-pink-600 text-pink-700 hover:text-white border border-pink-200 hover:border-pink-600 text-xs font-bold flex items-center justify-center gap-1.5 transition shrink-0 active:scale-95">
+                <i class="fa-solid fa-expand text-xs"></i> พรีวิว
+              </button>
 
-            <button type="button" onclick="tab9OpenQrModal('${g.id}')" title="แสดง QR Code สแกนเล่น"
-                    class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 flex items-center justify-center text-sm transition shrink-0">
-              <i class="fa-solid fa-qrcode"></i>
-            </button>
+              <button type="button" data-id="${safeId}" onclick="tab9OpenQrModal(this.dataset.id)" title="แสดง QR Code สแกนเล่น"
+                      class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 flex items-center justify-center text-sm transition shrink-0">
+                <i class="fa-solid fa-qrcode"></i>
+              </button>
+            ` : `
+              <span class="flex-1 py-2 text-center text-[11px] text-rose-500 font-semibold bg-rose-50 rounded-xl border border-rose-200">ลิงก์เกมไม่ถูกต้อง</span>
+            `}
           </div>
         </div>
       </article>
@@ -1071,6 +1224,8 @@ function tab9OpenDrawer() {
   document.getElementById('tab9InputGrade').value = 'ป.4–ป.6 • ว 4.2';
   document.getElementById('tab9InputDesc').value = '';
   document.getElementById('tab9InputImgUrl').value = '';
+  const fileIn = document.getElementById('tab9FileInput');
+  if (fileIn) fileIn.value = '';
   tab9TempCoverImg = '';
   tab9SyncNumberBadges();
   tab9UpdateImgPreview();
@@ -1098,6 +1253,8 @@ function tab9EditGame(id) {
   document.getElementById('tab9InputGrade').value = g.grade || '';
   document.getElementById('tab9InputDesc').value = g.desc || '';
   document.getElementById('tab9InputImgUrl').value = '';
+  const fileIn = document.getElementById('tab9FileInput');
+  if (fileIn) fileIn.value = '';
   tab9TempCoverImg = g.image || '';
   tab9SyncNumberBadges();
   tab9UpdateImgPreview();
@@ -1111,27 +1268,58 @@ function tab9UpdateImgPreview() {
   const img = document.getElementById('tab9ImgPreview');
   const btn = document.getElementById('tab9RemoveImgBtn');
   if (tab9TempCoverImg) {
+    tab9ResetImgState(img);
     img.src = tab9TempCoverImg;
     box.classList.remove('hidden');
     btn.classList.remove('hidden');
   } else {
+    tab9ResetImgState(img);
     img.src = '';
     box.classList.add('hidden');
     btn.classList.add('hidden');
   }
 }
 
-function tab9ApplyImgUrl() {
-  const raw = (document.getElementById('tab9InputImgUrl').value || '').trim();
-  if (!raw) return;
+async function tab9ApplyImgUrl() {
+  const input = document.getElementById('tab9InputImgUrl');
+  const raw = (input.value || '').trim();
+  if (!raw) return false;
+
+  if (!/^(https?:\/\/|\.\/)/i.test(raw)) {
+    Swal.fire('ไม่พบลิงก์ที่ถูกต้อง', 'ลิงก์รูปภาพต้องขึ้นต้นด้วย http://, https:// หรือ ./', 'warning');
+    return false;
+  }
+
+  if (tab9IsExpiringUrl(raw) && window.DPAS && typeof window.DPAS.importImageFromUrl === 'function') {
+    Swal.fire({
+      title: 'กำลังนำเข้ารูปปกจากโซเชียลขึ้น Drive...',
+      html: '<p class="text-xs text-slate-600">บันทึกถาวรลงโฟลเดอร์ <b>Tab9_Games</b> เพื่อกันลิงก์หมดอายุ (403)</p>',
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading()
+    });
+    const res = await window.DPAS.importImageFromUrl(raw, 'Tab9_Games');
+    Swal.close();
+    if (res && res.success && res.url) {
+      tab9TempCoverImg = res.url;
+      input.value = '';
+      tab9UpdateImgPreview();
+      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกรูปปกถาวรลง Drive แล้ว!', showConfirmButton: false, timer: 2000 });
+      return true;
+    }
+    Swal.fire('นำเข้าไม่สำเร็จ', (res && res.message) || 'กรุณาบันทึกรูปแล้วกด "อัปโหลดภาพปก" แทน', 'warning');
+    return false;
+  }
+
   tab9TempCoverImg = tab9ConvertDriveImgUrl(raw);
-  document.getElementById('tab9InputImgUrl').value = '';
+  input.value = '';
   tab9UpdateImgPreview();
+  return true;
 }
 
 function tab9RemoveCoverImg() {
   tab9TempCoverImg = '';
-  document.getElementById('tab9FileInput').value = '';
+  const fileIn = document.getElementById('tab9FileInput');
+  if (fileIn) fileIn.value = '';
   tab9UpdateImgPreview();
 }
 
@@ -1152,6 +1340,14 @@ async function tab9SaveGame() {
 
   if (!title) { Swal.fire('กรุณาระบุชื่อเกม', '', 'warning'); return; }
   if (!url) { Swal.fire('กรุณาระบุลิงก์เกม', '', 'warning'); return; }
+  if (!tab9SafeHref(url)) { Swal.fire('รูปแบบลิงก์เกมไม่ถูกต้อง', 'กรุณาใช้ลิงก์ที่ขึ้นต้นด้วย https://, http:// หรือ ./', 'warning'); return; }
+
+  // หากวาง URL ภาพปกค้างไว้แต่ลืมกดปุ่ม "ใช้ลิงก์นี้" ให้นำเข้าอัตโนมัติก่อนบันทึก
+  const pendingImg = (document.getElementById('tab9InputImgUrl')?.value || '').trim();
+  if (pendingImg) {
+    const ok = await tab9ApplyImgUrl();
+    if (!ok) return;
+  }
 
   const editId = document.getElementById('tab9EditId').value;
   if (editId) {
@@ -1199,7 +1395,18 @@ async function tab9SaveGame() {
 async function tab9DeleteGame(id) {
   const g = tab9Store.games.find(x => x.id === id);
   if (!g) return;
-  if (!confirm(`ต้องการลบเกม "${g.title}" ออกจากคลังใช่หรือไม่?`)) return;
+  const result = await Swal.fire({
+    icon: 'warning',
+    title: 'ลบเกมนี้ออกจากคลังใช่หรือไม่?',
+    text: g.sourceFile
+      ? `"${g.title}" จะถูกซ่อนไม่ให้ซิงก์กลับมาซ้ำ (กู้คืนภายหลังได้ในตั้งค่า)`
+      : `"${g.title}"`,
+    showCancelButton: true,
+    confirmButtonText: 'ลบเกม',
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#e11d48'
+  });
+  if (!result.isConfirmed) return;
 
   if (g.sourceFile) {
     const lower = g.sourceFile.toLowerCase();
@@ -1229,8 +1436,8 @@ function tab9OpenConfigDrawer() {
 function tab9CloseConfigDrawer() { document.getElementById('tab9ConfigDrawerBackdrop').classList.add('hidden'); }
 
 async function tab9SaveConfigDrawer() {
-  const owner = document.getElementById('tab9CfgOwner').value.trim() || TAB9_DEFAULT_CONFIG.repoOwner;
-  const repo = document.getElementById('tab9CfgRepo').value.trim() || TAB9_DEFAULT_CONFIG.repoName;
+  const owner = document.getElementById('tab9CfgOwner').value.trim().replace(/^\/+|\/+$/g, '') || TAB9_DEFAULT_CONFIG.repoOwner;
+  const repo = document.getElementById('tab9CfgRepo').value.trim().replace(/^\/+|\/+$/g, '') || TAB9_DEFAULT_CONFIG.repoName;
   const baseUrl = tab9EnsureTrailingSlash(document.getElementById('tab9CfgBaseUrl').value.trim() || `https://${owner.toLowerCase()}.github.io/${repo}/`);
 
   tab9Store.config = {
@@ -1241,6 +1448,7 @@ async function tab9SaveConfigDrawer() {
     onlyGamePrefix: document.getElementById('tab9CfgOnlyGamePrefix').checked
   };
 
+  sessionStorage.removeItem(tab9GetCacheKey(tab9Store.config));
   tab9CloseConfigDrawer();
   await tab9SaveToCloud(true);
   await tab9SyncFromGitHub(false, 'none');
@@ -1249,67 +1457,119 @@ async function tab9SaveConfigDrawer() {
 async function tab9ClearIgnoredFiles() {
   tab9Store.ignoredFiles = [];
   document.getElementById('tab9CfgIgnoredCount').innerText = '0 ไฟล์';
+  sessionStorage.removeItem(tab9GetCacheKey());
   tab9CloseConfigDrawer();
   await tab9SaveToCloud(true);
   await tab9SyncFromGitHub(false, 'none');
 }
 
 async function tab9ResetDefaultData() {
-  if (!confirm('ต้องการล้างรายการเดิมและดึงเกมทั้งหมดพร้อมชื่อจริงใหม่จาก GitHub ใช่หรือไม่?')) return;
+  const result = await Swal.fire({
+    icon: 'warning',
+    title: 'ล้างรายการและซิงก์ใหม่ทั้งหมด?',
+    html: `<p class="text-xs text-slate-600 leading-relaxed">รายการเกม, รูปปก, ยอดเข้าเล่น และการตั้งค่าคลังต้นทางจะถูกรีเซ็ตกลับเป็น <b>${tab9EscHtml(TAB9_DEFAULT_CONFIG.repoOwner)}/${tab9EscHtml(TAB9_DEFAULT_CONFIG.repoName)}</b> แล้วดึงไฟล์ใหม่ทั้งหมด</p>`,
+    showCancelButton: true,
+    confirmButtonText: 'ล้างและซิงก์ใหม่',
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#e11d48'
+  });
+  if (!result.isConfirmed) return;
+
   tab9Store = {
     config: { ...TAB9_DEFAULT_CONFIG },
     ignoredFiles: [],
     games: []
   };
+  sessionStorage.removeItem(tab9GetCacheKey(TAB9_DEFAULT_CONFIG));
+  const searchIn = document.getElementById('tab9SearchInput');
+  if (searchIn) searchIn.value = '';
   tab9CloseConfigDrawer();
   tab9UpdateStats();
-  tab9RenderGrid();
+  tab9FilterCat('all');
   await tab9SaveToCloud(true);
   await tab9SyncFromGitHub(false, 'all');
 }
 
-// --- VIEWPORT PLAY PREVIEW MODAL + FULLSCREEN TOGGLE ---
+// --- VIEWPORT PLAY PREVIEW MODAL + FULLSCREEN TOGGLE (พร้อม CSS Fallback บน iOS/iPadOS) ---
+function tab9ApplyPlayFullscreenUI(isFs) {
+  const modal = document.getElementById('tab9PlayModal');
+  const box = document.getElementById('tab9PlayModalBox');
+  const icon = document.getElementById('tab9PlayFullscreenIcon');
+  const text = document.getElementById('tab9PlayFullscreenText');
+  if (!modal || !box || !icon || !text) return;
+
+  modal.classList.toggle('p-0', isFs);
+  modal.classList.toggle('p-2', !isFs);
+  modal.classList.toggle('sm:p-3', !isFs);
+  box.classList.toggle('rounded-3xl', !isFs);
+  box.classList.toggle('max-w-[96vw]', !isFs);
+  box.classList.toggle('h-[94dvh]', !isFs);
+  box.classList.toggle('max-w-full', isFs);
+  box.classList.toggle('h-[100dvh]', isFs);
+  icon.className = isFs ? 'fa-solid fa-compress text-sm' : 'fa-solid fa-expand text-sm';
+  text.innerText = isFs ? 'ย่อขนาดจอ' : 'ขยายเต็มจอ';
+}
+
 function tab9OpenPlayModal(id) {
   const g = tab9Store.games.find(x => x.id === id);
-  if (!g || !g.url) return;
+  if (!g) return;
+  const safeUrl = tab9SafeHref(g.url);
+  if (!safeUrl) return;
   tab9RecordPlay(id);
+  tab9PlayCssFullscreen = false;
+  tab9ApplyPlayFullscreenUI(false);
   document.getElementById('tab9PlayTitle').innerText = `#${g.number} ${g.title}`;
-  document.getElementById('tab9PlaySubUrl').innerText = g.url;
-  document.getElementById('tab9PlayNewTabBtn').href = g.url;
-  document.getElementById('tab9PlayIframe').src = g.url;
+  document.getElementById('tab9PlaySubUrl').innerText = safeUrl;
+  document.getElementById('tab9PlayNewTabBtn').href = safeUrl;
+  document.getElementById('tab9PlayIframe').src = safeUrl;
   document.getElementById('tab9PlayModal').classList.remove('hidden');
 }
 
 function tab9TogglePlayFullscreen() {
   const box = document.getElementById('tab9PlayModalBox');
   if (!box) return;
-  if (!document.fullscreenElement) {
-    box.requestFullscreen?.().catch(() => {});
-  } else {
+
+  if (document.fullscreenElement === box) {
     document.exitFullscreen?.().catch(() => {});
+    return;
+  }
+
+  if (tab9PlayCssFullscreen) {
+    tab9PlayCssFullscreen = false;
+    tab9ApplyPlayFullscreenUI(false);
+    return;
+  }
+
+  if (typeof box.requestFullscreen === 'function') {
+    box.requestFullscreen().catch(() => {
+      // Fallback กรณีเบราว์เซอร์ปฏิเสธ Fullscreen API (เช่น Safari บางรุ่น)
+      tab9PlayCssFullscreen = true;
+      tab9ApplyPlayFullscreenUI(true);
+    });
+  } else {
+    tab9PlayCssFullscreen = true;
+    tab9ApplyPlayFullscreenUI(true);
   }
 }
 
-document.addEventListener('fullscreenchange', () => {
-  const box = document.getElementById('tab9PlayModalBox');
-  const icon = document.getElementById('tab9PlayFullscreenIcon');
-  const text = document.getElementById('tab9PlayFullscreenText');
-  if (!box || !icon || !text) return;
-
-  const isFs = document.fullscreenElement === box;
-  box.classList.toggle('rounded-3xl', !isFs);
-  box.classList.toggle('max-w-[96vw]', !isFs);
-  box.classList.toggle('h-[94vh]', !isFs);
-  box.classList.toggle('h-screen', isFs);
-  icon.className = isFs ? 'fa-solid fa-compress text-sm' : 'fa-solid fa-expand text-sm';
-  text.innerText = isFs ? 'ย่อขนาดจอ' : 'ขยายเต็มจอ';
-});
+if (!window.__tab9FsBound) {
+  window.__tab9FsBound = true;
+  document.addEventListener('fullscreenchange', () => {
+    const box = document.getElementById('tab9PlayModalBox');
+    if (!box) return;
+    const isFs = document.fullscreenElement === box;
+    if (!isFs && tab9PlayCssFullscreen) return;
+    tab9ApplyPlayFullscreenUI(isFs);
+  });
+}
 
 function tab9ClosePlayModal() {
   const box = document.getElementById('tab9PlayModalBox');
   if (document.fullscreenElement && document.fullscreenElement === box) {
     document.exitFullscreen?.().catch(() => {});
   }
+  tab9PlayCssFullscreen = false;
+  tab9ApplyPlayFullscreenUI(false);
   document.getElementById('tab9PlayIframe').src = '';
   document.getElementById('tab9PlayModal').classList.add('hidden');
 }
@@ -1317,31 +1577,34 @@ function tab9ClosePlayModal() {
 // --- QR CODE MODAL ---
 function tab9OpenQrModal(id) {
   const g = tab9Store.games.find(x => x.id === id);
-  if (!g || !g.url) return;
-  tab9CurrentQrUrl = g.url;
+  if (!g) return;
+  const safeUrl = tab9SafeHref(g.url);
+  if (!safeUrl) return;
+  tab9CurrentQrUrl = safeUrl;
   document.getElementById('tab9QrTitle').innerText = `#${g.number} ${g.title}`;
-  document.getElementById('tab9QrUrlText').innerText = g.url;
-  document.getElementById('tab9QrOpenBtn').href = g.url;
-  document.getElementById('tab9QrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(g.url)}`;
+  document.getElementById('tab9QrUrlText').innerText = safeUrl;
+  document.getElementById('tab9QrOpenBtn').href = safeUrl;
+  document.getElementById('tab9QrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(safeUrl)}`;
   document.getElementById('tab9QrModal').classList.remove('hidden');
 }
 
 function tab9CloseQrModal() { document.getElementById('tab9QrModal').classList.add('hidden'); }
 
 function tab9CopyQrLink() {
-  if (!tab9CurrentQrUrl) return;
-  navigator.clipboard.writeText(tab9CurrentQrUrl);
-  Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'คัดลอกลิงก์เกมแล้ว!', showConfirmButton: false, timer: 1600 });
+  tab9CopyText(tab9CurrentQrUrl, 'คัดลอกลิงก์เกมแล้ว!');
 }
 
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    tab9CloseDrawer();
-    tab9CloseConfigDrawer();
-    tab9ClosePlayModal();
-    tab9CloseQrModal();
-  }
-});
+if (!window.__tab9KeydownBound) {
+  window.__tab9KeydownBound = true;
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      tab9CloseDrawer();
+      tab9CloseConfigDrawer();
+      tab9ClosePlayModal();
+      tab9CloseQrModal();
+    }
+  });
+}
 
 tab9Init();
 </script>
