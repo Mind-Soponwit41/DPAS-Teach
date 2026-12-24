@@ -1,8 +1,8 @@
-<!-- ================= TAB 6: พัฒนาตนเอง อบรม ID PLAN SAR & PLC (UPGRADED EDITION) ================= -->
+<!-- ================= TAB 6: พัฒนาตนเอง อบรม ID PLAN SAR & PLC (MULTI-IMAGE + AUTO-IMPORT DRIVE + FALLBACK + PORTAL) ================= -->
 <div id="tab6-development-content" class="space-y-5 font-sans">
 
   <!-- 1. HEADER & KPI SUMMARY STRIP -->
-  <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-xs space-y-4">
+  <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
       <div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -41,9 +41,9 @@
           <span class="text-[10px] text-slate-500 font-semibold">ชั่วโมงอบรมสะสม</span>
           <i class="fa-solid fa-clock text-teal-500"></i>
         </div>
-        <div class="flex items-baseline justify-between">
+        <div class="flex items-baseline justify-between gap-1">
           <span id="tab6KpiTrainHours" class="text-base font-extrabold text-slate-900 font-display">0 ชม.</span>
-          <span class="text-[10px] text-teal-600 font-bold">เกณฑ์ 20 ชม./ปี</span>
+          <span class="text-[10px] text-teal-600 font-bold whitespace-nowrap">เกณฑ์ 20 ชม./ปี</span>
         </div>
         <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
           <div id="tab6KpiTrainBar" class="bg-teal-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -56,9 +56,9 @@
           <span class="text-[10px] text-slate-500 font-semibold">ชั่วโมงกิจกรรม PLC</span>
           <i class="fa-solid fa-people-group text-indigo-500"></i>
         </div>
-        <div class="flex items-baseline justify-between">
+        <div class="flex items-baseline justify-between gap-1">
           <span id="tab6KpiPlcHours" class="text-base font-extrabold text-slate-900 font-display">0 ชม.</span>
-          <span class="text-[10px] text-indigo-600 font-bold">เกณฑ์ 50 ชม./ปี</span>
+          <span class="text-[10px] text-indigo-600 font-bold whitespace-nowrap">เกณฑ์ 50 ชม./ปี</span>
         </div>
         <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
           <div id="tab6KpiPlcBar" class="bg-indigo-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -71,7 +71,7 @@
           <span class="text-[10px] text-slate-500 font-semibold">เกียรติบัตรที่แนบภาพ</span>
           <i class="fa-solid fa-certificate text-amber-500"></i>
         </div>
-        <div class="flex items-baseline justify-between">
+        <div class="flex items-baseline justify-between gap-1">
           <span id="tab6KpiCertCount" class="text-base font-extrabold text-slate-900 font-display">0 / 0</span>
           <span id="tab6KpiCertPct" class="text-[10px] text-amber-600 font-bold">0%</span>
         </div>
@@ -86,9 +86,9 @@
           <span class="text-[10px] text-slate-500 font-semibold">เอกสาร ID PLAN & SAR</span>
           <i class="fa-solid fa-file-shield text-emerald-500"></i>
         </div>
-        <div class="flex items-baseline justify-between">
-          <span id="tab6KpiDocStatus" class="text-base font-extrabold text-emerald-700 font-display">ครบ 2 ฉบับ</span>
-          <span class="text-[10px] text-slate-400 font-semibold">พร้อมตรวจ</span>
+        <div class="flex items-baseline justify-between gap-1">
+          <span id="tab6KpiDocStatus" class="text-base font-extrabold text-emerald-700 font-display">0 / 2 ฉบับ</span>
+          <span id="tab6KpiDocSub" class="text-[10px] text-slate-400 font-semibold whitespace-nowrap">รอแนบลิงก์</span>
         </div>
         <div class="text-[10px] text-slate-500 truncate">อัปเดตล่าสุดประจำปีการศึกษา</div>
       </div>
@@ -98,7 +98,7 @@
   <!-- 2. ID PLAN & SAR HUB (2 CARDS) -->
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
     <!-- ID PLAN Card -->
-    <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-xs hover:border-indigo-300 transition flex flex-col justify-between gap-3">
+    <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm hover:border-indigo-300 transition flex flex-col justify-between gap-3">
       <div class="flex items-start justify-between gap-3">
         <div class="flex items-start gap-3 min-w-0">
           <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center text-lg shrink-0">
@@ -124,17 +124,17 @@
         มุ่งเน้นพัฒนาทักษะด้านปัญญาประดิษฐ์ (AI Literacy), การออกแบบการเรียนรู้เชิงรุก (Active Learning) และการสร้างสื่อนวัตกรรมดิจิทัลวิทยาการคำนวณ
       </p>
 
-      <div class="flex items-center justify-between pt-1">
+      <div class="flex items-center justify-between pt-1 gap-2 flex-wrap">
         <span class="text-[10px] text-slate-400 font-medium"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> เอกสารประกอบ ว26/2561</span>
         <a id="tab6IdPlanLink" href="https://drive.google.com" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-xs transition">
+           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-sm transition">
           <i class="fa-regular fa-file-pdf"></i> เปิดเล่ม ID PLAN
         </a>
       </div>
     </div>
 
     <!-- SAR Card -->
-    <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-xs hover:border-emerald-300 transition flex flex-col justify-between gap-3">
+    <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm hover:border-emerald-300 transition flex flex-col justify-between gap-3">
       <div class="flex items-start justify-between gap-3">
         <div class="flex items-start gap-3 min-w-0">
           <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center text-lg shrink-0">
@@ -160,10 +160,10 @@
         สรุปผลการจัดการเรียนรู้ ผลสัมฤทธิ์ทางการเรียนรายวิชาวิทยาการคำนวณ อ.1–ป.6 การดำเนินงาน 4 ฝ่าย และแนวทางการพัฒนาคุณภาพผู้เรียนอย่างต่อเนื่อง
       </p>
 
-      <div class="flex items-center justify-between pt-1">
+      <div class="flex items-center justify-between pt-1 gap-2 flex-wrap">
         <span class="text-[10px] text-slate-400 font-medium"><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> รายงานประกันคุณภาพภายใน</span>
         <a id="tab6SarLink" href="https://drive.google.com" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-xs transition">
+           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm transition">
           <i class="fa-regular fa-file-pdf"></i> เปิดเล่ม SAR
         </a>
       </div>
@@ -171,10 +171,10 @@
   </div>
 
   <!-- 3. SUB-TAB SWITCHER (คลังอบรม & เกียรติบัตร vs บันทึก PLC) -->
-  <div class="bg-white p-3 rounded-3xl border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+  <div class="bg-white p-3 rounded-3xl border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
     <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl">
       <button type="button" onclick="tab6SwitchSubTab('courses')" id="tab6SubBtn-courses"
-              class="flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs">
+              class="flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-sm">
         <i class="fa-solid fa-certificate text-sm"></i>
         <span>คลังเกียรติบัตร & การอบรม (<span id="tab6CountBadgeCourses">0</span>)</span>
       </button>
@@ -196,7 +196,7 @@
       <!-- ปุ่มสลับมุมมอง การ์ด / ตาราง (แสดงในหน้าคลังอบรม) -->
       <div id="tab6ViewModeWrap" class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
         <button type="button" id="tab6ViewBtn-grid" onclick="tab6SetCourseView('grid')" title="มุมมองการ์ดเกียรติบัตร"
-                class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1">
+                class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1">
           <i class="fa-solid fa-grip"></i><span class="hidden sm:inline text-[11px]">การ์ด</span>
         </button>
         <button type="button" id="tab6ViewBtn-table" onclick="tab6SetCourseView('table')" title="มุมมองตารางสรุป"
@@ -212,7 +212,7 @@
     <!-- Category Pills -->
     <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-semibold max-w-full">
       <button type="button" onclick="tab6FilterCourseCat('all')" id="tab6CatBtn-all"
-              class="tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0">
+              class="tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-sm transition shrink-0">
         ทั้งหมด
       </button>
       <button type="button" onclick="tab6FilterCourseCat('tech')" id="tab6CatBtn-tech"
@@ -238,22 +238,28 @@
     <div id="tab6PlcContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch text-xs"></div>
   </div>
 
-  <!-- ================= SLIDE-OVER DRAWER 1: เพิ่ม/แก้ไขรายการอบรม ================= -->
-  <div id="tab6CourseDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="tab6CloseCourseDrawer()">
-    <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+  <!-- ================= SLIDE-OVER DRAWER 1: เพิ่ม/แก้ไขรายการอบรม (หลายรูป + ดูดลิงก์ลง Drive) ================= -->
+  <div id="tab6CourseDrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end" onclick="tab6CloseCourseDrawer()">
+    <div class="bg-white w-full max-w-xl h-[100dvh] max-h-[100dvh] shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Drawer Header (มีปุ่มบันทึกด่วนด้านบน) -->
       <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-sm shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-sm shrink-0 border border-teal-100">
             <i class="fa-solid fa-certificate"></i>
           </div>
           <div class="min-w-0">
             <h4 id="tab6CourseDrawerTitle" class="text-sm font-bold text-slate-900 font-display truncate">เพิ่มรายการอบรม / เกียรติบัตร</h4>
-            <p class="text-[10px] text-slate-500">บันทึกลง Firebase และเก็บภาพเกียรติบัตรลง Google Drive</p>
+            <p class="text-[10px] text-slate-500">อัปโหลดหรือวางหลายลิงก์ภาพได้สูงสุด 12 ภาพ (เก็บลง Drive ถาวร)</p>
           </div>
         </div>
-        <button type="button" onclick="tab6CloseCourseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="tab6SaveCourse()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
+            <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก
+          </button>
+          <button type="button" onclick="tab6CloseCourseDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
 
       <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
@@ -301,7 +307,9 @@
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">ลิงก์เกียรติบัตร / เอกสาร (Google Drive URL หรืออัปโหลด PDF):</label>
+          <label class="block font-bold text-slate-700 mb-1">
+            <i class="fa-brands fa-google-drive text-emerald-600 mr-1"></i> ลิงก์เกียรติบัตร / เอกสาร (Google Drive URL หรืออัปโหลด PDF):
+          </label>
           <div class="flex items-center gap-2">
             <input type="url" id="tab6CourseLink" placeholder="https://drive.google.com/..."
                    class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
@@ -312,49 +320,71 @@
           </div>
         </div>
 
-        <!-- อัปโหลดภาพเกียรติบัตร (แสดงเต็มใบไม่ตัดขอบ) -->
-        <div class="space-y-2 pt-3 border-t border-slate-100">
-          <label class="block font-bold text-slate-700"><i class="fa-solid fa-image text-indigo-600 mr-1"></i> ภาพเกียรติบัตร (แสดงเต็มใบ):</label>
-          <div class="flex items-center gap-2">
-            <label class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
-              <i class="fa-solid fa-arrow-up-from-bracket"></i> เลือกภาพเกียรติบัตร
-              <input type="file" id="tab6CourseFileInput" accept="image/*" class="hidden" onchange="tab6UploadCourseImage(this)">
+        <!-- ระบบแนบภาพเกียรติบัตร/บรรยากาศอบรม 2 ช่องทาง (อัปโหลดหลายรูป หรือ วางหลาย URL สูงสุด 12 ภาพ) -->
+        <div class="space-y-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-slate-700"><i class="fa-solid fa-images text-indigo-600 mr-1"></i> ภาพเกียรติบัตร / บรรยากาศอบรม (สูงสุด 12 ภาพ):</label>
+            <span id="tab6CourseImgCountHint" class="text-[10px] font-bold text-indigo-600">0 / 12 ภาพ</span>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition">
+              <i class="fa-solid fa-cloud-arrow-up"></i> อัปโหลดภาพขึ้น Drive
+              <input type="file" id="tab6CourseFileInput" accept="image/*" multiple class="hidden" onchange="tab6UploadImages('course', this)">
             </label>
-            <button type="button" id="tab6CourseRemoveImgBtn" onclick="tab6RemoveCourseImg()" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
-              <i class="fa-regular fa-trash-can mr-1"></i> ลบรูป
+            <button type="button" id="tab6CourseRemoveAllImgBtn" onclick="tab6ClearAllDrawerImages('course')" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
+              <i class="fa-regular fa-trash-can mr-1"></i> ล้างรูปทั้งหมด
             </button>
+            <span class="text-[10px] text-slate-400">เลือกได้หลายรูปพร้อมกัน</span>
           </div>
-          <div id="tab6CourseImgBox" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-2">
-            <img id="tab6CourseImgPreview" src="" class="w-full h-auto max-h-64 object-contain mx-auto rounded-xl" alt="ตัวอย่างเกียรติบัตร">
+
+          <div class="space-y-2">
+            <textarea id="tab6CourseImgUrlInput" rows="3"
+                      placeholder="วาง URL รูปภาพได้ทีละหลายลิงก์ (ขึ้นบรรทัดใหม่ทีละลิงก์ หรือคั่นด้วยเครื่องหมาย , )&#10;รองรับลิงก์เว็บทั่วไป, Google Drive, path ./ และลิงก์รูปสดจาก Facebook (ดูดเก็บลง Drive อัตโนมัติ)"
+                      class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed"></textarea>
+            <div class="flex justify-end">
+              <button type="button" onclick="tab6AddImagesByUrl('course')"
+                      class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-link"></i> เพิ่มภาพทั้งหมดจากลิงก์
+              </button>
+            </div>
           </div>
+
+          <div id="tab6CourseGalleryPreview" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1"></div>
         </div>
       </div>
 
       <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2 shrink-0">
         <button type="button" onclick="tab6CloseCourseDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
-        <button type="button" onclick="tab6SaveCourse()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+        <button type="button" onclick="tab6SaveCourse()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
           <i class="fa-solid fa-cloud-arrow-up"></i> บันทึกข้อมูล
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= SLIDE-OVER DRAWER 2: เพิ่ม/แก้ไขบันทึก PLC ================= -->
-  <div id="tab6PlcDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="tab6ClosePlcDrawer()">
-    <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+  <!-- ================= SLIDE-OVER DRAWER 2: เพิ่ม/แก้ไขบันทึก PLC (หลายรูป + ดูดลิงก์ลง Drive) ================= -->
+  <div id="tab6PlcDrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end" onclick="tab6ClosePlcDrawer()">
+    <div class="bg-white w-full max-w-xl h-[100dvh] max-h-[100dvh] shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Drawer Header (มีปุ่มบันทึกด่วนด้านบน) -->
       <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0 border border-indigo-100">
             <i class="fa-solid fa-people-group"></i>
           </div>
           <div class="min-w-0">
             <h4 id="tab6PlcDrawerTitle" class="text-sm font-bold text-slate-900 font-display truncate">บันทึกกิจกรรม PLC</h4>
-            <p class="text-[10px] text-slate-500">ชุมชนแห่งการเรียนรู้ทางวิชาชีพ (Professional Learning Community)</p>
+            <p class="text-[10px] text-slate-500">อัปโหลดหรือวางหลายลิงก์ภาพกิจกรรม PLC สูงสุด 12 ภาพ (เก็บลง Drive ถาวร)</p>
           </div>
         </div>
-        <button type="button" onclick="tab6ClosePlcDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="tab6SavePlc()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
+            <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก
+          </button>
+          <button type="button" onclick="tab6ClosePlcDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs shrink-0 transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
 
       <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
@@ -394,26 +424,43 @@
                     class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed"></textarea>
         </div>
 
-        <div class="space-y-2 pt-3 border-t border-slate-100">
-          <label class="block font-bold text-slate-700"><i class="fa-solid fa-camera text-indigo-600 mr-1"></i> ภาพถ่ายกิจกรรมวง PLC:</label>
-          <div class="flex items-center gap-2">
-            <label class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
-              <i class="fa-solid fa-arrow-up-from-bracket"></i> เลือกภาพถ่าย PLC
-              <input type="file" id="tab6PlcFileInput" accept="image/*" class="hidden" onchange="tab6UploadPlcImage(this)">
+        <!-- ระบบแนบภาพถ่ายวง PLC 2 ช่องทาง (อัปโหลดหลายรูป หรือ วางหลาย URL สูงสุด 12 ภาพ) -->
+        <div class="space-y-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-slate-700"><i class="fa-solid fa-images text-indigo-600 mr-1"></i> ภาพถ่ายกิจกรรมวง PLC (สูงสุด 12 ภาพ):</label>
+            <span id="tab6PlcImgCountHint" class="text-[10px] font-bold text-indigo-600">0 / 12 ภาพ</span>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold cursor-pointer transition">
+              <i class="fa-solid fa-cloud-arrow-up"></i> อัปโหลดภาพขึ้น Drive
+              <input type="file" id="tab6PlcFileInput" accept="image/*" multiple class="hidden" onchange="tab6UploadImages('plc', this)">
             </label>
-            <button type="button" id="tab6PlcRemoveImgBtn" onclick="tab6RemovePlcImg()" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
-              <i class="fa-regular fa-trash-can mr-1"></i> ลบรูป
+            <button type="button" id="tab6PlcRemoveAllImgBtn" onclick="tab6ClearAllDrawerImages('plc')" class="hidden px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
+              <i class="fa-regular fa-trash-can mr-1"></i> ล้างรูปทั้งหมด
             </button>
+            <span class="text-[10px] text-slate-400">เลือกได้หลายรูปพร้อมกัน</span>
           </div>
-          <div id="tab6PlcImgBox" class="hidden rounded-2xl border border-slate-200 bg-slate-50 p-2">
-            <img id="tab6PlcImgPreview" src="" class="w-full h-auto max-h-64 object-contain mx-auto rounded-xl" alt="ตัวอย่างภาพ PLC">
+
+          <div class="space-y-2">
+            <textarea id="tab6PlcImgUrlInput" rows="3"
+                      placeholder="วาง URL รูปภาพได้ทีละหลายลิงก์ (ขึ้นบรรทัดใหม่ทีละลิงก์ หรือคั่นด้วยเครื่องหมาย , )&#10;รองรับลิงก์เว็บทั่วไป, Google Drive, path ./ และลิงก์รูปสดจาก Facebook (ดูดเก็บลง Drive อัตโนมัติ)"
+                      class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed"></textarea>
+            <div class="flex justify-end">
+              <button type="button" onclick="tab6AddImagesByUrl('plc')"
+                      class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-link"></i> เพิ่มภาพทั้งหมดจากลิงก์
+              </button>
+            </div>
           </div>
+
+          <div id="tab6PlcGalleryPreview" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1"></div>
         </div>
       </div>
 
       <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2 shrink-0">
         <button type="button" onclick="tab6ClosePlcDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
-        <button type="button" onclick="tab6SavePlc()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+        <button type="button" onclick="tab6SavePlc()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
           <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก PLC
         </button>
       </div>
@@ -421,15 +468,15 @@
   </div>
 
   <!-- ================= SLIDE-OVER DRAWER 3: แก้ไขเอกสาร ID PLAN / SAR ================= -->
-  <div id="tab6DocDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end" onclick="tab6CloseDocDrawer()">
-    <div class="bg-white w-full max-w-md h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+  <div id="tab6DocDrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end" onclick="tab6CloseDocDrawer()">
+    <div class="bg-white w-full max-w-md h-[100dvh] max-h-[100dvh] shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
       <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
         <h4 id="tab6DocDrawerTitle" class="text-sm font-bold text-slate-900 font-display">แก้ไขเอกสาร</h4>
         <button type="button" onclick="tab6CloseDocDrawer()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-xs transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs">
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
         <input type="hidden" id="tab6DocKey" value="">
         <div>
           <label class="block font-bold text-slate-700 mb-1">ชื่อเอกสาร</label>
@@ -449,24 +496,44 @@
             <input type="url" id="tab6DocLinkInput" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500">
             <label class="px-3 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold cursor-pointer transition shrink-0 flex items-center gap-1">
               <i class="fa-solid fa-file-arrow-up"></i> PDF
-              <input type="file" accept=".pdf,.doc,.docx" class="hidden" onchange="tab6UploadMainDocPdf(this)">
+              <input type="file" id="tab6DocFileInput" accept=".pdf,.doc,.docx" class="hidden" onchange="tab6UploadMainDocPdf(this)">
             </label>
           </div>
         </div>
       </div>
       <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-2 shrink-0">
         <button type="button" onclick="tab6CloseDocDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold">ยกเลิก</button>
-        <button type="button" onclick="tab6SaveDoc()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm">บันทึกเอกสาร</button>
+        <button type="button" onclick="tab6SaveDoc()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm active:scale-95">บันทึกเอกสาร</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= LIGHTBOX MODAL (ขยายดูภาพเกียรติบัตร/PLC เต็มจอ) ================= -->
-  <div id="tab6LightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="tab6CloseLightbox()">
-    <div class="relative max-w-5xl max-h-[92vh] flex flex-col items-center justify-center gap-2" onclick="event.stopPropagation()">
-      <img id="tab6LightboxImg" src="" class="max-w-full max-h-[84vh] rounded-2xl object-contain shadow-2xl bg-black/30" alt="ภาพขยาย">
-      <div id="tab6LightboxCaption" class="text-xs text-slate-200 font-medium bg-black/60 px-4 py-1.5 rounded-full backdrop-blur-md"></div>
-      <button type="button" onclick="tab6CloseLightbox()" class="absolute -top-3 -right-3 w-9 h-9 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-sm backdrop-blur-md transition shadow-lg">
+  <!-- ================= MULTI-IMAGE LIGHTBOX MODAL (ขยายดูภาพเกียรติบัตร/PLC เต็มจอ + เลื่อนหลายรูป) ================= -->
+  <div id="tab6LightboxModal" class="hidden fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="tab6CloseLightbox()">
+    <div class="relative w-full max-w-5xl max-h-[94vh] flex flex-col items-center justify-center gap-3" onclick="event.stopPropagation()">
+      <div class="relative w-full flex items-center justify-center">
+        <img id="tab6LightboxImg" src="" referrerpolicy="no-referrer" onerror="tab6HandleImgError(this)"
+             class="max-w-full max-h-[76vh] rounded-2xl object-contain shadow-2xl bg-black/30" alt="ภาพขยาย">
+
+        <button type="button" id="tab6LightboxPrevBtn" onclick="tab6StepLightboxImg(-1)" title="ภาพก่อนหน้า"
+                class="hidden absolute left-2 sm:left-4 w-10 h-10 rounded-full bg-white/15 hover:bg-indigo-600 text-white flex items-center justify-center backdrop-blur-md transition shadow-lg">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" id="tab6LightboxNextBtn" onclick="tab6StepLightboxImg(1)" title="ภาพถัดไป"
+                class="hidden absolute right-2 sm:right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-indigo-600 text-white flex items-center justify-center backdrop-blur-md transition shadow-lg">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap justify-center">
+        <div id="tab6LightboxCaption" class="text-xs text-slate-200 font-medium bg-black/60 px-4 py-1.5 rounded-full backdrop-blur-md text-center"></div>
+        <span id="tab6LightboxCounter" class="hidden text-xs text-white font-bold bg-indigo-600 px-3 py-1.5 rounded-full"></span>
+      </div>
+
+      <!-- แถบภาพย่อด้านล่างเมื่อมีหลายภาพ -->
+      <div id="tab6LightboxThumbs" class="hidden flex items-center gap-2 overflow-x-auto max-w-full px-2 py-1"></div>
+
+      <button type="button" onclick="tab6CloseLightbox()" class="fixed top-4 right-4 w-10 h-10 bg-white/20 hover:bg-rose-600 text-white rounded-full flex items-center justify-center text-base backdrop-blur-md transition shadow-lg">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -474,8 +541,10 @@
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 6 DEVELOPMENT & PLC ENGINE ================= -->
+<!-- ================= JAVASCRIPT: TAB 6 DEVELOPMENT & PLC ENGINE (MULTI-IMAGE + AUTO-IMPORT DRIVE) ================= -->
 <script>
+var TAB6_MAX_IMAGES = 12;
+
 var TAB6_DEFAULT_DATA = {
   docs: {
     idplan: {
@@ -501,7 +570,8 @@ var TAB6_DEFAULT_DATA = {
       hours: 18,
       impact: "นำความรู้มาออกแบบคู่มืออบรม 'AI เพื่อนคู่คิด' และจัดกิจกรรมการเรียนรู้เชิงรุกในรายวิชาวิทยาการคำนวณ",
       link: "https://drive.google.com",
-      image: ""
+      image: "",
+      images: []
     },
     {
       id: "crs-102",
@@ -512,7 +582,8 @@ var TAB6_DEFAULT_DATA = {
       hours: 12,
       impact: "นำมาพัฒนานวัตกรรม C-ALADIN MODEL และชุดบอร์ดเกม Unplugged Coding สำหรับนักเรียนชั้น ป.4–ป.6",
       link: "https://drive.google.com",
-      image: ""
+      image: "",
+      images: []
     },
     {
       id: "crs-103",
@@ -523,7 +594,8 @@ var TAB6_DEFAULT_DATA = {
       hours: 6,
       impact: "พัฒนาเว็บแอปคลังเกมการเรียนรู้ Kuan-Niang Arcade 16 ภารกิจ เพื่อให้นักเรียนฝึกทักษะผ่านเบราว์เซอร์",
       link: "https://drive.google.com",
-      image: ""
+      image: "",
+      images: []
     },
     {
       id: "crs-104",
@@ -534,7 +606,8 @@ var TAB6_DEFAULT_DATA = {
       hours: 6,
       impact: "ยึดถือปฏิบัติตามมาตรฐานวิชาชีพและจรรยาบรรณครูอย่างเคร่งครัด เป็นแบบอย่างที่ดีแก่ผู้เรียนและเพื่อนร่วมงาน",
       link: "https://drive.google.com",
-      image: ""
+      image: "",
+      images: []
     }
   ],
   plcLogs: [
@@ -545,7 +618,8 @@ var TAB6_DEFAULT_DATA = {
       hours: 18,
       date: "ภาคเรียนที่ 1/2569",
       summary: "เปิดชั้นเรียน (Open Class) แลกเปลี่ยนวิธีการตั้งคำถามกระตุ้นคิดแบบ Socratic Questioning ร่วมกับครูพี่เลี้ยงและคณะครูกลุ่มสาระฯ ทำให้นักเรียนมีส่วนร่วมและคิดแก้ปัญหาเป็นขั้นตอนมากขึ้น",
-      image: ""
+      image: "",
+      images: []
     },
     {
       id: "plc-102",
@@ -554,7 +628,8 @@ var TAB6_DEFAULT_DATA = {
       hours: 16,
       date: "ภาคเรียนที่ 1/2569",
       summary: "แลกเปลี่ยนเทคนิคการเขียน Prompt และการใช้ AI สร้างสื่อภาพประกอบและแบบทดสอบออนไลน์ร่วมกับคณะครูโรงเรียนวัดควนเนียง ช่วยลดเวลาเตรียมสื่อและเพิ่มความน่าสนใจในชั้นเรียน",
-      image: ""
+      image: "",
+      images: []
     },
     {
       id: "plc-103",
@@ -563,7 +638,8 @@ var TAB6_DEFAULT_DATA = {
       hours: 16,
       date: "ภาคเรียนที่ 1/2569",
       summary: "ร่วมสะท้อนคิดข้อมูลจากการเยี่ยมบ้านนักเรียน 100% เพื่อวางแผนส่งเสริมนักเรียนกลุ่มเสี่ยงและกลุ่มที่มีความสามารถพิเศษให้ได้รับการดูแลอย่างเหมาะสมรายบุคคล",
-      image: ""
+      image: "",
+      images: []
     }
   ]
 };
@@ -571,17 +647,190 @@ var TAB6_DEFAULT_DATA = {
 var TAB6_CAT_META = {
   tech: { label: "AI & เทคโนโลยีดิจิทัล", icon: "fa-microchip", badge: "bg-cyan-50 text-cyan-700 border-cyan-200", soft: "from-cyan-50 to-sky-100/70", iconColor: "text-cyan-400" },
   pedagogy: { label: "การจัดการเรียนรู้เชิงรุก", icon: "fa-chalkboard-user", badge: "bg-indigo-50 text-indigo-700 border-indigo-200", soft: "from-indigo-50 to-purple-100/70", iconColor: "text-indigo-400" },
-  ethics: { label: "คุณธรรม / วินัย / บริหาร", icon: "fa-shield-heart", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", soft: "from-emerald-50 to-teal-100/70", iconColor: "text-emerald-400" }
+  ethics: { label: "คุณธรรม / วินัย / บริหาร", icon: "bg-emerald-50", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", soft: "from-emerald-50 to-teal-100/70", iconColor: "text-emerald-400" }
 };
+TAB6_CAT_META.ethics.icon = "fa-shield-heart";
 
 var tab6Data = null;
 var tab6ActiveSubTab = 'courses';
 var tab6CourseCat = 'all';
 var tab6CourseView = 'grid';
-var tab6CourseTempImg = '';
-var tab6PlcTempImg = '';
+var tab6CourseImages = [];
+var tab6PlcImages = [];
+var tab6CardImgIndex = {};
+var tab6LightboxImages = [];
+var tab6LightboxIdx = 0;
+
+function tab6EscHtml(str) {
+  return String(str == null ? '' : str).replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[m]));
+}
+
+function tab6SafeHref(url) {
+  const u = (url || '').trim();
+  if (/^(https?:\/\/|\.\/)/i.test(u)) return u;
+  return '';
+}
+
+function tab6HasValidDocLink(link) {
+  const u = (link || '').trim();
+  return !!(u && u !== '#' && u !== 'https://drive.google.com' && tab6SafeHref(u));
+}
+
+// ย้าย Drawer และ Lightbox ไปติดที่ document.body โดยตรง เพื่อให้แสดงพอดีหน้าจอจริง (100dvh) เสมอ
+function tab6MountModalsToBody() {
+  const modalIds = [
+    'tab6CourseDrawerBackdrop',
+    'tab6PlcDrawerBackdrop',
+    'tab6DocDrawerBackdrop',
+    'tab6LightboxModal'
+  ];
+  const root = document.getElementById('tab6-development-content');
+  modalIds.forEach(id => {
+    document.querySelectorAll('body > #' + id).forEach(oldEl => oldEl.remove());
+    const el = root ? root.querySelector('#' + id) : document.getElementById(id);
+    if (el && el.parentElement !== document.body) {
+      document.body.appendChild(el);
+    }
+  });
+}
+
+function tab6ExtractDriveId(url) {
+  const u = (url || '').trim();
+  if (!u) return '';
+  if (window.DPAS && typeof window.DPAS.extractDriveFileId === 'function') {
+    return window.DPAS.extractDriveFileId(u);
+  }
+  const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m1 && m1[1]) return m1[1];
+  const m2 = u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:.*&)?id=([a-zA-Z0-9_-]+)/);
+  if (m2 && m2[1]) return m2[1];
+  const m3 = u.match(/lh[3-6]\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+  if (m3 && m3[1]) return m3[1];
+  return '';
+}
+
+function tab6IsExpiringUrl(url) {
+  if (window.DPAS && typeof window.DPAS.isExpiringSocialUrl === 'function') {
+    return window.DPAS.isExpiringSocialUrl(url);
+  }
+  return /(fbcdn\.net|scontent|cdninstagram\.com|tiktokcdn\.com)/i.test(url || '');
+}
+
+function tab6ConvertDriveImgUrl(url) {
+  const u = (url || '').trim();
+  if (!u) return '';
+  if (window.DPAS && typeof window.DPAS.toDriveDirectUrl === 'function') {
+    return window.DPAS.toDriveDirectUrl(u);
+  }
+  const id = tab6ExtractDriveId(u);
+  if (id) return `https://lh3.googleusercontent.com/d/${id}`;
+  return u;
+}
+
+function tab6ResetImgState(imgEl) {
+  if (!imgEl) return;
+  delete imgEl.dataset.retried;
+  delete imgEl.dataset.fallbackShown;
+  imgEl.classList.remove('hidden');
+  imgEl.parentNode?.querySelectorAll('.tab6-img-error').forEach(el => el.remove());
+}
+
+function tab6HandleImgError(imgEl) {
+  if (!imgEl) return;
+  const src = imgEl.getAttribute('src') || '';
+  const id = tab6ExtractDriveId(src);
+
+  // ลองสลับระหว่าง lh3 กับ thumbnail อัตโนมัติ 1 ครั้งสำหรับไฟล์ Google Drive
+  if (id && !imgEl.dataset.retried) {
+    imgEl.dataset.retried = '1';
+    imgEl.src = src.includes('googleusercontent.com')
+      ? `https://drive.google.com/thumbnail?id=${id}&sz=w1200`
+      : `https://lh3.googleusercontent.com/d/${id}`;
+    return;
+  }
+
+  if (imgEl.dataset.fallbackShown) return;
+  imgEl.dataset.fallbackShown = '1';
+  const isExpiredSocial = tab6IsExpiringUrl(src);
+  const isCompact = imgEl.dataset.compact === '1';
+  imgEl.classList.add('hidden');
+
+  const box = document.createElement('div');
+  if (isCompact) {
+    box.className = 'tab6-img-error flex flex-col items-center justify-center gap-0.5 text-center p-1 w-full h-full rounded-lg bg-slate-100 border border-dashed border-slate-300 text-slate-500';
+    box.innerHTML = `
+      <i class="fa-solid fa-link-slash text-xs text-rose-400"></i>
+      <span class="text-[9px] font-bold leading-tight">${isExpiredSocial ? 'ลิงก์หมดอายุ' : 'โหลดภาพไม่ได้'}</span>
+    `;
+  } else {
+    box.className = 'tab6-img-error flex flex-col items-center justify-center gap-1.5 text-center p-4 w-full h-full min-h-[140px] rounded-xl bg-slate-100 border border-dashed border-slate-300 text-slate-500';
+    box.innerHTML = `
+      <i class="fa-solid fa-link-slash text-xl text-rose-400"></i>
+      <span class="text-xs font-bold text-slate-600">${isExpiredSocial ? 'ลิงก์ภาพจากโซเชียลหมดอายุแล้ว' : 'ไม่สามารถโหลดภาพนี้ได้'}</span>
+      <span class="text-[10px] text-slate-400 leading-snug">${isExpiredSocial ? 'กรุณาลบออกแล้ววางลิงก์สดใหม่ (ระบบจะดูดเข้า Drive ให้) หรือกดอัปโหลดไฟล์ภาพแทน' : 'ตรวจสอบการแชร์ไฟล์ Google Drive (ทุกคนที่มีลิงก์) หรืออัปโหลดภาพใหม่'}</span>
+    `;
+  }
+  imgEl.parentNode?.insertBefore(box, imgEl.nextSibling);
+}
+
+// ดึงรายการรูปภาพทั้งหมด (รองรับทั้งข้อมูลเดิม image เดี่ยว และรูปแบบใหม่ images หลายรูป)
+function tab6GetItemImages(item) {
+  if (!item) return [];
+  if (Array.isArray(item.images) && item.images.length > 0) {
+    return item.images.map(tab6ConvertDriveImgUrl).filter(Boolean);
+  }
+  if (typeof item.image === 'string' && item.image.trim() !== '') {
+    return [tab6ConvertDriveImgUrl(item.image)];
+  }
+  return [];
+}
+
+function tab6NormalizeListItem(item) {
+  const imgs = tab6GetItemImages(item);
+  return {
+    ...item,
+    images: imgs,
+    image: imgs[0] || ''
+  };
+}
+
+function tab6GetDrawerCtx(type) {
+  if (type === 'plc') {
+    return {
+      arr: tab6PlcImages,
+      setArr: (v) => { tab6PlcImages = v; },
+      folder: 'Tab6_PLC',
+      boxId: 'tab6PlcGalleryPreview',
+      hintId: 'tab6PlcImgCountHint',
+      rmAllId: 'tab6PlcRemoveAllImgBtn',
+      fileId: 'tab6PlcFileInput',
+      urlId: 'tab6PlcImgUrlInput'
+    };
+  }
+  return {
+    arr: tab6CourseImages,
+    setArr: (v) => { tab6CourseImages = v; },
+    folder: 'Tab6_Development',
+    boxId: 'tab6CourseGalleryPreview',
+    hintId: 'tab6CourseImgCountHint',
+    rmAllId: 'tab6CourseRemoveAllImgBtn',
+    fileId: 'tab6CourseFileInput',
+    urlId: 'tab6CourseImgUrlInput'
+  };
+}
+
+function tab6CardKey(type, id) {
+  return `${type}_${String(id)}`;
+}
 
 async function tab6Init() {
+  tab6MountModalsToBody();
   if (window.DPAS) {
     const loaded = await window.DPAS.loadDoc('tab6_development', TAB6_DEFAULT_DATA);
     if (loaded && typeof loaded === 'object') {
@@ -590,8 +839,12 @@ async function tab6Init() {
           idplan: { ...TAB6_DEFAULT_DATA.docs.idplan, ...(loaded.docs?.idplan || {}) },
           sar: { ...TAB6_DEFAULT_DATA.docs.sar, ...(loaded.docs?.sar || {}) }
         },
-        courses: Array.isArray(loaded.courses) ? loaded.courses : JSON.parse(JSON.stringify(TAB6_DEFAULT_DATA.courses)),
-        plcLogs: Array.isArray(loaded.plcLogs) ? loaded.plcLogs : JSON.parse(JSON.stringify(TAB6_DEFAULT_DATA.plcLogs))
+        courses: Array.isArray(loaded.courses)
+          ? loaded.courses.map(tab6NormalizeListItem)
+          : JSON.parse(JSON.stringify(TAB6_DEFAULT_DATA.courses)),
+        plcLogs: Array.isArray(loaded.plcLogs)
+          ? loaded.plcLogs.map(tab6NormalizeListItem)
+          : JSON.parse(JSON.stringify(TAB6_DEFAULT_DATA.plcLogs))
       };
     }
   }
@@ -609,8 +862,8 @@ async function tab6SaveToCloud() {
   if (typeof Swal !== 'undefined') {
     Swal.fire({
       toast: true, position: 'top-end',
-      icon: res.success ? 'success' : 'warning',
-      title: res.success ? 'บันทึกข้อมูลพัฒนาตนเองลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
+      icon: res && res.success ? 'success' : 'warning',
+      title: res && res.success ? 'บันทึกข้อมูลพัฒนาตนเองลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
       showConfirmButton: false, timer: 1800
     });
   }
@@ -622,7 +875,7 @@ function tab6UpdateKpis() {
 
   const sumTrain = courses.reduce((s, c) => s + (parseFloat(c.hours) || 0), 0);
   const sumPlc = plc.reduce((s, p) => s + (parseFloat(p.hours) || 0), 0);
-  const certWithImg = courses.filter(c => c.image && c.image.trim() !== '').length;
+  const certWithImg = courses.filter(c => tab6GetItemImages(c).length > 0).length;
 
   const fmtNum = n => Number.isInteger(n) ? n : n.toFixed(1);
   const trainPct = Math.min(100, Math.round((sumTrain / 20) * 100));
@@ -637,6 +890,22 @@ function tab6UpdateKpis() {
   document.getElementById('tab6KpiCertPct').innerText = `${certPct}%`;
   document.getElementById('tab6KpiCertBar').style.width = `${certPct}%`;
 
+  const docsReady = (tab6HasValidDocLink(tab6Data.docs.idplan?.link) ? 1 : 0) + (tab6HasValidDocLink(tab6Data.docs.sar?.link) ? 1 : 0);
+  const docStatusEl = document.getElementById('tab6KpiDocStatus');
+  const docSubEl = document.getElementById('tab6KpiDocSub');
+  if (docStatusEl) {
+    docStatusEl.innerText = docsReady === 2 ? 'ครบ 2 ฉบับ' : `${docsReady} / 2 ฉบับ`;
+    docStatusEl.className = docsReady === 2
+      ? 'text-base font-extrabold text-emerald-700 font-display'
+      : 'text-base font-extrabold text-amber-600 font-display';
+  }
+  if (docSubEl) {
+    docSubEl.innerText = docsReady === 2 ? 'พร้อมตรวจ' : 'รอแนบลิงก์';
+    docSubEl.className = docsReady === 2
+      ? 'text-[10px] text-emerald-600 font-semibold whitespace-nowrap'
+      : 'text-[10px] text-slate-400 font-semibold whitespace-nowrap';
+  }
+
   document.getElementById('tab6CountBadgeCourses').innerText = courses.length;
   document.getElementById('tab6CountBadgePlc').innerText = plc.length;
 }
@@ -647,12 +916,12 @@ function tab6RenderDocs() {
   document.getElementById('tab6IdPlanYear').innerText = idp.year || '';
   document.getElementById('tab6IdPlanTitle').innerText = idp.title || '';
   document.getElementById('tab6IdPlanDesc').innerText = idp.desc || '';
-  document.getElementById('tab6IdPlanLink').href = idp.link || 'https://drive.google.com';
+  document.getElementById('tab6IdPlanLink').href = tab6SafeHref(idp.link) || 'https://drive.google.com';
 
   document.getElementById('tab6SarYear').innerText = sar.year || '';
   document.getElementById('tab6SarTitle').innerText = sar.title || '';
   document.getElementById('tab6SarDesc').innerText = sar.desc || '';
-  document.getElementById('tab6SarLink').href = sar.link || 'https://drive.google.com';
+  document.getElementById('tab6SarLink').href = tab6SafeHref(sar.link) || 'https://drive.google.com';
 }
 
 function tab6SwitchSubTab(sub) {
@@ -665,14 +934,14 @@ function tab6SwitchSubTab(sub) {
   const addTxt = document.getElementById('tab6AddMainBtnText');
 
   if (sub === 'courses') {
-    btnC.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
+    btnC.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-sm";
     btnP.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
     secC.classList.remove('hidden');
     secP.classList.add('hidden');
     viewWrap.classList.remove('hidden');
     if (addTxt) addTxt.innerText = 'เพิ่มรายการอบรม';
   } else {
-    btnP.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-xs";
+    btnP.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 bg-white text-indigo-600 shadow-sm";
     btnC.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
     secP.classList.remove('hidden');
     secC.classList.add('hidden');
@@ -693,7 +962,7 @@ function tab6FilterCourseCat(cat) {
     b.className = "tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0";
   });
   const active = document.getElementById(`tab6CatBtn-${cat}`);
-  if (active) active.className = "tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-xs transition shrink-0";
+  if (active) active.className = "tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-sm transition shrink-0";
   tab6RenderCourses();
 }
 
@@ -702,10 +971,10 @@ function tab6SetCourseView(mode) {
   const gBtn = document.getElementById('tab6ViewBtn-grid');
   const tBtn = document.getElementById('tab6ViewBtn-table');
   if (mode === 'grid') {
-    gBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    gBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1";
     tBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
   } else {
-    tBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-2xs transition flex items-center gap-1";
+    tBtn.className = "px-2.5 py-1.5 rounded-lg bg-white text-indigo-600 font-bold shadow-sm transition flex items-center gap-1";
     gBtn.className = "px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-semibold transition flex items-center gap-1";
   }
   tab6RenderCourses();
@@ -714,6 +983,116 @@ function tab6SetCourseView(mode) {
 function tab6RenderActiveSection() {
   if (tab6ActiveSubTab === 'courses') tab6RenderCourses();
   else tab6RenderPlc();
+}
+
+// --- INLINE CAROUSEL CONTROLS ON CARDS ---
+function tab6FindItem(type, id) {
+  const list = type === 'plc' ? (tab6Data.plcLogs || []) : (tab6Data.courses || []);
+  return list.find(x => x.id === id) || null;
+}
+
+function tab6StepCardImg(event, type, id, step) {
+  event.stopPropagation();
+  const item = tab6FindItem(type, id);
+  const imgs = tab6GetItemImages(item);
+  if (imgs.length <= 1) return;
+  const key = tab6CardKey(type, id);
+  const cur = tab6CardImgIndex[key] || 0;
+  tab6CardImgIndex[key] = (cur + step + imgs.length) % imgs.length;
+  tab6UpdateCardImgDOM(type, id, imgs);
+}
+
+function tab6JumpCardImg(event, type, id, targetIdx) {
+  event.stopPropagation();
+  const item = tab6FindItem(type, id);
+  const imgs = tab6GetItemImages(item);
+  if (targetIdx < 0 || targetIdx >= imgs.length) return;
+  const key = tab6CardKey(type, id);
+  tab6CardImgIndex[key] = targetIdx;
+  tab6UpdateCardImgDOM(type, id, imgs);
+}
+
+function tab6UpdateCardImgDOM(type, id, imgs) {
+  const key = tab6CardKey(type, id);
+  const idx = tab6CardImgIndex[key] || 0;
+  const imgEl = document.getElementById(`tab6CardImgEl-${key}`);
+  const counterEl = document.getElementById(`tab6CardCounter-${key}`);
+  const dotsWrap = document.getElementById(`tab6CardDots-${key}`);
+  if (imgEl) {
+    tab6ResetImgState(imgEl);
+    imgEl.src = imgs[idx];
+  }
+  if (counterEl) counterEl.innerText = `${idx + 1} / ${imgs.length}`;
+  if (dotsWrap) {
+    Array.from(dotsWrap.children).forEach((dot, i) => {
+      dot.className = i === idx
+        ? "w-4 h-1.5 rounded-full bg-indigo-600 transition-all"
+        : "w-1.5 h-1.5 rounded-full bg-slate-400/70 hover:bg-slate-600 transition-all";
+    });
+  }
+}
+
+function tab6BuildCardMediaHTML(type, item, titleText, emptyIcon, emptyLabel, emptySoftCls, emptyIconColor, topLeftBadgeHTML, topRightBadgeHTML) {
+  const imgs = tab6GetItemImages(item);
+  const hasImg = imgs.length > 0;
+  const multi = imgs.length > 1;
+  const safeId = tab6EscHtml(item.id);
+  const safeType = tab6EscHtml(type);
+  const key = tab6CardKey(type, item.id);
+  const curIdx = hasImg ? Math.min(tab6CardImgIndex[key] || 0, imgs.length - 1) : 0;
+  if (hasImg) tab6CardImgIndex[key] = curIdx;
+
+  return `
+    <div ${hasImg ? `data-type="${safeType}" data-id="${safeId}" onclick="tab6OpenLightboxByItem(this.dataset.type, this.dataset.id)"` : ''}
+         class="relative h-52 w-full shrink-0 border-b border-slate-100 flex items-center justify-center overflow-hidden select-none ${hasImg ? 'bg-slate-50 p-2 cursor-pointer' : `bg-gradient-to-br ${emptySoftCls}`}">
+      ${hasImg ? `
+        <img id="tab6CardImgEl-${tab6EscHtml(key)}" src="${tab6EscHtml(imgs[curIdx])}" loading="lazy" alt="${tab6EscHtml(titleText)}"
+             referrerpolicy="no-referrer" onerror="tab6HandleImgError(this)"
+             class="w-full h-full object-contain rounded-xl transition duration-200">
+
+        ${multi ? `
+          <button type="button" data-type="${safeType}" data-id="${safeId}" onclick="tab6StepCardImg(event, this.dataset.type, this.dataset.id, -1)" title="ภาพก่อนหน้า"
+                  class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-indigo-600 text-white flex items-center justify-center shadow-md backdrop-blur-sm transition active:scale-90 z-10">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <button type="button" data-type="${safeType}" data-id="${safeId}" onclick="tab6StepCardImg(event, this.dataset.type, this.dataset.id, 1)" title="ภาพถัดไป"
+                  class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/65 hover:bg-indigo-600 text-white flex items-center justify-center shadow-md backdrop-blur-sm transition active:scale-90 z-10">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        ` : ''}
+
+        <div class="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-1.5 pointer-events-none z-10">
+          ${multi ? `
+            <span id="tab6CardCounter-${tab6EscHtml(key)}"
+                  class="px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-bold backdrop-blur-sm shrink-0">
+              ${curIdx + 1} / ${imgs.length}
+            </span>
+            <div id="tab6CardDots-${tab6EscHtml(key)}" onclick="event.stopPropagation()"
+                 class="hidden sm:flex items-center gap-1 px-2 py-1 rounded-full bg-white/85 backdrop-blur-sm shadow-sm border border-slate-200/80 pointer-events-auto">
+              ${imgs.map((_, i) => `
+                <button type="button" data-type="${safeType}" data-id="${safeId}" onclick="tab6JumpCardImg(event, this.dataset.type, this.dataset.id, ${i})" title="ภาพที่ ${i + 1}"
+                        class="${i === curIdx ? 'w-4 h-1.5 rounded-full bg-indigo-600' : 'w-1.5 h-1.5 rounded-full bg-slate-400/70 hover:bg-slate-600'} transition-all"></button>
+              `).join('')}
+            </div>
+          ` : `<span></span>`}
+
+          <span class="px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold backdrop-blur-sm shrink-0">
+            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>ขยาย
+          </span>
+        </div>
+      ` : `
+        <div class="flex flex-col items-center gap-1.5 text-center px-4">
+          <div class="w-12 h-12 rounded-2xl bg-white/80 shadow-sm flex items-center justify-center ${emptyIconColor} text-xl">
+            <i class="fa-solid ${emptyIcon}"></i>
+          </div>
+          <span class="text-[10px] font-semibold text-slate-400">${emptyLabel}</span>
+        </div>
+      `}
+
+      ${topLeftBadgeHTML}
+      ${topRightBadgeHTML}
+    </div>
+  `;
 }
 
 function tab6RenderCourses() {
@@ -745,7 +1124,7 @@ function tab6RenderCourses() {
 
   if (tab6CourseView === 'table') {
     container.innerHTML = `
-      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-x-auto">
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-display">
@@ -759,23 +1138,24 @@ function tab6RenderCourses() {
           <tbody class="divide-y divide-slate-100">
             ${list.map(c => {
               const m = TAB6_CAT_META[c.category] || TAB6_CAT_META.tech;
-              const hasImg = c.image && c.image.trim() !== '';
-              const hasLink = c.link && c.link.trim() !== '' && c.link !== '#';
+              const imgs = tab6GetItemImages(c);
+              const safeId = tab6EscHtml(c.id);
+              const safeLink = tab6SafeHref(c.link);
               return `
                 <tr class="hover:bg-slate-50/80 transition">
                   <td class="p-3.5">
                     <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold border mb-1 ${m.badge}">${m.label}</span>
-                    <div class="font-bold text-slate-900">${c.title}</div>
+                    <div class="font-bold text-slate-900">${tab6EscHtml(c.title)}</div>
                   </td>
-                  <td class="p-3.5 text-slate-600">${c.org || '-'}</td>
-                  <td class="p-3.5 text-slate-500 whitespace-nowrap">${c.date || '-'}</td>
+                  <td class="p-3.5 text-slate-600">${tab6EscHtml(c.org || '-')}</td>
+                  <td class="p-3.5 text-slate-500 whitespace-nowrap">${tab6EscHtml(c.date || '-')}</td>
                   <td class="p-3.5 text-center font-extrabold text-teal-700 whitespace-nowrap">${c.hours || 0} ชม.</td>
                   <td class="p-3.5 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-1.5">
-                      ${hasImg ? `<button type="button" onclick="tab6OpenLightbox('${c.image}', '${c.title.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px]"><i class="fa-solid fa-image mr-1"></i>ดูภาพ</button>` : ''}
-                      ${hasLink ? `<a href="${c.link}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[11px]"><i class="fa-brands fa-google-drive mr-1"></i>Drive</a>` : ''}
-                      <button type="button" onclick="tab6EditCourse('${c.id}')" class="edit-control ${isEditMode ? '' : 'hidden'} w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-600"><i class="fa-regular fa-pen-to-square"></i></button>
-                      <button type="button" onclick="tab6DeleteCourse('${c.id}')" class="edit-control ${isEditMode ? '' : 'hidden'} w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-600 hover:text-white text-slate-500"><i class="fa-regular fa-trash-can"></i></button>
+                      ${imgs.length > 0 ? `<button type="button" data-id="${safeId}" onclick="tab6OpenLightboxByItem('course', this.dataset.id)" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px]"><i class="fa-solid fa-images mr-1"></i>ดูภาพ${imgs.length > 1 ? ` (${imgs.length})` : ''}</button>` : ''}
+                      ${safeLink ? `<a href="${tab6EscHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[11px]"><i class="fa-brands fa-google-drive mr-1"></i>Drive</a>` : ''}
+                      <button type="button" data-id="${safeId}" onclick="tab6EditCourse(this.dataset.id)" class="edit-control ${isEditMode ? '' : 'hidden'} w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-600"><i class="fa-regular fa-pen-to-square"></i></button>
+                      <button type="button" data-id="${safeId}" onclick="tab6DeleteCourse(this.dataset.id)" class="edit-control ${isEditMode ? '' : 'hidden'} w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-600 hover:text-white text-slate-500"><i class="fa-regular fa-trash-can"></i></button>
                     </div>
                   </td>
                 </tr>
@@ -788,72 +1168,66 @@ function tab6RenderCourses() {
     return;
   }
 
-  // Grid View: การ์ดความสูงเท่ากันทุกใบ + ภาพเกียรติบัตรเต็มใบไม่ตัดขอบ
+  // Grid View: การ์ดความสูงเท่ากันทุกใบ + เลื่อนดูหลายภาพบนการ์ดได้ทันที
   container.innerHTML = `
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch text-xs">
       ${list.map(c => {
         const m = TAB6_CAT_META[c.category] || TAB6_CAT_META.tech;
-        const hasImg = c.image && c.image.trim() !== '';
-        const hasLink = c.link && c.link.trim() !== '' && c.link !== '#';
-        return `
-          <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-indigo-300 transition overflow-hidden flex flex-col h-full group">
-            <!-- กรอบภาพเกียรติบัตรเต็มใบ (object-contain) -->
-            <div ${hasImg ? `onclick="tab6OpenLightbox('${c.image}', '${c.title.replace(/'/g, "\\'")}')"` : ''}
-                 class="relative h-48 w-full shrink-0 border-b border-slate-100 flex items-center justify-center overflow-hidden ${hasImg ? 'bg-slate-50 p-2 cursor-pointer' : `bg-gradient-to-br ${m.soft}`}">
-              ${hasImg ? `
-                <img src="${c.image}" loading="lazy" alt="${c.title}"
-                     class="w-full h-full object-contain rounded-xl transition duration-300 group-hover:scale-[1.02]">
-                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold backdrop-blur-xs">
-                  <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>ขยาย
-                </span>
-              ` : `
-                <div class="flex flex-col items-center gap-1.5 text-center px-4">
-                  <div class="w-12 h-12 rounded-2xl bg-white/80 shadow-xs flex items-center justify-center ${m.iconColor} text-xl">
-                    <i class="fa-solid ${m.icon}"></i>
-                  </div>
-                  <span class="text-[10px] font-semibold text-slate-400">ยังไม่ได้แนบภาพเกียรติบัตร</span>
-                </div>
-              `}
+        const imgs = tab6GetItemImages(c);
+        const safeId = tab6EscHtml(c.id);
+        const safeTitle = tab6EscHtml(c.title);
+        const safeLink = tab6SafeHref(c.link);
 
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold border shadow-xs backdrop-blur-md ${m.badge}">
-                ${m.label}
-              </span>
-              <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[10px] font-extrabold backdrop-blur-xs">
-                ${c.hours || 0} ชม.
-              </span>
-            </div>
+        const mediaHTML = tab6BuildCardMediaHTML(
+          'course',
+          c,
+          c.title,
+          m.icon,
+          'ยังไม่ได้แนบภาพเกียรติบัตร',
+          m.soft,
+          m.iconColor,
+          `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold border shadow-sm backdrop-blur-md z-10 pointer-events-none ${m.badge}">${m.label}</span>`,
+          `<span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[10px] font-extrabold backdrop-blur-sm z-10 pointer-events-none">${c.hours || 0} ชม.</span>`
+        );
+
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-indigo-300 transition overflow-hidden flex flex-col h-full group">
+            ${mediaHTML}
 
             <!-- เนื้อหาการ์ด -->
             <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400 font-medium">
-                  <span class="truncate"><i class="fa-solid fa-building-columns text-indigo-400 mr-1"></i>${c.org || '-'}</span>
-                  <span class="shrink-0"><i class="fa-regular fa-calendar mr-1"></i>${c.date || '-'}</span>
+                  <span class="truncate"><i class="fa-solid fa-building-columns text-indigo-400 mr-1"></i>${tab6EscHtml(c.org || '-')}</span>
+                  <span class="shrink-0"><i class="fa-regular fa-calendar mr-1"></i>${tab6EscHtml(c.date || '-')}</span>
                 </div>
 
-                <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 min-h-[2.6rem]" title="${c.title}">
-                  ${c.title}
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 min-h-[2.6rem]" title="${safeTitle}">
+                  ${safeTitle}
                 </h4>
 
                 <div class="bg-slate-50/90 p-2.5 rounded-2xl border border-slate-100 text-[11px] text-slate-600 leading-relaxed line-clamp-3 min-h-[4rem]">
-                  <span class="font-bold text-slate-700">การขยายผล:</span> ${c.impact || '-'}
+                  <span class="font-bold text-slate-700">การขยายผล:</span> ${tab6EscHtml(c.impact || '-')}
                 </div>
               </div>
 
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                ${hasLink ? `
-                  <a href="${c.link}" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition">
-                    <i class="fa-brands fa-google-drive"></i> เปิดเกียรติบัตร
-                  </a>
-                ` : `<span class="text-[10px] text-slate-400 italic">ไม่มีลิงก์ภายนอก</span>`}
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  ${safeLink ? `
+                    <a href="${tab6EscHtml(safeLink)}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition">
+                      <i class="fa-brands fa-google-drive"></i> เปิดเกียรติบัตร
+                    </a>
+                  ` : `<span class="text-[10px] text-slate-400 italic">ไม่มีลิงก์ภายนอก</span>`}
+                  ${imgs.length > 1 ? `<span class="text-[10px] text-indigo-600 font-bold bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">${imgs.length} ภาพ</span>` : ''}
+                </div>
 
-                <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center gap-1">
-                  <button type="button" onclick="tab6EditCourse('${c.id}')" title="แก้ไข"
+                <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center gap-1 ml-auto">
+                  <button type="button" data-id="${safeId}" onclick="tab6EditCourse(this.dataset.id)" title="แก้ไข"
                           class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center text-xs transition">
                     <i class="fa-regular fa-pen-to-square"></i>
                   </button>
-                  <button type="button" onclick="tab6DeleteCourse('${c.id}')" title="ลบ"
+                  <button type="button" data-id="${safeId}" onclick="tab6DeleteCourse(this.dataset.id)" title="ลบ"
                           class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white flex items-center justify-center text-xs transition">
                     <i class="fa-regular fa-trash-can"></i>
                   </button>
@@ -894,51 +1268,48 @@ function tab6RenderPlc() {
   const isEditMode = !!(window.AppState && window.AppState.isEditMode);
 
   container.innerHTML = list.map(p => {
-    const hasImg = p.image && p.image.trim() !== '';
+    const imgs = tab6GetItemImages(p);
+    const safeId = tab6EscHtml(p.id);
+    const safeTopic = tab6EscHtml(p.topic);
+
+    const mediaHTML = tab6BuildCardMediaHTML(
+      'plc',
+      p,
+      p.topic,
+      'fa-people-group',
+      'ยังไม่ได้แนบภาพถ่ายวง PLC',
+      'from-indigo-50 to-purple-100/70',
+      'text-indigo-400',
+      `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-sm z-10 pointer-events-none">${tab6EscHtml(p.role || 'สมาชิก PLC')}</span>`,
+      `<span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[10px] font-extrabold z-10 pointer-events-none">${p.hours || 0} ชม.</span>`
+    );
+
     return `
-      <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-indigo-300 transition overflow-hidden flex flex-col h-full group">
-        <div ${hasImg ? `onclick="tab6OpenLightbox('${p.image}', '${p.topic.replace(/'/g, "\\'")}')"` : ''}
-             class="relative h-48 w-full shrink-0 border-b border-slate-100 flex items-center justify-center overflow-hidden ${hasImg ? 'bg-slate-50 p-2 cursor-pointer' : 'bg-gradient-to-br from-indigo-50 to-purple-100/70'}">
-          ${hasImg ? `
-            <img src="${p.image}" loading="lazy" alt="${p.topic}"
-                 class="w-full h-full object-contain rounded-xl transition duration-300 group-hover:scale-[1.02]">
-          ` : `
-            <div class="flex flex-col items-center gap-1.5 text-center px-4">
-              <div class="w-12 h-12 rounded-2xl bg-white/80 shadow-xs flex items-center justify-center text-indigo-400 text-xl">
-                <i class="fa-solid fa-people-group"></i>
-              </div>
-              <span class="text-[10px] font-semibold text-slate-400">ยังไม่ได้แนบภาพถ่ายวง PLC</span>
-            </div>
-          `}
-          <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-xs">
-            ${p.role || 'สมาชิก PLC'}
-          </span>
-          <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-slate-900/80 text-white text-[10px] font-extrabold">
-            ${p.hours || 0} ชม.
-          </span>
-        </div>
+      <article class="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-indigo-300 transition overflow-hidden flex flex-col h-full group">
+        ${mediaHTML}
 
         <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
           <div class="space-y-2">
-            <div class="text-[10px] text-slate-400 font-medium">
-              <i class="fa-regular fa-calendar mr-1"></i>${p.date || '-'}
+            <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400 font-medium">
+              <span><i class="fa-regular fa-calendar mr-1"></i>${tab6EscHtml(p.date || '-')}</span>
+              ${imgs.length > 1 ? `<span class="text-indigo-600 font-bold bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">${imgs.length} ภาพ</span>` : ''}
             </div>
-            <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 min-h-[2.6rem]">
-              ${p.topic}
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 min-h-[2.6rem]" title="${safeTopic}">
+              ${safeTopic}
             </h4>
             <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-2xl border border-slate-100">
-              ${p.summary || '-'}
+              ${tab6EscHtml(p.summary || '-')}
             </p>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
             <span class="text-[10px] text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>บันทึกชั่วโมง PLC แล้ว</span>
             <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center gap-1">
-              <button type="button" onclick="tab6EditPlc('${p.id}')" title="แก้ไข"
+              <button type="button" data-id="${safeId}" onclick="tab6EditPlc(this.dataset.id)" title="แก้ไข"
                       class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center text-xs transition">
                 <i class="fa-regular fa-pen-to-square"></i>
               </button>
-              <button type="button" onclick="tab6DeletePlc('${p.id}')" title="ลบ"
+              <button type="button" data-id="${safeId}" onclick="tab6DeletePlc(this.dataset.id)" title="ลบ"
                       class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white flex items-center justify-center text-xs transition">
                 <i class="fa-regular fa-trash-can"></i>
               </button>
@@ -948,6 +1319,155 @@ function tab6RenderPlc() {
       </article>
     `;
   }).join('');
+}
+
+// --- SHARED MULTI-IMAGE DRAWER GALLERY (ใช้ร่วมกันทั้ง Courses และ PLC) ---
+function tab6RenderDrawerGallery(type) {
+  const ctx = tab6GetDrawerCtx(type);
+  const box = document.getElementById(ctx.boxId);
+  const hint = document.getElementById(ctx.hintId);
+  const rmAllBtn = document.getElementById(ctx.rmAllId);
+
+  if (hint) hint.innerText = `${ctx.arr.length} / ${TAB6_MAX_IMAGES} ภาพ`;
+  if (rmAllBtn) rmAllBtn.classList.toggle('hidden', ctx.arr.length === 0);
+  if (!box) return;
+
+  if (ctx.arr.length === 0) {
+    box.innerHTML = `<div class="col-span-full p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-[11px] text-slate-400">ยังไม่ได้เพิ่มรูปภาพ (อัปโหลดหลายรูปหรือวางหลายลิงก์ด้านบนได้)</div>`;
+    return;
+  }
+
+  box.innerHTML = ctx.arr.map((u, i) => `
+    <div class="relative rounded-xl border border-slate-200 bg-slate-50 p-1 h-24 flex items-center justify-center overflow-hidden">
+      <img src="${tab6EscHtml(u)}" referrerpolicy="no-referrer" data-compact="1" onerror="tab6HandleImgError(this)"
+           class="w-full h-full object-contain rounded-lg" alt="ภาพ ${i + 1}">
+      <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-slate-900/70 text-white text-[9px] font-bold z-10">${i + 1}</span>
+      <button type="button" data-type="${type}" onclick="tab6RemoveDrawerImg(this.dataset.type, ${i})" title="ลบรูปนี้"
+              class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center text-[9px] shadow-sm transition z-10">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  `).join('');
+}
+
+function tab6RemoveDrawerImg(type, idx) {
+  const ctx = tab6GetDrawerCtx(type);
+  ctx.arr.splice(idx, 1);
+  tab6RenderDrawerGallery(type);
+}
+
+function tab6ClearAllDrawerImages(type) {
+  const ctx = tab6GetDrawerCtx(type);
+  ctx.setArr([]);
+  const fileIn = document.getElementById(ctx.fileId);
+  if (fileIn) fileIn.value = '';
+  tab6RenderDrawerGallery(type);
+}
+
+async function tab6AddImagesByUrl(type) {
+  const ctx = tab6GetDrawerCtx(type);
+  const input = document.getElementById(ctx.urlId);
+  const rawText = (input?.value || '').trim();
+  if (!rawText) {
+    Swal.fire('กรุณาวางลิงก์รูปภาพ', '', 'warning');
+    return false;
+  }
+
+  const urls = rawText
+    .split(/[\n,]+/)
+    .map(u => u.trim())
+    .filter(u => /^(https?:\/\/|\.\/)/i.test(u));
+
+  if (!urls.length) {
+    Swal.fire('ไม่พบลิงก์ที่ถูกต้อง', 'ลิงก์รูปภาพต้องขึ้นต้นด้วย http://, https:// หรือ ./', 'warning');
+    return false;
+  }
+
+  const remain = TAB6_MAX_IMAGES - ctx.arr.length;
+  if (remain <= 0) {
+    Swal.fire(`ครบสูงสุด ${TAB6_MAX_IMAGES} ภาพแล้ว`, '', 'info');
+    return false;
+  }
+
+  const candidates = urls.slice(0, remain);
+  const hasSocialUrl = candidates.some(u => tab6IsExpiringUrl(u)) && window.DPAS && typeof window.DPAS.importImageFromUrl === 'function';
+
+  if (hasSocialUrl) {
+    Swal.fire({
+      title: 'กำลังนำเข้ารูปจากโซเชียลขึ้น Drive...',
+      html: `<p class="text-xs text-slate-600">บันทึกถาวรลงโฟลเดอร์ <b>${ctx.folder}</b> เพื่อกันลิงก์หมดอายุ (403)</p>`,
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading()
+    });
+  }
+
+  const added = [];
+  const failed = [];
+
+  for (const rawUrl of candidates) {
+    if (hasSocialUrl && tab6IsExpiringUrl(rawUrl)) {
+      const res = await window.DPAS.importImageFromUrl(rawUrl, ctx.folder);
+      if (res && res.success && res.url) added.push(res.url);
+      else failed.push({ url: rawUrl, reason: (res && res.message) || 'นำเข้าไม่สำเร็จ' });
+    } else {
+      added.push(tab6ConvertDriveImgUrl(rawUrl));
+    }
+  }
+
+  if (hasSocialUrl) Swal.close();
+
+  ctx.arr.push(...added);
+  input.value = failed.map(f => f.url).join('\n');
+  tab6RenderDrawerGallery(type);
+
+  if (failed.length > 0) {
+    await Swal.fire({
+      icon: 'warning',
+      title: `นำเข้าได้ ${added.length} ภาพ (ไม่สำเร็จ ${failed.length} ภาพ)`,
+      html: `<div class="text-left text-xs text-slate-600 space-y-1 max-h-40 overflow-y-auto">${failed.map((f, i) => `<div>• รูปที่ ${i + 1}: ${tab6EscHtml(f.reason)}</div>`).join('')}</div><p class="text-[11px] text-slate-500 mt-2">สำหรับลิงก์ที่ค้างอยู่ในช่อง แนะนำให้บันทึกรูปลงเครื่องแล้วกด "อัปโหลดภาพขึ้น Drive" แทนครับ</p>`,
+      confirmButtonColor: '#4f46e5'
+    });
+    return false;
+  }
+
+  if (added.length > 0) {
+    Swal.fire({
+      toast: true, position: 'top-end', icon: 'success',
+      title: hasSocialUrl
+        ? `บันทึกรูปถาวรลง Drive แล้ว ${added.length} ภาพ!`
+        : (urls.length > remain ? `เพิ่มได้ ${added.length} ภาพ (ครบโควตา ${TAB6_MAX_IMAGES} ภาพ)` : `เพิ่มรูปแล้ว ${added.length} ภาพ`),
+      showConfirmButton: false, timer: 2400
+    });
+  }
+  return true;
+}
+
+async function tab6UploadImages(type, input) {
+  const ctx = tab6GetDrawerCtx(type);
+  if (!input.files?.length || !window.DPAS) return;
+  const remain = TAB6_MAX_IMAGES - ctx.arr.length;
+  if (remain <= 0) {
+    Swal.fire(`ครบสูงสุด ${TAB6_MAX_IMAGES} ภาพแล้ว`, '', 'info');
+    input.value = '';
+    return;
+  }
+
+  const files = Array.from(input.files).slice(0, remain);
+  Swal.fire({ title: `กำลังอัปโหลด ${files.length} ภาพขึ้น Drive...`, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+  let failCount = 0;
+  for (const f of files) {
+    const res = await window.DPAS.uploadFile(f, ctx.folder, true);
+    if (res?.success && res.url) ctx.arr.push(res.url);
+    else failCount++;
+  }
+  Swal.close();
+  input.value = '';
+  tab6RenderDrawerGallery(type);
+
+  if (failCount > 0) {
+    Swal.fire('อัปโหลดไม่สำเร็จบางรายการ', `มีภาพที่อัปโหลดไม่สำเร็จ ${failCount} ไฟล์`, 'warning');
+  }
 }
 
 // --- COURSE DRAWER LOGIC ---
@@ -961,8 +1481,11 @@ function tab6OpenCourseDrawer() {
   document.getElementById('tab6CourseDate').value = '';
   document.getElementById('tab6CourseImpact').value = '';
   document.getElementById('tab6CourseLink').value = '';
-  tab6CourseTempImg = '';
-  tab6UpdateCourseImgPreview();
+  document.getElementById('tab6CourseImgUrlInput').value = '';
+  const fileIn = document.getElementById('tab6CourseFileInput');
+  if (fileIn) fileIn.value = '';
+  tab6CourseImages = [];
+  tab6RenderDrawerGallery('course');
   document.getElementById('tab6CourseDrawerBackdrop').classList.remove('hidden');
 }
 
@@ -978,39 +1501,15 @@ function tab6EditCourse(id) {
   document.getElementById('tab6CourseDate').value = c.date || '';
   document.getElementById('tab6CourseImpact').value = c.impact || '';
   document.getElementById('tab6CourseLink').value = c.link || '';
-  tab6CourseTempImg = c.image || '';
-  tab6UpdateCourseImgPreview();
+  document.getElementById('tab6CourseImgUrlInput').value = '';
+  const fileIn = document.getElementById('tab6CourseFileInput');
+  if (fileIn) fileIn.value = '';
+  tab6CourseImages = [...tab6GetItemImages(c)];
+  tab6RenderDrawerGallery('course');
   document.getElementById('tab6CourseDrawerBackdrop').classList.remove('hidden');
 }
 
 function tab6CloseCourseDrawer() { document.getElementById('tab6CourseDrawerBackdrop').classList.add('hidden'); }
-
-function tab6UpdateCourseImgPreview() {
-  const box = document.getElementById('tab6CourseImgBox');
-  const img = document.getElementById('tab6CourseImgPreview');
-  const btn = document.getElementById('tab6CourseRemoveImgBtn');
-  if (tab6CourseTempImg) {
-    img.src = tab6CourseTempImg;
-    box.classList.remove('hidden');
-    btn.classList.remove('hidden');
-  } else {
-    img.src = '';
-    box.classList.add('hidden');
-    btn.classList.add('hidden');
-  }
-}
-
-function tab6RemoveCourseImg() { tab6CourseTempImg = ''; tab6UpdateCourseImgPreview(); }
-
-async function tab6UploadCourseImage(input) {
-  if (!input.files?.[0] || !window.DPAS) return;
-  Swal.fire({ title: 'กำลังอัปโหลดภาพเกียรติบัตร...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-  const res = await window.DPAS.uploadFile(input.files[0], 'Tab6_Development', true);
-  Swal.close();
-  input.value = '';
-  if (res?.success) { tab6CourseTempImg = res.url; tab6UpdateCourseImgPreview(); }
-  else Swal.fire('อัปโหลดไม่สำเร็จ', res?.message || 'เกิดข้อผิดพลาด', 'error');
-}
 
 async function tab6UploadCoursePdf(input) {
   if (!input.files?.[0] || !window.DPAS) return;
@@ -1028,6 +1527,13 @@ async function tab6SaveCourse() {
   const title = document.getElementById('tab6CourseTitle').value.trim();
   if (!title) { Swal.fire('กรุณาระบุชื่อหลักสูตร', '', 'warning'); return; }
 
+  // หากวางลิงก์รูปภาพค้างไว้ในช่องแต่ลืมกดปุ่มเพิ่มภาพ ให้นำเข้าอัตโนมัติก่อนบันทึก
+  const pendingUrls = (document.getElementById('tab6CourseImgUrlInput')?.value || '').trim();
+  if (pendingUrls) {
+    const ok = await tab6AddImagesByUrl('course');
+    if (!ok) return;
+  }
+
   const itemData = {
     title,
     category: document.getElementById('tab6CourseCategory').value,
@@ -1036,13 +1542,15 @@ async function tab6SaveCourse() {
     date: document.getElementById('tab6CourseDate').value.trim(),
     impact: document.getElementById('tab6CourseImpact').value.trim(),
     link: document.getElementById('tab6CourseLink').value.trim(),
-    image: tab6CourseTempImg
+    images: [...tab6CourseImages],
+    image: tab6CourseImages[0] || ''
   };
 
   const editId = document.getElementById('tab6CourseEditId').value;
   if (editId) {
     const idx = tab6Data.courses.findIndex(c => c.id === editId);
     if (idx >= 0) tab6Data.courses[idx] = { ...tab6Data.courses[idx], ...itemData };
+    tab6CardImgIndex[tab6CardKey('course', editId)] = 0;
   } else {
     tab6Data.courses.unshift({ id: 'crs-' + Date.now(), ...itemData });
   }
@@ -1054,8 +1562,19 @@ async function tab6SaveCourse() {
 }
 
 async function tab6DeleteCourse(id) {
-  if (!confirm('ต้องการลบรายการอบรมนี้ใช่หรือไม่?')) return;
-  tab6Data.courses = tab6Data.courses.filter(c => c.id !== id);
+  const c = (tab6Data.courses || []).find(x => x.id === id);
+  const result = await Swal.fire({
+    icon: 'warning',
+    title: 'ลบรายการอบรมนี้ใช่หรือไม่?',
+    text: c ? c.title : '',
+    showCancelButton: true,
+    confirmButtonText: 'ลบรายการ',
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#e11d48'
+  });
+  if (!result.isConfirmed) return;
+
+  tab6Data.courses = tab6Data.courses.filter(x => x.id !== id);
   tab6UpdateKpis();
   tab6RenderCourses();
   await tab6SaveToCloud();
@@ -1070,8 +1589,11 @@ function tab6OpenPlcDrawer() {
   document.getElementById('tab6PlcHours').value = '3';
   document.getElementById('tab6PlcDate').value = '';
   document.getElementById('tab6PlcSummary').value = '';
-  tab6PlcTempImg = '';
-  tab6UpdatePlcImgPreview();
+  document.getElementById('tab6PlcImgUrlInput').value = '';
+  const fileIn = document.getElementById('tab6PlcFileInput');
+  if (fileIn) fileIn.value = '';
+  tab6PlcImages = [];
+  tab6RenderDrawerGallery('plc');
   document.getElementById('tab6PlcDrawerBackdrop').classList.remove('hidden');
 }
 
@@ -1085,43 +1607,26 @@ function tab6EditPlc(id) {
   document.getElementById('tab6PlcHours').value = p.hours || 0;
   document.getElementById('tab6PlcDate').value = p.date || '';
   document.getElementById('tab6PlcSummary').value = p.summary || '';
-  tab6PlcTempImg = p.image || '';
-  tab6UpdatePlcImgPreview();
+  document.getElementById('tab6PlcImgUrlInput').value = '';
+  const fileIn = document.getElementById('tab6PlcFileInput');
+  if (fileIn) fileIn.value = '';
+  tab6PlcImages = [...tab6GetItemImages(p)];
+  tab6RenderDrawerGallery('plc');
   document.getElementById('tab6PlcDrawerBackdrop').classList.remove('hidden');
 }
 
 function tab6ClosePlcDrawer() { document.getElementById('tab6PlcDrawerBackdrop').classList.add('hidden'); }
 
-function tab6UpdatePlcImgPreview() {
-  const box = document.getElementById('tab6PlcImgBox');
-  const img = document.getElementById('tab6PlcImgPreview');
-  const btn = document.getElementById('tab6PlcRemoveImgBtn');
-  if (tab6PlcTempImg) {
-    img.src = tab6PlcTempImg;
-    box.classList.remove('hidden');
-    btn.classList.remove('hidden');
-  } else {
-    img.src = '';
-    box.classList.add('hidden');
-    btn.classList.add('hidden');
-  }
-}
-
-function tab6RemovePlcImg() { tab6PlcTempImg = ''; tab6UpdatePlcImgPreview(); }
-
-async function tab6UploadPlcImage(input) {
-  if (!input.files?.[0] || !window.DPAS) return;
-  Swal.fire({ title: 'กำลังอัปโหลดภาพ PLC...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-  const res = await window.DPAS.uploadFile(input.files[0], 'Tab6_PLC', true);
-  Swal.close();
-  input.value = '';
-  if (res?.success) { tab6PlcTempImg = res.url; tab6UpdatePlcImgPreview(); }
-  else Swal.fire('อัปโหลดไม่สำเร็จ', res?.message || 'เกิดข้อผิดพลาด', 'error');
-}
-
 async function tab6SavePlc() {
   const topic = document.getElementById('tab6PlcTopic').value.trim();
   if (!topic) { Swal.fire('กรุณาระบุหัวข้อวง PLC', '', 'warning'); return; }
+
+  // หากวางลิงก์รูปภาพค้างไว้ในช่องแต่ลืมกดปุ่มเพิ่มภาพ ให้นำเข้าอัตโนมัติก่อนบันทึก
+  const pendingUrls = (document.getElementById('tab6PlcImgUrlInput')?.value || '').trim();
+  if (pendingUrls) {
+    const ok = await tab6AddImagesByUrl('plc');
+    if (!ok) return;
+  }
 
   const itemData = {
     topic,
@@ -1129,13 +1634,15 @@ async function tab6SavePlc() {
     hours: parseFloat(document.getElementById('tab6PlcHours').value) || 0,
     date: document.getElementById('tab6PlcDate').value.trim(),
     summary: document.getElementById('tab6PlcSummary').value.trim(),
-    image: tab6PlcTempImg
+    images: [...tab6PlcImages],
+    image: tab6PlcImages[0] || ''
   };
 
   const editId = document.getElementById('tab6PlcEditId').value;
   if (editId) {
     const idx = tab6Data.plcLogs.findIndex(p => p.id === editId);
     if (idx >= 0) tab6Data.plcLogs[idx] = { ...tab6Data.plcLogs[idx], ...itemData };
+    tab6CardImgIndex[tab6CardKey('plc', editId)] = 0;
   } else {
     tab6Data.plcLogs.unshift({ id: 'plc-' + Date.now(), ...itemData });
   }
@@ -1147,8 +1654,19 @@ async function tab6SavePlc() {
 }
 
 async function tab6DeletePlc(id) {
-  if (!confirm('ต้องการลบบันทึก PLC นี้ใช่หรือไม่?')) return;
-  tab6Data.plcLogs = tab6Data.plcLogs.filter(p => p.id !== id);
+  const p = (tab6Data.plcLogs || []).find(x => x.id === id);
+  const result = await Swal.fire({
+    icon: 'warning',
+    title: 'ลบบันทึก PLC นี้ใช่หรือไม่?',
+    text: p ? p.topic : '',
+    showCancelButton: true,
+    confirmButtonText: 'ลบบันทึก',
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#e11d48'
+  });
+  if (!result.isConfirmed) return;
+
+  tab6Data.plcLogs = tab6Data.plcLogs.filter(x => x.id !== id);
   tab6UpdateKpis();
   tab6RenderPlc();
   await tab6SaveToCloud();
@@ -1164,6 +1682,8 @@ function tab6OpenDocDrawer(key) {
   document.getElementById('tab6DocYearInput').value = doc.year || '';
   document.getElementById('tab6DocDescInput').value = doc.desc || '';
   document.getElementById('tab6DocLinkInput').value = doc.link || '';
+  const fileIn = document.getElementById('tab6DocFileInput');
+  if (fileIn) fileIn.value = '';
   document.getElementById('tab6DocDrawerBackdrop').classList.remove('hidden');
 }
 
@@ -1190,38 +1710,127 @@ async function tab6SaveDoc() {
   tab6Data.docs[key].link = document.getElementById('tab6DocLinkInput').value.trim();
   tab6CloseDocDrawer();
   tab6RenderDocs();
+  tab6UpdateKpis();
   await tab6SaveToCloud();
 }
 
-// --- LIGHTBOX & RESET ---
+// --- MULTI-IMAGE LIGHTBOX ---
+function tab6OpenLightboxByItem(type, id) {
+  const item = tab6FindItem(type, id);
+  const imgs = tab6GetItemImages(item);
+  if (!imgs.length) return;
+  const key = tab6CardKey(type, id);
+  tab6LightboxImages = imgs;
+  tab6LightboxIdx = Math.min(tab6CardImgIndex[key] || 0, imgs.length - 1);
+
+  const caption = type === 'plc' ? item.topic : item.title;
+  const cap = document.getElementById('tab6LightboxCaption');
+  if (cap) {
+    cap.innerText = caption || '';
+    cap.classList.toggle('hidden', !caption);
+  }
+  tab6RenderLightboxImage();
+  document.getElementById('tab6LightboxModal').classList.remove('hidden');
+}
+
 function tab6OpenLightbox(src, caption = '') {
   if (!src) return;
-  document.getElementById('tab6LightboxImg').src = src;
+  tab6LightboxImages = [tab6ConvertDriveImgUrl(src)];
+  tab6LightboxIdx = 0;
   const cap = document.getElementById('tab6LightboxCaption');
-  cap.innerText = caption;
-  cap.classList.toggle('hidden', !caption);
+  if (cap) {
+    cap.innerText = caption;
+    cap.classList.toggle('hidden', !caption);
+  }
+  tab6RenderLightboxImage();
   document.getElementById('tab6LightboxModal').classList.remove('hidden');
+}
+
+function tab6RenderLightboxImage() {
+  if (!tab6LightboxImages.length) return;
+  const imgEl = document.getElementById('tab6LightboxImg');
+  tab6ResetImgState(imgEl);
+  imgEl.src = tab6LightboxImages[tab6LightboxIdx];
+
+  const multi = tab6LightboxImages.length > 1;
+  document.getElementById('tab6LightboxPrevBtn').classList.toggle('hidden', !multi);
+  document.getElementById('tab6LightboxNextBtn').classList.toggle('hidden', !multi);
+
+  const counter = document.getElementById('tab6LightboxCounter');
+  counter.classList.toggle('hidden', !multi);
+  if (multi) counter.innerText = `${tab6LightboxIdx + 1} / ${tab6LightboxImages.length}`;
+
+  const thumbs = document.getElementById('tab6LightboxThumbs');
+  thumbs.classList.toggle('hidden', !multi);
+  if (multi) {
+    thumbs.innerHTML = tab6LightboxImages.map((u, i) => `
+      <button type="button" onclick="tab6SelectLightboxImg(${i})"
+              class="w-16 h-12 rounded-xl border-2 p-0.5 bg-white/10 shrink-0 overflow-hidden transition ${i === tab6LightboxIdx ? 'border-indigo-400 ring-2 ring-indigo-400/50' : 'border-white/20 opacity-65 hover:opacity-100'}">
+        <img src="${tab6EscHtml(u)}" referrerpolicy="no-referrer" data-compact="1" onerror="tab6HandleImgError(this)"
+             class="w-full h-full object-contain rounded-lg" alt="thumb ${i + 1}">
+      </button>
+    `).join('');
+  }
+}
+
+function tab6SelectLightboxImg(idx) {
+  tab6LightboxIdx = idx;
+  tab6RenderLightboxImage();
+}
+
+function tab6StepLightboxImg(step) {
+  if (tab6LightboxImages.length <= 1) return;
+  tab6LightboxIdx = (tab6LightboxIdx + step + tab6LightboxImages.length) % tab6LightboxImages.length;
+  tab6RenderLightboxImage();
 }
 
 function tab6CloseLightbox() { document.getElementById('tab6LightboxModal').classList.add('hidden'); }
 
 async function tab6ResetDefaultData() {
-  if (!confirm('ต้องการคืนค่าเริ่มต้นของข้อมูลการพัฒนาตนเองและ PLC ทั้งหมดใช่หรือไม่?')) return;
+  const result = await Swal.fire({
+    icon: 'warning',
+    title: 'คืนค่าเริ่มต้นใช่หรือไม่?',
+    text: 'ต้องการคืนค่าเริ่มต้นของข้อมูลการพัฒนาตนเองและ PLC ทั้งหมดใช่หรือไม่?',
+    showCancelButton: true,
+    confirmButtonText: 'คืนค่าเริ่มต้น',
+    cancelButtonText: 'ยกเลิก',
+    confirmButtonColor: '#e11d48'
+  });
+  if (!result.isConfirmed) return;
+
   tab6Data = JSON.parse(JSON.stringify(TAB6_DEFAULT_DATA));
+  tab6CardImgIndex = {};
+  tab6CourseCat = 'all';
+  const searchIn = document.getElementById('tab6SearchInput');
+  if (searchIn) searchIn.value = '';
+  document.querySelectorAll('.tab6-cat-btn').forEach(b => {
+    b.className = "tab6-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0";
+  });
+  document.getElementById('tab6CatBtn-all')?.classList.replace('bg-white', 'bg-slate-900');
+  document.getElementById('tab6CatBtn-all')?.classList.replace('text-slate-600', 'text-white');
+
   tab6RenderDocs();
   tab6UpdateKpis();
   tab6RenderActiveSection();
   await tab6SaveToCloud();
 }
 
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    tab6CloseCourseDrawer();
-    tab6ClosePlcDrawer();
-    tab6CloseDocDrawer();
-    tab6CloseLightbox();
-  }
-});
+if (!window.__tab6KeydownBound) {
+  window.__tab6KeydownBound = true;
+  window.addEventListener('keydown', (e) => {
+    const lightboxOpen = !document.getElementById('tab6LightboxModal')?.classList.contains('hidden');
+    if (e.key === 'Escape') {
+      tab6CloseCourseDrawer();
+      tab6ClosePlcDrawer();
+      tab6CloseDocDrawer();
+      tab6CloseLightbox();
+    } else if (lightboxOpen && e.key === 'ArrowLeft') {
+      tab6StepLightboxImg(-1);
+    } else if (lightboxOpen && e.key === 'ArrowRight') {
+      tab6StepLightboxImg(1);
+    }
+  });
+}
 
 tab6Init();
 </script>
