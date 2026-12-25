@@ -1,0 +1,3073 @@
+<!-- ================= TAB 10: แบบประเมินการเตรียมความพร้อมและพัฒนาอย่างเข้ม ตำแหน่งครูผู้ช่วย (ครบทั้ง 4 รอบ) ================= -->
+<style id="tab10EvalStyles">
+  #tab10EvalRoot .t10-score-btn {
+    transition: all 0.15s ease;
+  }
+  #tab10EvalRoot .t10-score-btn[data-active="true"][data-val="4"] {
+    background-color: #059669;
+    color: #ffffff;
+    border-color: #059669;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
+  }
+  #tab10EvalRoot .t10-score-btn[data-active="true"][data-val="3"] {
+    background-color: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+  }
+  #tab10EvalRoot .t10-score-btn[data-active="true"][data-val="2"] {
+    background-color: #d97706;
+    color: #ffffff;
+    border-color: #d97706;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
+  }
+  #tab10EvalRoot .t10-score-btn[data-active="true"][data-val="1"] {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+  }
+  #tab10EvalRoot .t10-tab-btn[data-active="true"] {
+    background-color: #1e40af;
+    color: #ffffff;
+    border-color: #1e40af;
+  }
+  #tab10EvalRoot .t10-round-pill[data-active="true"] {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    border-color: #1e3a8a;
+    box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+  }
+
+  /* Official A4 Sheet Styling (Preview + Print) — TH Sarabun IT๙ 16pt Standard */
+  .t10-a4-sheet {
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    padding: 13mm 12mm 12mm 15mm;
+    background: #ffffff;
+    color: #000000;
+    font-family: 'TH Sarabun IT๙', 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', serif;
+    font-size: 16pt;
+    line-height: 1.25;
+    box-sizing: border-box;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .t10-a4-title {
+    font-size: 16pt;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .t10-a4-meta-line {
+    font-size: 16pt;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .t10-a4-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16pt;
+    line-height: 1.18;
+    table-layout: fixed;
+  }
+  .t10-a4-table th, .t10-a4-table td {
+    border: 1px solid #000000;
+    padding: 2px 5px;
+    color: #000000;
+    vertical-align: middle;
+  }
+  .t10-a4-table th {
+    font-weight: 700;
+  }
+  .t10-a4-checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 18px;
+    border: 1px solid #000000;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 8px;
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .t10-a4-sig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 16pt;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .t10-a4-sig-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .t10-a4-sig-line {
+    white-space: nowrap;
+  }
+  .t10-a4-sig-pos {
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+    max-width: 100%;
+    line-height: 1.25;
+    margin: 1px 0;
+  }
+  .t10-a4-sig-date {
+    white-space: nowrap;
+    margin-top: auto;
+    padding-top: 2px;
+  }
+  .t10-a4-dotted-lines {
+    position: relative;
+    margin-top: 4px;
+    margin-bottom: 18px;
+  }
+  .t10-a4-dotted-row {
+    border-bottom: 1px dotted #000000;
+    height: 29px;
+    width: 100%;
+  }
+  .t10-a4-dotted-text {
+    position: absolute;
+    top: 1px;
+    left: 14px;
+    right: 6px;
+    font-size: 16pt;
+    line-height: 29px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #000000;
+  }
+  #t10_officialPrintArea {
+    display: none;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  @media print {
+    body.t10-print-official-a4 {
+      background: #ffffff !important;
+      color: #000000 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 210mm !important;
+    }
+    body.t10-print-official-a4 > *:not(#t10_officialPrintArea) {
+      display: none !important;
+    }
+    body.t10-print-official-a4 #t10_officialPrintArea {
+      display: block !important;
+    }
+    body.t10-print-official-a4 .t10-a4-sheet {
+      width: 210mm !important;
+      height: 296mm !important;
+      min-height: 296mm !important;
+      padding: 13mm 12mm 12mm 15mm !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      overflow: hidden !important;
+      page-break-after: always;
+      break-after: page;
+    }
+    body.t10-print-official-a4 .t10-a4-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+  }
+</style>
+
+<div id="tab10EvalRoot" class="space-y-5">
+
+  <!-- 1. แถบหัวข้อหลัก + ปุ่มเครื่องมือ + ตัวเลือกรอบและแท็บย่อย -->
+  <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3.5">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i class="fa-solid fa-clipboard-check text-base"></i>
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 font-display truncate">
+            แบบประเมินการเตรียมความพร้อมและพัฒนาอย่างเข้ม ตำแหน่งครูผู้ช่วย (ครบทั้ง 4 รอบ)
+          </h3>
+          <p class="text-xs text-slate-500 truncate" id="t10_headerCandidateBrief">
+            นายโสภณวิชญ์ จันทร์แก้ว • โรงเรียนวัดควนเนียง • สพป.สงขลา เขต ๒
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="t10_btnFirebaseConfig" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 transition">
+          <span id="t10_fbStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="t10_fbStatusText">เชื่อมต่อ Firebase</span>
+        </button>
+        <button id="t10_btnLoadDemo" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">
+          <i class="fa-solid fa-wand-magic-sparkles text-[11px]"></i>
+          <span>เติมตัวอย่างรอบ 2–4</span>
+        </button>
+        <button id="t10_btnExportJson" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition">
+          <i class="fa-solid fa-download text-[11px]"></i>
+          <span class="hidden sm:inline">สำรอง JSON</span>
+        </button>
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition cursor-pointer">
+          <i class="fa-solid fa-upload text-[11px]"></i>
+          <span class="hidden sm:inline">นำเข้า JSON</span>
+          <input id="t10_inputImportJson" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="t10_btnPreviewA4" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
+          <i class="fa-solid fa-eye text-[11px]"></i>
+          <span class="hidden sm:inline">ตัวอย่าง A4</span>
+        </button>
+        <button id="t10_btnPrintOfficial" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition">
+          <i class="fa-solid fa-print text-[11px]"></i>
+          <span>พิมพ์แบบสรุป</span>
+        </button>
+        <button id="t10_btnResetAll" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition" title="รีเซ็ตข้อมูลกลับค่าเริ่มต้น (คงข้อมูลรอบที่ 1)">
+          <i class="fa-solid fa-rotate-left text-[11px]"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- แถบเลือกรอบประเมิน 1-4 -->
+    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-2xl px-3 py-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto">
+        <span class="text-xs font-bold text-slate-600 shrink-0 mr-1">เลือกรอบประเมิน:</span>
+        <button type="button" data-t10-round-pick="1" data-active="true" class="t10-round-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition">
+          <span>รอบที่ 1</span>
+          <span id="t10_rpill-1" class="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-bold">84.21</span>
+        </button>
+        <button type="button" data-t10-round-pick="2" data-active="false" class="t10-round-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition">
+          <span>รอบที่ 2</span>
+          <span id="t10_rpill-2" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200 text-slate-600 font-bold">-</span>
+        </button>
+        <button type="button" data-t10-round-pick="3" data-active="false" class="t10-round-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition">
+          <span>รอบที่ 3</span>
+          <span id="t10_rpill-3" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200 text-slate-600 font-bold">-</span>
+        </button>
+        <button type="button" data-t10-round-pick="4" data-active="false" class="t10-round-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition">
+          <span>รอบที่ 4</span>
+          <span id="t10_rpill-4" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200 text-slate-600 font-bold">-</span>
+        </button>
+      </div>
+      <div class="text-[11px] text-slate-500 hidden md:block">
+        เกณฑ์ผ่าน: รอบที่ 1–2 ≥ 60% • รอบที่ 3–4 ≥ 70%
+      </div>
+    </div>
+
+    <!-- แถบนำทางย่อย 6 ส่วน -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto pb-0.5" aria-label="ส่วนของแบบประเมินครูผู้ช่วย">
+      <button type="button" data-t10-tab="info" data-active="false" class="t10-tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+        <i class="fa-solid fa-user-gear text-[11px]"></i>
+        <span>1. ข้อมูลทั่วไป</span>
+      </button>
+      <button type="button" data-t10-tab="eval0" data-active="false" class="t10-tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+        <i class="fa-solid fa-user-check text-[11px]"></i>
+        <span>2. กรรมการ 1</span>
+        <span id="t10_badge-eval0" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700 font-semibold">0/55</span>
+      </button>
+      <button type="button" data-t10-tab="eval1" data-active="false" class="t10-tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+        <i class="fa-solid fa-user-check text-[11px]"></i>
+        <span>3. กรรมการ 2</span>
+        <span id="t10_badge-eval1" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700 font-semibold">0/55</span>
+      </button>
+      <button type="button" data-t10-tab="eval2" data-active="false" class="t10-tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+        <i class="fa-solid fa-user-check text-[11px]"></i>
+        <span>4. กรรมการ 3</span>
+        <span id="t10_badge-eval2" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700 font-semibold">0/55</span>
+      </button>
+      <button type="button" data-t10-tab="summary" data-active="true" class="t10-tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100 transition">
+        <i class="fa-solid fa-file-circle-check text-[11px]"></i>
+        <span id="t10_tabSummaryLabel">5. สรุปผลรอบที่ 1</span>
+        <span id="t10_badge-summary" class="px-1.5 py-0.5 text-[10px] rounded-full bg-blue-200 text-blue-900 font-bold">84.21</span>
+      </button>
+      <button type="button" data-t10-tab="allrounds" data-active="false" class="t10-tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">
+        <i class="fa-solid fa-layer-group text-[11px]"></i>
+        <span>6. สรุปรวมทั้ง 4 รอบ</span>
+        <span id="t10_badge-allrounds" class="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-200 text-emerald-900 font-bold">1/4</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= SUB-TAB 1: ข้อมูลทั่วไป ================= -->
+  <section id="t10_panel-info" class="hidden space-y-5">
+    <div class="bg-gradient-to-r from-blue-800 to-indigo-900 text-white rounded-3xl p-5 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-xs font-medium mb-2">
+            <i class="fa-solid fa-book-open text-[11px]"></i>
+            <span>โครงสร้างแบบประเมินมาตรฐาน 4 รอบ (100 คะแนน • 55 ตัวชี้วัดย่อย • 3 กรรมการ)</span>
+          </div>
+          <h4 class="text-base sm:text-lg font-bold font-display">ข้อมูลผู้รับการประเมินและคณะกรรมการ (<span id="t10_infoActiveRoundText">รอบที่ 1</span>)</h4>
+          <p class="text-xs sm:text-sm text-blue-100 mt-1">
+            ข้อมูลครูผู้ช่วยใช้ร่วมกันทั้ง 4 รอบ ส่วนวันที่และรายชื่อกรรมการสามารถปรับแยกเฉพาะแต่ละรอบได้
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 shrink-0 text-center">
+          <div class="bg-white/10 rounded-2xl px-3 py-2 border border-white/15">
+            <div class="text-[11px] text-blue-200">ด้านการปฏิบัติตน</div>
+            <div class="text-base sm:text-lg font-bold">40 <span class="text-xs font-normal">คะแนน</span></div>
+            <div class="text-[10px] text-blue-200">6 ด้าน (40 ข้อย่อย)</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl px-3 py-2 border border-white/15">
+            <div class="text-[11px] text-blue-200">ด้านการปฏิบัติงาน</div>
+            <div class="text-base sm:text-lg font-bold">60 <span class="text-xs font-normal">คะแนน</span></div>
+            <div class="text-[10px] text-blue-200">6 ด้าน (15 ข้อย่อย)</div>
+          </div>
+          <div class="bg-emerald-500/25 rounded-2xl px-3 py-2 border border-emerald-300/30">
+            <div class="text-[11px] text-emerald-100">เกณฑ์ผ่านรอบนี้</div>
+            <div id="t10_infoThresholdDisplay" class="text-base sm:text-lg font-bold">≥ 60%</div>
+            <div id="t10_infoRoundLabel" class="text-[10px] text-emerald-100">ครั้งที่ 1–2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5">
+      <h4 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2 mb-4 pb-2 border-b border-slate-100 font-display">
+        <i class="fa-solid fa-user text-brand-600"></i>
+        <span>ข้อมูลผู้รับการประเมิน (ครูผู้ช่วย) และวันที่ประเมินของรอบนี้</span>
+      </h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label for="t10_metaRound" class="block text-xs font-semibold text-slate-700 mb-1">การประเมินครั้งที่ (รอบที่กำลังแก้ไข)</label>
+          <select id="t10_metaRound" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="1">ครั้งที่ 1 (เกณฑ์ผ่าน ≥ 60 คะแนน)</option>
+            <option value="2">ครั้งที่ 2 (เกณฑ์ผ่าน ≥ 60 คะแนน)</option>
+            <option value="3">ครั้งที่ 3 (เกณฑ์ผ่าน ≥ 70 คะแนน)</option>
+            <option value="4">ครั้งที่ 4 (เกณฑ์ผ่าน ≥ 70 คะแนน)</option>
+          </select>
+        </div>
+        <div>
+          <label for="t10_metaDate" class="block text-xs font-semibold text-slate-700 mb-1">วันที่ประเมินของรอบนี้</label>
+          <input id="t10_metaDate" type="text" placeholder="เช่น 20 มิถุนายน 2568" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label for="t10_metaPrefix" class="block text-xs font-semibold text-slate-700 mb-1">คำนำหน้า</label>
+          <select id="t10_metaPrefix" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="นาย">นาย</option>
+            <option value="นาง">นาง</option>
+            <option value="นางสาว">นางสาว</option>
+          </select>
+        </div>
+        <div>
+          <label for="t10_metaFirstName" class="block text-xs font-semibold text-slate-700 mb-1">ชื่อผู้รับการประเมิน</label>
+          <input id="t10_metaFirstName" type="text" placeholder="ระบุชื่อ" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label for="t10_metaLastName" class="block text-xs font-semibold text-slate-700 mb-1">นามสกุล</label>
+          <input id="t10_metaLastName" type="text" placeholder="ระบุนามสกุล" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="t10_metaSchool" class="block text-xs font-semibold text-slate-700 mb-1">สถานศึกษา</label>
+          <input id="t10_metaSchool" type="text" placeholder="เช่น โรงเรียนวัดควนเนียง" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label for="t10_metaAffiliation" class="block text-xs font-semibold text-slate-700 mb-1">สังกัด</label>
+          <input id="t10_metaAffiliation" type="text" placeholder="เช่น สพป.สงขลา เขต ๒" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-100">
+        <h4 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2 font-display">
+          <i class="fa-solid fa-users text-brand-600"></i>
+          <span>รายชื่อคณะกรรมการประเมินทั้ง 3 ท่าน (<span id="t10_evalMetaRoundBadge">รอบที่ 1</span>)</span>
+        </h4>
+        <button type="button" id="t10_btnCopyCommitteeAll" class="text-xs px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium border border-slate-200 transition">
+          ใช้รายชื่อกรรมการชุดนี้กับทุกกรอบ (รอบ 1–4)
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="t10_evaluatorsMetaContainer"></div>
+      <div class="mt-5 flex flex-wrap justify-end gap-2">
+        <button type="button" id="t10_btnGoEval0" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-semibold hover:bg-brand-700 shadow-sm transition">
+          <span>เริ่มประเมิน (กรรมการคนที่ 1)</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5">
+      <h4 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2 mb-3 font-display">
+        <i class="fa-solid fa-calculator text-brand-600"></i>
+        <span>สรุปสูตรการคำนวณคะแนนทั้งหมด (ตามแบบประเมินต้นฉบับ)</span>
+      </h4>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 text-left">
+              <th class="p-2.5 border border-slate-200">ด้าน / รายการประเมิน</th>
+              <th class="p-2.5 border border-slate-200 text-center">จำนวนข้อย่อย</th>
+              <th class="p-2.5 border border-slate-200 text-center">คะแนนดิบเต็ม</th>
+              <th class="p-2.5 border border-slate-200 text-center">น้ำหนักคะแนน</th>
+              <th class="p-2.5 border border-slate-200">สูตรคำนวณ</th>
+            </tr>
+          </thead>
+          <tbody id="t10_formulaReferenceBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUB-TABS 2, 3, 4: แบบประเมินรายกรรมการ ================= -->
+  <section id="t10_panel-evaluator" class="hidden space-y-5">
+    <div id="t10_directOverrideBanner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-2.5">
+        <i class="fa-solid fa-file-lines text-amber-700 text-base shrink-0 mt-0.5"></i>
+        <div class="text-xs sm:text-sm text-amber-900">
+          <strong>รอบนี้ใช้คะแนนสรุปรายด้านจากเอกสารเดิม:</strong> คะแนนของกรรมการท่านนี้ถูกดึงมาจากแบบสรุปผลเดิมโดยตรง หากคลิกให้คะแนนรายข้อย่อยในข้อใด ระบบจะสลับมาคำนวณจากสูตรของข้อย่อยในข้อนั้นโดยอัตโนมัติ
+        </div>
+      </div>
+      <button type="button" id="t10_btnClearOverridesEval" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700 transition">
+        ล้างคะแนนจากเอกสารเดิม
+      </button>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-blue-200 shadow-sm p-4 sticky top-2 z-20">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 font-bold flex items-center justify-center shrink-0" id="t10_evalHeaderBadge">1</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="t10_evalRoundTag" class="px-2 py-0.5 rounded-md bg-blue-800 text-white text-[11px] font-bold">รอบที่ 1</span>
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 font-display" id="t10_evalHeaderTitle">กรรมการคนที่ 1 (ประธานกรรมการ)</h4>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5" id="t10_evalHeaderSubtitle">ชื่อ-สกุล: - | ตำแหน่ง: -</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs">
+            <span class="text-slate-500">ปฏิบัติตน:</span>
+            <span id="t10_evalScoreSelf" class="font-bold text-blue-700">0.00</span><span class="text-slate-400">/40</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs">
+            <span class="text-slate-500">ปฏิบัติงาน:</span>
+            <span id="t10_evalScoreWork" class="font-bold text-indigo-700">0.00</span><span class="text-slate-400">/60</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-blue-700 text-white rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm">
+            <span>รวม:</span>
+            <span id="t10_evalScoreTotal">0.00</span><span class="text-blue-200 font-normal">/100</span>
+          </div>
+          <div class="flex items-center gap-1 text-xs font-medium text-slate-600">
+            <span>สถานะ:</span>
+            <span id="t10_evalProgressCount" class="font-bold text-emerald-700">0/55</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-slate-500 font-medium">ให้คะแนนด่วนทั้งฉบับ:</span>
+          <button type="button" data-t10-quick-all="4" class="t10-quick-all-btn px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 font-medium transition">ระดับ 4 (ดีมาก)</button>
+          <button type="button" data-t10-quick-all="3" class="t10-quick-all-btn px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 font-medium transition">ระดับ 3 (ดี)</button>
+          <button type="button" data-t10-quick-all="2" class="t10-quick-all-btn px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 font-medium transition">ระดับ 2 (พอใช้)</button>
+          <button type="button" id="t10_btnClearEval" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200 font-medium transition">ล้างคะแนนคนนี้</button>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs">
+          <button type="button" data-t10-jump="part1" class="t10-jump-part-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">ด้านการปฏิบัติตน (40)</button>
+          <button type="button" data-t10-jump="part2" class="t10-jump-part-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">ด้านการปฏิบัติงาน (60)</button>
+          <button type="button" data-t10-jump="notes" class="t10-jump-part-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">บันทึกข้อสังเกต</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="t10_evalSectionsContainer" class="space-y-5"></div>
+
+    <div id="t10_evalNotesAnchor" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+      <div class="border-b border-slate-100 pb-3">
+        <h4 class="text-sm sm:text-base font-bold text-slate-900 font-display">บันทึกข้อสังเกต ข้อเสนอแนะ จุดเด่น และจุดที่ควรพัฒนา (รายกรรมการ)</h4>
+        <p class="text-xs text-slate-500">ส่วนบันทึกความเห็นท้ายแบบประเมินของกรรมการท่านนี้ (หน้า 13)</p>
+      </div>
+      <div class="grid grid-cols-1 gap-4">
+        <div>
+          <label for="t10_evalNoteSuggestion" class="block text-xs font-semibold text-slate-700 mb-1">๑. ข้อเสนอแนะ</label>
+          <textarea id="t10_evalNoteSuggestion" rows="3" placeholder="บันทึกข้อเสนอแนะสำหรับครูผู้ช่วย..." class="w-full rounded-2xl border border-slate-300 p-3 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+        </div>
+        <div>
+          <label for="t10_evalNoteStrength" class="block text-xs font-semibold text-slate-700 mb-1">๒. จุดเด่น</label>
+          <textarea id="t10_evalNoteStrength" rows="3" placeholder="บันทึกจุดเด่นที่พบจากการสังเกตและตรวจเอกสาร..." class="w-full rounded-2xl border border-slate-300 p-3 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+        </div>
+        <div>
+          <label for="t10_evalNoteImprove" class="block text-xs font-semibold text-slate-700 mb-1">๓. จุดที่ควรพัฒนา</label>
+          <textarea id="t10_evalNoteImprove" rows="3" placeholder="บันทึกจุดที่ควรพัฒนาเพิ่มเติม..." class="w-full rounded-2xl border border-slate-300 p-3 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+        <button type="button" id="t10_btnPrevEvalTab" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span>ก่อนหน้า</span>
+        </button>
+        <button type="button" id="t10_btnNextEvalTab" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-semibold hover:bg-brand-700 shadow-sm transition">
+          <span id="t10_btnNextEvalLabel">ถัดไป: กรรมการคนที่ 2</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUB-TAB 5: สรุปผลรอบที่เลือก ================= -->
+  <section id="t10_panel-summary" class="space-y-5">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">คะแนนเฉลี่ยรวม (<span id="t10_kpiRoundLabel">รอบที่ 1</span>)</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="t10_kpiTotalAvg" class="text-2xl sm:text-3xl font-bold text-blue-700 font-display">0.00</span>
+          <span class="text-xs text-slate-400">/ 100</span>
+        </div>
+        <div class="mt-2 w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+          <div id="t10_kpiTotalBar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">ด้านการปฏิบัติตน เฉลี่ย (40)</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="t10_kpiSelfAvg" class="text-2xl sm:text-3xl font-bold text-indigo-700 font-display">0.00</span>
+          <span class="text-xs text-slate-400">/ 40</span>
+        </div>
+        <div id="t10_kpiSelfPct" class="mt-1 text-xs text-slate-500">คิดเป็น 0.00%</div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">ด้านการปฏิบัติงาน เฉลี่ย (60)</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="t10_kpiWorkAvg" class="text-2xl sm:text-3xl font-bold text-sky-700 font-display">0.00</span>
+          <span class="text-xs text-slate-400">/ 60</span>
+        </div>
+        <div id="t10_kpiWorkPct" class="mt-1 text-xs text-slate-500">คิดเป็น 0.00%</div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">ผลการพิจารณา (<span id="t10_kpiThresholdText">เกณฑ์ ≥ 60%</span>)</div>
+        <div id="t10_kpiResultBadge" class="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600">
+          รอการประเมิน
+        </div>
+        <div id="t10_kpiDataSourceNote" class="mt-1.5 text-[11px] text-slate-500">เฉลี่ยจากกรรมการ 3 ท่าน</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h4 class="text-xs sm:text-sm font-bold text-slate-800 font-display">เปรียบเทียบคะแนนรายด้านของกรรมการทั้ง 3 ท่าน (ร้อยละของคะแนนเต็มแต่ละด้าน)</h4>
+          <button id="t10_btnExportCsv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
+            <i class="fa-solid fa-file-excel text-xs"></i>
+            <span>ส่งออก CSV รอบนี้</span>
+          </button>
+        </div>
+        <div class="relative h-72">
+          <canvas id="t10_barComparisonChart"></canvas>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+        <h4 class="text-xs sm:text-sm font-bold text-slate-800 mb-3 font-display">ภาพรวมสมรรถนะเฉลี่ย (12 ด้าน)</h4>
+        <div class="relative h-72">
+          <canvas id="t10_radarSummaryChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+      <div class="text-center space-y-1 mb-5">
+        <h4 class="text-sm sm:text-base font-bold text-slate-900 font-display">
+          แบบสรุปผลการประเมินการเตรียมความพร้อมและพัฒนาอย่างเข้ม ตำแหน่งครูผู้ช่วย
+        </h4>
+        <p class="text-xs sm:text-sm text-slate-800">
+          ครั้งที่ <span id="t10_sumRound" class="font-semibold underline decoration-dotted px-2">1</span>
+          วันที่ <span id="t10_sumDate" class="font-semibold underline decoration-dotted px-2">...........................................</span>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-800 mb-4 bg-slate-50/70 p-3.5 rounded-2xl border border-slate-200">
+        <div>ชื่อผู้รับการประเมิน: <span id="t10_sumFullName" class="font-semibold">......................................................................</span></div>
+        <div>สถานศึกษา: <span id="t10_sumSchool" class="font-semibold">......................................................</span></div>
+        <div class="sm:col-span-2">สังกัด: <span id="t10_sumAffiliation" class="font-semibold">......................................................................</span></div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-900">
+              <th rowspan="2" class="border border-slate-200 p-2 text-center w-10">ที่</th>
+              <th rowspan="2" class="border border-slate-200 p-2 text-left">รายการประเมิน</th>
+              <th rowspan="2" class="border border-slate-200 p-2 text-center w-16">คะแนนเต็ม</th>
+              <th colspan="3" class="border border-slate-200 p-1.5 text-center">กรรมการ</th>
+              <th rowspan="2" class="border border-slate-200 p-2 text-center w-20 bg-blue-50">คะแนนเฉลี่ย</th>
+            </tr>
+            <tr class="bg-slate-100 text-slate-900">
+              <th class="border border-slate-200 p-1.5 text-center w-20">คนที่ ๑</th>
+              <th class="border border-slate-200 p-1.5 text-center w-20">คนที่ ๒</th>
+              <th class="border border-slate-200 p-1.5 text-center w-20">คนที่ ๓</th>
+            </tr>
+          </thead>
+          <tbody id="t10_summaryTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-4">
+        <div class="space-y-2">
+          <div class="text-xs sm:text-sm font-bold text-slate-900">ความเห็นของคณะกรรมการประเมิน</div>
+          <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="t10_committeeVerdict" value="pass" id="t10_verdictPass" class="w-4 h-4 text-emerald-600 focus:ring-emerald-500" />
+              <span class="font-semibold text-slate-800">ผ่าน</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="t10_committeeVerdict" value="fail" id="t10_verdictFail" class="w-4 h-4 text-rose-600 focus:ring-rose-500" />
+              <span class="font-semibold text-slate-800">ไม่ผ่าน</span>
+            </label>
+            <button type="button" id="t10_btnAutoVerdict" class="text-xs px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200">
+              คำนวณตามเกณฑ์อัตโนมัติ
+            </button>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          สูตรคะแนนเฉลี่ย = (กรรมการคนที่ 1 + คนที่ 2 + คนที่ 3) ÷ 3 (ทศนิยม 2 ตำแหน่ง)
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-center text-xs sm:text-sm text-slate-800" id="t10_summarySignatures"></div>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <h4 class="text-sm sm:text-base font-bold text-slate-900 font-display">
+            สรุปข้อสังเกต ข้อเสนอแนะ จุดเด่น และจุดที่ควรพัฒนา
+          </h4>
+          <p class="text-xs text-slate-600">
+            ในการประเมิน ครั้งที่ <span id="t10_sumNoteRound" class="font-semibold">1</span> วันที่ <span id="t10_sumNoteDate" class="font-semibold">-</span>
+          </p>
+        </div>
+        <button type="button" id="t10_btnMergeNotes" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 shadow-sm transition">
+          <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+          <span>ดึงข้อความจากกรรมการทั้ง 3 คนมารวมอัตโนมัติ</span>
+        </button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label for="t10_finalSuggestion" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">๑. ข้อเสนอแนะ</label>
+          <textarea id="t10_finalSuggestion" rows="3" placeholder="สรุปข้อเสนอแนะร่วมของคณะกรรมการ..." class="w-full rounded-2xl border border-slate-300 p-3 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+        </div>
+        <div>
+          <label for="t10_finalStrength" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">๒. จุดเด่น</label>
+          <textarea id="t10_finalStrength" rows="3" placeholder="สรุปจุดเด่นของครูผู้ช่วย..." class="w-full rounded-2xl border border-slate-300 p-3 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+        </div>
+        <div>
+          <label for="t10_finalImprove" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">๓. จุดที่ควรพัฒนา</label>
+          <textarea id="t10_finalImprove" rows="3" placeholder="สรุปจุดที่ควรพัฒนาเพิ่มเติม..." class="w-full rounded-2xl border border-slate-300 p-3 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUB-TAB 6: สรุปรวมทั้ง 4 รอบ ================= -->
+  <section id="t10_panel-allrounds" class="hidden space-y-5">
+    <div class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white rounded-3xl p-5 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-xs font-medium mb-1.5">
+          <i class="fa-solid fa-award text-xs"></i>
+          <span>สรุปผลการเตรียมความพร้อมและพัฒนาอย่างเข้ม ครบ 2 ปี (4 รอบการประเมิน)</span>
+        </div>
+        <h4 class="text-base sm:text-lg font-bold font-display" id="t10_allRoundsCandidateTitle">นายโสภณวิชญ์ จันทร์แก้ว</h4>
+        <p class="text-xs sm:text-sm text-emerald-100 mt-0.5" id="t10_allRoundsSchoolSubtitle">โรงเรียนวัดควนเนียง • สำนักงานเขตพื้นที่การศึกษาประถมศึกษาสงขลา เขต ๒</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <div class="bg-white/10 border border-white/20 rounded-2xl px-4 py-2 text-center">
+          <div class="text-[11px] text-emerald-200">ค่าเฉลี่ยสะสม</div>
+          <div id="t10_allRoundsOverallAvg" class="text-xl sm:text-2xl font-bold font-display">84.21</div>
+        </div>
+        <div class="bg-white/10 border border-white/20 rounded-2xl px-4 py-2 text-center">
+          <div class="text-[11px] text-emerald-200">ความคืบหน้า</div>
+          <div id="t10_allRoundsPassStatus" class="text-sm sm:text-base font-bold">ผ่านแล้ว 1/4 รอบ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="t10_fourRoundCards"></div>
+
+    <div class="bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h4 class="text-xs sm:text-sm font-bold text-slate-800 font-display">กราฟพัฒนาการคะแนนทั้ง 4 รอบ เทียบกับเกณฑ์ผ่าน (60% / 70%)</h4>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="t10_btnPrintAllRoundsA4" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition">
+            <i class="fa-solid fa-print text-xs"></i>
+            <span>พิมพ์ตารางสรุป 4 รอบ (A4)</span>
+          </button>
+          <button id="t10_btnExportAllCsv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
+            <i class="fa-solid fa-file-excel text-xs"></i>
+            <span>ส่งออก Excel (CSV) ทั้ง 4 รอบ</span>
+          </button>
+        </div>
+      </div>
+      <div class="relative h-72">
+        <canvas id="t10_fourRoundTrendChart"></canvas>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+      <div class="text-center space-y-1 mb-5">
+        <h4 class="text-sm sm:text-base font-bold text-slate-900 font-display">
+          ตารางสรุปผลการประเมินการเตรียมความพร้อมและพัฒนาอย่างเข้ม ตำแหน่งครูผู้ช่วย (รวมทั้ง ๔ ครั้ง)
+        </h4>
+        <p class="text-xs sm:text-sm text-slate-700" id="t10_allTableMetaLine">
+          ผู้รับการประเมิน: นายโสภณวิชญ์ จันทร์แก้ว • โรงเรียนวัดควนเนียง • สำนักงานเขตพื้นที่การศึกษาประถมศึกษาสงขลา เขต ๒
+        </p>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-900">
+              <th class="border border-slate-200 p-2 text-center w-10">ที่</th>
+              <th class="border border-slate-200 p-2 text-left">รายการประเมิน</th>
+              <th class="border border-slate-200 p-2 text-center w-16">เต็ม</th>
+              <th class="border border-slate-200 p-2 text-center w-20">ครั้งที่ ๑<br><span class="text-[10px] font-normal">(≥60%)</span></th>
+              <th class="border border-slate-200 p-2 text-center w-20">ครั้งที่ ๒<br><span class="text-[10px] font-normal">(≥60%)</span></th>
+              <th class="border border-slate-200 p-2 text-center w-20">ครั้งที่ ๓<br><span class="text-[10px] font-normal">(≥70%)</span></th>
+              <th class="border border-slate-200 p-2 text-center w-20">ครั้งที่ ๔<br><span class="text-[10px] font-normal">(≥70%)</span></th>
+              <th class="border border-slate-200 p-2 text-center w-24 bg-emerald-50">เฉลี่ยรวม</th>
+            </tr>
+          </thead>
+          <tbody id="t10_allRoundsTableBody"></tbody>
+        </table>
+      </div>
+      <div class="mt-4 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+        <span>* ค่าเฉลี่ยรวมคำนวณเฉพาะรอบที่มีการบันทึกคะแนนแล้ว</span>
+        <span id="t10_allRoundsConclusionText" class="font-bold text-emerald-700"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODALS & PRINT CONTAINERS (ย้ายไปติดที่ document.body อัตโนมัติ) ================= -->
+  <div id="t10_confirmModal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-triangle-exclamation text-base"></i>
+        </div>
+        <div>
+          <h3 id="t10_modalTitle" class="text-sm sm:text-base font-bold text-slate-900 font-display">ยืนยันการดำเนินการ</h3>
+          <p id="t10_modalMessage" class="text-xs sm:text-sm text-slate-600 mt-1">คุณต้องการดำเนินการนี้ใช่หรือไม่?</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="t10_modalCancel" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">ยกเลิก</button>
+        <button id="t10_modalConfirm" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-xs sm:text-sm font-semibold text-white hover:bg-rose-700">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="t10_printPreviewModal" class="fixed inset-0 z-[97] hidden flex-col bg-slate-900/80 backdrop-blur-sm">
+    <div class="bg-white border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-sm">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-blue-700 text-white flex items-center justify-center">
+          <i class="fa-solid fa-file-lines text-sm"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 font-display" id="t10_previewModalTitle">ตัวอย่างก่อนพิมพ์ (ขนาด A4 แนวตั้ง หน้า–หลัง)</h3>
+          <p class="text-[11px] text-slate-500">หน้า 1: แบบสรุปผลการประเมินและลายเซ็นกรรมการ • หน้า 2 (ด้านหลัง): สรุปข้อสังเกต ข้อเสนอแนะ จุดเด่น และจุดที่ควรพัฒนา</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer">
+          <input id="t10_chkThaiDigitsPrint" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+          <span>ใช้เลขไทย (๐-๙)</span>
+        </label>
+        <button id="t10_btnPrintFromPreview" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-blue-700 text-white text-xs sm:text-sm font-semibold hover:bg-blue-800 shadow-sm transition">
+          <i class="fa-solid fa-print text-xs"></i>
+          <span>สั่งพิมพ์ A4 (หน้า–หลัง)</span>
+        </button>
+        <button id="t10_btnClosePreview" type="button" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50">
+          ปิด
+        </button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-auto p-4 sm:p-6 space-y-6 bg-slate-700/60">
+      <div id="t10_previewModalSheets" class="space-y-6"></div>
+    </div>
+  </div>
+
+  <div id="t10_firebaseModal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-cloud text-base"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 font-display">เชื่อมต่อ Firebase Realtime Database</h3>
+            <p class="text-xs text-slate-500">ซิงก์คะแนนกรรมการทั้ง 3 ท่านออนไลน์พร้อมกันแบบเรียลไทม์</p>
+          </div>
+        </div>
+        <button id="t10_btnCloseFbModal" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-600 text-slate-500 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label for="t10_inputFbUrl" class="block text-xs font-semibold text-slate-700 mb-1">Firebase Realtime Database URL</label>
+          <input id="t10_inputFbUrl" type="url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          <p class="text-[11px] text-slate-500 mt-1">คัดลอกจาก Firebase Console → Build → Realtime Database</p>
+        </div>
+
+        <div>
+          <label for="t10_inputFbRoom" class="block text-xs font-semibold text-slate-700 mb-1">รหัสห้อง / รหัสชุดประเมิน (ตัวอักษรภาษาอังกฤษหรือตัวเลข)</label>
+          <input id="t10_inputFbRoom" type="text" placeholder="เช่น soponwit-2568" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          <p class="text-[11px] text-slate-500 mt-1">กรรมการทั้ง 3 ท่านที่ใช้รหัสห้องเดียวกัน จะเห็นและรวมคะแนนเข้าชุดเดียวกันอัตโนมัติ</p>
+        </div>
+
+        <div id="t10_fbErrorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800 space-y-1">
+          <div class="font-bold">รายละเอียดข้อผิดพลาด Firebase:</div>
+          <div id="t10_fbErrorDetail" class="font-mono break-words text-[11px]"></div>
+        </div>
+
+        <div id="t10_fbConnectedBox" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs text-emerald-800 font-semibold">
+            <span>✓ เชื่อมต่อออนไลน์อยู่ (ซิงก์อัตโนมัติทุก 5 วินาที)</span>
+            <span id="t10_fbLastSyncTime" class="font-normal text-emerald-700"></span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="t10_btnFbPushAll" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition">
+              อัปโหลดข้อมูลทั้งหมดขึ้นคลาวด์
+            </button>
+            <button id="t10_btnFbPullNow" type="button" class="px-3 py-1.5 rounded-xl bg-white text-emerald-800 border border-emerald-300 text-xs font-semibold hover:bg-emerald-100 transition">
+              ดึงข้อมูลล่าสุดเดี๋ยวนี้
+            </button>
+            <button id="t10_btnFbCopyShareLink" type="button" class="px-3 py-1.5 rounded-xl bg-blue-700 text-white text-xs font-semibold hover:bg-blue-800 transition">
+              คัดลอกลิงก์แชร์ให้กรรมการ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <button id="t10_btnFbDisconnect" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200">
+          ตัดการเชื่อมต่อ (ใช้ออฟไลน์)
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="t10_btnFbCancel" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">ปิด</button>
+          <button id="t10_btnFbConnect" type="button" class="px-4 py-2 rounded-xl bg-blue-700 text-xs sm:text-sm font-semibold text-white hover:bg-blue-800 shadow-sm">
+            บันทึกและเชื่อมต่อ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="t10_officialPrintArea"></div>
+  <div id="t10_toastContainer" class="fixed bottom-4 right-4 z-[99] flex flex-col gap-2 pointer-events-none"></div>
+</div>
+
+<!-- JAVASCRIPT CONTROLLER ประจำ TAB 10 (DPAS + Firebase RTDB Sync + Official A4 Print) -->
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+
+  const EVALUATION_SCHEMA = [
+      {
+        id: 'p1_1', part: 1, partTitle: 'ด้านการปฏิบัติตน', code: '๑', summaryCode: '๑.๑',
+        title: 'วินัยและการรักษาวินัย', shortTitle: '1.1 วินัยฯ', maxScore: 6,
+        items: [
+          { id: '1_1', text: '๑.๑ การแสดงออกทางอารมณ์ กิริยา ท่าทาง และพูดสื่อสารได้เหมาะสมกับกาลเทศะต่อผู้เรียน' },
+          { id: '1_2', text: '๑.๒ การแสดงออกทางอารมณ์ กิริยาท่าทาง และพูดสื่อสารได้เหมาะสมกับกาลเทศะต่อผู้บังคับบัญชา เพื่อนร่วมงาน ผู้ปกครอง และบุคคลอื่น' },
+          { id: '1_3', text: '๑.๓ การมีเจตคติเชิงบวกกับประเทศชาติ' },
+          { id: '1_4', text: '๑.๔ การปฏิบัติตามกฎ ระเบียบ หลักเกณฑ์ที่เกี่ยวข้องกับความเป็นข้าราชการ' },
+          { id: '1_5', text: '๑.๕ การปฏิบัติตามกฎ ระเบียบ หลักเกณฑ์ที่เกี่ยวข้องกับความเป็นข้าราชการครู' },
+          { id: '1_6', text: '๑.๖ การปฏิบัติตามกฎหมาย' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'สำรวจเอกสาร (รายงานตนเอง, บันทึกสถิติการมาทำงาน, บัญชีลงเวลา, บันทึก คำสั่งการลงโทษ ฯลฯ)'
+        ]
+      },
+      {
+        id: 'p1_2', part: 1, partTitle: 'ด้านการปฏิบัติตน', code: '๒', summaryCode: '๑.๒',
+        title: 'คุณธรรม จริยธรรม', shortTitle: '1.2 คุณธรรมฯ', maxScore: 6,
+        items: [
+          { id: '2_1', text: '๒.๑ การปฏิบัติตนตามหลักศาสนาที่นับถืออย่างเคร่งครัด' },
+          { id: '2_2', text: '๒.๒ การเข้าร่วม ส่งเสริม สนับสนุนศาสนกิจของศาสนาที่นับถืออย่างสม่ำเสมอ' },
+          { id: '2_3', text: '๒.๓ การเห็นความสำคัญ เข้าร่วม ส่งเสริม สนับสนุน เคารพกิจกรรมที่แสดงถึง จารีตประเพณี วัฒนธรรมท้องถิ่นหรือชุมชน' },
+          { id: '2_4', text: '๒.๔ การเห็นความสำคัญ เข้าร่วม ส่งเสริม สนับสนุน กิจกรรมที่แสดงถึงจารีต ประเพณี วัฒนธรรมของชาติ' },
+          { id: '2_5', text: '๒.๕ การมีจิตบริการ และจิตสาธารณะ' },
+          { id: '2_6', text: '๒.๖ การต่อต้านการกระทำของบุคคลหรือกลุ่มบุคคลที่ส่งผลต่อความมั่นคงของชาติหรือผลกระทบเชิงลบต่อสังคมโดยรวม' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'สำรวจเอกสาร (รายงานตนเอง, บันทึกสถิติการมาทำงาน, บัญชีลงเวลา, บันทึก คำสั่งการลงโทษ ฯลฯ)'
+        ]
+      },
+      {
+        id: 'p1_3', part: 1, partTitle: 'ด้านการปฏิบัติตน', code: '๓', summaryCode: '๑.๓',
+        title: 'จรรยาบรรณวิชาชีพ', shortTitle: '1.3 จรรยาบรรณ', maxScore: 6,
+        items: [
+          { id: '3_1', text: '๓.๑ การพัฒนาวิชาชีพและบุคลิกภาพอย่างต่อเนื่อง' },
+          { id: '3_2', text: '๓.๒ การมีวิสัยทัศน์ รู้และเข้าใจ สนใจติดตามความเปลี่ยนแปลง ด้านวิทยาการ เศรษฐกิจ สังคม การเมืองของไทย และนานาชาติในปัจจุบัน' },
+          { id: '3_3', text: '๓.๓ การไม่อาศัยวิชาชีพแสวงหาผลประโยชน์ที่ไม่ถูกต้อง' },
+          { id: '3_4', text: '๓.๔ การมุ่งมั่นต่อการพัฒนาความรู้ ความสามารถของผู้เรียน' },
+          { id: '3_5', text: '๓.๕ การให้ความสำคัญต่อการเข้าร่วม ส่งเสริม สนับสนุนกิจกรรมที่เกี่ยวข้องกับวิชาชีพครูอย่างสม่ำเสมอ' },
+          { id: '3_6', text: '๓.๖ รัก เมตตา เอาใจใส่ ช่วยเหลือ ส่งเสริม สนับสนุน ให้บริการผู้เรียน ทุกคน ด้วยความเสมอภาค' },
+          { id: '3_7', text: '๓.๗ การประพฤติปฏิบัติตนเป็นที่ยอมรับ ของผู้เรียน ผู้บริหาร เพื่อนร่วมงาน ผู้ปกครอง และชุมชน' },
+          { id: '3_8', text: '๓.๘ การไม่ปฏิบัติตนที่ส่งผลเชิงลบ ต่อกายและใจของผู้เรียน' },
+          { id: '3_9', text: '๓.๙ การทำงานกับผู้อื่นได้โดยยึดหลัก ความสามัคคี เกื้อกูลซึ่งกันและกัน' },
+          { id: '3_10', text: '๓.๑๐ การใช้ความรู้ความสามารถที่มีอยู่ นำให้เกิดความเปลี่ยนแปลงในทางพัฒนาให้กับผู้เรียน โรงเรียนหรือชุมชนในด้านใดด้านหนึ่ง (ด้านการอนุรักษ์ศิลปวัฒนธรรม ภูมิปัญญา และสิ่งแวดล้อม)' },
+          { id: '3_11', text: '๓.๑๑ การยึดมั่นในการปกครองระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'สำรวจเอกสาร (รายงานตนเอง, ID Plan ฯลฯ)'
+        ]
+      },
+      {
+        id: 'p1_4', part: 1, partTitle: 'ด้านการปฏิบัติตน', code: '๔', summaryCode: '๑.๔',
+        title: 'การดำรงชีวิตตามหลักปรัชญาของเศรษฐกิจพอเพียง', shortTitle: '1.4 พอเพียง', maxScore: 6,
+        items: [
+          { id: '4_1', text: '๔.๑ มีความรู้ ความเข้าใจเกี่ยวกับหลักปรัชญาของเศรษฐกิจพอเพียง' },
+          { id: '4_2', text: '๔.๒ มีการนำหลักปรัชญาของเศรษฐกิจพอเพียงไปปรับประยุกต์ใช้กับการจัดการเรียนรู้ในห้องเรียน' },
+          { id: '4_3', text: '๔.๓ มีการนำหลักปรัชญาของเศรษฐกิจพอเพียงไปปรับประยุกต์ใช้กับภารกิจที่ได้รับมอบหมายอื่น' },
+          { id: '4_4', text: '๔.๔ มีการนำหลักปรัชญาของเศรษฐกิจพอเพียงไปปรับประยุกต์ใช้กับการดำรงชีวิตของตนเอง' },
+          { id: '4_5', text: '๔.๕ เป็นแบบอย่างในการนำหลักปรัชญาของเศรษฐกิจพอเพียงไปปรับประยุกต์ใช้กับภารกิจต่างๆ หรือการดำรงชีวิตของตน' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'สำรวจเอกสาร (รายงานตนเอง, แผนการจัดการเรียนรู้, รายงานการปฏิบัติงาน ฯลฯ)'
+        ]
+      },
+      {
+        id: 'p1_5', part: 1, partTitle: 'ด้านการปฏิบัติตน', code: '๕', summaryCode: '๑.๕',
+        title: 'จิตวิญญาณความเป็นครู', shortTitle: '1.5 จิตวิญญาณ', maxScore: 8,
+        items: [
+          { id: '5_1', text: '๕.๑ การเข้าสอนตรงเวลาและสอนเต็มเวลา' },
+          { id: '5_2', text: '๕.๒ การตระหนักในความรู้และทักษะที่ถูกต้องรวมถึงสิ่งที่ดีๆ ให้กับผู้เรียน' },
+          { id: '5_3', text: '๕.๓ การสร้างความเสมอภาคเป็นธรรมกับผู้เรียน ทุกคน' },
+          { id: '5_4', text: '๕.๔ การรู้จักให้อภัย ปราศจากอคติ ช่วยเหลือ ส่งเสริม สนับสนุนให้ผู้เรียนประสบความสำเร็จ ตามศักยภาพ ความสนใจ หรือความตั้งใจ' },
+          { id: '5_5', text: '๕.๕ การเป็นที่พึ่งให้กับผู้เรียน ได้ตลอดเวลา' },
+          { id: '5_6', text: '๕.๖ การจัดกิจกรรมส่งเสริมการใฝ่รู้ ค้นหา สร้างสรรค์ ถ่ายทอด ปลูกฝังและเป็นแบบอย่างที่ดีของผู้เรียน' },
+          { id: '5_7', text: '๕.๗ การทุ่มเทเสียสละในการจัดการเรียนรู้ให้กับผู้เรียน' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'สำรวจเอกสาร (รายงานตนเอง, แผนการจัดการเรียนรู้, รายงานการปฏิบัติงาน ฯลฯ)'
+        ]
+      },
+      {
+        id: 'p1_6', part: 1, partTitle: 'ด้านการปฏิบัติตน', code: '๖', summaryCode: '๑.๖',
+        title: 'จิตสำนึกความรับผิดชอบในวิชาชีพครู', shortTitle: '1.6 ความรับผิดชอบ', maxScore: 8,
+        items: [
+          { id: '6_1', text: '๖.๑ การมีเจตคติเชิงบวกกับวิชาชีพครู' },
+          { id: '6_2', text: '๖.๒ การมุ่งมั่น ทุ่มเทในการสร้างสรรค์นวัตกรรมใหม่ๆ เพื่อให้เกิดการพัฒนาวิชาชีพและให้สังคมยอมรับ' },
+          { id: '6_3', text: '๖.๓ ประพฤติปฏิบัติตนในการรักษาภาพลักษณ์ในวิชาชีพ' },
+          { id: '6_4', text: '๖.๔ การปกป้อง ป้องกันมิให้ผู้ร่วมวิชาชีพประพฤติปฏิบัติในทางที่จะเกิดภาพลักษณ์เชิงลบต่อวิชาชีพ' },
+          { id: '6_5', text: '๖.๕ การจัดกิจกรรมส่งเสริมการใฝ่รู้ ค้นหาสร้างสรรค์ ถ่ายทอด ปลูกฝังและเป็นแบบอย่างที่ดีของเพื่อนร่วมงานและสังคม' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'สำรวจเอกสาร (รายงานตนเอง, แผนการจัดการเรียนรู้, รายงานการปฏิบัติงาน ฯลฯ)'
+        ]
+      },
+      {
+        id: 'p2_1', part: 2, partTitle: 'ด้านการปฏิบัติงาน', code: '๑', summaryCode: '๒.๑',
+        title: 'การจัดการเรียนการสอน', shortTitle: '2.1 การสอน', maxScore: 24,
+        items: [
+          { id: 'w1_1', text: '๑.๑ การนำผลการวิเคราะห์หลักสูตร มาตรฐานการเรียนรู้ และตัวชี้วัด หรือผลการเรียนรู้ มาใช้ในการจัดทำรายวิชาและออกแบบหน่วยการเรียนรู้' },
+          { id: 'w1_2', text: '๑.๒ การออกแบบการจัดการเรียนรู้โดยเน้นผู้เรียนเป็นสำคัญ เพื่อให้ผู้เรียนมีความรู้ ทักษะ คุณลักษณะประจำวิชา คุณลักษณะอันพึงประสงค์ และสมรรถนะที่สำคัญตามหลักสูตร' },
+          { id: 'w1_3', text: '๑.๓ การจัดกิจกรรมการเรียนรู้ อำนวยความสะดวกในการเรียนรู้ และส่งเสริมการเรียนรู้ ด้วยวิธีการที่หลากหลายโดยเน้นผู้เรียนเป็นสำคัญ' },
+          { id: 'w1_4', text: '๑.๔ การเลือกและใช้สื่อ เทคโนโลยี และแหล่งเรียนรู้ ที่สอดคล้องกับกิจกรรมการเรียนรู้' },
+          { id: 'w1_5', text: '๑.๕ การวัดและประเมินผลการเรียนรู้ ด้วยวิธีการที่หลากหลาย เหมาะสม และสอดคล้องกับตัวชี้วัดและจุดประสงค์การเรียนรู้' },
+          { id: 'w1_6', text: '๑.๖ คุณภาพผู้เรียน ได้แก่ ๑) ผลสัมฤทธิ์ทางวิชาการของผู้เรียน ๒) คุณลักษณะที่พึงประสงค์ของผู้เรียน' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'หลักสูตร กลุ่มสาระการเรียนรู้/รายวิชาที่สอน',
+          'หน่วยการเรียนรู้ของรายวิชาที่สอน',
+          'การนำสื่อนวัตกรรม เทคโนโลยีการจัดการเรียนรู้ เทคโนโลยีทางการศึกษา และแหล่งเรียนรู้ไปประยุกต์ใช้กับผู้เรียน',
+          'เครื่องมือที่ใช้ในการวัดและประเมินผลการเรียนรู้'
+        ]
+      },
+      {
+        id: 'p2_2', part: 2, partTitle: 'ด้านการปฏิบัติงาน', code: '๒', summaryCode: '๒.๒',
+        title: 'การบริหารจัดการชั้นเรียน', shortTitle: '2.2 ชั้นเรียน', maxScore: 12,
+        items: [
+          { id: 'w2_1', text: '๒.๑ การจัดบรรยากาศที่ส่งเสริมการเรียนรู้ กระบวนการคิด ทักษะชีวิต และพัฒนาผู้เรียน' },
+          { id: 'w2_2', text: '๒.๒ การดำเนินการตามระบบดูแลช่วยเหลือผู้เรียน โดยมีการศึกษาและรวบรวมข้อมูลผู้เรียนรายบุคคล เพื่อแก้ปัญหาและพัฒนาผู้เรียน' },
+          { id: 'w2_3', text: '๒.๓ การอบรมบ่มนิสัยให้ผู้เรียนมีคุณธรรม จริยธรรม คุณลักษณะอันพึงประสงค์ และค่านิยมที่ดีงาม' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'สภาพห้องเรียน',
+          'ป้ายแสดงนิทรรศการ ป้ายนิเทศ ป้ายแสดงผลงานผู้เรียน สื่ออุปกรณ์อื่นๆ',
+          'โครงการ/กิจกรรมแก้ปัญหาหรือพัฒนาผู้เรียน',
+          'เอกสาร หลักฐานแสดงผลการดำเนินการตามระบบดูแลช่วยเหลือผู้เรียน'
+        ]
+      },
+      {
+        id: 'p2_3', part: 2, partTitle: 'ด้านการปฏิบัติงาน', code: '๓', summaryCode: '๒.๓',
+        title: 'การพัฒนาตนเอง', shortTitle: '2.3 พัฒนาตน', maxScore: 8,
+        items: [
+          { id: 'w3_1', text: '๓.๑ การพัฒนาตนเองเพื่อให้มีความรู้ ความสามารถ ทักษะ ด้วยวิธีการต่างๆ อย่างเหมาะสม' },
+          { id: 'w3_2', text: '๓.๒ การมีส่วนร่วมในชุมชนการเรียนรู้ทางวิชาชีพ' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'แผนพัฒนาตนเอง',
+          'ใบรับรองการผ่านการทดสอบความรู้จากสถาบันวิชาการ',
+          'วุฒิบัตร/เกียรติบัตร/ใบรับรอง/โล่/รางวัล/หลักฐานการศึกษาต่อ',
+          'หนังสือเชิญ คำสั่ง หนังสือขอบคุณ ฯลฯ',
+          'เอกสารหลักฐานแสดงการมีส่วนร่วมและการแลกเปลี่ยนเรียนรู้ในชุมชนการเรียนรู้ทางวิชาชีพ',
+          'เอกสารหลักฐานการนำนวัตกรรมมาจัดการเรียนรู้',
+          'เอกสารหลักฐานแสดงการสร้างเครือข่ายชุมชนการเรียนรู้'
+        ]
+      },
+      {
+        id: 'p2_4', part: 2, partTitle: 'ด้านการปฏิบัติงาน', code: '๔', summaryCode: '๒.๔',
+        title: 'การทำงานเป็นทีม', shortTitle: '2.4 ทีมงาน', maxScore: 4,
+        items: [
+          { id: 'w4_1', text: '๔.๑ หลักการทำงานเป็นทีม' },
+          { id: 'w4_2', text: '๔.๒ การพัฒนาทีมงาน' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'สื่อ อุปกรณ์ ป้ายแสดงนิทรรศการ ป้ายนิเทศ ป้ายแสดงผลงานของผู้เรียนหรือสถานศึกษา',
+          'โครงการ/กิจกรรมเกี่ยวกับการจัดการศึกษา',
+          'เอกสาร หลักฐานแสดงผลการทำงานเป็นทีมหรือการพัฒนาทีมงาน',
+          'วุฒิบัตร/เกียรติบัตร/ใบรับรอง/โล่/รางวัล'
+        ]
+      },
+      {
+        id: 'p2_5', part: 2, partTitle: 'ด้านการปฏิบัติงาน', code: '๕', summaryCode: '๒.๕',
+        title: 'งานกิจกรรมตามภารกิจบริหารงานของสถานศึกษา', shortTitle: '2.5 ภารกิจ รร.', maxScore: 8,
+        items: [
+          { id: 'w5_1', text: 'มีความรู้ความเข้าใจภาระของสถานศึกษาเกี่ยวกับงานบริหารทั่วไปหรืองานบริหารวิชาการ หรืองานกิจการนักเรียน หรืองานบริหารงบประมาณหรืองานบริหารทรัพยากรบุคคล และมีส่วนร่วมปฏิบัติงานที่ได้รับมอบหมายได้อย่างเหมาะสม' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'เอกสารหลักฐานแสดงการมีส่วนร่วมในกิจกรรมตามภารกิจบริหารงานของสถานศึกษา หรืองานที่ได้รับมอบหมาย'
+        ]
+      },
+      {
+        id: 'p2_6', part: 2, partTitle: 'ด้านการปฏิบัติงาน', code: '๖', summaryCode: '๒.๖',
+        title: 'การใช้ภาษาและเทคโนโลยี', shortTitle: '2.6 ภาษา/เทคฯ', maxScore: 4,
+        items: [
+          { id: 'w6_1', text: 'สามารถใช้ภาษาและเทคโนโลยีในการปฏิบัติงานตามหน้าที่และความรับผิดชอบ' }
+        ],
+        evidences: [
+          'การสังเกต',
+          'สัมภาษณ์ สนทนา ผู้เรียน/เพื่อนร่วมงาน/ผู้บังคับบัญชา/ผู้ปกครอง/ชุมชน',
+          'เอกสารหลักฐาน สื่อ ที่แสดงถึงการใช้ภาษาและเทคโนโลยี',
+          'ผลที่เกิดจากการใช้ภาษาและเทคโนโลยีที่ส่งผลต่อคุณภาพผู้เรียน'
+        ]
+      }
+    ];
+
+  const TOTAL_ITEMS = EVALUATION_SCHEMA.reduce((acc, s) => acc + s.items.length, 0);
+  const STORAGE_KEY = 'assistant_teacher_eval_4rounds_v2';
+  const FB_CONFIG_KEY = 'assistant_teacher_eval_fb_cfg_v1';
+  const DEFAULT_FIREBASE_URL = 'https://kru-mind-default-rtdb.asia-southeast1.firebasedatabase.app/';
+  const DEFAULT_FIREBASE_ROOM = 'soponwit-2568';
+
+  const THAI_MONTH_SHORT = {
+    'มกราคม': 'ม.ค.', 'กุมภาพันธ์': 'ก.พ.', 'มีนาคม': 'มี.ค.', 'เมษายน': 'เม.ย.',
+    'พฤษภาคม': 'พ.ค.', 'มิถุนายน': 'มิ.ย.', 'กรกฎาคม': 'ก.ค.', 'สิงหาคม': 'ส.ค.',
+    'กันยายน': 'ก.ย.', 'ตุลาคม': 'ต.ค.', 'พฤศจิกายน': 'พ.ย.', 'ธันวาคม': 'ธ.ค.'
+  };
+
+  function createDefaultEvaluators(dateStr = '') {
+    return [
+      {
+        name: 'นายเอกศักดิ์ ดวงภักดี',
+        position: 'ผู้อำนวยการโรงเรียนวัดควนเนียง',
+        roleLabel: 'ประธานกรรมการ',
+        date: dateStr,
+        scores: {}, sectionOverrides: {}, evidences: {}, otherEvidence: {},
+        notes: { suggestion: '', strength: '', improve: '' }
+      },
+      {
+        name: 'นางศรีรัตนา จิรภาส',
+        position: 'หัวหน้าฝ่ายวิชาการ',
+        roleLabel: 'กรรมการ',
+        date: dateStr,
+        scores: {}, sectionOverrides: {}, evidences: {}, otherEvidence: {},
+        notes: { suggestion: '', strength: '', improve: '' }
+      },
+      {
+        name: 'นายเกียรติศักดิ์ จันทะมี',
+        position: 'ครูชำนาญการพิเศษ',
+        roleLabel: 'กรรมการ',
+        date: dateStr,
+        scores: {}, sectionOverrides: {}, evidences: {}, otherEvidence: {},
+        notes: { suggestion: '', strength: '', improve: '' }
+      }
+    ];
+  }
+
+  function createRound1FromOfficialImage() {
+    const evs = createDefaultEvaluators('20 มิถุนายน 2568');
+    evs[0].sectionOverrides = {
+      p1_1: 5.25, p1_2: 5.75, p1_3: 5.45, p1_4: 4.80, p1_5: 6.85, p1_6: 6.40,
+      p2_1: 18.00, p2_2: 9.00, p2_3: 7.00, p2_4: 3.50, p2_5: 6.00, p2_6: 4.00
+    };
+    evs[1].sectionOverrides = {
+      p1_1: 5.25, p1_2: 5.75, p1_3: 5.45, p1_4: 5.40, p1_5: 5.57, p1_6: 8.00,
+      p2_1: 21.00, p2_2: 10.00, p2_3: 7.00, p2_4: 3.50, p2_5: 6.00, p2_6: 4.00
+    };
+    evs[2].sectionOverrides = {
+      p1_1: 5.25, p1_2: 5.75, p1_3: 5.45, p1_4: 4.80, p1_5: 6.57, p1_6: 6.40,
+      p2_1: 18.00, p2_2: 9.00, p2_3: 7.00, p2_4: 3.50, p2_5: 8.00, p2_6: 4.00
+    };
+    return {
+      date: '20 มิถุนายน 2568',
+      evaluators: evs,
+      summary: { verdictMode: 'auto', manualVerdict: 'pass', suggestion: '', strength: '', improve: '' }
+    };
+  }
+
+  function createEmptyRound() {
+    return {
+      date: '',
+      evaluators: createDefaultEvaluators(''),
+      summary: { verdictMode: 'auto', manualVerdict: 'pass', suggestion: '', strength: '', improve: '' }
+    };
+  }
+
+  function createInitialState() {
+    return {
+      activeRound: 1,
+      activeTab: 'summary',
+      meta: {
+        prefix: 'นาย',
+        firstName: 'โสภณวิชญ์',
+        lastName: 'จันทร์แก้ว',
+        school: 'โรงเรียนวัดควนเนียง',
+        affiliation: 'สำนักงานเขตพื้นที่การศึกษาประถมศึกษาสงขลา เขต ๒'
+      },
+      rounds: {
+        1: createRound1FromOfficialImage(),
+        2: createEmptyRound(),
+        3: createEmptyRound(),
+        4: createEmptyRound()
+      }
+    };
+  }
+
+  function toSafeKey(key) {
+    return String(key || '').replace(/\./g, '_').replace(/[#$[\]/]/g, '_');
+  }
+
+  function sanitizeScoresObj(scores) {
+    const clean = {};
+    if (!scores || typeof scores !== 'object') return clean;
+    Object.entries(scores).forEach(([k, v]) => {
+      const num = Number(v);
+      if (num >= 1 && num <= 4) clean[toSafeKey(k)] = num;
+    });
+    return clean;
+  }
+
+  function sanitizeOverridesObj(overrides) {
+    const clean = {};
+    if (!overrides || typeof overrides !== 'object') return clean;
+    Object.entries(overrides).forEach(([k, v]) => {
+      if (typeof v === 'number' && !Number.isNaN(v)) clean[toSafeKey(k)] = v;
+    });
+    return clean;
+  }
+
+  function sanitizeEvidencesObj(evidences) {
+    const clean = {};
+    if (!evidences || typeof evidences !== 'object') return clean;
+    Object.entries(evidences).forEach(([k, v]) => {
+      const safeK = toSafeKey(k);
+      if (Array.isArray(v)) clean[safeK] = v.map(Number).filter(x => !Number.isNaN(x));
+      else if (v && typeof v === 'object') clean[safeK] = Object.values(v).map(Number).filter(x => !Number.isNaN(x));
+    });
+    return clean;
+  }
+
+  function sanitizeStringMap(obj) {
+    const clean = {};
+    if (!obj || typeof obj !== 'object') return clean;
+    Object.entries(obj).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && String(v) !== '') clean[toSafeKey(k)] = String(v);
+    });
+    return clean;
+  }
+
+  function normalizeEvaluator(ev, fallbackEv) {
+    const base = fallbackEv || {
+      name: '', position: '', roleLabel: 'กรรมการ', date: '',
+      scores: {}, sectionOverrides: {}, evidences: {}, otherEvidence: {},
+      notes: { suggestion: '', strength: '', improve: '' }
+    };
+    if (!ev || typeof ev !== 'object') return base;
+    return {
+      name: ev.name ?? base.name,
+      position: ev.position ?? base.position,
+      roleLabel: ev.roleLabel ?? base.roleLabel,
+      date: ev.date ?? base.date,
+      scores: sanitizeScoresObj(ev.scores),
+      sectionOverrides: sanitizeOverridesObj(ev.sectionOverrides),
+      evidences: sanitizeEvidencesObj(ev.evidences),
+      otherEvidence: sanitizeStringMap(ev.otherEvidence),
+      notes: {
+        suggestion: ev.notes?.suggestion ?? '',
+        strength: ev.notes?.strength ?? '',
+        improve: ev.notes?.improve ?? ''
+      }
+    };
+  }
+
+  function normalizeRound(rawRound, fallbackRound) {
+    const base = fallbackRound || createEmptyRound();
+    if (!rawRound || typeof rawRound !== 'object') return base;
+    const rawEvals = Array.isArray(rawRound.evaluators)
+      ? rawRound.evaluators
+      : (rawRound.evaluators && typeof rawRound.evaluators === 'object'
+        ? [rawRound.evaluators[0], rawRound.evaluators[1], rawRound.evaluators[2]]
+        : []);
+    return {
+      date: rawRound.date ?? base.date,
+      evaluators: [0, 1, 2].map(i => normalizeEvaluator(rawEvals[i], base.evaluators[i])),
+      summary: {
+        verdictMode: rawRound.summary?.verdictMode === 'manual' ? 'manual' : 'auto',
+        manualVerdict: rawRound.summary?.manualVerdict === 'fail' ? 'fail' : 'pass',
+        suggestion: rawRound.summary?.suggestion ?? '',
+        strength: rawRound.summary?.strength ?? '',
+        improve: rawRound.summary?.improve ?? ''
+      }
+    };
+  }
+
+  function normalizeState(parsed) {
+    const base = createInitialState();
+    if (!parsed || typeof parsed !== 'object') return base;
+    const activeRound = [1, 2, 3, 4].includes(Number(parsed.activeRound)) ? Number(parsed.activeRound) : 1;
+    const validTabs = ['info', 'eval0', 'eval1', 'eval2', 'summary', 'allrounds'];
+    const activeTab = validTabs.includes(parsed.activeTab) ? parsed.activeTab : 'summary';
+    const meta = { ...base.meta, ...(parsed.meta && typeof parsed.meta === 'object' ? parsed.meta : {}) };
+    const rounds = {};
+    const srcRounds = parsed.rounds || {};
+    [1, 2, 3, 4].forEach(r => {
+      const legacyR = srcRounds[r] || srcRounds[String(r)];
+      const newR = srcRounds['r' + r];
+      let merged = r === 1 ? base.rounds[1] : createEmptyRound();
+      if (legacyR) merged = normalizeRound(legacyR, merged);
+      if (newR) merged = normalizeRound(newR, merged);
+      rounds[r] = merged;
+    });
+    return { activeRound, activeTab, meta, rounds };
+  }
+
+  function sanitizeForFirebase(val) {
+    if (Array.isArray(val)) return val.map(v => sanitizeForFirebase(v));
+    if (val && typeof val === 'object') {
+      const out = {};
+      Object.entries(val).forEach(([k, v]) => {
+        if (v !== undefined) out[toSafeKey(k)] = sanitizeForFirebase(v);
+      });
+      return out;
+    }
+    return val;
+  }
+
+  function encodeRoundsForFirebase(roundsObj) {
+    const out = {};
+    [1, 2, 3, 4].forEach(r => { out['r' + r] = sanitizeForFirebase(roundsObj[r]); });
+    return out;
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.meta && parsed.rounds) return normalizeState(parsed);
+      }
+    } catch (e) {}
+    return createInitialState();
+  }
+
+  let state = loadState();
+  let barChartInstance = null;
+  let radarChartInstance = null;
+  let trendChartInstance = null;
+  let pendingModalCallback = null;
+  let currentPreviewMode = 'round';
+
+  let fbConfig = loadFbConfig();
+  let fbDebounceTimers = {};
+  let fbSyncInProgress = false;
+  let fbPendingPushes = 0;
+  let fbDirtyLocal = false;
+  let fbLastError = '';
+  let localUpdatedAt = 0;
+
+  function loadFbConfig() {
+    let url = DEFAULT_FIREBASE_URL;
+    let room = DEFAULT_FIREBASE_ROOM;
+    try {
+      const saved = JSON.parse(localStorage.getItem(FB_CONFIG_KEY) || 'null');
+      if (saved && saved.url) url = saved.url;
+      if (saved && saved.room) room = saved.room;
+    } catch (e) {}
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qDb = params.get('db');
+      const qRoom = params.get('room');
+      if (qDb && qDb.startsWith('https://')) {
+        url = qDb.replace(/\/+$/, '');
+        if (qRoom) room = qRoom.replace(/[^a-zA-Z0-9_-]/g, '');
+        localStorage.setItem(FB_CONFIG_KEY, JSON.stringify({ url, room }));
+      }
+    } catch (e) {}
+    return {
+      url: (url || '').replace(/\/+$/, ''),
+      room: (room || DEFAULT_FIREBASE_ROOM).replace(/[^a-zA-Z0-9_-]/g, '') || DEFAULT_FIREBASE_ROOM
+    };
+  }
+
+  function saveFbConfig(url, room) {
+    fbConfig = {
+      url: (url || '').trim().replace(/\/+$/, ''),
+      room: (room || DEFAULT_FIREBASE_ROOM).trim().replace(/[^a-zA-Z0-9_-]/g, '') || DEFAULT_FIREBASE_ROOM
+    };
+    try { localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(fbConfig)); } catch (e) {}
+  }
+
+  function isFbEnabled() {
+    return Boolean(fbConfig.url && fbConfig.url.startsWith('https://'));
+  }
+
+  function getFbEndpoint(subPath = '') {
+    const cleanSub = subPath ? '/' + subPath.replace(/^\/+/, '') : '';
+    return `${fbConfig.url}/teacherEval/${fbConfig.room}${cleanSub}.json`;
+  }
+
+  async function formatFirebaseHttpError(res) {
+    let detail = '';
+    try {
+      const txt = await res.text();
+      if (txt) {
+        try { detail = JSON.parse(txt).error || txt; } catch (_) { detail = txt; }
+      }
+    } catch (_) {}
+    let hint = '';
+    if (res.status === 401 || res.status === 403) hint = ' (สิทธิ์การเขียน Firebase Rules ถูกปิดหรือหมดอายุ)';
+    else if (res.status === 400) hint = ' (รูปแบบข้อมูลหรือชื่อคีย์ไม่ถูกต้อง)';
+    else if (res.status === 404) hint = ' (ไม่พบ Database URL นี้)';
+    return `HTTP ${res.status}${detail ? ': ' + detail : ''}${hint}`;
+  }
+
+  function updateFbErrorBox() {
+    const errBox = $('t10_fbErrorBox');
+    const errDetail = $('t10_fbErrorDetail');
+    if (!errBox || !errDetail) return;
+    if (fbLastError) {
+      errBox.classList.remove('hidden');
+      errDetail.textContent = fbLastError;
+    } else {
+      errBox.classList.add('hidden');
+      errDetail.textContent = '';
+    }
+  }
+
+  function updateFbStatusUI(statusMode, extraText = '') {
+    const dot = $('t10_fbStatusDot');
+    const txt = $('t10_fbStatusText');
+    const btn = $('t10_btnFirebaseConfig');
+    const box = $('t10_fbConnectedBox');
+    const timeEl = $('t10_fbLastSyncTime');
+    updateFbErrorBox();
+    if (!dot || !txt || !btn) return;
+
+    if (statusMode === 'online') {
+      dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+      txt.textContent = `ออนไลน์ (${fbConfig.room})`;
+      btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-300 transition';
+      if (box) box.classList.remove('hidden');
+      if (timeEl && extraText) timeEl.textContent = 'อัปเดต: ' + extraText;
+    } else if (statusMode === 'syncing') {
+      dot.className = 'w-2 h-2 rounded-full bg-blue-500 animate-ping';
+      txt.textContent = 'กำลังซิงก์...';
+    } else if (statusMode === 'error') {
+      dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+      txt.textContent = fbDirtyLocal ? 'ซิงก์ไม่สำเร็จ (เก็บในเครื่องแล้ว)' : 'เชื่อมต่อไม่ได้';
+      btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 hover:bg-rose-100 border border-rose-300 transition';
+    } else {
+      dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+      txt.textContent = 'เชื่อมต่อ Firebase';
+      btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 transition';
+      if (box) box.classList.add('hidden');
+    }
+  }
+
+  function scheduleFbPush(subPath, payload) {
+    if (!isFbEnabled()) return;
+    fbDirtyLocal = true;
+    const now = Date.now();
+    localUpdatedAt = now;
+    if (fbDebounceTimers[subPath]) clearTimeout(fbDebounceTimers[subPath]);
+    else fbPendingPushes++;
+    fbDebounceTimers[subPath] = setTimeout(async () => {
+      delete fbDebounceTimers[subPath];
+      try {
+        updateFbStatusUI('syncing');
+        const res = await fetch(getFbEndpoint(''), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ [subPath]: sanitizeForFirebase(payload), updatedAt: now })
+        });
+        if (!res.ok) throw new Error(await formatFirebaseHttpError(res));
+        fbPendingPushes = Math.max(0, fbPendingPushes - 1);
+        if (fbPendingPushes === 0) { fbDirtyLocal = false; fbLastError = ''; }
+        const nowStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        updateFbStatusUI('online', nowStr);
+      } catch (err) {
+        fbPendingPushes = Math.max(0, fbPendingPushes - 1);
+        fbLastError = err && err.message ? err.message : 'ไม่สามารถติดต่อเซิร์ฟเวอร์ Firebase ได้';
+        updateFbStatusUI('error');
+      }
+    }, 450);
+  }
+
+  async function fbPushFullState(notify = true) {
+    if (!isFbEnabled()) return false;
+    Object.keys(fbDebounceTimers).forEach(k => { clearTimeout(fbDebounceTimers[k]); delete fbDebounceTimers[k]; });
+    fbPendingPushes = 1;
+    fbDirtyLocal = true;
+    const now = Date.now();
+    localUpdatedAt = now;
+    try {
+      updateFbStatusUI('syncing');
+      const res = await fetch(getFbEndpoint(''), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          meta: sanitizeForFirebase(state.meta),
+          rounds: encodeRoundsForFirebase(state.rounds),
+          updatedAt: now
+        })
+      });
+      if (!res.ok) throw new Error(await formatFirebaseHttpError(res));
+      fbPendingPushes = 0;
+      fbDirtyLocal = false;
+      fbLastError = '';
+      const nowStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      updateFbStatusUI('online', nowStr);
+      if (notify) showToast('อัปโหลดข้อมูลทั้งหมดขึ้น Firebase เรียบร้อยแล้ว', 'success');
+      return true;
+    } catch (err) {
+      fbPendingPushes = 0;
+      fbLastError = err && err.message ? err.message : 'ไม่สามารถติดต่อเซิร์ฟเวอร์ Firebase ได้';
+      updateFbStatusUI('error');
+      showToast('บันทึกขึ้น Firebase ไม่สำเร็จ: ' + fbLastError, 'error');
+      return false;
+    }
+  }
+
+  async function fbPullState(notify = false) {
+    if (!isFbEnabled() || fbSyncInProgress || !$('tab10EvalRoot')) return false;
+    if (!notify && (fbPendingPushes > 0 || fbDirtyLocal)) return false;
+    fbSyncInProgress = true;
+    try {
+      const res = await fetch(getFbEndpoint(''), { cache: 'no-store' });
+      if (!res.ok) throw new Error(await formatFirebaseHttpError(res));
+      const remote = await res.json();
+      const nowStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      if (!remote) {
+        fbSyncInProgress = false;
+        await fbPushFullState(false);
+        if (notify) showToast('สร้างห้องข้อมูลบน Firebase พร้อมส่งข้อมูลรอบที่ 1 ขึ้นคลาวด์แล้ว', 'success');
+        return true;
+      }
+      if (!notify && (fbPendingPushes > 0 || fbDirtyLocal)) {
+        fbSyncInProgress = false;
+        return false;
+      }
+      const remoteUpdatedAt = Number(remote.updatedAt || 0);
+      if (!notify && remoteUpdatedAt > 0 && localUpdatedAt > 0 && remoteUpdatedAt <= localUpdatedAt) {
+        fbLastError = '';
+        updateFbStatusUI('online', nowStr);
+        fbSyncInProgress = false;
+        return true;
+      }
+      if (remote.meta && remote.rounds) {
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+        state.meta = { ...state.meta, ...remote.meta };
+        [1, 2, 3, 4].forEach(r => {
+          const legacyR = remote.rounds[r] || remote.rounds[String(r)];
+          const newR = remote.rounds['r' + r];
+          if (legacyR || newR) {
+            let merged = state.rounds[r];
+            if (legacyR) merged = normalizeRound(legacyR, merged);
+            if (newR) merged = normalizeRound(newR, merged);
+            state.rounds[r] = merged;
+          }
+        });
+        if (remoteUpdatedAt > 0) localUpdatedAt = remoteUpdatedAt;
+        fbDirtyLocal = false;
+        fbLastError = '';
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        updateHeaderAndBadges();
+        if (!isTyping) {
+          if (state.activeTab === 'summary') renderSummaryTab();
+          else if (state.activeTab === 'allrounds') renderAllRoundsTab();
+          else if (state.activeTab === 'info') renderInfoTab();
+          else if (state.activeTab.startsWith('eval')) {
+            const scrollY = window.scrollY;
+            renderEvaluatorTab(parseInt(state.activeTab.replace('eval', ''), 10));
+            window.scrollTo(0, scrollY);
+          }
+        }
+      }
+      fbLastError = '';
+      updateFbStatusUI('online', nowStr);
+      if (notify) showToast('ดึงข้อมูลล่าสุดจาก Firebase เรียบร้อยแล้ว', 'success');
+      fbSyncInProgress = false;
+      return true;
+    } catch (err) {
+      fbLastError = err && err.message ? err.message : 'ไม่สามารถติดต่อเซิร์ฟเวอร์ Firebase ได้';
+      updateFbStatusUI('error');
+      if (notify) showToast('เชื่อมต่อ Firebase ไม่สำเร็จ: ' + fbLastError, 'error');
+      fbSyncInProgress = false;
+      return false;
+    }
+  }
+
+  function startFbPolling() {
+    if (window.__t10FbPollTimer) {
+      clearInterval(window.__t10FbPollTimer);
+      window.__t10FbPollTimer = null;
+    }
+    if (!isFbEnabled()) {
+      updateFbStatusUI('offline');
+      return;
+    }
+    fbPullState(false);
+    window.__t10FbPollTimer = setInterval(() => {
+      if (!$('tab10EvalRoot')) {
+        clearInterval(window.__t10FbPollTimer);
+        window.__t10FbPollTimer = null;
+        return;
+      }
+      fbPullState(false);
+    }, 5000);
+  }
+
+  async function saveTab10EvalData() {
+    if (!window.DPAS || typeof window.DPAS.saveDoc !== 'function') return;
+    try {
+      return await window.DPAS.saveDoc('tab10_assistant_eval', {
+        meta: sanitizeForFirebase(state.meta),
+        rounds: encodeRoundsForFirebase(state.rounds),
+        updatedAt: Date.now()
+      });
+    } catch (e) {}
+  }
+  window.saveTab10EvalData = saveTab10EvalData;
+
+  function saveState(syncScope = null) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    if (syncScope && window.DPAS && typeof window.DPAS.saveDoc === 'function') {
+      if (window.__t10DpasDebounce) clearTimeout(window.__t10DpasDebounce);
+      window.__t10DpasDebounce = setTimeout(() => saveTab10EvalData(), 900);
+    }
+    if (!isFbEnabled()) return;
+    if (syncScope === 'meta') {
+      scheduleFbPush('meta', state.meta);
+    } else if (syncScope && syncScope.startsWith('eval:')) {
+      const [, rStr, evStr] = syncScope.split(':');
+      scheduleFbPush(`rounds/r${Number(rStr)}/evaluators/${Number(evStr)}`, state.rounds[Number(rStr)].evaluators[Number(evStr)]);
+    } else if (syncScope && syncScope.startsWith('summary:')) {
+      const r = Number(syncScope.split(':')[1]);
+      scheduleFbPush(`rounds/r${r}/summary`, state.rounds[r].summary);
+    } else if (syncScope && syncScope.startsWith('date:')) {
+      const r = Number(syncScope.split(':')[1]);
+      scheduleFbPush(`rounds/r${r}/date`, state.rounds[r].date);
+    } else if (syncScope === 'full') {
+      fbPushFullState(false);
+    }
+  }
+
+  function getRoundObj(roundNum = state.activeRound) { return state.rounds[roundNum]; }
+  function getThresholdForRound(roundNum) { return Number(roundNum) >= 3 ? 70 : 60; }
+  function fmt(n) { return Number(n || 0).toFixed(2); }
+  function escapeHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function calcSectionScore(roundNum, evalIndex, section) {
+    const ev = state.rounds[roundNum].evaluators[evalIndex];
+    let rawSum = 0, answered = 0;
+    section.items.forEach(item => {
+      const v = Number(ev.scores[item.id]);
+      if (v >= 1 && v <= 4) { rawSum += v; answered++; }
+    });
+    const maxRaw = section.items.length * 4;
+    const hasOverride = ev.sectionOverrides && typeof ev.sectionOverrides[section.id] === 'number';
+    if (answered === 0 && hasOverride) {
+      return { rawSum: 0, maxRaw, answered: section.items.length, totalItems: section.items.length, weighted: ev.sectionOverrides[section.id], isOverride: true };
+    }
+    return { rawSum, maxRaw, answered, totalItems: section.items.length, weighted: maxRaw > 0 ? (rawSum * section.maxScore) / maxRaw : 0, isOverride: false };
+  }
+
+  function calcEvaluatorTotals(roundNum, evalIndex) {
+    let selfTotal = 0, workTotal = 0, answeredTotal = 0, overrideCount = 0;
+    const sectionScores = {};
+    EVALUATION_SCHEMA.forEach(sec => {
+      const res = calcSectionScore(roundNum, evalIndex, sec);
+      sectionScores[sec.id] = res;
+      answeredTotal += res.answered;
+      if (res.isOverride) overrideCount++;
+      if (sec.part === 1) selfTotal += res.weighted;
+      else workTotal += res.weighted;
+    });
+    return { selfTotal, workTotal, grandTotal: selfTotal + workTotal, answeredTotal, overrideCount, sectionScores };
+  }
+
+  function calcRoundSummary(roundNum) {
+    const evalTotals = [0, 1, 2].map(i => calcEvaluatorTotals(roundNum, i));
+    const sectionRows = EVALUATION_SCHEMA.map(sec => {
+      const s0 = evalTotals[0].sectionScores[sec.id].weighted;
+      const s1 = evalTotals[1].sectionScores[sec.id].weighted;
+      const s2 = evalTotals[2].sectionScores[sec.id].weighted;
+      return { section: sec, scores: [s0, s1, s2], avg: (s0 + s1 + s2) / 3 };
+    });
+    const selfAvg = (evalTotals[0].selfTotal + evalTotals[1].selfTotal + evalTotals[2].selfTotal) / 3;
+    const workAvg = (evalTotals[0].workTotal + evalTotals[1].workTotal + evalTotals[2].workTotal) / 3;
+    const grandAvg = selfAvg + workAvg;
+    const totalAnsweredAll = evalTotals[0].answeredTotal + evalTotals[1].answeredTotal + evalTotals[2].answeredTotal;
+    const hasData = totalAnsweredAll > 0;
+    const threshold = getThresholdForRound(roundNum);
+    const rObj = state.rounds[roundNum];
+    const verdict = !hasData ? 'pending' : (rObj.summary.verdictMode === 'auto' ? (grandAvg >= threshold ? 'pass' : 'fail') : rObj.summary.manualVerdict);
+    return { roundNum, evalTotals, sectionRows, selfAvg, workAvg, grandAvg, totalAnsweredAll, hasData, threshold, verdict };
+  }
+
+  function showToast(message, type = 'info') {
+    const container = $('t10_toastContainer');
+    if (!container) return;
+    const el = document.createElement('div');
+    const colors = { success: 'bg-emerald-700 text-white', info: 'bg-slate-800 text-white', warning: 'bg-amber-600 text-white', error: 'bg-rose-700 text-white' };
+    el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+    el.textContent = message;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(8px)';
+      setTimeout(() => el.remove(), 300);
+    }, 2600);
+  }
+
+  function openConfirmModal(title, message, onConfirm) {
+    $('t10_modalTitle').textContent = title;
+    $('t10_modalMessage').textContent = message;
+    pendingModalCallback = onConfirm;
+    const modal = $('t10_confirmModal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeConfirmModal() {
+    const modal = $('t10_confirmModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    pendingModalCallback = null;
+  }
+
+  function ensureChartJs(onReady) {
+    if (typeof window.Chart !== 'undefined') {
+      onReady();
+      return;
+    }
+    if (window.__t10ChartLoading) {
+      window.__t10ChartCallbacks = window.__t10ChartCallbacks || [];
+      window.__t10ChartCallbacks.push(onReady);
+      return;
+    }
+    window.__t10ChartLoading = true;
+    window.__t10ChartCallbacks = [onReady];
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
+    s.onload = () => {
+      window.__t10ChartLoading = false;
+      (window.__t10ChartCallbacks || []).forEach(fn => fn());
+      window.__t10ChartCallbacks = [];
+    };
+    document.head.appendChild(s);
+  }
+
+  function updateHeaderAndBadges() {
+    const fullName = `${state.meta.prefix}${state.meta.firstName} ${state.meta.lastName}`.trim();
+    const briefEl = $('t10_headerCandidateBrief');
+    if (briefEl) briefEl.textContent = `${fullName || 'ยังไม่ได้ระบุชื่อ'} • ${state.meta.school || '-'} • ${state.meta.affiliation || '-'}`;
+
+    let completedRounds = 0;
+    [1, 2, 3, 4].forEach(r => {
+      const rs = calcRoundSummary(r);
+      const pill = $(`t10_rpill-${r}`);
+      const btn = document.querySelector(`#tab10EvalRoot .t10-round-pill[data-t10-round-pick="${r}"]`);
+      if (btn) btn.setAttribute('data-active', state.activeRound === r ? 'true' : 'false');
+      if (pill) {
+        if (rs.hasData) {
+          completedRounds++;
+          pill.textContent = fmt(rs.grandAvg);
+          pill.className = rs.verdict === 'pass'
+            ? 'px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-bold'
+            : 'px-1.5 py-0.2 rounded-full text-[10px] bg-rose-100 text-rose-800 font-bold';
+        } else {
+          pill.textContent = '-';
+          pill.className = 'px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200 text-slate-600 font-bold';
+        }
+      }
+    });
+
+    const activeSum = calcRoundSummary(state.activeRound);
+    [0, 1, 2].forEach(idx => {
+      const badge = $(`t10_badge-eval${idx}`);
+      if (!badge) return;
+      const evTot = activeSum.evalTotals[idx];
+      badge.textContent = evTot.overrideCount === EVALUATION_SCHEMA.length ? 'เอกสารเดิม' : `${evTot.answeredTotal}/${TOTAL_ITEMS}`;
+      if (evTot.answeredTotal === TOTAL_ITEMS) badge.className = 'px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-500 text-white font-semibold';
+      else if (evTot.answeredTotal > 0) badge.className = 'px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400 text-slate-900 font-semibold';
+      else badge.className = 'px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700 font-semibold';
+    });
+
+    if ($('t10_tabSummaryLabel')) $('t10_tabSummaryLabel').textContent = `5. สรุปผลรอบที่ ${state.activeRound}`;
+    if ($('t10_badge-summary')) $('t10_badge-summary').textContent = fmt(activeSum.grandAvg);
+    if ($('t10_badge-allrounds')) $('t10_badge-allrounds').textContent = `${completedRounds}/4`;
+  }
+
+  function selectRound(roundNum) {
+    state.activeRound = Number(roundNum);
+    saveState();
+    updateHeaderAndBadges();
+    switchTab(state.activeTab === 'allrounds' ? 'summary' : state.activeTab);
+  }
+
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    saveState();
+    document.querySelectorAll('#tab10EvalRoot .t10-tab-btn').forEach(btn => {
+      btn.setAttribute('data-active', btn.dataset.t10Tab === tabName ? 'true' : 'false');
+    });
+    $('t10_panel-info').classList.toggle('hidden', tabName !== 'info');
+    $('t10_panel-evaluator').classList.toggle('hidden', !tabName.startsWith('eval'));
+    $('t10_panel-summary').classList.toggle('hidden', tabName !== 'summary');
+    $('t10_panel-allrounds').classList.toggle('hidden', tabName !== 'allrounds');
+
+    if (tabName === 'info') renderInfoTab();
+    else if (tabName.startsWith('eval')) renderEvaluatorTab(parseInt(tabName.replace('eval', ''), 10));
+    else if (tabName === 'summary') renderSummaryTab();
+    else if (tabName === 'allrounds') renderAllRoundsTab();
+  }
+
+  function renderInfoTab() {
+    const rObj = getRoundObj();
+    $('t10_metaRound').value = String(state.activeRound);
+    $('t10_metaDate').value = rObj.date || '';
+    $('t10_metaPrefix').value = state.meta.prefix;
+    $('t10_metaFirstName').value = state.meta.firstName;
+    $('t10_metaLastName').value = state.meta.lastName;
+    $('t10_metaSchool').value = state.meta.school;
+    $('t10_metaAffiliation').value = state.meta.affiliation;
+
+    const th = getThresholdForRound(state.activeRound);
+    $('t10_infoActiveRoundText').textContent = `รอบที่ ${state.activeRound}`;
+    $('t10_evalMetaRoundBadge').textContent = `รอบที่ ${state.activeRound}`;
+    $('t10_infoThresholdDisplay').textContent = `≥ ${th}%`;
+    $('t10_infoRoundLabel').textContent = th === 70 ? 'ครั้งที่ 3–4' : 'ครั้งที่ 1–2';
+
+    const container = $('t10_evaluatorsMetaContainer');
+    container.innerHTML = rObj.evaluators.map((ev, i) => `
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full ${i === 0 ? 'bg-blue-100 text-blue-800' : 'bg-slate-200 text-slate-700'}">
+            กรรมการคนที่ ${i + 1} (${ev.roleLabel})
+          </span>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">ชื่อ-สกุล</label>
+          <input type="text" data-ev-meta="${i}" data-field="name" value="${escapeHtml(ev.name)}" placeholder="ระบุชื่อ-สกุลกรรมการ" class="t10-ev-meta-input w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">ตำแหน่ง</label>
+          <input type="text" data-ev-meta="${i}" data-field="position" value="${escapeHtml(ev.position)}" placeholder="${i === 0 ? 'เช่น ผู้อำนวยการโรงเรียน' : 'เช่น ครูชำนาญการพิเศษ'}" class="t10-ev-meta-input w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">วันที่ลงนาม</label>
+          <input type="text" data-ev-meta="${i}" data-field="date" value="${escapeHtml(ev.date)}" placeholder="เช่น 20 มิถุนายน 2568" class="t10-ev-meta-input w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+      </div>
+    `).join('');
+
+    container.querySelectorAll('.t10-ev-meta-input').forEach(inp => {
+      inp.addEventListener('input', e => {
+        const i = Number(e.target.dataset.evMeta);
+        getRoundObj().evaluators[i][e.target.dataset.field] = e.target.value;
+        saveState(`eval:${state.activeRound}:${i}`);
+      });
+    });
+
+    $('t10_formulaReferenceBody').innerHTML = EVALUATION_SCHEMA.map(sec => {
+      const maxRaw = sec.items.length * 4;
+      return `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2 border border-slate-200">
+            <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold mr-1 ${sec.part === 1 ? 'bg-blue-100 text-blue-800' : 'bg-indigo-100 text-indigo-800'}">${sec.summaryCode}</span>
+            ${escapeHtml(sec.title)}
+          </td>
+          <td class="p-2 border border-slate-200 text-center">${sec.items.length} ข้อ</td>
+          <td class="p-2 border border-slate-200 text-center">${maxRaw}</td>
+          <td class="p-2 border border-slate-200 text-center font-bold text-slate-800">${sec.maxScore} คะแนน</td>
+          <td class="p-2 border border-slate-200 font-mono text-xs text-blue-800">(ผลรวม × ${sec.maxScore}) ÷ ${maxRaw}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderEvaluatorTab(evalIdx) {
+    const rNum = state.activeRound;
+    const ev = getRoundObj(rNum).evaluators[evalIdx];
+    const totals = calcEvaluatorTotals(rNum, evalIdx);
+
+    $('t10_directOverrideBanner').classList.toggle('hidden', totals.overrideCount === 0);
+    $('t10_evalRoundTag').textContent = `รอบที่ ${rNum}`;
+    $('t10_evalHeaderBadge').textContent = String(evalIdx + 1);
+    $('t10_evalHeaderTitle').textContent = `กรรมการคนที่ ${evalIdx + 1} (${ev.roleLabel})`;
+    $('t10_evalHeaderSubtitle').textContent = `ชื่อ-สกุล: ${ev.name || 'ยังไม่ได้ระบุ'} | ตำแหน่ง: ${ev.position || 'ยังไม่ได้ระบุ'}`;
+    updateEvaluatorLiveScores(evalIdx);
+
+    $('t10_btnNextEvalLabel').textContent = evalIdx === 0 ? 'ถัดไป: กรรมการคนที่ 2' : (evalIdx === 1 ? 'ถัดไป: กรรมการคนที่ 3' : `ดูสรุปผลรอบที่ ${rNum}`);
+
+    const container = $('t10_evalSectionsContainer');
+    let html = '', renderedP1 = false, renderedP2 = false;
+
+    EVALUATION_SCHEMA.forEach(sec => {
+      if (sec.part === 1 && !renderedP1) {
+        renderedP1 = true;
+        html += `
+          <div id="t10_anchor-part1" class="flex items-center justify-between bg-blue-800 text-white px-4 py-3 rounded-2xl shadow-sm">
+            <div>
+              <h4 class="text-sm sm:text-base font-bold font-display">ส่วนที่ ๑: ด้านการปฏิบัติตน</h4>
+              <p class="text-xs text-blue-200">ข้อ ๑–๖ จำนวน 40 ข้อย่อย (คะแนนเต็ม 40 คะแนน)</p>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-blue-200">รวมด้านการปฏิบัติตน</div>
+              <div class="text-base sm:text-lg font-bold"><span id="t10_part1LiveTotal">${fmt(totals.selfTotal)}</span> / 40</div>
+            </div>
+          </div>
+        `;
+      }
+      if (sec.part === 2 && !renderedP2) {
+        renderedP2 = true;
+        html += `
+          <div id="t10_anchor-part2" class="flex items-center justify-between bg-indigo-800 text-white px-4 py-3 rounded-2xl shadow-sm mt-6">
+            <div>
+              <h4 class="text-sm sm:text-base font-bold font-display">ส่วนที่ ๒: ด้านการปฏิบัติงาน</h4>
+              <p class="text-xs text-indigo-200">ข้อ ๑–๖ จำนวน 15 ข้อย่อย (คะแนนเต็ม 60 คะแนน)</p>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-indigo-200">รวมด้านการปฏิบัติงาน</div>
+              <div class="text-base sm:text-lg font-bold"><span id="t10_part2LiveTotal">${fmt(totals.workTotal)}</span> / 60</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const secScore = totals.sectionScores[sec.id];
+      const checkedEvs = ev.evidences[sec.id] || [];
+      const otherEv = ev.otherEvidence[sec.id] || '';
+      const formulaLine = secScore.isOverride
+        ? `ใช้คะแนนจากเอกสารสรุปผลเดิม: <strong class="text-amber-700">${fmt(secScore.weighted)}</strong> / ${sec.maxScore} คะแนน`
+        : `สูตร: (${secScore.rawSum} × ${sec.maxScore}) ÷ ${secScore.maxRaw} = <strong class="text-blue-700">${fmt(secScore.weighted)}</strong> คะแนน`;
+
+      html += `
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h5 class="text-xs sm:text-sm font-bold text-slate-900">
+                ข้อ ${sec.code}. ${escapeHtml(sec.title)} <span class="text-blue-700">(${sec.maxScore} คะแนน)</span>
+              </h5>
+              <div class="text-xs text-slate-500 mt-0.5 font-mono" id="t10_formula-${sec.id}">${formulaLine}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-slate-500 hidden sm:inline">ทั้งข้อนี้:</span>
+              <button type="button" data-sec-quick="${sec.id}" data-val="4" class="t10-sec-quick-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">4 ทั้งหมด</button>
+              <button type="button" data-sec-quick="${sec.id}" data-val="3" class="t10-sec-quick-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200">3 ทั้งหมด</button>
+              <div class="ml-1 px-2.5 py-1 rounded-lg ${secScore.isOverride ? 'bg-amber-600' : 'bg-blue-700'} text-white text-xs font-bold" id="t10_secscore-${sec.id}">
+                ${fmt(secScore.weighted)} / ${sec.maxScore}
+              </div>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-100">
+            ${sec.items.map(item => {
+              const currentVal = Number(ev.scores[item.id]) || 0;
+              return `
+                <div class="p-3.5 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                  <div class="text-xs sm:text-sm text-slate-800 leading-relaxed flex-1">${escapeHtml(item.text)}</div>
+                  <div class="grid grid-cols-4 gap-1.5 shrink-0 w-full md:w-auto">
+                    ${[
+                      { v: 4, label: '4 ดีมาก' },
+                      { v: 3, label: '3 ดี' },
+                      { v: 2, label: '2 พอใช้' },
+                      { v: 1, label: '1 ปรับปรุง' }
+                    ].map(opt => `
+                      <button type="button"
+                        data-sec="${sec.id}" data-item="${item.id}" data-val="${opt.v}"
+                        data-active="${currentVal === opt.v ? 'true' : 'false'}"
+                        class="t10-score-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 text-xs font-semibold text-center whitespace-nowrap">
+                        ${opt.label}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="bg-slate-50/80 border-t border-slate-200 px-4 py-3">
+            <details class="group">
+              <summary class="cursor-pointer text-xs font-semibold text-slate-700 flex items-center justify-between select-none">
+                <span class="flex items-center gap-1.5">
+                  <i class="fa-solid fa-folder-open text-blue-600"></i>
+                  วิธีการประเมินและหลักฐานร่องรอย (เลือกแล้ว <span id="t10_evcount-${sec.id}">${checkedEvs.length}</span> รายการ)
+                </span>
+                <span class="text-blue-600 group-open:hidden">คลิกเพื่อบันทึกหลักฐาน</span>
+                <span class="text-slate-500 hidden group-open:inline">ซ่อน</span>
+              </summary>
+              <div class="mt-3 space-y-2 pl-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${sec.evidences.map((evText, eIdx) => `
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer bg-white p-2 rounded-xl border border-slate-200 hover:border-blue-300">
+                      <input type="checkbox" data-ev-sec="${sec.id}" data-ev-idx="${eIdx}" ${checkedEvs.includes(eIdx) ? 'checked' : ''} class="t10-ev-checkbox mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                      <span>${escapeHtml(evText)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+                <div class="pt-1">
+                  <input type="text" data-other-sec="${sec.id}" value="${escapeHtml(otherEv)}" placeholder="เอกสารหลักฐานอื่นที่เกี่ยวข้อง (ระบุ)..." class="t10-ev-other-input w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 outline-none" />
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+
+    container.querySelectorAll('.t10-score-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const itemId = btn.dataset.item, secId = btn.dataset.sec, val = Number(btn.dataset.val);
+        const evObj = getRoundObj().evaluators[evalIdx];
+        evObj.scores[itemId] = val;
+        if (evObj.sectionOverrides && typeof evObj.sectionOverrides[secId] === 'number') delete evObj.sectionOverrides[secId];
+        saveState(`eval:${state.activeRound}:${evalIdx}`);
+        container.querySelectorAll(`.t10-score-btn[data-item="${itemId}"]`).forEach(b => {
+          b.setAttribute('data-active', Number(b.dataset.val) === val ? 'true' : 'false');
+        });
+        updateEvaluatorLiveScores(evalIdx, secId);
+        updateHeaderAndBadges();
+      });
+    });
+
+    container.querySelectorAll('.t10-sec-quick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const secId = btn.dataset.secQuick, val = Number(btn.dataset.val);
+        const sec = EVALUATION_SCHEMA.find(s => s.id === secId);
+        if (!sec) return;
+        const evObj = getRoundObj().evaluators[evalIdx];
+        if (evObj.sectionOverrides) delete evObj.sectionOverrides[secId];
+        sec.items.forEach(it => {
+          evObj.scores[it.id] = val;
+          container.querySelectorAll(`.t10-score-btn[data-item="${it.id}"]`).forEach(b => {
+            b.setAttribute('data-active', Number(b.dataset.val) === val ? 'true' : 'false');
+          });
+        });
+        saveState(`eval:${state.activeRound}:${evalIdx}`);
+        updateEvaluatorLiveScores(evalIdx, secId);
+        updateHeaderAndBadges();
+      });
+    });
+
+    container.querySelectorAll('.t10-ev-checkbox').forEach(chk => {
+      chk.addEventListener('change', () => {
+        const secId = chk.dataset.evSec, eIdx = Number(chk.dataset.evIdx);
+        const evObj = getRoundObj().evaluators[evalIdx];
+        if (!evObj.evidences[secId]) evObj.evidences[secId] = [];
+        const arr = evObj.evidences[secId];
+        if (chk.checked && !arr.includes(eIdx)) arr.push(eIdx);
+        if (!chk.checked) evObj.evidences[secId] = arr.filter(x => x !== eIdx);
+        const cntEl = $(`t10_evcount-${secId}`);
+        if (cntEl) cntEl.textContent = String(evObj.evidences[secId].length);
+        saveState(`eval:${state.activeRound}:${evalIdx}`);
+      });
+    });
+
+    container.querySelectorAll('.t10-ev-other-input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        getRoundObj().evaluators[evalIdx].otherEvidence[inp.dataset.otherSec] = inp.value;
+        saveState(`eval:${state.activeRound}:${evalIdx}`);
+      });
+    });
+
+    $('t10_evalNoteSuggestion').value = ev.notes.suggestion || '';
+    $('t10_evalNoteStrength').value = ev.notes.strength || '';
+    $('t10_evalNoteImprove').value = ev.notes.improve || '';
+  }
+
+  function updateEvaluatorLiveScores(evalIdx, specificSecId = null) {
+    const totals = calcEvaluatorTotals(state.activeRound, evalIdx);
+    $('t10_directOverrideBanner').classList.toggle('hidden', totals.overrideCount === 0);
+    $('t10_evalScoreSelf').textContent = fmt(totals.selfTotal);
+    $('t10_evalScoreWork').textContent = fmt(totals.workTotal);
+    $('t10_evalScoreTotal').textContent = fmt(totals.grandTotal);
+    $('t10_evalProgressCount').textContent = totals.overrideCount === EVALUATION_SCHEMA.length ? 'คะแนนเอกสารเดิม' : `${totals.answeredTotal}/${TOTAL_ITEMS}`;
+    if ($('t10_part1LiveTotal')) $('t10_part1LiveTotal').textContent = fmt(totals.selfTotal);
+    if ($('t10_part2LiveTotal')) $('t10_part2LiveTotal').textContent = fmt(totals.workTotal);
+
+    const targets = specificSecId ? EVALUATION_SCHEMA.filter(s => s.id === specificSecId) : EVALUATION_SCHEMA;
+    targets.forEach(sec => {
+      const s = totals.sectionScores[sec.id];
+      const fEl = $(`t10_formula-${sec.id}`);
+      const scEl = $(`t10_secscore-${sec.id}`);
+      if (fEl) {
+        fEl.innerHTML = s.isOverride
+          ? `ใช้คะแนนจากเอกสารสรุปผลเดิม: <strong class="text-amber-700">${fmt(s.weighted)}</strong> / ${sec.maxScore} คะแนน`
+          : `สูตร: (${s.rawSum} × ${sec.maxScore}) ÷ ${s.maxRaw} = <strong class="text-blue-700">${fmt(s.weighted)}</strong> คะแนน`;
+      }
+      if (scEl) {
+        scEl.textContent = `${fmt(s.weighted)} / ${sec.maxScore}`;
+        scEl.className = `ml-1 px-2.5 py-1 rounded-lg ${s.isOverride ? 'bg-amber-600' : 'bg-blue-700'} text-white text-xs font-bold`;
+      }
+    });
+  }
+
+  function renderSummaryTab() {
+    const rNum = state.activeRound;
+    const rObj = getRoundObj(rNum);
+    const data = calcRoundSummary(rNum);
+
+    $('t10_kpiRoundLabel').textContent = `รอบที่ ${rNum}`;
+    $('t10_kpiTotalAvg').textContent = fmt(data.grandAvg);
+    $('t10_kpiTotalBar').style.width = `${Math.min(100, Math.max(0, data.grandAvg))}%`;
+    $('t10_kpiSelfAvg').textContent = fmt(data.selfAvg);
+    $('t10_kpiSelfPct').textContent = `คิดเป็น ${fmt((data.selfAvg / 40) * 100)}%`;
+    $('t10_kpiWorkAvg').textContent = fmt(data.workAvg);
+    $('t10_kpiWorkPct').textContent = `คิดเป็น ${fmt((data.workAvg / 60) * 100)}%`;
+    $('t10_kpiThresholdText').textContent = `เกณฑ์ ≥ ${data.threshold}%`;
+
+    const verdictBadge = $('t10_kpiResultBadge');
+    if (!data.hasData) {
+      verdictBadge.className = 'mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-slate-100 text-slate-600';
+      verdictBadge.textContent = 'ยังไม่ได้บันทึกคะแนน';
+    } else if (data.verdict === 'pass') {
+      verdictBadge.className = 'mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-800';
+      verdictBadge.textContent = '✓ ผ่านการประเมิน';
+    } else {
+      verdictBadge.className = 'mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-rose-100 text-rose-800';
+      verdictBadge.textContent = '✗ ไม่ผ่านการประเมิน';
+    }
+
+    $('t10_kpiDataSourceNote').textContent = data.evalTotals.some(t => t.overrideCount > 0)
+      ? 'อ้างอิงคะแนนจากเอกสารสรุปผลรอบที่ ' + rNum
+      : 'คำนวณอัตโนมัติจากกรรมการ 3 ท่าน';
+
+    $('t10_verdictPass').checked = data.verdict === 'pass';
+    $('t10_verdictFail').checked = data.verdict === 'fail';
+
+    const fullName = (state.meta.firstName || state.meta.lastName)
+      ? `${state.meta.prefix}${state.meta.firstName} ${state.meta.lastName}`.trim()
+      : '......................................................................';
+    $('t10_sumRound').textContent = String(rNum);
+    $('t10_sumDate').textContent = rObj.date || '...........................................';
+    $('t10_sumFullName').textContent = fullName;
+    $('t10_sumSchool').textContent = state.meta.school || '......................................................';
+    $('t10_sumAffiliation').textContent = state.meta.affiliation || '......................................................................';
+    $('t10_sumNoteRound').textContent = String(rNum);
+    $('t10_sumNoteDate').textContent = rObj.date || '...........................................';
+
+    const part1Rows = data.sectionRows.filter(r => r.section.part === 1);
+    const part2Rows = data.sectionRows.filter(r => r.section.part === 2);
+
+    let tbodyHtml = `
+      <tr class="bg-slate-50 font-bold">
+        <td class="border border-slate-200 p-2 text-center align-top" rowspan="${part1Rows.length + 2}">๑</td>
+        <td class="border border-slate-200 p-2" colspan="6">ด้านการปฏิบัติตน</td>
+      </tr>
+    `;
+    part1Rows.forEach(r => {
+      tbodyHtml += `
+        <tr>
+          <td class="border border-slate-200 p-2">${r.section.summaryCode} ${escapeHtml(r.section.title)}</td>
+          <td class="border border-slate-200 p-2 text-center">${r.section.maxScore}</td>
+          <td class="border border-slate-200 p-2 text-center">${fmt(r.scores[0])}</td>
+          <td class="border border-slate-200 p-2 text-center">${fmt(r.scores[1])}</td>
+          <td class="border border-slate-200 p-2 text-center">${fmt(r.scores[2])}</td>
+          <td class="border border-slate-200 p-2 text-center font-semibold bg-blue-50/60">${fmt(r.avg)}</td>
+        </tr>
+      `;
+    });
+    tbodyHtml += `
+      <tr class="bg-slate-100 font-bold">
+        <td class="border border-slate-200 p-2 text-center">รวม</td>
+        <td class="border border-slate-200 p-2 text-center">40</td>
+        <td class="border border-slate-200 p-2 text-center">${fmt(data.evalTotals[0].selfTotal)}</td>
+        <td class="border border-slate-200 p-2 text-center">${fmt(data.evalTotals[1].selfTotal)}</td>
+        <td class="border border-slate-200 p-2 text-center">${fmt(data.evalTotals[2].selfTotal)}</td>
+        <td class="border border-slate-200 p-2 text-center bg-blue-100/70">${fmt(data.selfAvg)}</td>
+      </tr>
+      <tr class="bg-slate-50 font-bold">
+        <td class="border border-slate-200 p-2 text-center align-top" rowspan="${part2Rows.length + 2}">๒</td>
+        <td class="border border-slate-200 p-2" colspan="6">ด้านการปฏิบัติงาน</td>
+      </tr>
+    `;
+    part2Rows.forEach(r => {
+      tbodyHtml += `
+        <tr>
+          <td class="border border-slate-200 p-2">${r.section.summaryCode} ${escapeHtml(r.section.title)}</td>
+          <td class="border border-slate-200 p-2 text-center">${r.section.maxScore}</td>
+          <td class="border border-slate-200 p-2 text-center">${fmt(r.scores[0])}</td>
+          <td class="border border-slate-200 p-2 text-center">${fmt(r.scores[1])}</td>
+          <td class="border border-slate-200 p-2 text-center">${fmt(r.scores[2])}</td>
+          <td class="border border-slate-200 p-2 text-center font-semibold bg-blue-50/60">${fmt(r.avg)}</td>
+        </tr>
+      `;
+    });
+    tbodyHtml += `
+      <tr class="bg-slate-100 font-bold">
+        <td class="border border-slate-200 p-2 text-center">รวม</td>
+        <td class="border border-slate-200 p-2 text-center">60</td>
+        <td class="border border-slate-200 p-2 text-center">${fmt(data.evalTotals[0].workTotal)}</td>
+        <td class="border border-slate-200 p-2 text-center">${fmt(data.evalTotals[1].workTotal)}</td>
+        <td class="border border-slate-200 p-2 text-center">${fmt(data.evalTotals[2].workTotal)}</td>
+        <td class="border border-slate-200 p-2 text-center bg-blue-100/70">${fmt(data.workAvg)}</td>
+      </tr>
+      <tr class="bg-blue-900 text-white font-bold">
+        <td class="border border-slate-200 p-2.5 text-center" colspan="2">รวมผลการประเมิน</td>
+        <td class="border border-slate-200 p-2.5 text-center">100</td>
+        <td class="border border-slate-200 p-2.5 text-center">${fmt(data.evalTotals[0].grandTotal)}</td>
+        <td class="border border-slate-200 p-2.5 text-center">${fmt(data.evalTotals[1].grandTotal)}</td>
+        <td class="border border-slate-200 p-2.5 text-center">${fmt(data.evalTotals[2].grandTotal)}</td>
+        <td class="border border-slate-200 p-2.5 text-center text-sm sm:text-base">${fmt(data.grandAvg)}</td>
+      </tr>
+    `;
+    $('t10_summaryTableBody').innerHTML = tbodyHtml;
+
+    $('t10_summarySignatures').innerHTML = rObj.evaluators.map(ev => `
+      <div class="rounded-2xl bg-slate-50/80 border border-slate-200 p-4 space-y-1.5 flex flex-col items-center justify-between">
+        <div class="space-y-1 w-full">
+          <div class="text-xs font-semibold text-blue-800">${escapeHtml(ev.roleLabel)}</div>
+          <div class="font-semibold text-slate-900">${escapeHtml(ev.name) || 'ยังไม่ได้ระบุชื่อ'}</div>
+          <div class="text-xs text-slate-600 leading-relaxed">${escapeHtml(ev.position) || 'ยังไม่ได้ระบุตำแหน่ง'}</div>
+        </div>
+        <div class="text-[11px] text-slate-500 pt-2 border-t border-slate-200/70 w-full">
+          วันที่: ${escapeHtml(ev.date || rObj.date) || 'ยังไม่ระบุวันที่'}
+        </div>
+      </div>
+    `).join('');
+
+    $('t10_finalSuggestion').value = rObj.summary.suggestion || '';
+    $('t10_finalStrength').value = rObj.summary.strength || '';
+    $('t10_finalImprove').value = rObj.summary.improve || '';
+
+    ensureChartJs(() => renderSummaryCharts(data));
+  }
+
+  function renderSummaryCharts(data) {
+    if (typeof window.Chart === 'undefined') return;
+    const labels = data.sectionRows.map(r => r.section.shortTitle);
+    const pct0 = data.sectionRows.map(r => Number(((r.scores[0] / r.section.maxScore) * 100).toFixed(1)));
+    const pct1 = data.sectionRows.map(r => Number(((r.scores[1] / r.section.maxScore) * 100).toFixed(1)));
+    const pct2 = data.sectionRows.map(r => Number(((r.scores[2] / r.section.maxScore) * 100).toFixed(1)));
+    const pctAvg = data.sectionRows.map(r => Number(((r.avg / r.section.maxScore) * 100).toFixed(1)));
+
+    const barCtx = $('t10_barComparisonChart');
+    if (barCtx) {
+      if (barChartInstance) barChartInstance.destroy();
+      barChartInstance = new window.Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'กรรมการคนที่ 1', data: pct0, backgroundColor: '#2563eb', borderRadius: 4 },
+            { label: 'กรรมการคนที่ 2', data: pct1, backgroundColor: '#0ea5e9', borderRadius: 4 },
+            { label: 'กรรมการคนที่ 3', data: pct2, backgroundColor: '#6366f1', borderRadius: 4 },
+            { label: 'ค่าเฉลี่ย (%)', data: pctAvg, type: 'line', borderColor: '#059669', backgroundColor: '#059669', borderWidth: 2, tension: 0.25, pointRadius: 3 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } },
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    }
+
+    const radarCtx = $('t10_radarSummaryChart');
+    if (radarCtx) {
+      if (radarChartInstance) radarChartInstance.destroy();
+      radarChartInstance = new window.Chart(radarCtx, {
+        type: 'radar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'ร้อยละคะแนนเฉลี่ย',
+            data: pctAvg,
+            fill: true,
+            backgroundColor: 'rgba(37, 99, 235, 0.18)',
+            borderColor: '#1d4ed8',
+            pointBackgroundColor: '#1d4ed8',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: 'transparent', font: { size: 10 } } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+  }
+
+  function renderAllRoundsTab() {
+    const roundsData = [1, 2, 3, 4].map(r => calcRoundSummary(r));
+    const evaluated = roundsData.filter(d => d.hasData);
+    const passedCount = roundsData.filter(d => d.verdict === 'pass').length;
+    const overallAvg = evaluated.length > 0 ? evaluated.reduce((s, d) => s + d.grandAvg, 0) / evaluated.length : 0;
+
+    const fullName = `${state.meta.prefix}${state.meta.firstName} ${state.meta.lastName}`.trim();
+    $('t10_allRoundsCandidateTitle').textContent = fullName || 'ผู้รับการประเมิน';
+    $('t10_allRoundsSchoolSubtitle').textContent = `${state.meta.school || '-'} • ${state.meta.affiliation || '-'}`;
+    $('t10_allTableMetaLine').textContent = `ผู้รับการประเมิน: ${fullName || '-'} • ${state.meta.school || '-'} • ${state.meta.affiliation || '-'}`;
+    $('t10_allRoundsOverallAvg').textContent = fmt(overallAvg);
+    $('t10_allRoundsPassStatus').textContent = passedCount === 4 ? 'ผ่านครบทั้ง 4 รอบ ✓' : `ผ่านแล้ว ${passedCount}/4 รอบ`;
+
+    const cardsEl = $('t10_fourRoundCards');
+    cardsEl.innerHTML = roundsData.map(d => {
+      const dateStr = state.rounds[d.roundNum].date || 'ยังไม่ระบุวันที่';
+      const badgeHtml = !d.hasData
+        ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500">รอประเมิน</span>'
+        : d.verdict === 'pass'
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">✓ ผ่าน</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">✗ ไม่ผ่าน</span>';
+      return `
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-slate-900">ครั้งที่ ${d.roundNum}</span>
+              ${badgeHtml}
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(dateStr)} • เกณฑ์ ≥ ${d.threshold}%</div>
+            <div class="mt-3 flex items-baseline gap-1.5">
+              <span class="text-2xl font-bold font-display ${d.hasData ? 'text-blue-700' : 'text-slate-300'}">${d.hasData ? fmt(d.grandAvg) : '-'}</span>
+              <span class="text-xs text-slate-400">/ 100</span>
+            </div>
+            <div class="mt-1 text-xs text-slate-600 flex justify-between">
+              <span>ปฏิบัติตน: <strong>${d.hasData ? fmt(d.selfAvg) : '-'}</strong></span>
+              <span>ปฏิบัติงาน: <strong>${d.hasData ? fmt(d.workAvg) : '-'}</strong></span>
+            </div>
+          </div>
+          <button type="button" data-open-round="${d.roundNum}" class="t10-open-round-btn w-full py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition">
+            ${d.hasData ? 'ดู/แก้ไขรอบที่ ' + d.roundNum : 'เริ่มประเมินรอบที่ ' + d.roundNum}
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    cardsEl.querySelectorAll('.t10-open-round-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const r = Number(btn.dataset.openRound);
+        state.activeRound = r;
+        saveState();
+        updateHeaderAndBadges();
+        switchTab(roundsData[r - 1].hasData ? 'summary' : 'eval0');
+      });
+    });
+
+    const avgOf = vals => {
+      const valid = vals.filter(v => v !== null);
+      return valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : null;
+    };
+    const renderCell = val => val === null ? '<span class="text-slate-400">-</span>' : fmt(val);
+
+    let tbody = `
+      <tr class="bg-slate-50 font-bold">
+        <td class="border border-slate-200 p-2 text-center align-top" rowspan="8">๑</td>
+        <td class="border border-slate-200 p-2" colspan="7">ด้านการปฏิบัติตน</td>
+      </tr>
+    `;
+    EVALUATION_SCHEMA.filter(s => s.part === 1).forEach((sec, idx) => {
+      const vals = roundsData.map(d => d.hasData ? d.sectionRows[idx].avg : null);
+      tbody += `
+        <tr>
+          <td class="border border-slate-200 p-2">${sec.summaryCode} ${escapeHtml(sec.title)}</td>
+          <td class="border border-slate-200 p-2 text-center">${sec.maxScore}</td>
+          ${vals.map(v => `<td class="border border-slate-200 p-2 text-center">${renderCell(v)}</td>`).join('')}
+          <td class="border border-slate-200 p-2 text-center font-semibold bg-emerald-50/60">${renderCell(avgOf(vals))}</td>
+        </tr>
+      `;
+    });
+    const selfVals = roundsData.map(d => d.hasData ? d.selfAvg : null);
+    tbody += `
+      <tr class="bg-slate-100 font-bold">
+        <td class="border border-slate-200 p-2 text-center">รวมด้านการปฏิบัติตน</td>
+        <td class="border border-slate-200 p-2 text-center">40</td>
+        ${selfVals.map(v => `<td class="border border-slate-200 p-2 text-center">${renderCell(v)}</td>`).join('')}
+        <td class="border border-slate-200 p-2 text-center bg-emerald-100/70">${renderCell(avgOf(selfVals))}</td>
+      </tr>
+      <tr class="bg-slate-50 font-bold">
+        <td class="border border-slate-200 p-2 text-center align-top" rowspan="8">๒</td>
+        <td class="border border-slate-200 p-2" colspan="7">ด้านการปฏิบัติงาน</td>
+      </tr>
+    `;
+    EVALUATION_SCHEMA.filter(s => s.part === 2).forEach((sec, p2Idx) => {
+      const vals = roundsData.map(d => d.hasData ? d.sectionRows[p2Idx + 6].avg : null);
+      tbody += `
+        <tr>
+          <td class="border border-slate-200 p-2">${sec.summaryCode} ${escapeHtml(sec.title)}</td>
+          <td class="border border-slate-200 p-2 text-center">${sec.maxScore}</td>
+          ${vals.map(v => `<td class="border border-slate-200 p-2 text-center">${renderCell(v)}</td>`).join('')}
+          <td class="border border-slate-200 p-2 text-center font-semibold bg-emerald-50/60">${renderCell(avgOf(vals))}</td>
+        </tr>
+      `;
+    });
+    const workVals = roundsData.map(d => d.hasData ? d.workAvg : null);
+    const grandVals = roundsData.map(d => d.hasData ? d.grandAvg : null);
+    tbody += `
+      <tr class="bg-slate-100 font-bold">
+        <td class="border border-slate-200 p-2 text-center">รวมด้านการปฏิบัติงาน</td>
+        <td class="border border-slate-200 p-2 text-center">60</td>
+        ${workVals.map(v => `<td class="border border-slate-200 p-2 text-center">${renderCell(v)}</td>`).join('')}
+        <td class="border border-slate-200 p-2 text-center bg-emerald-100/70">${renderCell(avgOf(workVals))}</td>
+      </tr>
+      <tr class="bg-blue-900 text-white font-bold">
+        <td class="border border-slate-200 p-2.5 text-center" colspan="2">รวมผลการประเมิน</td>
+        <td class="border border-slate-200 p-2.5 text-center">100</td>
+        ${grandVals.map(v => `<td class="border border-slate-200 p-2.5 text-center">${renderCell(v)}</td>`).join('')}
+        <td class="border border-slate-200 p-2.5 text-center text-sm sm:text-base">${renderCell(avgOf(grandVals))}</td>
+      </tr>
+      <tr class="bg-slate-50 font-bold">
+        <td class="border border-slate-200 p-2 text-center" colspan="3">ผลการพิจารณา (ผ่าน / ไม่ผ่าน)</td>
+        ${roundsData.map(d => !d.hasData
+          ? '<td class="border border-slate-200 p-2 text-center text-slate-400">-</td>'
+          : (d.verdict === 'pass'
+            ? '<td class="border border-slate-200 p-2 text-center text-emerald-700">ผ่าน</td>'
+            : '<td class="border border-slate-200 p-2 text-center text-rose-700">ไม่ผ่าน</td>')).join('')}
+        <td class="border border-slate-200 p-2 text-center ${passedCount === 4 ? 'text-emerald-700' : 'text-slate-700'}">
+          ${passedCount === 4 ? 'ผ่านครบ 4 รอบ' : `ผ่าน ${passedCount}/4`}
+        </td>
+      </tr>
+    `;
+    $('t10_allRoundsTableBody').innerHTML = tbody;
+    $('t10_allRoundsConclusionText').textContent = passedCount === 4
+      ? 'สรุปผล: ผ่านการเตรียมความพร้อมและพัฒนาอย่างเข้มครบทั้ง 4 ครั้ง'
+      : `สถานะปัจจุบัน: ประเมินแล้ว ${evaluated.length}/4 รอบ (ผ่าน ${passedCount} รอบ)`;
+
+    ensureChartJs(() => {
+      const ctx = $('t10_fourRoundTrendChart');
+      if (!ctx || typeof window.Chart === 'undefined') return;
+      if (trendChartInstance) trendChartInstance.destroy();
+      trendChartInstance = new window.Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['ครั้งที่ 1 (≥60%)', 'ครั้งที่ 2 (≥60%)', 'ครั้งที่ 3 (≥70%)', 'ครั้งที่ 4 (≥70%)'],
+          datasets: [
+            { label: 'คะแนนรวมเฉลี่ย (เต็ม 100)', data: roundsData.map(d => d.hasData ? Number(d.grandAvg.toFixed(2)) : null), borderColor: '#1d4ed8', backgroundColor: 'rgba(29, 78, 216, 0.12)', fill: true, borderWidth: 3, pointRadius: 5, tension: 0.25, spanGaps: false },
+            { label: 'ด้านการปฏิบัติตน (ร้อยละ)', data: roundsData.map(d => d.hasData ? Number(((d.selfAvg / 40) * 100).toFixed(2)) : null), borderColor: '#059669', borderWidth: 2, pointRadius: 4, tension: 0.25, spanGaps: false },
+            { label: 'ด้านการปฏิบัติงาน (ร้อยละ)', data: roundsData.map(d => d.hasData ? Number(((d.workAvg / 60) * 100).toFixed(2)) : null), borderColor: '#0284c7', borderWidth: 2, pointRadius: 4, tension: 0.25, spanGaps: false },
+            { label: 'เกณฑ์ผ่านมาตรฐาน', data: [60, 60, 70, 70], borderColor: '#dc2626', borderDash: [6, 4], borderWidth: 2, pointRadius: 3, fill: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } },
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    });
+  }
+
+  function toThaiDigits(val) {
+    const thai = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+    return String(val ?? '').replace(/[0-9]/g, d => thai[Number(d)]);
+  }
+  function formatOfficialNum(n, useThai = true, forceTwoDecimals = true) {
+    const num = Number(n || 0);
+    const str = forceTwoDecimals ? num.toFixed(2) : String(Number(num.toFixed(2)));
+    return useThai ? toThaiDigits(str) : str;
+  }
+  function formatThaiDateParts(dateStr, useThai = true) {
+    const raw = (dateStr || '').trim();
+    if (!raw) return 'วันที่....เดือน.........พ.ศ.......';
+    const parts = raw.split(/\s+/);
+    if (parts.length >= 3) {
+      const d = useThai ? toThaiDigits(parts[0]) : parts[0];
+      const m = THAI_MONTH_SHORT[parts[1]] || parts[1];
+      const y = useThai ? toThaiDigits(parts.slice(2).join(' ')) : parts.slice(2).join(' ');
+      return `วันที่ ${d} เดือน ${m} พ.ศ. ${y}`;
+    }
+    return `วันที่ ${useThai ? toThaiDigits(raw) : raw}`;
+  }
+  function renderDottedBlock(text, lineCount = 7) {
+    const rows = Array.from({ length: lineCount }, () => '<div class="t10-a4-dotted-row"></div>').join('');
+    const cleanText = (text || '').trim();
+    return `<div class="t10-a4-dotted-lines">${rows}${cleanText ? `<div class="t10-a4-dotted-text">${escapeHtml(cleanText)}</div>` : ''}</div>`;
+  }
+
+  function buildOfficialA4Html(roundNum, useThai = true) {
+    const rObj = getRoundObj(roundNum);
+    const data = calcRoundSummary(roundNum);
+    const t = s => useThai ? toThaiDigits(s) : String(s ?? '');
+    const fn = n => formatOfficialNum(n, useThai, true);
+    const fInt = n => formatOfficialNum(n, useThai, false);
+
+    const firstName = state.meta.firstName || '........................................';
+    const lastName = state.meta.lastName || '........................................';
+    const school = state.meta.school || '....................................................';
+    const affiliation = state.meta.affiliation || '....................................................';
+    const dateText = rObj.date ? t(rObj.date) : '........................................';
+    const roundText = t(roundNum);
+    const prefixLabel = ['นาย', 'นาง', 'นางสาว'].map(p => state.meta.prefix === p
+      ? `<span style="font-weight:700;">${p}</span>`
+      : `<span style="text-decoration:line-through; color:#555;">${p}</span>`).join('/');
+
+    const part1Rows = data.sectionRows.filter(r => r.section.part === 1);
+    const part2Rows = data.sectionRows.filter(r => r.section.part === 2);
+
+    let tableRows = `
+      <tr>
+        <td rowspan="${part1Rows.length + 2}" style="text-align:center; vertical-align:top; font-weight:700;">${t(1)}</td>
+        <td style="font-weight:700;">ด้านการปฏิบัติตน</td>
+        <td></td><td></td><td></td><td></td><td></td>
+      </tr>
+    `;
+    part1Rows.forEach(r => {
+      tableRows += `<tr><td>${t(r.section.summaryCode)} ${escapeHtml(r.section.title)}</td><td style="text-align:center;">${fInt(r.section.maxScore)}</td><td style="text-align:center;">${fn(r.scores[0])}</td><td style="text-align:center;">${fn(r.scores[1])}</td><td style="text-align:center;">${fn(r.scores[2])}</td><td style="text-align:center;">${fn(r.avg)}</td></tr>`;
+    });
+    tableRows += `
+      <tr style="font-weight:700;"><td style="text-align:center;">รวม</td><td style="text-align:center;">${fInt(40)}</td><td style="text-align:center;">${fn(data.evalTotals[0].selfTotal)}</td><td style="text-align:center;">${fn(data.evalTotals[1].selfTotal)}</td><td style="text-align:center;">${fn(data.evalTotals[2].selfTotal)}</td><td style="text-align:center;">${fn(data.selfAvg)}</td></tr>
+      <tr><td rowspan="${part2Rows.length + 2}" style="text-align:center; vertical-align:top; font-weight:700;">${t(2)}</td><td style="font-weight:700;">ด้านการปฏิบัติงาน</td><td></td><td></td><td></td><td></td><td></td></tr>
+    `;
+    part2Rows.forEach(r => {
+      tableRows += `<tr><td>${t(r.section.summaryCode)} ${escapeHtml(r.section.title)}</td><td style="text-align:center;">${fInt(r.section.maxScore)}</td><td style="text-align:center;">${fn(r.scores[0])}</td><td style="text-align:center;">${fn(r.scores[1])}</td><td style="text-align:center;">${fn(r.scores[2])}</td><td style="text-align:center;">${fn(r.avg)}</td></tr>`;
+    });
+    tableRows += `
+      <tr style="font-weight:700;"><td style="text-align:center;">รวม</td><td style="text-align:center;">${fInt(60)}</td><td style="text-align:center;">${fn(data.evalTotals[0].workTotal)}</td><td style="text-align:center;">${fn(data.evalTotals[1].workTotal)}</td><td style="text-align:center;">${fn(data.evalTotals[2].workTotal)}</td><td style="text-align:center;">${fn(data.workAvg)}</td></tr>
+      <tr style="font-weight:700;"><td></td><td style="text-align:center;">รวมผลการประเมิน</td><td style="text-align:center;">${fInt(100)}</td><td style="text-align:center;">${fn(data.evalTotals[0].grandTotal)}</td><td style="text-align:center;">${fn(data.evalTotals[1].grandTotal)}</td><td style="text-align:center;">${fn(data.evalTotals[2].grandTotal)}</td><td style="text-align:center;">${fn(data.grandAvg)}</td></tr>
+    `;
+
+    const sigHtml = rObj.evaluators.map((ev, idx) => {
+      const dots = idx === 0 ? '...........' : '.............';
+      const posText = (ev.position || '').trim();
+      const posLine = posText ? (posText.startsWith('ตำแหน่ง') ? posText : `ตำแหน่ง ${posText}`) : 'ตำแหน่ง.............................';
+      const baseChars = posLine.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length;
+      let posFontPt = 16;
+      if (baseChars > 52) posFontPt = 12;
+      else if (baseChars > 42) posFontPt = 13;
+      else if (baseChars > 34) posFontPt = 14;
+      else if (baseChars > 26) posFontPt = 15;
+      return `
+        <div class="t10-a4-sig-col">
+          <div class="t10-a4-sig-line">(ลงชื่อ)${dots}${escapeHtml(ev.roleLabel)}</div>
+          <div class="t10-a4-sig-line">(${escapeHtml(ev.name) || '..............................'})</div>
+          <div class="t10-a4-sig-pos" style="font-size:${posFontPt}pt;" data-base-pt="${posFontPt}">${escapeHtml(posLine)}</div>
+          <div class="t10-a4-sig-date">${formatThaiDateParts(ev.date || rObj.date, useThai)}</div>
+        </div>
+      `;
+    }).join('');
+
+    const page1 = `
+      <div class="t10-a4-sheet shadow-lg">
+        <div style="text-align:center; margin-bottom:8px;">
+          <div class="t10-a4-title">แบบสรุปผลการประเมินการเตรียมความพร้อมและพัฒนาอย่างเข้ม ตำแหน่งครูผู้ช่วย</div>
+          <div class="t10-a4-meta-line">ครั้งที่ ${roundText} &nbsp; วันที่ ${dateText}</div>
+          <div class="t10-a4-meta-line">ชื่อผู้รับการประเมิน (${prefixLabel}) ${escapeHtml(firstName)} &nbsp; สกุล ${escapeHtml(lastName)}</div>
+          <div class="t10-a4-meta-line">สถานศึกษา ${escapeHtml(school)} &nbsp; สังกัด${escapeHtml(affiliation)}</div>
+        </div>
+        <table class="t10-a4-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width:6%; text-align:center;">ที่</th>
+              <th rowspan="2" style="width:45%; text-align:center;">รายการประเมิน</th>
+              <th rowspan="2" style="width:9%; text-align:center;">คะแนน<br>เต็ม</th>
+              <th colspan="3" style="width:30%; text-align:center;">กรรมการ</th>
+              <th rowspan="2" style="width:10%; text-align:center;">คะแนน<br>เฉลี่ย</th>
+            </tr>
+            <tr>
+              <th style="width:10%; text-align:center;">คนที่ ${t(1)}</th>
+              <th style="width:10%; text-align:center;">คนที่ ${t(2)}</th>
+              <th style="width:10%; text-align:center;">คนที่ ${t(3)}</th>
+            </tr>
+          </thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+        <div style="margin-top:14px; font-size:16pt; line-height:1.3;">
+          <div style="font-weight:700; margin-bottom:6px;">ความเห็นของคณะกรรมการประเมิน</div>
+          <div style="display:flex; align-items:center; gap:40px; padding-left:12px;">
+            <span><span class="t10-a4-checkbox">${data.verdict === 'pass' ? '✓' : '&nbsp;'}</span>ผ่าน</span>
+            <span><span class="t10-a4-checkbox">${data.verdict === 'fail' ? '✓' : '&nbsp;'}</span>ไม่ผ่าน</span>
+          </div>
+        </div>
+        <div class="t10-a4-sig-grid">${sigHtml}</div>
+      </div>
+    `;
+
+    const page2 = `
+      <div class="t10-a4-sheet shadow-lg">
+        <div style="text-align:center; margin-bottom:18px;">
+          <div class="t10-a4-title">สรุปข้อสังเกต ข้อเสนอแนะ จุดเด่น และจุดที่ควรพัฒนา</div>
+          <div class="t10-a4-meta-line">ในการประเมิน ครั้งที่ ${roundText} &nbsp; วันที่ ${dateText}</div>
+        </div>
+        <div style="font-size:16pt;">
+          <div style="font-weight:700;">${t(1)}. ข้อเสนอแนะ</div>
+          ${renderDottedBlock(rObj.summary.suggestion, 7)}
+          <div style="font-weight:700;">${t(2)}. จุดเด่น</div>
+          ${renderDottedBlock(rObj.summary.strength, 7)}
+          <div style="font-weight:700;">${t(3)}. จุดที่ควรพัฒนา</div>
+          ${renderDottedBlock(rObj.summary.improve, 7)}
+        </div>
+      </div>
+    `;
+    return page1 + page2;
+  }
+
+  function buildAllRoundsA4Html(useThai = true) {
+    const roundsData = [1, 2, 3, 4].map(r => calcRoundSummary(r));
+    const t = s => useThai ? toThaiDigits(s) : String(s ?? '');
+    const fn = n => formatOfficialNum(n, useThai, true);
+    const fInt = n => formatOfficialNum(n, useThai, false);
+    const avgOf = vals => {
+      const valid = vals.filter(v => v !== null);
+      return valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : null;
+    };
+    const cell = v => v === null ? '-' : fn(v);
+    const fullName = `${state.meta.prefix}${state.meta.firstName} ${state.meta.lastName}`.trim();
+
+    let rows = `<tr><td rowspan="8" style="text-align:center; vertical-align:top; font-weight:700;">${t(1)}</td><td style="font-weight:700;">ด้านการปฏิบัติตน</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+    EVALUATION_SCHEMA.filter(s => s.part === 1).forEach((sec, idx) => {
+      const vals = roundsData.map(d => d.hasData ? d.sectionRows[idx].avg : null);
+      rows += `<tr><td>${t(sec.summaryCode)} ${escapeHtml(sec.title)}</td><td style="text-align:center;">${fInt(sec.maxScore)}</td>${vals.map(v => `<td style="text-align:center;">${cell(v)}</td>`).join('')}<td style="text-align:center; font-weight:700;">${cell(avgOf(vals))}</td></tr>`;
+    });
+    const selfVals = roundsData.map(d => d.hasData ? d.selfAvg : null);
+    rows += `<tr style="font-weight:700;"><td style="text-align:center;">รวมด้านการปฏิบัติตน</td><td style="text-align:center;">${fInt(40)}</td>${selfVals.map(v => `<td style="text-align:center;">${cell(v)}</td>`).join('')}<td style="text-align:center;">${cell(avgOf(selfVals))}</td></tr>`;
+    rows += `<tr><td rowspan="8" style="text-align:center; vertical-align:top; font-weight:700;">${t(2)}</td><td style="font-weight:700;">ด้านการปฏิบัติงาน</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+    EVALUATION_SCHEMA.filter(s => s.part === 2).forEach((sec, idx) => {
+      const vals = roundsData.map(d => d.hasData ? d.sectionRows[idx + 6].avg : null);
+      rows += `<tr><td>${t(sec.summaryCode)} ${escapeHtml(sec.title)}</td><td style="text-align:center;">${fInt(sec.maxScore)}</td>${vals.map(v => `<td style="text-align:center;">${cell(v)}</td>`).join('')}<td style="text-align:center; font-weight:700;">${cell(avgOf(vals))}</td></tr>`;
+    });
+    const workVals = roundsData.map(d => d.hasData ? d.workAvg : null);
+    const grandVals = roundsData.map(d => d.hasData ? d.grandAvg : null);
+    const passedCount = roundsData.filter(d => d.verdict === 'pass').length;
+    rows += `
+      <tr style="font-weight:700;"><td style="text-align:center;">รวมด้านการปฏิบัติงาน</td><td style="text-align:center;">${fInt(60)}</td>${workVals.map(v => `<td style="text-align:center;">${cell(v)}</td>`).join('')}<td style="text-align:center;">${cell(avgOf(workVals))}</td></tr>
+      <tr style="font-weight:700;"><td></td><td style="text-align:center;">รวมผลการประเมิน</td><td style="text-align:center;">${fInt(100)}</td>${grandVals.map(v => `<td style="text-align:center;">${cell(v)}</td>`).join('')}<td style="text-align:center;">${cell(avgOf(grandVals))}</td></tr>
+      <tr style="font-weight:700;"><td colspan="3" style="text-align:center;">ผลการพิจารณา</td>${roundsData.map(d => `<td style="text-align:center;">${!d.hasData ? '-' : (d.verdict === 'pass' ? 'ผ่าน' : 'ไม่ผ่าน')}</td>`).join('')}<td style="text-align:center;">${passedCount === 4 ? 'ผ่านครบ ๔ รอบ' : `ผ่าน ${t(passedCount)}/${t(4)}`}</td></tr>
+    `;
+
+    return `
+      <div class="t10-a4-sheet shadow-lg">
+        <div style="text-align:center; margin-bottom:10px;">
+          <div class="t10-a4-title">สรุปผลการประเมินการเตรียมความพร้อมและพัฒนาอย่างเข้ม ตำแหน่งครูผู้ช่วย (รวมทั้ง ๔ ครั้ง)</div>
+          <div class="t10-a4-meta-line">ผู้รับการประเมิน ${escapeHtml(fullName)} &nbsp; สถานศึกษา ${escapeHtml(state.meta.school)}</div>
+          <div class="t10-a4-meta-line">สังกัด${escapeHtml(state.meta.affiliation)}</div>
+        </div>
+        <table class="t10-a4-table">
+          <thead>
+            <tr>
+              <th style="width:5%; text-align:center;">ที่</th>
+              <th style="width:39%; text-align:center;">รายการประเมิน</th>
+              <th style="width:8%; text-align:center;">เต็ม</th>
+              <th style="width:9.5%; text-align:center;">ครั้งที่ ${t(1)}</th>
+              <th style="width:9.5%; text-align:center;">ครั้งที่ ${t(2)}</th>
+              <th style="width:9.5%; text-align:center;">ครั้งที่ ${t(3)}</th>
+              <th style="width:9.5%; text-align:center;">ครั้งที่ ${t(4)}</th>
+              <th style="width:10%; text-align:center;">เฉลี่ย</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div style="margin-top:16px; font-size:12pt;">
+          หมายเหตุ: เกณฑ์การผ่านการประเมิน ครั้งที่ ${t(1)}–${t(2)} ไม่ต่ำกว่าร้อยละ ${t(60)} และครั้งที่ ${t(3)}–${t(4)} ไม่ต่ำกว่าร้อยละ ${t(70)}
+        </div>
+      </div>
+    `;
+  }
+
+  function fitSignaturePositions(rootEl) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll('.t10-a4-sig-pos').forEach(el => {
+      let pt = parseFloat(el.dataset.basePt) || 16;
+      el.style.fontSize = pt + 'pt';
+      let lh = parseFloat(window.getComputedStyle(el).lineHeight) || (pt * 1.25 * 1.333);
+      while (pt > 10 && el.scrollHeight > Math.ceil(lh * 2.2)) {
+        pt -= 0.5;
+        el.style.fontSize = pt + 'pt';
+        lh = parseFloat(window.getComputedStyle(el).lineHeight) || (pt * 1.25 * 1.333);
+      }
+    });
+  }
+
+  function renderPreviewContent() {
+    const useThai = $('t10_chkThaiDigitsPrint').checked;
+    const htmlStr = currentPreviewMode === 'allrounds' ? buildAllRoundsA4Html(useThai) : buildOfficialA4Html(state.activeRound, useThai);
+    const previewEl = $('t10_previewModalSheets');
+    const printEl = $('t10_officialPrintArea');
+    previewEl.innerHTML = htmlStr;
+    printEl.innerHTML = htmlStr;
+    requestAnimationFrame(() => fitSignaturePositions(previewEl));
+  }
+
+  function openPrintPreview(mode = 'round') {
+    currentPreviewMode = mode;
+    $('t10_previewModalTitle').textContent = mode === 'allrounds'
+      ? 'ตัวอย่างก่อนพิมพ์: ตารางสรุปรวมทั้ง 4 รอบ (ขนาด A4 แนวตั้ง)'
+      : `ตัวอย่างก่อนพิมพ์: แบบสรุปผลการประเมิน รอบที่ ${state.activeRound} (A4 แนวตั้ง หน้า–หลัง)`;
+    renderPreviewContent();
+    const modal = $('t10_printPreviewModal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function triggerOfficialPrint(mode = 'round') {
+    currentPreviewMode = mode;
+    const useThai = $('t10_chkThaiDigitsPrint').checked;
+    const htmlStr = mode === 'allrounds' ? buildAllRoundsA4Html(useThai) : buildOfficialA4Html(state.activeRound, useThai);
+    const printEl = $('t10_officialPrintArea');
+    printEl.innerHTML = htmlStr;
+    document.body.classList.add('t10-print-official-a4');
+    requestAnimationFrame(() => {
+      fitSignaturePositions(printEl);
+      setTimeout(() => window.print(), 120);
+    });
+  }
+
+  function downloadCsv(rows, filename) {
+    const csvContent = '\uFEFF' + rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('ส่งออกไฟล์ CSV เรียบร้อยแล้ว', 'success');
+  }
+
+  function tab10MountModalsToBody() {
+    const root = $('tab10EvalRoot');
+    if (!root) return;
+    ['t10_confirmModal', 't10_printPreviewModal', 't10_firebaseModal', 't10_officialPrintArea', 't10_toastContainer'].forEach(id => {
+      const fresh = root.querySelector('#' + id);
+      if (fresh) {
+        document.querySelectorAll('body > #' + id).forEach(oldEl => oldEl.remove());
+        document.body.appendChild(fresh);
+      }
+    });
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('#tab10EvalRoot .t10-round-pill').forEach(btn => {
+      btn.addEventListener('click', () => selectRound(Number(btn.dataset.t10RoundPick)));
+    });
+    document.querySelectorAll('#tab10EvalRoot .t10-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.t10Tab));
+    });
+
+    $('t10_metaRound').addEventListener('change', e => selectRound(Number(e.target.value)));
+    $('t10_metaDate').addEventListener('input', e => {
+      getRoundObj().date = e.target.value;
+      saveState(`date:${state.activeRound}`);
+    });
+
+    [
+      ['t10_metaPrefix', 'prefix'], ['t10_metaFirstName', 'firstName'], ['t10_metaLastName', 'lastName'],
+      ['t10_metaSchool', 'school'], ['t10_metaAffiliation', 'affiliation']
+    ].forEach(([id, key]) => {
+      $(id).addEventListener('input', e => {
+        state.meta[key] = e.target.value;
+        saveState('meta');
+        updateHeaderAndBadges();
+      });
+    });
+
+    $('t10_btnCopyCommitteeAll').addEventListener('click', () => {
+      const src = getRoundObj().evaluators;
+      [1, 2, 3, 4].forEach(r => [0, 1, 2].forEach(i => {
+        state.rounds[r].evaluators[i].name = src[i].name;
+        state.rounds[r].evaluators[i].position = src[i].position;
+      }));
+      saveState('full');
+      showToast('คัดลอกรายชื่อคณะกรรมการไปยังครบทั้ง 4 รอบแล้ว', 'success');
+    });
+
+    $('t10_btnGoEval0').addEventListener('click', () => switchTab('eval0'));
+
+    document.querySelectorAll('#tab10EvalRoot .t10-quick-all-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!state.activeTab.startsWith('eval')) return;
+        const idx = parseInt(state.activeTab.replace('eval', ''), 10);
+        const val = Number(btn.dataset.t10QuickAll);
+        const evObj = getRoundObj().evaluators[idx];
+        evObj.sectionOverrides = {};
+        EVALUATION_SCHEMA.forEach(sec => sec.items.forEach(it => { evObj.scores[it.id] = val; }));
+        saveState(`eval:${state.activeRound}:${idx}`);
+        renderEvaluatorTab(idx);
+        updateHeaderAndBadges();
+        showToast(`กำหนดระดับ ${val} ครบทั้ง 55 ข้อให้กรรมการคนที่ ${idx + 1} (รอบที่ ${state.activeRound}) แล้ว`, 'info');
+      });
+    });
+
+    $('t10_btnClearOverridesEval').addEventListener('click', () => {
+      if (!state.activeTab.startsWith('eval')) return;
+      const idx = parseInt(state.activeTab.replace('eval', ''), 10);
+      openConfirmModal(`ล้างคะแนนเอกสารเดิมของกรรมการคนที่ ${idx + 1}`, 'ต้องการล้างคะแนนที่นำเข้าจากเอกสารเดิม เพื่อประเมินรายข้อย่อยใหม่ใช่หรือไม่?', () => {
+        getRoundObj().evaluators[idx].sectionOverrides = {};
+        saveState(`eval:${state.activeRound}:${idx}`);
+        renderEvaluatorTab(idx);
+        updateHeaderAndBadges();
+        showToast('ล้างคะแนนเอกสารเดิมเรียบร้อยแล้ว', 'warning');
+      });
+    });
+
+    $('t10_btnClearEval').addEventListener('click', () => {
+      if (!state.activeTab.startsWith('eval')) return;
+      const idx = parseInt(state.activeTab.replace('eval', ''), 10);
+      openConfirmModal(`ล้างคะแนนกรรมการคนที่ ${idx + 1} (รอบที่ ${state.activeRound})`, 'ต้องการล้างคะแนนประเมินทั้งหมดของกรรมการท่านนี้ในรอบนี้ใช่หรือไม่?', () => {
+        getRoundObj().evaluators[idx].scores = {};
+        getRoundObj().evaluators[idx].sectionOverrides = {};
+        saveState(`eval:${state.activeRound}:${idx}`);
+        renderEvaluatorTab(idx);
+        updateHeaderAndBadges();
+        showToast(`ล้างคะแนนกรรมการคนที่ ${idx + 1} เรียบร้อยแล้ว`, 'warning');
+      });
+    });
+
+    document.querySelectorAll('#tab10EvalRoot .t10-jump-part-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = $(btn.dataset.t10Jump === 'notes' ? 't10_evalNotesAnchor' : `t10_anchor-${btn.dataset.t10Jump}`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    [['t10_evalNoteSuggestion', 'suggestion'], ['t10_evalNoteStrength', 'strength'], ['t10_evalNoteImprove', 'improve']].forEach(([id, key]) => {
+      $(id).addEventListener('input', e => {
+        if (!state.activeTab.startsWith('eval')) return;
+        const idx = parseInt(state.activeTab.replace('eval', ''), 10);
+        getRoundObj().evaluators[idx].notes[key] = e.target.value;
+        saveState(`eval:${state.activeRound}:${idx}`);
+      });
+    });
+
+    $('t10_btnPrevEvalTab').addEventListener('click', () => {
+      if (state.activeTab === 'eval0') switchTab('info');
+      else if (state.activeTab === 'eval1') switchTab('eval0');
+      else if (state.activeTab === 'eval2') switchTab('eval1');
+    });
+    $('t10_btnNextEvalTab').addEventListener('click', () => {
+      if (state.activeTab === 'eval0') switchTab('eval1');
+      else if (state.activeTab === 'eval1') switchTab('eval2');
+      else if (state.activeTab === 'eval2') switchTab('summary');
+    });
+
+    $('t10_verdictPass').addEventListener('change', () => {
+      getRoundObj().summary.verdictMode = 'manual';
+      getRoundObj().summary.manualVerdict = 'pass';
+      saveState(`summary:${state.activeRound}`);
+      updateHeaderAndBadges();
+      renderSummaryTab();
+    });
+    $('t10_verdictFail').addEventListener('change', () => {
+      getRoundObj().summary.verdictMode = 'manual';
+      getRoundObj().summary.manualVerdict = 'fail';
+      saveState(`summary:${state.activeRound}`);
+      updateHeaderAndBadges();
+      renderSummaryTab();
+    });
+    $('t10_btnAutoVerdict').addEventListener('click', () => {
+      getRoundObj().summary.verdictMode = 'auto';
+      saveState(`summary:${state.activeRound}`);
+      updateHeaderAndBadges();
+      renderSummaryTab();
+      showToast('ปรับผลการพิจารณาตามเกณฑ์อัตโนมัติแล้ว', 'info');
+    });
+
+    [['t10_finalSuggestion', 'suggestion'], ['t10_finalStrength', 'strength'], ['t10_finalImprove', 'improve']].forEach(([id, key]) => {
+      $(id).addEventListener('input', e => {
+        getRoundObj().summary[key] = e.target.value;
+        saveState(`summary:${state.activeRound}`);
+      });
+    });
+
+    $('t10_btnMergeNotes').addEventListener('click', () => {
+      const rObj = getRoundObj();
+      const joinField = f => rObj.evaluators.map((ev, i) => {
+        const tx = (ev.notes[f] || '').trim();
+        return tx ? `• กรรมการคนที่ ${i + 1} (${ev.name || ev.roleLabel}): ${tx}` : '';
+      }).filter(Boolean).join('\n');
+      rObj.summary.suggestion = joinField('suggestion');
+      rObj.summary.strength = joinField('strength');
+      rObj.summary.improve = joinField('improve');
+      saveState(`summary:${state.activeRound}`);
+      $('t10_finalSuggestion').value = rObj.summary.suggestion;
+      $('t10_finalStrength').value = rObj.summary.strength;
+      $('t10_finalImprove').value = rObj.summary.improve;
+      showToast('รวบรวมบันทึกจากกรรมการทั้ง 3 ท่านเรียบร้อยแล้ว', 'success');
+    });
+
+    $('t10_btnLoadDemo').addEventListener('click', () => {
+      const roundDates = { 2: '20 ธันวาคม 2568', 3: '20 มิถุนายน 2569', 4: '20 ธันวาคม 2569' };
+      const roundPatterns = {
+        2: [[4, 3, 4, 4, 3, 4], [4, 4, 3, 4, 4, 3], [4, 3, 4, 3, 4, 4]],
+        3: [[4, 4, 4, 3, 4, 4], [4, 4, 4, 4, 3, 4], [4, 4, 3, 4, 4, 4]],
+        4: [[4, 4, 4, 4, 4, 3], [4, 4, 4, 4, 4, 4], [4, 4, 4, 4, 3, 4]]
+      };
+      [2, 3, 4].forEach(r => {
+        const rObj = state.rounds[r];
+        rObj.date = roundDates[r];
+        [0, 1, 2].forEach(evIdx => {
+          rObj.evaluators[evIdx].date = roundDates[r];
+          rObj.evaluators[evIdx].sectionOverrides = {};
+          let c = 0;
+          EVALUATION_SCHEMA.forEach(sec => {
+            sec.items.forEach(item => { rObj.evaluators[evIdx].scores[item.id] = roundPatterns[r][evIdx][c++ % 6]; });
+            rObj.evaluators[evIdx].evidences[sec.id] = [0, 1];
+          });
+        });
+        rObj.summary.verdictMode = 'auto';
+      });
+      saveState('full');
+      updateHeaderAndBadges();
+      switchTab('allrounds');
+      showToast('เติมข้อมูลตัวอย่างรอบที่ 2–4 เรียบร้อยแล้ว (คงข้อมูลจริงรอบที่ 1 ไว้ครบถ้วน)', 'success');
+    });
+
+    $('t10_btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ประเมินครูผู้ช่วย_4รอบ${state.meta.firstName ? '_' + state.meta.firstName : ''}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์สำรอง JSON (ครบทั้ง 4 รอบ) เรียบร้อยแล้ว', 'success');
+    });
+
+    $('t10_inputImportJson').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (parsed && parsed.meta && parsed.rounds && (parsed.rounds[1] || parsed.rounds.r1)) {
+            state = normalizeState(parsed);
+            saveState('full');
+            updateHeaderAndBadges();
+            switchTab(state.activeTab || 'summary');
+            showToast('นำเข้าข้อมูล JSON (4 รอบ) เรียบร้อยแล้ว', 'success');
+          } else showToast('รูปแบบไฟล์ JSON ไม่ถูกต้อง', 'error');
+        } catch (err) { showToast('ไม่สามารถอ่านไฟล์ JSON ได้', 'error'); }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    $('t10_btnExportCsv').addEventListener('click', () => {
+      const rNum = state.activeRound, rObj = getRoundObj(rNum), data = calcRoundSummary(rNum);
+      const rows = [
+        ['แบบสรุปผลการประเมินการเตรียมความพร้อมและพัฒนาอย่างเข้ม ตำแหน่งครูผู้ช่วย'],
+        ['ครั้งที่', rNum, 'วันที่', rObj.date],
+        ['ชื่อผู้รับการประเมิน', `${state.meta.prefix}${state.meta.firstName} ${state.meta.lastName}`.trim(), 'สถานศึกษา', state.meta.school, 'สังกัด', state.meta.affiliation],
+        [],
+        ['ข้อ', 'รายการประเมิน', 'คะแนนเต็ม', 'กรรมการคนที่ 1', 'กรรมการคนที่ 2', 'กรรมการคนที่ 3', 'คะแนนเฉลี่ย', 'ร้อยละ']
+      ];
+      data.sectionRows.forEach(r => rows.push([r.section.summaryCode, r.section.title, r.section.maxScore, fmt(r.scores[0]), fmt(r.scores[1]), fmt(r.scores[2]), fmt(r.avg), fmt((r.avg / r.section.maxScore) * 100) + '%']));
+      rows.push(['รวม 1', 'รวมด้านการปฏิบัติตน', 40, fmt(data.evalTotals[0].selfTotal), fmt(data.evalTotals[1].selfTotal), fmt(data.evalTotals[2].selfTotal), fmt(data.selfAvg), fmt((data.selfAvg / 40) * 100) + '%']);
+      rows.push(['รวม 2', 'รวมด้านการปฏิบัติงาน', 60, fmt(data.evalTotals[0].workTotal), fmt(data.evalTotals[1].workTotal), fmt(data.evalTotals[2].workTotal), fmt(data.workAvg), fmt((data.workAvg / 60) * 100) + '%']);
+      rows.push(['รวมทั้งหมด', 'รวมผลการประเมิน', 100, fmt(data.evalTotals[0].grandTotal), fmt(data.evalTotals[1].grandTotal), fmt(data.evalTotals[2].grandTotal), fmt(data.grandAvg), fmt(data.grandAvg) + '%']);
+      downloadCsv(rows, `สรุปผลประเมินครูผู้ช่วย_รอบที่${rNum}.csv`);
+    });
+
+    $('t10_btnExportAllCsv').addEventListener('click', () => {
+      const roundsData = [1, 2, 3, 4].map(r => calcRoundSummary(r));
+      const avgOf = vals => { const v = vals.filter(x => x !== null); return v.length ? fmt(v.reduce((a, b) => a + b, 0) / v.length) : '-'; };
+      const rows = [
+        ['ตารางสรุปผลการประเมินการเตรียมความพร้อมและพัฒนาอย่างเข้ม ตำแหน่งครูผู้ช่วย (รวมทั้ง 4 รอบ)'],
+        ['ชื่อผู้รับการประเมิน', `${state.meta.prefix}${state.meta.firstName} ${state.meta.lastName}`.trim(), 'สถานศึกษา', state.meta.school, 'สังกัด', state.meta.affiliation],
+        [],
+        ['ข้อ', 'รายการประเมิน', 'คะแนนเต็ม', 'ครั้งที่ 1', 'ครั้งที่ 2', 'ครั้งที่ 3', 'ครั้งที่ 4', 'ค่าเฉลี่ยรวม']
+      ];
+      EVALUATION_SCHEMA.forEach((sec, idx) => {
+        const vals = roundsData.map(d => d.hasData ? d.sectionRows[idx].avg : null);
+        rows.push([sec.summaryCode, sec.title, sec.maxScore, ...vals.map(v => v === null ? '-' : fmt(v)), avgOf(vals)]);
+      });
+      const sV = roundsData.map(d => d.hasData ? d.selfAvg : null);
+      const wV = roundsData.map(d => d.hasData ? d.workAvg : null);
+      const gV = roundsData.map(d => d.hasData ? d.grandAvg : null);
+      rows.push(['รวม 1', 'รวมด้านการปฏิบัติตน', 40, ...sV.map(v => v === null ? '-' : fmt(v)), avgOf(sV)]);
+      rows.push(['รวม 2', 'รวมด้านการปฏิบัติงาน', 60, ...wV.map(v => v === null ? '-' : fmt(v)), avgOf(wV)]);
+      rows.push(['รวมทั้งหมด', 'รวมผลการประเมิน', 100, ...gV.map(v => v === null ? '-' : fmt(v)), avgOf(gV)]);
+      downloadCsv(rows, 'สรุปผลประเมินครูผู้ช่วย_รวม4รอบ.csv');
+    });
+
+    $('t10_chkThaiDigitsPrint').addEventListener('change', renderPreviewContent);
+    $('t10_btnPreviewA4').addEventListener('click', () => openPrintPreview(state.activeTab === 'allrounds' ? 'allrounds' : 'round'));
+    $('t10_btnPrintOfficial').addEventListener('click', () => triggerOfficialPrint(state.activeTab === 'allrounds' ? 'allrounds' : 'round'));
+    $('t10_btnPrintFromPreview').addEventListener('click', () => triggerOfficialPrint(currentPreviewMode));
+    $('t10_btnClosePreview').addEventListener('click', () => {
+      const m = $('t10_printPreviewModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+    $('t10_btnPrintAllRoundsA4').addEventListener('click', () => openPrintPreview('allrounds'));
+
+    if (!window.__t10GlobalListenersBound) {
+      window.__t10GlobalListenersBound = true;
+      window.addEventListener('afterprint', () => document.body.classList.remove('t10-print-official-a4'));
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          const pm = $('t10_printPreviewModal');
+          if (pm && !pm.classList.contains('hidden')) { pm.classList.add('hidden'); pm.classList.remove('flex'); }
+          const fm = $('t10_firebaseModal');
+          if (fm && !fm.classList.contains('hidden')) { fm.classList.add('hidden'); fm.classList.remove('flex'); }
+          closeConfirmModal();
+        }
+      });
+    }
+
+    $('t10_btnResetAll').addEventListener('click', () => {
+      openConfirmModal('รีเซ็ตกลับค่าเริ่มต้น', 'ต้องการล้างข้อมูลรอบที่ 2–4 และคืนค่าข้อมูลจริงของรอบที่ 1 (วันที่ 20 มิถุนายน 2568) ใช่หรือไม่?', () => {
+        state = createInitialState();
+        saveState('full');
+        updateHeaderAndBadges();
+        switchTab('summary');
+        showToast('คืนค่าเริ่มต้น (พร้อมข้อมูลรอบที่ 1) เรียบร้อยแล้ว', 'warning');
+      });
+    });
+
+    $('t10_modalCancel').addEventListener('click', closeConfirmModal);
+    $('t10_modalConfirm').addEventListener('click', () => {
+      if (typeof pendingModalCallback === 'function') pendingModalCallback();
+      closeConfirmModal();
+    });
+
+    const openFbModal = () => {
+      $('t10_inputFbUrl').value = fbConfig.url || '';
+      $('t10_inputFbRoom').value = fbConfig.room || DEFAULT_FIREBASE_ROOM;
+      $('t10_fbConnectedBox').classList.toggle('hidden', !isFbEnabled());
+      updateFbErrorBox();
+      const m = $('t10_firebaseModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+    const closeFbModal = () => {
+      const m = $('t10_firebaseModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+    $('t10_btnFirebaseConfig').addEventListener('click', openFbModal);
+    $('t10_btnCloseFbModal').addEventListener('click', closeFbModal);
+    $('t10_btnFbCancel').addEventListener('click', closeFbModal);
+    $('t10_btnFbConnect').addEventListener('click', async () => {
+      const url = $('t10_inputFbUrl').value.trim();
+      const room = $('t10_inputFbRoom').value.trim();
+      if (!url || !url.startsWith('https://')) {
+        showToast('กรุณากรอก Firebase Database URL ที่ขึ้นต้นด้วย https://', 'warning');
+        return;
+      }
+      saveFbConfig(url, room);
+      const ok = await fbPullState(true);
+      if (ok) {
+        startFbPolling();
+        $('t10_fbConnectedBox').classList.remove('hidden');
+      }
+    });
+    $('t10_btnFbDisconnect').addEventListener('click', () => {
+      saveFbConfig('', fbConfig.room);
+      if (window.__t10FbPollTimer) { clearInterval(window.__t10FbPollTimer); window.__t10FbPollTimer = null; }
+      updateFbStatusUI('offline');
+      closeFbModal();
+      showToast('ตัดการเชื่อมต่อ Firebase แล้ว (กลับไปบันทึกบนเครื่องนี้)', 'info');
+    });
+    $('t10_btnFbPushAll').addEventListener('click', () => fbPushFullState(true));
+    $('t10_btnFbPullNow').addEventListener('click', () => fbPullState(true));
+    $('t10_btnFbCopyShareLink').addEventListener('click', () => {
+      if (!isFbEnabled()) return;
+      const shareUrl = `${window.location.origin + window.location.pathname}?db=${encodeURIComponent(fbConfig.url)}&room=${encodeURIComponent(fbConfig.room)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => showToast('คัดลอกลิงก์แชร์ให้กรรมการแล้ว ส่งเข้า LINE ได้เลย', 'success')).catch(() => fallbackCopy(shareUrl));
+      } else fallbackCopy(shareUrl);
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('คัดลอกลิงก์แชร์ให้กรรมการแล้ว', 'success'); }
+      catch (e) { showToast('ไม่สามารถคัดลอกอัตโนมัติได้', 'warning'); }
+      ta.remove();
+    }
+  }
+
+  async function initTab10Eval() {
+    tab10MountModalsToBody();
+    bindEvents();
+    updateHeaderAndBadges();
+    switchTab(state.activeTab || 'summary');
+
+    if (window.DPAS && typeof window.DPAS.loadDoc === 'function') {
+      try {
+        const saved = await window.DPAS.loadDoc('tab10_assistant_eval', null);
+        if (saved && saved.meta && saved.rounds && (!localUpdatedAt || Number(saved.updatedAt || 0) > localUpdatedAt)) {
+          state = normalizeState(saved);
+          localUpdatedAt = Number(saved.updatedAt || Date.now());
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          updateHeaderAndBadges();
+          switchTab(state.activeTab || 'summary');
+        }
+      } catch (e) {}
+    }
+
+    startFbPolling();
+  }
+
+  window.initTab10Eval = initTab10Eval;
+  initTab10Eval();
+})();
+</script>
