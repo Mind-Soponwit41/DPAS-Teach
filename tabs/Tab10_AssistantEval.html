@@ -2662,6 +2662,8 @@
   }
 
   function triggerOfficialPrint(mode = 'round') {
+    if (window.__t10IsPrinting) return;
+    window.__t10IsPrinting = true;
     currentPreviewMode = mode;
     const useThai = $('t10_chkThaiDigitsPrint').checked;
     const htmlStr = mode === 'allrounds' ? buildAllRoundsA4Html(useThai) : buildOfficialA4Html(state.activeRound, useThai);
@@ -2670,7 +2672,16 @@
     document.body.classList.add('t10-print-official-a4');
     requestAnimationFrame(() => {
       fitSignaturePositions(printEl);
-      setTimeout(() => window.print(), 120);
+      setTimeout(() => {
+        try {
+          window.print();
+        } finally {
+          setTimeout(() => {
+            window.__t10IsPrinting = false;
+            document.body.classList.remove('t10-print-official-a4');
+          }, 300);
+        }
+      }, 120);
     });
   }
 
@@ -2699,6 +2710,9 @@
   }
 
   function bindEvents() {
+    const root = $('tab10EvalRoot');
+    if (root && root.dataset.t10Bound === '1') return;
+    if (root) root.dataset.t10Bound = '1';
     document.querySelectorAll('#tab10EvalRoot .t10-round-pill').forEach(btn => {
       btn.addEventListener('click', () => selectRound(Number(btn.dataset.t10RoundPick)));
     });
@@ -2956,7 +2970,7 @@
 
     if (!window.__t10GlobalListenersBound) {
       window.__t10GlobalListenersBound = true;
-      window.addEventListener('afterprint', () => document.body.classList.remove('t10-print-official-a4'));
+      window.addEventListener('afterprint', () => { window.__t10IsPrinting = false; document.body.classList.remove('t10-print-official-a4'); });
       window.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           const pm = $('t10_printPreviewModal');
@@ -3046,6 +3060,9 @@
   }
 
   async function initTab10Eval() {
+    const root = $('tab10EvalRoot');
+    if (root && root.dataset.t10Init === '1') return;
+    if (root) root.dataset.t10Init = '1';
     tab10MountModalsToBody();
     bindEvents();
     updateHeaderAndBadges();
