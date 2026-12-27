@@ -83,7 +83,10 @@
           </div>
           <div class="py-2 grid grid-cols-1 sm:grid-cols-3 gap-1">
             <dt class="text-slate-500 font-medium">วันบรรจุรับราชการ</dt>
-            <dd class="sm:col-span-2 text-slate-800"><span class="editable-content" id="tab1_appointDate">20 ธันวาคม 2567 (อายุราชการ 1 ปี 8 เดือน)</span></dd>
+            <dd class="sm:col-span-2 text-slate-800 flex flex-wrap items-center gap-1.5">
+              <span class="editable-content font-semibold" id="tab1_appointDate">20 ธันวาคม 2567</span>
+              <span id="t2_liveGovTenureBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-brand-700 border border-indigo-200/80">กำลังคำนวณ...</span>
+            </dd>
           </div>
           <div class="py-2 grid grid-cols-1 sm:grid-cols-3 gap-1">
             <dt class="text-slate-500 font-medium">เลขที่ตำแหน่ง / เงินเดือน</dt>
@@ -233,7 +236,7 @@
         <p class="text-xs text-slate-500 mt-0.5">พัฒนาการและประสบการณ์ปฏิบัติการสอนต่อเนื่องตั้งแต่อัตราจ้างจนถึงบรรจุข้าราชการครู</p>
       </div>
       <span class="text-xs font-bold text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-200 self-start sm:self-auto">
-        <i class="fa-solid fa-award mr-1"></i>รวมประสบการณ์สอนกว่า 4 ปี 3 เดือน
+        <i class="fa-solid fa-award mr-1"></i>รวมประสบการณ์สอน <span id="t2_totalExpBadge">-</span>
       </span>
     </div>
 
@@ -244,7 +247,7 @@
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-200/90 text-slate-700">
             <i class="fa-regular fa-calendar"></i> 14 พ.ค. 2565 – 19 ธ.ค. 2567
           </span>
-          <span class="text-[11px] font-bold text-slate-600 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200">2 ปี 7 เดือน</span>
+          <span id="t2_timelineContractDur" class="text-[11px] font-bold text-slate-600 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200">2 ปี 7 เดือน 6 วัน</span>
         </div>
         <div>
           <h5 class="font-bold text-slate-900 text-sm font-display">ครูอัตราจ้าง กลุ่มสาระฯ วิทยาศาสตร์และเทคโนโลยี</h5>
@@ -264,7 +267,7 @@
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-brand-600 text-white shadow-sm">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span> 20 ธ.ค. 2567 – ปัจจุบัน
           </span>
-          <span class="text-[11px] font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-lg border border-brand-200">อายุราชการ 1 ปี 8 เดือน</span>
+          <span id="t2_timelineGovTenure" class="text-[11px] font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-lg border border-brand-200">อายุราชการ -</span>
         </div>
         <div>
           <h5 class="font-bold text-brand-950 text-sm font-display">ข้าราชการครู ตำแหน่ง ครูผู้ช่วย (บรรจุแต่งตั้ง)</h5>
@@ -585,6 +588,95 @@
       'img_doc_appoint', 'img_doc_license', 'img_doc_degree', 'img_doc_timetable', 'img_doc_assignment'
     ];
 
+    const THAI_MONTHS_MAP = {
+      'มกราคม': 0, 'ม.ค.': 0, 'มค': 0,
+      'กุมภาพันธ์': 1, 'ก.พ.': 1, 'กพ': 1,
+      'มีนาคม': 2, 'มี.ค.': 2, 'มีค': 2,
+      'เมษายน': 3, 'เม.ย.': 3, 'เมย': 3,
+      'พฤษภาคม': 4, 'พ.ค.': 4, 'พค': 4,
+      'มิถุนายน': 5, 'มิ.ย.': 5, 'มิย': 5,
+      'กรกฎาคม': 6, 'ก.ค.': 6, 'กค': 6,
+      'สิงหาคม': 7, 'ส.ค.': 7, 'สค': 7,
+      'กันยายน': 8, 'ก.ย.': 8, 'กย': 8,
+      'ตุลาคม': 9, 'ต.ค.': 9, 'ตค': 9,
+      'พฤศจิกายน': 10, 'พ.ย.': 10, 'พย': 10,
+      'ธันวาคม': 11, 'ธ.ค.': 11, 'ธค': 11
+    };
+
+    function parseThaiDateString(rawText, fallbackDate) {
+      const text = String(rawText || '').replace(/\([^)]*\)/g, '').trim();
+      const isoMatch = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(text);
+      if (isoMatch) {
+        let y = Number(isoMatch[1]);
+        if (y > 2400) y -= 543;
+        return new Date(y, Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+      }
+      const thMatch = /(\d{1,2})\s+([ก-๙.]+)\s+(?:พ\.ศ\.\s*)?(\d{4})/.exec(text);
+      if (thMatch) {
+        const d = Number(thMatch[1]);
+        const mo = THAI_MONTHS_MAP[thMatch[2]];
+        let y = Number(thMatch[3]);
+        if (y > 2400) y -= 543;
+        if (mo !== undefined && d >= 1 && d <= 31) {
+          return new Date(y, mo, d);
+        }
+      }
+      return fallbackDate;
+    }
+
+    function diffCalendarYMD(startDate, endDate) {
+      const s = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+      const e = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
+      if (e < s) return { years: 0, months: 0, days: 0 };
+      let years = e.getFullYear() - s.getFullYear();
+      let months = e.getMonth() - s.getMonth();
+      let days = e.getDate() - s.getDate();
+      if (days < 0) {
+        const prevMonthDays = new Date(e.getFullYear(), e.getMonth(), 0).getDate();
+        days += prevMonthDays;
+        months -= 1;
+      }
+      if (months < 0) {
+        months += 12;
+        years -= 1;
+      }
+      return { years, months, days };
+    }
+
+    function formatThaiDuration(diff, includeDays = true) {
+      const parts = [];
+      if (diff.years > 0) parts.push(`${diff.years} ปี`);
+      if (diff.months > 0 || (diff.years > 0 && diff.days > 0)) parts.push(`${diff.months} เดือน`);
+      if (includeDays && (diff.days > 0 || parts.length === 0)) parts.push(`${diff.days} วัน`);
+      return parts.join(' ');
+    }
+
+    function updateTab2LiveTenures() {
+      const now = new Date();
+      const appointEl = document.getElementById('tab1_appointDate');
+      const appointDate = parseThaiDateString(appointEl ? appointEl.innerText : '', new Date(2024, 11, 20));
+      const contractStart = new Date(2022, 4, 14); // 14 พ.ค. 2565
+      const contractEndExclusive = new Date(2024, 11, 20); // นับรวมถึง 19 ธ.ค. 2567
+
+      const govDiff = diffCalendarYMD(appointDate, now);
+      const contractDiff = diffCalendarYMD(contractStart, contractEndExclusive);
+      const totalStart = contractStart < appointDate ? contractStart : appointDate;
+      const totalDiff = diffCalendarYMD(totalStart, now);
+
+      const govText = formatThaiDuration(govDiff, true);
+      const govBadge = document.getElementById('t2_liveGovTenureBadge');
+      if (govBadge) govBadge.textContent = `อายุราชการ ${govText}`;
+
+      const timelineGov = document.getElementById('t2_timelineGovTenure');
+      if (timelineGov) timelineGov.textContent = `อายุราชการ ${govText}`;
+
+      const contractEl = document.getElementById('t2_timelineContractDur');
+      if (contractEl) contractEl.textContent = formatThaiDuration(contractDiff, true);
+
+      const totalEl = document.getElementById('t2_totalExpBadge');
+      if (totalEl) totalEl.textContent = formatThaiDuration(totalDiff, true);
+    }
+
     function tab2ScrollTo(sectionId) {
       const el = document.getElementById(sectionId);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -766,7 +858,12 @@
             if (saved.fields) {
               Object.entries(saved.fields).forEach(([id, val]) => {
                 const el = document.getElementById(id);
-                if (el && val) el.innerText = val;
+                if (el && val) {
+                  const cleaned = (id === 'tab1_appointDate')
+                    ? String(val).replace(/\s*\(อายุราชการ[^)]*\)/g, '').trim()
+                    : val;
+                  el.innerText = cleaned;
+                }
               });
             }
             if (saved.documents) {
@@ -783,6 +880,14 @@
         }
       }
 
+      updateTab2LiveTenures();
+      const appointEl = document.getElementById('tab1_appointDate');
+      if (appointEl && !appointEl.dataset.t2TenureBound) {
+        appointEl.dataset.t2TenureBound = '1';
+        appointEl.addEventListener('input', updateTab2LiveTenures);
+        appointEl.addEventListener('blur', updateTab2LiveTenures);
+      }
+
       if (window.AppState && window.AppState.isEditMode) {
         toggleContentEditableFields(true);
       }
@@ -796,6 +901,7 @@
     window.saveTab2TeachingData = saveTab2TeachingData;
     window.handleImageFileSelect = handleImageFileSelect;
     window.toggleContentEditableFields = toggleContentEditableFields;
+    window.updateTab2LiveTenures = updateTab2LiveTenures;
 
     initTab2Teaching();
   })();
