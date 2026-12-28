@@ -1,9 +1,9 @@
-<!-- ================= TAB 9: คลังเกมการเรียนรู้ (KUAN-NIANG ARCADE + VIEWPORT PORTAL + BIG CONTROLS) ================= -->
+<!-- ================= TAB 9: คลังเกมการเรียนรู้ (KUAN-NIANG ARCADE + EVALUATION & A4 QR SHEET) ================= -->
 <div id="tab9-arcade-content" class="space-y-5 font-sans">
 
   <!-- 1. HEADER & TOOLBAR -->
   <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
       <div>
         <div class="flex items-center gap-2 flex-wrap">
           <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
@@ -17,14 +17,14 @@
           </span>
         </div>
         <p class="text-xs text-slate-500 mt-0.5">
-          ดึงรายการและชื่อเกมจริงจากไฟล์ต้นทาง (Game1, Game2, ...) อัตโนมัติในโหมดผู้ดูแล และแก้ไขชื่อ ข้อมูล หรือเพิ่มเกมอื่นเพิ่มเติมได้อิสระ
+          นวัตกรรมเกมการเรียนรู้แบบอินเทอร์แอคทีฟ พร้อมระบบซิงก์ GitHub, ปักหมุดเกมเด่น, แผ่นพิมพ์ QR A4 และสรุปสถิติประกอบการประเมิน
         </p>
       </div>
 
       <div class="flex items-center flex-wrap gap-2 shrink-0">
         <!-- ค้นหา -->
         <div class="relative flex-1 sm:w-44">
-          <input type="text" id="tab9SearchInput" oninput="tab9RenderGrid()" placeholder="ค้นหาชื่อเกม, ชั้น, ไฟล์..."
+          <input type="text" id="tab9SearchInput" oninput="tab9RenderGrid()" placeholder="ค้นหาชื่อเกม, ชั้น, ตัวชี้วัด..."
                  class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-[11px]"></i>
         </div>
@@ -40,6 +40,18 @@
             <i class="fa-solid fa-grip"></i><span class="text-[11px]">3 ช่อง</span>
           </button>
         </div>
+
+        <!-- พิมพ์แผ่น QR Code A4 -->
+        <button type="button" onclick="tab9OpenQrSheetModal()" title="สร้างและพิมพ์แผ่น QR Code รวมเกมขนาด A4"
+                class="px-3 py-2 bg-pink-50 hover:bg-pink-100 text-pink-700 rounded-xl text-xs font-bold transition border border-pink-200 flex items-center gap-1.5">
+          <i class="fa-solid fa-print text-[11px]"></i><span class="hidden sm:inline">พิมพ์ QR A4</span>
+        </button>
+
+        <!-- คัดลอกสรุปสถิติสำหรับรายงาน -->
+        <button type="button" onclick="tab9CopySummaryReport()" title="คัดลอกข้อความสรุปสถิติคลังเกมสำหรับวางในรายงานประเมิน"
+                class="px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold transition border border-slate-200 flex items-center gap-1.5">
+          <i class="fa-regular fa-clipboard text-[11px]"></i><span class="hidden sm:inline">สรุปรายงาน</span>
+        </button>
 
         <!-- ปุ่มซิงก์เกมใหม่จาก GitHub (โหมดแก้ไข) -->
         <button type="button" onclick="tab9SyncFromGitHub(false, 'none')" title="ตรวจสอบและดึงเกมใหม่จาก GitHub ทันที"
@@ -112,12 +124,16 @@
     </div>
   </div>
 
-  <!-- 3. CATEGORY FILTER PILLS -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+  <!-- 3. CATEGORY FILTER PILLS + GRADE FILTER + SORT -->
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
     <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-semibold max-w-full">
       <button type="button" onclick="tab9FilterCat('all')" id="tab9CatBtn-all"
               class="tab9-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-sm transition shrink-0">
         ทั้งหมด
+      </button>
+      <button type="button" onclick="tab9FilterCat('featured')" id="tab9CatBtn-featured"
+              class="tab9-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-amber-50 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-star text-amber-500 mr-1"></i> เกมเด่น
       </button>
       <button type="button" onclick="tab9FilterCat('coding')" id="tab9CatBtn-coding"
               class="tab9-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
@@ -137,7 +153,25 @@
       </button>
     </div>
 
-    <span id="tab9VisibleCount" class="text-[11px] text-slate-400 font-medium ml-auto shrink-0">แสดง 0 เกม</span>
+    <div class="flex items-center flex-wrap gap-2 shrink-0">
+      <!-- กรองระดับชั้น -->
+      <select id="tab9GradeFilter" onchange="tab9RenderGrid()" title="กรองตามระดับชั้น"
+              class="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+        <option value="all">ทุกระดับชั้น</option>
+        <option value="lower">ป.1–ป.3 (ประถมต้น)</option>
+        <option value="upper">ป.4–ป.6 (ประถมปลาย)</option>
+      </select>
+
+      <!-- เรียงลำดับ -->
+      <select id="tab9SortSelect" onchange="tab9RenderGrid()" title="เรียงลำดับเกม"
+              class="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+        <option value="number_asc">เรียงตามภารกิจ (1 → ล่าสุด)</option>
+        <option value="number_desc">ภารกิจล่าสุดก่อน</option>
+        <option value="plays_desc">ยอดเข้าเล่นสูงสุด</option>
+      </select>
+
+      <span id="tab9VisibleCount" class="text-[11px] text-slate-400 font-medium shrink-0">แสดง 0 เกม</span>
+    </div>
   </div>
 
   <!-- 4. UNIFORM EQUAL-HEIGHT GAME CARDS GRID -->
@@ -145,7 +179,7 @@
     <!-- Rendered dynamically -->
   </div>
 
-  <!-- ================= 5. SLIDE-OVER DRAWER 1: เพิ่ม / แก้ไขข้อมูลเกม (ย้ายขึ้น body อัตโนมัติ) ================= -->
+  <!-- ================= 5. SLIDE-OVER DRAWER 1: เพิ่ม / แก้ไขข้อมูลเกม ================= -->
   <div id="tab9DrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end" onclick="tab9CloseDrawer()">
     <div class="bg-white w-full max-w-lg h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
       <!-- Drawer Header -->
@@ -156,7 +190,7 @@
           </div>
           <div class="min-w-0">
             <h4 id="tab9DrawerHeading" class="text-sm font-bold text-slate-900 font-display truncate">เพิ่มเกมการเรียนรู้ใหม่</h4>
-            <p id="tab9DrawerSubtext" class="text-[10px] text-slate-500">ปรับเปลี่ยนชื่อ ข้อมูล รูปปก หรือดึงชื่อจากไฟล์ต้นทางได้อิสระ</p>
+            <p id="tab9DrawerSubtext" class="text-[10px] text-slate-500">ปรับเปลี่ยนชื่อ ข้อมูล ตัวชี้วัด รูปปก หรือปักหมุดเกมเด่นได้อิสระ</p>
           </div>
         </div>
         <button type="button" onclick="tab9CloseDrawer()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-sm shrink-0 transition">
@@ -175,6 +209,29 @@
             <span class="truncate">ซิงก์จากไฟล์: <strong id="tab9OriginFileText" class="font-mono"></strong></span>
           </div>
           <span class="px-2 py-0.5 rounded-full bg-white text-emerald-700 font-bold text-[10px] border border-emerald-200 shrink-0">แก้ชื่อได้ไม่โดนทับ</span>
+        </div>
+
+        <!-- สถานะแสดงผล: เกมเด่น & ซ่อนชั่วคราว (Draft) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-amber-50/70 border border-amber-200 cursor-pointer">
+            <div class="min-w-0">
+              <div class="font-bold text-amber-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-star text-amber-500"></i> ปักหมุดเกมเด่น
+              </div>
+              <div class="text-[10px] text-amber-700">แสดงด้านบนสุดของคลัง</div>
+            </div>
+            <input type="checkbox" id="tab9InputFeatured" class="w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
+          </label>
+
+          <label class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                <i class="fa-regular fa-eye-slash text-slate-500"></i> ซ่อนชั่วคราว (Draft)
+              </div>
+              <div class="text-[10px] text-slate-500">นักเรียนจะยังไม่เห็นเกมนี้</div>
+            </div>
+            <input type="checkbox" id="tab9InputHidden" class="w-4 h-4 accent-slate-700 rounded cursor-pointer shrink-0">
+          </label>
         </div>
 
         <!-- ลำดับเกม + ลิงก์ต่อเนื่อง -->
@@ -232,9 +289,27 @@
             </select>
           </div>
           <div>
-            <label class="block font-bold text-slate-700 mb-1">ระดับชั้น / มาตรฐานตัวชี้วัด</label>
-            <input type="text" id="tab9InputGrade" placeholder="เช่น ป.4–ป.6 • ว 4.2 ป.4/5"
+            <label class="block font-bold text-slate-700 mb-1">ระดับชั้นเป้าหมาย</label>
+            <input type="text" id="tab9InputGrade" placeholder="เช่น ป.4–ป.6 • วิทยาการคำนวณ"
                    class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+          </div>
+        </div>
+
+        <!-- มาตรฐานตัวชี้วัด ว 4.2 + ผลลัพธ์ผู้เรียน -->
+        <div class="p-3.5 rounded-2xl bg-violet-50/60 border border-violet-200/80 space-y-2.5">
+          <div>
+            <label class="block font-bold text-violet-900 mb-1">
+              <i class="fa-solid fa-bookmark text-violet-600 mr-1"></i> มาตรฐาน / ตัวชี้วัด (สำหรับอ้างอิงการประเมิน)
+            </label>
+            <input type="text" id="tab9InputIndicator" placeholder="เช่น ว 4.2 ป.4/2, ว 4.2 ป.5/5"
+                   class="w-full p-2 bg-white border border-violet-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500">
+          </div>
+          <div>
+            <label class="block font-bold text-violet-900 mb-1">
+              <i class="fa-solid fa-award text-emerald-600 mr-1"></i> ผลลัพธ์ผู้เรียน / ร่องรอยการใช้งานจริง (ไม่บังคับ)
+            </label>
+            <input type="text" id="tab9InputOutcome" placeholder="เช่น นักเรียน ป.5 ผ่านเกณฑ์ร้อยละ 92 และฝึกแก้ปัญหาเป็นขั้นตอนได้ดีขึ้น"
+                   class="w-full p-2 bg-white border border-violet-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500">
           </div>
         </div>
 
@@ -361,7 +436,7 @@
     </div>
   </div>
 
-  <!-- ================= 7. VIEWPORT PLAY PREVIEW MODAL (แสดงเต็มจอปัจจุบันทันที + ปุ่มใหญ่ชัดเจน) ================= -->
+  <!-- ================= 7. VIEWPORT PLAY PREVIEW MODAL ================= -->
   <div id="tab9PlayModal" class="hidden fixed inset-0 z-[90] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-3" onclick="tab9ClosePlayModal()">
     <div id="tab9PlayModalBox" class="bg-white rounded-3xl w-full max-w-[96vw] h-[94vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
       <!-- Header พร้อมปุ่มใหญ่กดง่าย -->
@@ -377,21 +452,18 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <!-- ปุ่มขยายเต็มจอ 100% (ใหญ่ชัดเจน) -->
           <button type="button" id="tab9PlayFullscreenBtn" onclick="tab9TogglePlayFullscreen()"
                   class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-sm active:scale-95">
             <i id="tab9PlayFullscreenIcon" class="fa-solid fa-expand text-sm"></i>
             <span id="tab9PlayFullscreenText">ขยายเต็มจอ</span>
           </button>
 
-          <!-- ปุ่มเปิดแท็บใหม่ (ใหญ่ชัดเจน) -->
           <a id="tab9PlayNewTabBtn" href="#" target="_blank" rel="noopener noreferrer"
              class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-sm active:scale-95">
             <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
             <span>เปิดแท็บใหม่</span>
           </a>
 
-          <!-- ปุ่มปิด (ใหญ่ชัดเจน) -->
           <button type="button" onclick="tab9ClosePlayModal()"
                   class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shadow-sm active:scale-95">
             <i class="fa-solid fa-xmark text-sm"></i>
@@ -442,9 +514,58 @@
     </div>
   </div>
 
+  <!-- ================= 9. A4 QR CODE PRINT SHEET MODAL (พิมพ์แผ่น QR รวมหลายเกม) ================= -->
+  <div id="tab9QrSheetModal" class="hidden fixed inset-0 z-[90] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="tab9CloseQrSheetModal()">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-sm shrink-0 border border-pink-100">
+            <i class="fa-solid fa-print"></i>
+          </div>
+          <div class="min-w-0">
+            <h4 class="text-sm font-bold text-slate-900 font-display truncate">พิมพ์แผ่น QR Code รวมเกม (ขนาด A4)</h4>
+            <p class="text-[10px] text-slate-500">เลือกเกมที่ต้องการพิมพ์เพื่อนำไปติดโต๊ะคอมพิวเตอร์หรือบอร์ดห้องเรียน</p>
+          </div>
+        </div>
+        <button type="button" onclick="tab9CloseQrSheetModal()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-sm shrink-0 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3 border-b border-slate-100 bg-white flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="tab9ToggleAllQrSheet(true)" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px] transition">เลือกทั้งหมด</button>
+          <button type="button" onclick="tab9ToggleAllQrSheet(false)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-[11px] transition">ล้างที่เลือก</button>
+          <span id="tab9QrSheetSelectedCount" class="text-[11px] text-slate-500 font-semibold">เลือก 0 เกม</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <label class="text-[11px] text-slate-500 font-semibold">จัดวางต่อหน้า A4:</label>
+          <select id="tab9QrSheetCols" class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 outline-none">
+            <option value="2">2 คอลัมน์ (การ์ดใหญ่ 6 เกม/หน้า)</option>
+            <option value="3" selected>3 คอลัมน์ (มาตรฐาน 9 เกม/หน้า)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tab9QrSheetList" class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs custom-scrollbar">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
+        <span class="text-[10px] text-slate-500">เปิดหน้าต่างพิมพ์ A4 แยกต่างหาก ไม่กระทบหน้าเว็บหลัก</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="tab9CloseQrSheetModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ปิด</button>
+          <button type="button" onclick="tab9PrintQrSheet()" class="px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
+            <i class="fa-solid fa-print"></i> สั่งพิมพ์แผ่น QR (A4)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 9 ARCADE + VIEWPORT PORTAL ENGINE ================= -->
+<!-- ================= JAVASCRIPT: TAB 9 ARCADE + EVALUATION + A4 QR SHEET ENGINE ================= -->
 <script>
 var TAB9_DEFAULT_CONFIG = {
   repoOwner: "Mind-Soponwit41",
@@ -505,6 +626,30 @@ function tab9Notify(icon, title, timer = 2000) {
   }
 }
 
+async function tab9CopyTextSafe(text) {
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    }
+  } catch (_) {}
+
+  if (!copied) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      copied = document.execCommand('copy');
+      ta.remove();
+    } catch (_) {}
+  }
+  return copied;
+}
+
 async function tab9ConfirmDialog(title, text, confirmText = 'ยืนยัน', confirmColor = '#e11d48') {
   if (typeof Swal !== 'undefined') {
     const res = await Swal.fire({
@@ -527,7 +672,8 @@ function tab9MountModalsToBody() {
     'tab9DrawerBackdrop',
     'tab9ConfigDrawerBackdrop',
     'tab9PlayModal',
-    'tab9QrModal'
+    'tab9QrModal',
+    'tab9QrSheetModal'
   ];
   const root = document.getElementById('tab9-arcade-content');
   modalIds.forEach(id => {
@@ -571,6 +717,29 @@ function tab9ParseGameNumber(filename) {
   return m ? parseInt(m[1], 10) : null;
 }
 
+function tab9MatchesGradeFilter(gradeStr, filterVal) {
+  if (!filterVal || filterVal === 'all') return true;
+  const s = String(gradeStr || '');
+  // รองรับทั้งรูปแบบ ป.1-ป.6, ป.1–ป.6, ป.4-6, ป.1-3, ป.5 ฯลฯ
+  const rangeMatch = s.match(/ป\.?\s*([1-6])\s*[-–ถึง]+\s*(?:ป\.?\s*)?([1-6])/);
+  let levels = new Set();
+  if (rangeMatch) {
+    const start = Math.min(Number(rangeMatch[1]), Number(rangeMatch[2]));
+    const end = Math.max(Number(rangeMatch[1]), Number(rangeMatch[2]));
+    for (let i = start; i <= end; i++) levels.add(i);
+  } else {
+    const singles = s.match(/ป\.?\s*([1-6])/g) || [];
+    singles.forEach(tok => {
+      const m = tok.match(/([1-6])/);
+      if (m) levels.add(Number(m[1]));
+    });
+  }
+  if (levels.size === 0) return true; // หากไม่ได้ระบุเลขชั้น แสดงไว้ให้เห็นเสมอ
+  if (filterVal === 'lower') return [1, 2, 3].some(lv => levels.has(lv));
+  if (filterVal === 'upper') return [4, 5, 6].some(lv => levels.has(lv));
+  return true;
+}
+
 function tab9NormalizeGame(g, idx) {
   const num = Number(g.number) || (idx + 1);
   const base = tab9EnsureTrailingSlash(tab9Store.config.baseUrl);
@@ -589,12 +758,16 @@ function tab9NormalizeGame(g, idx) {
     title: g.title || `ภารกิจเกมที่ ${num}`,
     category: TAB9_CAT_META[g.category] ? g.category : 'coding',
     grade: g.grade || 'ป.1–ป.6 • วิทยาการคำนวณ',
+    indicator: g.indicator || '',
+    outcome: g.outcome || '',
     desc: g.desc || '',
     url,
     source: g.source || (sourceFile ? 'github' : 'manual'),
     sourceFile,
     customUrl: !!g.customUrl,
     userEdited: !!g.userEdited,
+    featured: !!g.featured,
+    hidden: !!g.hidden,
     image: tab9ConvertDriveImgUrl(g.image || ''),
     plays: Number(g.plays) || 0
   };
@@ -710,7 +883,6 @@ async function tab9SyncFromGitHub(silent = true, refreshMode = 'none') {
     let updatedTitleCount = 0;
     let updatedUrlCount = 0;
     const fetchJobs = [];
-    // ติดตามเลขภารกิจถัดไปแบบไม่ซ้ำกัน แม้มีไฟล์ที่ไม่ได้ขึ้นต้นด้วย Game หลายไฟล์พร้อมกัน
     const usedNums = new Set(tab9Store.games.map(g => Number(g.number) || 0));
     let nextAutoNum = tab9GetNextGameNumber();
 
@@ -778,12 +950,16 @@ async function tab9SyncFromGitHub(silent = true, refreshMode = 'none') {
             title: finalTitle,
             category: tab9GuessCategory(finalTitle + ' ' + job.file.name),
             grade: 'ป.1–ป.6 • วิทยาการคำนวณ',
+            indicator: '',
+            outcome: '',
             desc: finalDesc,
             url: job.exactUrl,
             source: 'github',
             sourceFile: job.file.name,
             customUrl: false,
             userEdited: false,
+            featured: false,
+            hidden: false,
             image: '',
             plays: 0
           });
@@ -843,7 +1019,7 @@ async function tab9PromptRefreshTitles() {
   }
   const res = await Swal.fire({
     title: 'ดึงชื่อจริงจากไฟล์เกมทั้งหมด',
-    html: '<p class="text-xs text-slate-600 leading-relaxed">ระบบจะอ่านชื่อจริงจากไฟล์ <b>.html</b> บน GitHub Pages มาอัปเดตให้ทุกเกม โดยยังคงเก็บรูปปกและยอดเข้าเล่นเดิมไว้</p>',
+    html: '<p class="text-xs text-slate-600 leading-relaxed">ระบบจะอ่านชื่อจริงจากไฟล์ <b>.html</b> บน GitHub Pages มาอัปเดตให้ทุกเกม โดยยังคงเก็บรูปปก ตัวชี้วัด การปักหมุด และยอดเข้าเล่นเดิมไว้</p>',
     icon: 'question',
     showDenyButton: true,
     showCancelButton: true,
@@ -924,11 +1100,11 @@ async function tab9Init() {
   tab9RenderGrid();
 
   const isEditMode = !!(window.AppState && window.AppState.isEditMode);
-  // ป้องกัน GitHub API เต็มโควตา 60 req/hr ในห้องคอมโรงเรียน: Auto-sync เฉพาะตอนคลังว่าง หรือเปิดโหมดแก้ไข
   if (tab9Store.games.length === 0 || (tab9Store.config.autoSync && isEditMode)) {
     await tab9SyncFromGitHub(true, 'none');
   } else {
-    tab9SetSyncStatus('ok', `ข้อมูลจาก Cloud (${tab9Store.games.length} เกม)`);
+    const visibleGames = isEditMode ? tab9Store.games.length : tab9Store.games.filter(g => !g.hidden).length;
+    tab9SetSyncStatus('ok', `ข้อมูลจาก Cloud (${visibleGames} เกม)`);
   }
 }
 
@@ -949,16 +1125,24 @@ async function tab9SaveToCloud(silent = false) {
 }
 
 function tab9UpdateStats() {
-  const games = tab9Store.games || [];
-  const totalPlays = games.reduce((s, g) => s + (Number(g.plays) || 0), 0);
-  const compCount = games.filter(g => g.category === 'coding' || g.category === 'cyber' || g.category === 'ai').length;
-  const intCount = games.filter(g => g.category === 'integrated').length;
-  const ghCount = games.filter(g => g.source === 'github').length;
-  const manualCount = games.length - ghCount;
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
+  const allGames = tab9Store.games || [];
+  const activeGames = isEditMode ? allGames : allGames.filter(g => !g.hidden);
+  const totalPlays = activeGames.reduce((s, g) => s + (Number(g.plays) || 0), 0);
+  const compCount = activeGames.filter(g => g.category === 'coding' || g.category === 'cyber' || g.category === 'ai').length;
+  const intCount = activeGames.filter(g => g.category === 'integrated').length;
+  const ghCount = activeGames.filter(g => g.source === 'github').length;
+  const manualCount = activeGames.length - ghCount;
+  const hiddenCount = allGames.filter(g => g.hidden).length;
 
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
-  setTxt('tab9StatTotal', `${games.length} ภารกิจ`);
-  setTxt('tab9StatSourceBreakdown', `ซิงก์ต้นทาง ${ghCount} • เพิ่มเอง ${manualCount}`);
+  setTxt('tab9StatTotal', `${activeGames.length} ภารกิจ`);
+  setTxt(
+    'tab9StatSourceBreakdown',
+    isEditMode && hiddenCount > 0
+      ? `ต้นทาง ${ghCount} • เพิ่มเอง ${manualCount} • ซ่อน ${hiddenCount}`
+      : `ซิงก์ต้นทาง ${ghCount} • เพิ่มเอง ${manualCount}`
+  );
   setTxt('tab9StatComputing', `${compCount} เกม`);
   setTxt('tab9StatIntegrated', `${intCount} เกม`);
   setTxt('tab9StatPlays', `${totalPlays.toLocaleString()} ครั้ง`);
@@ -971,6 +1155,13 @@ function tab9FilterCat(cat) {
   });
   const active = document.getElementById(`tab9CatBtn-${cat}`);
   if (active) active.className = "tab9-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-sm transition shrink-0";
+  tab9RenderGrid();
+}
+
+function tab9FilterByIndicator(indicatorText) {
+  const input = document.getElementById('tab9SearchInput');
+  if (!input) return;
+  input.value = indicatorText;
   tab9RenderGrid();
 }
 
@@ -999,12 +1190,51 @@ function tab9RecordPlay(gameId) {
   const el = document.getElementById(`tab9PlayCount-${gameId}`);
   if (el) el.innerText = `${g.plays} ครั้ง`;
 
-  // Debounce การบันทึกยอดเข้าเล่น และไม่เขียนทับระหว่างที่กำลังซิงก์ GitHub
   if (tab9PlaySaveTimer) clearTimeout(tab9PlaySaveTimer);
   tab9PlaySaveTimer = setTimeout(() => {
     tab9PlaySaveTimer = null;
     if (!tab9IsSyncing) tab9SaveToCloud(true);
   }, 800);
+}
+
+// --- QUICK ADMIN ACTIONS: PIN / HIDE / MOVE ORDER ---
+async function tab9ToggleFeatured(id) {
+  const g = tab9Store.games.find(x => x.id === id);
+  if (!g) return;
+  g.featured = !g.featured;
+  tab9RenderGrid();
+  tab9Notify('success', g.featured ? `ปักหมุด "${g.title}" เป็นเกมเด่นแล้ว` : `ยกเลิกปักหมุด "${g.title}" แล้ว`, 1600);
+  await tab9SaveToCloud(true);
+}
+
+async function tab9ToggleHidden(id) {
+  const g = tab9Store.games.find(x => x.id === id);
+  if (!g) return;
+  g.hidden = !g.hidden;
+  tab9UpdateStats();
+  tab9RenderGrid();
+  tab9Notify('info', g.hidden ? `ซ่อน "${g.title}" จากหน้านักเรียนแล้ว (Draft)` : `เปิดแสดง "${g.title}" ให้นักเรียนแล้ว`, 1800);
+  await tab9SaveToCloud(true);
+}
+
+async function tab9MoveOrder(id, direction) {
+  const sorted = [...tab9Store.games].sort((a, b) => (Number(a.number) || 0) - (Number(b.number) || 0));
+  const idx = sorted.findIndex(x => x.id === id);
+  if (idx < 0) return;
+  const targetIdx = idx + direction;
+  if (targetIdx < 0 || targetIdx >= sorted.length) return;
+
+  const cur = sorted[idx];
+  const neighbor = sorted[targetIdx];
+  const tempNum = cur.number;
+  cur.number = neighbor.number;
+  neighbor.number = tempNum;
+  if (cur.number === neighbor.number) {
+    cur.number = direction < 0 ? Math.max(1, cur.number - 1) : cur.number + 1;
+  }
+
+  tab9RenderGrid();
+  await tab9SaveToCloud(true);
 }
 
 function tab9HandleCoverError(imgEl, iconClass, colorClass, num) {
@@ -1020,36 +1250,64 @@ function tab9HandleCoverError(imgEl, iconClass, colorClass, num) {
   `;
 }
 
-function tab9RenderGrid() {
-  const container = document.getElementById('tab9GamesGrid');
-  if (!container) return;
-
+function tab9GetFilteredList() {
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
   const q = (document.getElementById('tab9SearchInput')?.value || '').toLowerCase().trim();
+  const gradeFilter = document.getElementById('tab9GradeFilter')?.value || 'all';
+  const sortMode = document.getElementById('tab9SortSelect')?.value || 'number_asc';
+
   let list = (tab9Store.games || []).filter(g => {
-    if (tab9CurrentCat !== 'all' && g.category !== tab9CurrentCat) return false;
+    if (!isEditMode && g.hidden) return false;
+    if (tab9CurrentCat === 'featured' && !g.featured) return false;
+    if (tab9CurrentCat !== 'all' && tab9CurrentCat !== 'featured' && g.category !== tab9CurrentCat) return false;
+    if (!tab9MatchesGradeFilter(g.grade, gradeFilter)) return false;
     if (q) {
-      const hay = `${g.number} ${g.title} ${g.grade} ${g.desc} ${g.url} ${g.sourceFile || ''}`.toLowerCase();
+      const hay = `${g.number} ${g.title} ${g.grade} ${g.indicator || ''} ${g.outcome || ''} ${g.desc} ${g.url} ${g.sourceFile || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
-  list.sort((a, b) => (Number(a.number) || 0) - (Number(b.number) || 0));
+  list.sort((a, b) => {
+    // ปักหมุดเกมเด่นไว้ด้านบนเสมอเมื่อเรียงตามภารกิจ
+    if (sortMode !== 'plays_desc') {
+      if (a.featured && !b.featured) return -1;
+      if (!a.featured && b.featured) return 1;
+    }
+    if (sortMode === 'plays_desc') {
+      const diff = (Number(b.plays) || 0) - (Number(a.plays) || 0);
+      if (diff !== 0) return diff;
+      return (Number(a.number) || 0) - (Number(b.number) || 0);
+    }
+    if (sortMode === 'number_desc') {
+      return (Number(b.number) || 0) - (Number(a.number) || 0);
+    }
+    return (Number(a.number) || 0) - (Number(b.number) || 0);
+  });
+
+  return list;
+}
+
+function tab9RenderGrid() {
+  const container = document.getElementById('tab9GamesGrid');
+  if (!container) return;
+
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
+  const visiblePool = isEditMode ? tab9Store.games : tab9Store.games.filter(g => !g.hidden);
+  const list = tab9GetFilteredList();
 
   const countEl = document.getElementById('tab9VisibleCount');
-  if (countEl) countEl.innerText = `แสดง ${list.length} จาก ${tab9Store.games.length} เกม`;
+  if (countEl) countEl.innerText = `แสดง ${list.length} จาก ${visiblePool.length} เกม`;
 
   if (list.length === 0) {
     container.innerHTML = `
       <div class="col-span-full bg-white rounded-3xl p-12 border border-slate-200 text-center text-slate-400 space-y-2">
         <i class="fa-solid ${tab9IsSyncing ? 'fa-spinner fa-spin text-indigo-500' : 'fa-gamepad text-slate-300'} text-3xl"></i>
-        <p class="text-xs font-medium">${tab9IsSyncing ? 'กำลังดึงรายการและชื่อเกมจากคลัง GitHub...' : 'ไม่พบเกมที่ตรงกับคำค้นหา'}</p>
+        <p class="text-xs font-medium">${tab9IsSyncing ? 'กำลังดึงรายการและชื่อเกมจากคลัง GitHub...' : 'ไม่พบเกมที่ตรงกับเงื่อนไขที่เลือก'}</p>
       </div>
     `;
     return;
   }
-
-  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
 
   container.innerHTML = list.map(g => {
     const m = TAB9_CAT_META[g.category] || TAB9_CAT_META.coding;
@@ -1059,15 +1317,33 @@ function tab9RenderGrid() {
     const safeId = tab9EscapeHtml(g.id);
     const safeTitle = tab9EscapeHtml(g.title);
     const safeGrade = tab9EscapeHtml(g.grade || 'ป.1–ป.6');
+    const safeIndicator = tab9EscapeHtml(g.indicator || '');
+    const safeOutcome = tab9EscapeHtml(g.outcome || '');
     const safeDesc = tab9EscapeHtml(g.desc || '-');
     const safeSourceFile = tab9EscapeHtml(g.sourceFile || 'Auto');
     const num = Number(g.number) || 1;
 
+    const cardBorder = g.hidden
+      ? 'border-dashed border-slate-300 opacity-75'
+      : g.featured
+        ? 'border-amber-300/90 ring-1 ring-amber-200/70'
+        : 'border-slate-200/90 hover:border-indigo-300';
+
     return `
-      <article class="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-indigo-300 transition overflow-hidden flex flex-col h-full group">
+      <article class="bg-white rounded-3xl border ${cardBorder} shadow-sm hover:shadow-md transition overflow-hidden flex flex-col h-full group">
         <!-- กรอบภาพปกเกม -->
         <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" onclick="tab9RecordPlay('${safeId}')"
            class="relative h-44 w-full shrink-0 border-b border-slate-100 overflow-hidden flex items-center justify-center ${hasImg ? 'bg-slate-50 p-2' : `bg-gradient-to-br ${m.soft}`}">
+          ${g.featured ? `
+            <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold shadow-sm flex items-center gap-1">
+              <i class="fa-solid fa-star text-[9px]"></i> เกมเด่น
+            </span>
+          ` : ''}
+          ${g.hidden ? `
+            <span class="absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-slate-800/90 text-white text-[10px] font-bold shadow-sm flex items-center gap-1">
+              <i class="fa-regular fa-eye-slash text-[9px]"></i> ซ่อนอยู่ (Draft)
+            </span>
+          ` : ''}
           ${hasImg ? `
             <img src="${tab9EscapeHtml(safeImg)}" loading="lazy" alt="${safeTitle}"
                  onerror="tab9HandleCoverError(this, '${m.icon}', '${m.color}', ${num})"
@@ -1085,8 +1361,8 @@ function tab9RenderGrid() {
         <!-- เนื้อหาการ์ด -->
         <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
           <div class="space-y-2">
-            <!-- แถวเลขภารกิจ + หมวดหมู่ + ป้ายแหล่งที่มา + ปุ่มแก้ไข/ลบ -->
-            <div class="flex items-center justify-between gap-2">
+            <!-- แถวเลขภารกิจ + หมวดหมู่ + แหล่งที่มา -->
+            <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-2 py-0.5 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold font-display">
                   #${num}
@@ -1094,14 +1370,41 @@ function tab9RenderGrid() {
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${m.badge}">
                   ${tab9EscapeHtml(m.label)}
                 </span>
+                ${safeIndicator ? `
+                  <button type="button" onclick="tab9FilterByIndicator('${safeIndicator}')" title="คลิกเพื่อกรองเกมตามตัวชี้วัดนี้"
+                          class="px-2 py-0.5 rounded-full bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-[10px] font-bold transition">
+                    <i class="fa-solid fa-bookmark text-[8px] mr-0.5"></i>${safeIndicator}
+                  </button>
+                ` : ''}
                 ${g.source === 'github' ? `
                   <span title="ซิงก์อัตโนมัติจาก ${safeSourceFile}" class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[9px] font-mono border border-slate-200">
                     <i class="fa-brands fa-github mr-0.5"></i>${safeSourceFile}
                   </span>
                 ` : ''}
               </div>
+            </div>
 
-              <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center gap-1 shrink-0">
+            <!-- แถบเครื่องมือผู้ดูแล (โหมดแก้ไข) -->
+            <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center justify-between gap-1 pt-1 pb-1.5 border-b border-slate-100">
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="tab9ToggleFeatured('${safeId}')" title="${g.featured ? 'ยกเลิกปักหมุดเกมเด่น' : 'ปักหมุดเป็นเกมเด่น'}"
+                        class="w-7 h-7 rounded-lg ${g.featured ? 'bg-amber-100 text-amber-600 border border-amber-200' : 'bg-slate-100 text-slate-500 hover:bg-amber-50 hover:text-amber-600'} flex items-center justify-center text-xs transition">
+                  <i class="${g.featured ? 'fa-solid' : 'fa-regular'} fa-star"></i>
+                </button>
+                <button type="button" onclick="tab9ToggleHidden('${safeId}')" title="${g.hidden ? 'เปิดแสดงให้นักเรียน' : 'ซ่อนจากนักเรียนชั่วคราว (Draft)'}"
+                        class="w-7 h-7 rounded-lg ${g.hidden ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'} flex items-center justify-center text-xs transition">
+                  <i class="fa-regular ${g.hidden ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                </button>
+                <button type="button" onclick="tab9MoveOrder('${safeId}', -1)" title="เลื่อนลำดับขึ้น"
+                        class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 flex items-center justify-center text-[11px] transition">
+                  <i class="fa-solid fa-chevron-up"></i>
+                </button>
+                <button type="button" onclick="tab9MoveOrder('${safeId}', 1)" title="เลื่อนลำดับลง"
+                        class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 flex items-center justify-center text-[11px] transition">
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+              </div>
+              <div class="flex items-center gap-1">
                 <button type="button" onclick="tab9EditGame('${safeId}')" title="แก้ไขชื่อและข้อมูลเกม"
                         class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center text-xs transition">
                   <i class="fa-regular fa-pen-to-square"></i>
@@ -1130,6 +1433,13 @@ function tab9RenderGrid() {
             <p class="text-xs text-slate-600 leading-relaxed line-clamp-2 min-h-[2.4rem]">
               ${safeDesc}
             </p>
+
+            ${safeOutcome ? `
+              <div class="px-2.5 py-1.5 rounded-xl bg-emerald-50/80 border border-emerald-200/70 text-[10px] text-emerald-800 leading-snug flex items-start gap-1.5">
+                <i class="fa-solid fa-award text-emerald-600 mt-0.5 shrink-0"></i>
+                <span class="line-clamp-2"><strong class="font-bold">ผลการใช้จริง:</strong> ${safeOutcome}</span>
+              </div>
+            ` : ''}
           </div>
 
           <!-- Footer: ปุ่มใหญ่ชัดเจน (เข้าเล่นเกม + พรีวิวขยายจอ + QR Code) -->
@@ -1155,6 +1465,180 @@ function tab9RenderGrid() {
   }).join('');
 }
 
+// --- คัดลอกรายงานสรุปสถิติสำหรับประเมิน ว 26/2561 ---
+async function tab9CopySummaryReport() {
+  const activeGames = (tab9Store.games || []).filter(g => !g.hidden);
+  if (!activeGames.length) {
+    tab9Notify('info', 'ยังไม่มีข้อมูลเกมในคลังสำหรับสรุปรายงาน', 2000);
+    return;
+  }
+
+  const totalPlays = activeGames.reduce((s, g) => s + (Number(g.plays) || 0), 0);
+  const byCat = { coding: 0, cyber: 0, ai: 0, integrated: 0 };
+  activeGames.forEach(g => { if (byCat[g.category] !== undefined) byCat[g.category]++; });
+
+  const featuredGames = activeGames.filter(g => g.featured);
+  const topPlayed = [...activeGames].sort((a, b) => (Number(b.plays) || 0) - (Number(a.plays) || 0)).slice(0, 3);
+  const indicators = [...new Set(activeGames.map(g => (g.indicator || '').trim()).filter(Boolean))];
+  const todayTh = new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  const lines = [
+    `สรุปคลังสื่อเกมการเรียนรู้แบบอินเทอร์แอคทีฟ (Kuan-Niang Arcade)`,
+    `ข้อมูล ณ วันที่ ${todayTh}`,
+    `- จำนวนเกมที่เปิดใช้งานทั้งหมด: ${activeGames.length} ภารกิจ (ยอดเข้าเล่นสะสม ${totalPlays.toLocaleString()} ครั้ง)`,
+    `  • โค้ดดิ้ง & อัลกอริทึม: ${byCat.coding} เกม`,
+    `  • ไซเบอร์ & สืบค้นข้อมูล: ${byCat.cyber} เกม`,
+    `  • ปัญญาประดิษฐ์ (AI): ${byCat.ai} เกม`,
+    `  • บูรณาการคณิต / ไทย / วิทย์: ${byCat.integrated} เกม`
+  ];
+
+  if (indicators.length) {
+    lines.push(`- มาตรฐาน/ตัวชี้วัดที่ครอบคลุม: ${indicators.join(', ')}`);
+  }
+  if (featuredGames.length) {
+    lines.push(`- เกมเด่นแนะนำ (${featuredGames.length} เกม): ${featuredGames.map(g => `#${g.number} ${g.title}`).join(' | ')}`);
+  }
+  if (topPlayed.length && (Number(topPlayed[0].plays) || 0) > 0) {
+    lines.push(`- เกมยอดนิยม 3 อันดับแรก: ${topPlayed.map(g => `${g.title} (${g.plays} ครั้ง)`).join(', ')}`);
+  }
+  lines.push(`- ลิงก์คลังเกม: ${tab9EnsureTrailingSlash(tab9Store.config.baseUrl)}`);
+
+  const reportText = lines.join('\n');
+  const copied = await tab9CopyTextSafe(reportText);
+
+  if (typeof Swal !== 'undefined') {
+    Swal.fire({
+      icon: copied ? 'success' : 'info',
+      title: copied ? 'คัดลอกสรุปสถิติสำหรับรายงานแล้ว!' : 'ข้อความสรุปสถิติคลังเกม',
+      html: `<pre class="text-left text-[11px] leading-relaxed bg-slate-50 border border-slate-200 rounded-2xl p-3 max-h-60 overflow-y-auto whitespace-pre-wrap font-sans text-slate-700">${tab9EscapeHtml(reportText)}</pre>`,
+      confirmButtonText: 'ปิด',
+      confirmButtonColor: '#4f46e5'
+    });
+  } else {
+    tab9Notify(copied ? 'success' : 'warning', copied ? 'คัดลอกสรุปรายงานแล้ว' : 'ไม่สามารถคัดลอกได้', 2000);
+  }
+}
+
+// --- A4 QR CODE PRINT SHEET MODAL ---
+function tab9OpenQrSheetModal() {
+  const listEl = document.getElementById('tab9QrSheetList');
+  if (!listEl) return;
+
+  const games = tab9GetFilteredList().filter(g => !g.hidden && tab9SafeUrl(g.url) !== '#');
+  if (!games.length) {
+    tab9Notify('info', 'ไม่มีเกมที่พร้อมพิมพ์ QR Code ในตัวกรองปัจจุบัน', 2200);
+    return;
+  }
+
+  listEl.innerHTML = games.map(g => {
+    const safeId = tab9EscapeHtml(g.id);
+    const safeTitle = tab9EscapeHtml(g.title);
+    const safeGrade = tab9EscapeHtml(g.grade || 'ป.1–ป.6');
+    return `
+      <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200 cursor-pointer transition">
+        <input type="checkbox" class="tab9-qrsheet-cb mt-0.5 w-4 h-4 accent-pink-600 rounded cursor-pointer shrink-0" value="${safeId}" checked onchange="tab9UpdateQrSheetCount()">
+        <div class="min-w-0 leading-snug">
+          <div class="font-bold text-slate-800 line-clamp-1">#${Number(g.number) || 1} ${safeTitle}</div>
+          <div class="text-[10px] text-slate-500 truncate">${safeGrade}${g.indicator ? ' • ' + tab9EscapeHtml(g.indicator) : ''}</div>
+        </div>
+      </label>
+    `;
+  }).join('');
+
+  tab9UpdateQrSheetCount();
+  document.getElementById('tab9QrSheetModal').classList.remove('hidden');
+}
+
+function tab9CloseQrSheetModal() {
+  const el = document.getElementById('tab9QrSheetModal');
+  if (el) el.classList.add('hidden');
+}
+
+function tab9ToggleAllQrSheet(checked) {
+  document.querySelectorAll('.tab9-qrsheet-cb').forEach(cb => { cb.checked = checked; });
+  tab9UpdateQrSheetCount();
+}
+
+function tab9UpdateQrSheetCount() {
+  const count = document.querySelectorAll('.tab9-qrsheet-cb:checked').length;
+  const el = document.getElementById('tab9QrSheetSelectedCount');
+  if (el) el.innerText = `เลือก ${count} เกม`;
+}
+
+function tab9PrintQrSheet() {
+  const selectedIds = new Set(Array.from(document.querySelectorAll('.tab9-qrsheet-cb:checked')).map(cb => cb.value));
+  if (!selectedIds.size) {
+    tab9Notify('warning', 'กรุณาเลือกอย่างน้อย 1 เกมก่อนสั่งพิมพ์', 2000);
+    return;
+  }
+
+  const cols = Number(document.getElementById('tab9QrSheetCols')?.value) === 2 ? 2 : 3;
+  const selectedGames = tab9GetFilteredList().filter(g => selectedIds.has(g.id));
+  const qrSize = cols === 2 ? 190 : 145;
+
+  const cardsHtml = selectedGames.map(g => {
+    const safeUrl = tab9SafeUrl(g.url);
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(safeUrl)}`;
+    return `
+      <div class="card">
+        <div class="badge">#${Number(g.number) || 1} ${g.featured ? '★ เกมเด่น' : ''}</div>
+        <img src="${qrSrc}" width="${qrSize}" height="${qrSize}" alt="QR">
+        <div class="title">${tab9EscapeHtml(g.title)}</div>
+        <div class="meta">${tab9EscapeHtml(g.grade || 'ป.1–ป.6')}${g.indicator ? ' • ' + tab9EscapeHtml(g.indicator) : ''}</div>
+      </div>
+    `;
+  }).join('');
+
+  const printWin = window.open('', '_blank', 'width=960,height=780');
+  if (!printWin) {
+    if (typeof Swal !== 'undefined') {
+      Swal.fire('เบราว์เซอร์บล็อกหน้าต่างพิมพ์', 'กรุณาอนุญาต Pop-up สำหรับเว็บไซต์นี้แล้วกดสั่งพิมพ์อีกครั้ง', 'warning');
+    }
+    return;
+  }
+
+  printWin.document.open();
+  printWin.document.write(`<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>แผ่น QR Code คลังเกมการเรียนรู้ Kuan-Niang Arcade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Sarabun', sans-serif; color: #0f172a; margin: 0; background: #fff; }
+    .header { text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; }
+    .header h1 { font-family: 'Prompt', sans-serif; font-size: 18px; margin: 0 0 4px; color: #1e1b4b; }
+    .header p { font-size: 12px; color: #475569; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(${cols}, 1fr); gap: 12px; }
+    .card { border: 1.5px dashed #cbd5e1; border-radius: 14px; padding: 12px 10px; text-align: center; break-inside: avoid; page-break-inside: avoid; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+    .badge { display: inline-block; background: #0f172a; color: #fff; font-family: 'Prompt', sans-serif; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; }
+    .card img { display: block; border: 1px solid #e2e8f0; border-radius: 10px; padding: 4px; background: #fff; }
+    .title { font-family: 'Prompt', sans-serif; font-size: ${cols === 2 ? '13px' : '11.5px'}; font-weight: 700; margin-top: 8px; line-height: 1.35; color: #0f172a; }
+    .meta { font-size: 10.5px; color: #475569; margin-top: 4px; }
+    .toolbar { text-align: center; margin-bottom: 14px; }
+    .btn { background: #db2777; color: #fff; border: 0; padding: 8px 18px; border-radius: 10px; font-family: 'Prompt', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
+    @media print { .toolbar { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" onclick="window.print()">สั่งพิมพ์หน้านี้ (A4)</button>
+  </div>
+  <div class="header">
+    <h1>คลังเกมการเรียนรู้ Kuan-Niang Arcade</h1>
+    <p>สแกน QR Code เพื่อเข้าเล่นเกมการเรียนรู้ • จำนวน ${selectedGames.length} ภารกิจ</p>
+  </div>
+  <div class="grid">${cardsHtml}</div>
+  <script>
+    window.onload = function() { setTimeout(function() { window.print(); }, 600); };
+  <\/script>
+</body>
+</html>`);
+  printWin.document.close();
+}
+
 // --- DRAWER 1: เพิ่ม / แก้ไขข้อมูลเกม ---
 function tab9SyncNumberBadges() {
   const num = Number(document.getElementById('tab9InputNumber').value) || 1;
@@ -1175,11 +1659,15 @@ function tab9OpenDrawer() {
   document.getElementById('tab9EditId').value = '';
   document.getElementById('tab9DrawerHeading').innerText = `เพิ่มเกมใหม่ (ภารกิจที่ ${nextNum})`;
   document.getElementById('tab9OriginNoticeBox').classList.add('hidden');
+  document.getElementById('tab9InputFeatured').checked = false;
+  document.getElementById('tab9InputHidden').checked = false;
   document.getElementById('tab9InputNumber').value = nextNum;
   document.getElementById('tab9InputUrl').value = `${base}game${nextNum}.html`;
   document.getElementById('tab9InputTitle').value = '';
   document.getElementById('tab9InputCategory').value = 'coding';
-  document.getElementById('tab9InputGrade').value = 'ป.4–ป.6 • ว 4.2';
+  document.getElementById('tab9InputGrade').value = 'ป.4–ป.6 • วิทยาการคำนวณ';
+  document.getElementById('tab9InputIndicator').value = '';
+  document.getElementById('tab9InputOutcome').value = '';
   document.getElementById('tab9InputDesc').value = '';
   document.getElementById('tab9InputImgUrl').value = '';
   tab9TempCoverImg = '';
@@ -1202,11 +1690,15 @@ function tab9EditGame(id) {
     noticeBox.classList.add('hidden');
   }
 
+  document.getElementById('tab9InputFeatured').checked = !!g.featured;
+  document.getElementById('tab9InputHidden').checked = !!g.hidden;
   document.getElementById('tab9InputNumber').value = g.number;
   document.getElementById('tab9InputUrl').value = g.url || '';
   document.getElementById('tab9InputTitle').value = g.title || '';
   document.getElementById('tab9InputCategory').value = g.category || 'coding';
   document.getElementById('tab9InputGrade').value = g.grade || '';
+  document.getElementById('tab9InputIndicator').value = g.indicator || '';
+  document.getElementById('tab9InputOutcome').value = g.outcome || '';
   document.getElementById('tab9InputDesc').value = g.desc || '';
   document.getElementById('tab9InputImgUrl').value = '';
   tab9TempCoverImg = g.image || '';
@@ -1282,6 +1774,10 @@ async function tab9SaveGame() {
   const title = document.getElementById('tab9InputTitle').value.trim();
   const url = document.getElementById('tab9InputUrl').value.trim();
   const number = Number(document.getElementById('tab9InputNumber').value) || tab9GetNextGameNumber();
+  const featured = document.getElementById('tab9InputFeatured').checked;
+  const hidden = document.getElementById('tab9InputHidden').checked;
+  const indicator = document.getElementById('tab9InputIndicator').value.trim();
+  const outcome = document.getElementById('tab9InputOutcome').value.trim();
 
   if (!title) { if (typeof Swal !== 'undefined') Swal.fire('กรุณาระบุชื่อเกม', '', 'warning'); return; }
   if (!url || tab9SafeUrl(url) === '#') {
@@ -1301,8 +1797,12 @@ async function tab9SaveGame() {
         title,
         category: document.getElementById('tab9InputCategory').value,
         grade: document.getElementById('tab9InputGrade').value.trim(),
+        indicator,
+        outcome,
         desc: document.getElementById('tab9InputDesc').value.trim(),
         url,
+        featured,
+        hidden,
         customUrl: old.customUrl || urlChanged,
         userEdited: true,
         image: tab9TempCoverImg
@@ -1315,12 +1815,16 @@ async function tab9SaveGame() {
       title,
       category: document.getElementById('tab9InputCategory').value,
       grade: document.getElementById('tab9InputGrade').value.trim(),
+      indicator,
+      outcome,
       desc: document.getElementById('tab9InputDesc').value.trim(),
       url,
       source: 'manual',
       sourceFile: '',
       customUrl: true,
       userEdited: true,
+      featured,
+      hidden,
       image: tab9TempCoverImg,
       plays: 0
     });
@@ -1480,27 +1984,7 @@ function tab9CloseQrModal() {
 
 async function tab9CopyQrLink() {
   if (!tab9CurrentQrUrl) return;
-  let copied = false;
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(tab9CurrentQrUrl);
-      copied = true;
-    }
-  } catch (_) {}
-
-  if (!copied) {
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = tab9CurrentQrUrl;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      copied = document.execCommand('copy');
-      ta.remove();
-    } catch (_) {}
-  }
-
+  const copied = await tab9CopyTextSafe(tab9CurrentQrUrl);
   tab9Notify(
     copied ? 'success' : 'warning',
     copied ? 'คัดลอกลิงก์เกมแล้ว!' : 'ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกลิงก์ด้านบน',
@@ -1530,12 +2014,12 @@ function tab9BindGlobalListeners() {
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      // หากกำลังเล่นแบบ Fullscreen อยู่ ให้เบราว์เซอร์ออกจาก Fullscreen ก่อนโดยไม่ปิดหน้าต่างพรีวิว
       if (document.fullscreenElement) return;
       tab9CloseDrawer();
       tab9CloseConfigDrawer();
       tab9ClosePlayModal();
       tab9CloseQrModal();
+      tab9CloseQrSheetModal();
     }
   });
 }
