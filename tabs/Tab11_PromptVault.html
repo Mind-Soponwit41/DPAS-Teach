@@ -1,93 +1,108 @@
-<!-- ================= TAB 11: คลัง PROMPT อัจฉริยะ (PROMPT VAULT & REMIX STUDIO) ================= -->
+<!-- ================= TAB 11: MASTER PROMPT ENGINEERING VAULT & WORKBENCH (PRO EDITION) ================= -->
 <div id="tab11-prompt-vault" class="space-y-5 font-sans">
 
-  <!-- 1. HEADER & TOOLBAR -->
-  <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
-    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-      <div>
+  <!-- 1. EXECUTIVE STUDIO HEADER & TOOLBAR -->
+  <div class="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
+    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+      <div class="space-y-1">
         <div class="flex items-center gap-2 flex-wrap">
           <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
-            <i class="fa-solid fa-wand-magic-sparkles text-violet-600"></i> คลัง Prompt อัจฉริยะ (Prompt Vault)
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center text-sm shadow-sm">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </span>
+            <span>Master Prompt Vault &amp; Workbench</span>
           </h3>
+          <span class="text-[10px] bg-slate-900 text-amber-300 font-bold px-2.5 py-0.5 rounded-full tracking-wide">
+            PRO EDITION
+          </span>
           <span id="tab11SyncBadge"
-                class="text-[10px] bg-violet-50 text-violet-700 font-bold px-2.5 py-0.5 rounded-full border border-violet-200 inline-flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+                class="text-[10px] bg-emerald-50 text-emerald-700 font-bold px-2.5 py-0.5 rounded-full border border-emerald-200 inline-flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
             <span id="tab11SyncText">พร้อมใช้งาน</span>
           </span>
         </div>
-        <p class="text-xs text-slate-500 mt-0.5">
-          จัดเก็บแม่แบบ Prompt แยกหมวดหมู่ รองรับตัวแปร <code class="px-1.5 py-0.5 rounded bg-slate-100 text-violet-700 font-mono text-[10px]">[คำที่ต้องการเปลี่ยน]</code> เพื่อกรอกดัดแปลงและคัดลอกใช้งานได้ทันที
+        <p class="text-xs text-slate-500 leading-relaxed">
+          คลังแม่แบบ Master Prompt มาตรฐานโครงสร้างผู้เชี่ยวชาญ (Role • Context • Protocol • Output • Guardrails) — ปรับแก้เฉพาะตัวแปร <code class="px-1.5 py-0.5 rounded bg-violet-50 text-violet-700 font-mono text-[10px] border border-violet-200/70">[ตัวแปร=ค่าเริ่มต้น]</code> แล้วนำไปใช้งานได้ผลลัพธ์ระดับมืออาชีพทันที
         </p>
       </div>
 
       <div class="flex items-center flex-wrap gap-2 shrink-0">
         <!-- ค้นหา -->
-        <div class="relative flex-1 sm:w-52">
-          <input type="text" id="tab11SearchInput" oninput="tab11RenderGrid()" placeholder="ค้นหาชื่อ, แท็ก, เนื้อหา Prompt..."
-                 class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500">
+        <div class="relative flex-1 sm:w-56">
+          <input type="text" id="tab11SearchInput" oninput="tab11RenderGrid()" placeholder="ค้นหาชื่อ, หมวด, แท็ก, เนื้อหา..."
+                 class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-[11px]"></i>
         </div>
+
+        <!-- โหลด/เติมชุด Master Prompt ตั้งต้น (โหมดแก้ไข) -->
+        <button type="button" onclick="tab11MergeMasterPrompts()" title="เติมหรืออัปเดตชุด Master Prompt มาตรฐานผู้เชี่ยวชาญ 8 หัวข้อ (ไม่ลบรายการที่สร้างเอง)"
+                class="edit-control hidden px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-xl text-xs font-bold transition border border-amber-200 flex items-center gap-1.5">
+          <i class="fa-solid fa-sparkles text-[11px]"></i><span class="hidden sm:inline">เติม Master ชุดเต็ม</span>
+        </button>
 
         <!-- สำรอง / นำเข้า JSON (โหมดแก้ไข) -->
         <button type="button" onclick="tab11ExportJson()" title="ส่งออกคลัง Prompt เป็นไฟล์ JSON"
                 class="edit-control hidden px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold transition border border-slate-200 flex items-center gap-1.5">
-          <i class="fa-solid fa-download text-[11px]"></i><span class="hidden sm:inline">สำรอง JSON</span>
+          <i class="fa-solid fa-download text-[11px]"></i><span class="hidden sm:inline">สำรอง</span>
         </button>
 
         <label title="นำเข้าไฟล์ JSON เข้าคลัง Prompt"
                class="edit-control hidden px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold transition border border-slate-200 flex items-center gap-1.5 cursor-pointer">
-          <i class="fa-solid fa-upload text-[11px]"></i><span class="hidden sm:inline">นำเข้า JSON</span>
+          <i class="fa-solid fa-upload text-[11px]"></i><span class="hidden sm:inline">นำเข้า</span>
           <input type="file" id="tab11ImportFile" accept=".json,application/json" class="hidden" onchange="tab11ImportJson(this)">
         </label>
 
-        <!-- เพิ่ม Prompt ใหม่ (โหมดแก้ไข) -->
+        <!-- สร้าง Master Prompt ใหม่ (โหมดแก้ไข) -->
         <button type="button" onclick="tab11OpenDrawer()"
                 class="edit-control hidden px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold shadow-md shadow-violet-500/20 transition flex items-center gap-1.5 active:scale-95">
-          <i class="fa-solid fa-circle-plus text-sm"></i> เพิ่ม Prompt ใหม่
+          <i class="fa-solid fa-circle-plus text-sm"></i> สร้าง Master Prompt
         </button>
       </div>
     </div>
 
     <!-- 2. KPI STRIP -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100 text-xs">
-      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[70px]">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 text-xs">
+      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[72px]">
         <div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center text-base shrink-0 border border-violet-100">
           <i class="fa-solid fa-layer-group"></i>
         </div>
         <div class="min-w-0 leading-tight space-y-0.5">
-          <div class="text-[10px] text-slate-400 font-medium">จำนวน Prompt ทั้งหมด</div>
+          <div class="text-[10px] text-slate-400 font-medium">Master Prompts ในคลัง</div>
           <div id="tab11StatTotal" class="font-extrabold text-slate-900 text-sm font-display">0 รายการ</div>
-          <div id="tab11StatPrivateNote" class="text-[10px] text-slate-500 truncate">พร้อมใช้งานทันที</div>
+          <div id="tab11StatPrivateNote" class="text-[10px] text-slate-500 truncate">พร้อมปรับใช้ทันที</div>
         </div>
       </div>
 
-      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[70px]">
+      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[72px]">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base shrink-0 border border-emerald-100">
+          <i class="fa-solid fa-shield-check"></i>
+        </div>
+        <div class="min-w-0 leading-tight space-y-0.5">
+          <div class="text-[10px] text-slate-400 font-medium">คะแนนคุณภาพโครงสร้างเฉลี่ย</div>
+          <div id="tab11StatAvgScore" class="font-extrabold text-slate-900 text-sm font-display">0 / 100</div>
+          <div class="text-[10px] text-emerald-600 truncate">เกณฑ์ 5 มิติผู้เชี่ยวชาญ</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[72px]">
         <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center text-base shrink-0 border border-amber-100">
           <i class="fa-solid fa-star"></i>
         </div>
         <div class="min-w-0 leading-tight space-y-0.5">
-          <div class="text-[10px] text-slate-400 font-medium">ปักหมุดใช้บ่อย</div>
+          <div class="text-[10px] text-slate-400 font-medium">ปักหมุดแนะนำ / ใช้บ่อย</div>
           <div id="tab11StatFav" class="font-extrabold text-slate-900 text-sm font-display">0 รายการ</div>
+          <div id="tab11StatTemplates" class="text-[10px] text-slate-500 truncate">รองรับตัวแปร 0 แม่แบบ</div>
         </div>
       </div>
 
-      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[70px]">
+      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[72px]">
         <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base shrink-0 border border-indigo-100">
-          <i class="fa-solid fa-sliders"></i>
+          <i class="fa-solid fa-rocket"></i>
         </div>
         <div class="min-w-0 leading-tight space-y-0.5">
-          <div class="text-[10px] text-slate-400 font-medium">รองรับตัวแปรดัดแปลง</div>
-          <div id="tab11StatTemplates" class="font-extrabold text-slate-900 text-sm font-display">0 แม่แบบ</div>
-        </div>
-      </div>
-
-      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[70px]">
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base shrink-0 border border-emerald-100">
-          <i class="fa-regular fa-copy"></i>
-        </div>
-        <div class="min-w-0 leading-tight space-y-0.5">
-          <div class="text-[10px] text-slate-400 font-medium">ยอดคัดลอกใช้งานสะสม</div>
+          <div class="text-[10px] text-slate-400 font-medium">ยอดนำไปใช้งานสะสม</div>
           <div id="tab11StatUses" class="font-extrabold text-slate-900 text-sm font-display">0 ครั้ง</div>
+          <div class="text-[10px] text-slate-500 truncate">คัดลอก &amp; เปิดใช้กับ AI</div>
         </div>
       </div>
     </div>
@@ -102,27 +117,27 @@
       </button>
       <button type="button" onclick="tab11FilterCat('fav')" id="tab11CatBtn-fav"
               class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-amber-50 border border-slate-200 transition shrink-0">
-        <i class="fa-solid fa-star text-amber-500 mr-1"></i> ใช้บ่อย
-      </button>
-      <button type="button" onclick="tab11FilterCat('teaching')" id="tab11CatBtn-teaching"
-              class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
-        <i class="fa-solid fa-chalkboard-user text-indigo-500 mr-1"></i> แผนการสอน & ข้อสอบ
+        <i class="fa-solid fa-star text-amber-500 mr-1"></i> แนะนำ / ใช้บ่อย
       </button>
       <button type="button" onclick="tab11FilterCat('game')" id="tab11CatBtn-game"
               class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
-        <i class="fa-solid fa-gamepad text-pink-500 mr-1"></i> สร้างเกม & เว็บแอป
+        <i class="fa-solid fa-gamepad text-pink-500 mr-1"></i> สร้างเกม &amp; เว็บแอป
+      </button>
+      <button type="button" onclick="tab11FilterCat('teaching')" id="tab11CatBtn-teaching"
+              class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-chalkboard-user text-indigo-500 mr-1"></i> แผนสอน &amp; ข้อสอบ
       </button>
       <button type="button" onclick="tab11FilterCat('admin')" id="tab11CatBtn-admin"
               class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
-        <i class="fa-solid fa-file-signature text-emerald-500 mr-1"></i> งานประเมิน & เอกสาร
+        <i class="fa-solid fa-file-signature text-emerald-500 mr-1"></i> ประเมิน ว 26/PA &amp; ราชการ
       </button>
       <button type="button" onclick="tab11FilterCat('pr')" id="tab11CatBtn-pr"
               class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
-        <i class="fa-solid fa-bullhorn text-sky-500 mr-1"></i> ข่าว & ประชาสัมพันธ์
+        <i class="fa-solid fa-bullhorn text-sky-500 mr-1"></i> ข่าว &amp; สไลด์วิทยากร
       </button>
       <button type="button" onclick="tab11FilterCat('media')" id="tab11CatBtn-media"
               class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
-        <i class="fa-solid fa-image text-purple-500 mr-1"></i> ภาพ & กราฟิก
+        <i class="fa-solid fa-image text-purple-500 mr-1"></i> ภาพ &amp; กำกับศิลป์
       </button>
       <button type="button" onclick="tab11FilterCat('general')" id="tab11CatBtn-general"
               class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
@@ -144,6 +159,7 @@
       <select id="tab11SortSelect" onchange="tab11RenderGrid()" title="เรียงลำดับ Prompt"
               class="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer">
         <option value="updated_desc">อัปเดตล่าสุด</option>
+        <option value="score_desc">คะแนนคุณภาพสูงสุด</option>
         <option value="uses_desc">คัดลอกใช้บ่อยสุด</option>
         <option value="title_asc">เรียงตามชื่อ (ก–ฮ)</option>
       </select>
@@ -152,23 +168,23 @@
     </div>
   </div>
 
-  <!-- 4. PROMPT CARDS GRID -->
+  <!-- 4. MASTER PROMPT CARDS GRID -->
   <div id="tab11PromptsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch text-xs">
     <!-- Rendered dynamically -->
   </div>
 
-  <!-- ================= 5. SLIDE-OVER DRAWER: เพิ่ม / แก้ไข PROMPT ================= -->
-  <div id="tab11DrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end" onclick="tab11CloseDrawer()">
-    <div class="bg-white w-full max-w-xl h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+  <!-- ================= 5. SLIDE-OVER DRAWER: MASTER PROMPT ARCHITECT (สร้าง / แก้ไข) ================= -->
+  <div id="tab11DrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/65 backdrop-blur-sm flex justify-end" onclick="tab11CloseDrawer()">
+    <div class="bg-white w-full max-w-2xl h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
       <!-- Header -->
       <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center text-sm shrink-0 border border-violet-100">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center text-sm shrink-0 shadow-sm">
+            <i class="fa-solid fa-pen-ruler"></i>
           </div>
           <div class="min-w-0">
-            <h4 id="tab11DrawerHeading" class="text-sm font-bold text-slate-900 font-display truncate">เพิ่ม Prompt ใหม่</h4>
-            <p class="text-[10px] text-slate-500">ใส่วงเล็บเหลี่ยม เช่น [ระดับชั้น] หรือ [หัวข้อ] เพื่อให้กรอกดัดแปลงได้อัตโนมัติ</p>
+            <h4 id="tab11DrawerHeading" class="text-sm font-bold text-slate-900 font-display truncate">สร้าง Master Prompt ใหม่</h4>
+            <p class="text-[10px] text-slate-500">ใช้ <code class="font-mono text-violet-700">[ชื่อตัวแปร=ค่าเริ่มต้น]</code> เพื่อให้ผู้อื่นปรับแต่งได้ทันที</p>
           </div>
         </div>
         <button type="button" onclick="tab11CloseDrawer()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-sm shrink-0 transition">
@@ -180,14 +196,30 @@
       <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
         <input type="hidden" id="tab11EditId" value="">
 
+        <!-- Live Quality Meter -->
+        <div class="p-3.5 rounded-2xl bg-slate-900 text-white space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-xs flex items-center gap-1.5">
+              <i class="fa-solid fa-gauge-high text-amber-400"></i> มาตรวัดคุณภาพ Master Prompt
+            </span>
+            <span id="tab11QualityBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-extrabold font-mono">0 / 100</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-700 overflow-hidden">
+            <div id="tab11QualityBar" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="tab11QualityChecks" class="flex items-center gap-1.5 flex-wrap text-[10px]">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
         <!-- สวิตช์ปักหมุด & เก็บส่วนตัว -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <label class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-amber-50/70 border border-amber-200 cursor-pointer">
             <div class="min-w-0">
               <div class="font-bold text-amber-900 flex items-center gap-1.5">
-                <i class="fa-solid fa-star text-amber-500"></i> ปักหมุดใช้บ่อย
+                <i class="fa-solid fa-star text-amber-500"></i> ปักหมุดแนะนำ / ใช้บ่อย
               </div>
-              <div class="text-[10px] text-amber-700">แสดงด้านบนสุดของคลัง</div>
+              <div class="text-[10px] text-amber-700">แสดงเป็นรายการเด่นด้านบนสุด</div>
             </div>
             <input type="checkbox" id="tab11InputFav" class="w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
           </label>
@@ -203,26 +235,35 @@
           </label>
         </div>
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">ชื่อ Prompt *</label>
-          <input type="text" id="tab11InputTitle" placeholder="เช่น สร้างเกมการเรียนรู้ HTML5 ไฟล์เดียวสำหรับ ป.4–ป.6"
-                 class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white font-semibold">
+        <!-- ชื่อ & คำอธิบายสั้น -->
+        <div class="space-y-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">ชื่อ Master Prompt *</label>
+            <input type="text" id="tab11InputTitle" placeholder="เช่น สถาปนิกสร้างเกมการเรียนรู้ HTML5 ไฟล์เดียวระดับมืออาชีพ"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white font-semibold">
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">สรุปจุดเด่น / ผลลัพธ์ที่ได้ (ให้ผู้อื่นอ่านเข้าใจใน 1 บรรทัด)</label>
+            <input type="text" id="tab11InputSummary" placeholder="เช่น ได้โค้ดเกม HTML5 ครบทั้ง UI, เสียง Web Audio, ระบบคะแนน และตรวจบั๊กในตัว"
+                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white">
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
             <label class="block font-bold text-slate-700 mb-1">หมวดหมู่ *</label>
             <select id="tab11InputCategory" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 font-medium text-slate-700 cursor-pointer">
-              <option value="teaching">📚 แผนการสอน & ข้อสอบ</option>
-              <option value="game">🎮 สร้างเกม & เว็บแอป</option>
-              <option value="admin">📝 งานประเมิน & เอกสาร</option>
-              <option value="pr">📣 ข่าว & ประชาสัมพันธ์</option>
-              <option value="media">🎨 ภาพ & กราฟิก</option>
+              <option value="game">🎮 สร้างเกม &amp; เว็บแอป</option>
+              <option value="teaching">📚 แผนสอน &amp; ข้อสอบ</option>
+              <option value="admin">📝 ประเมิน ว 26/PA &amp; ราชการ</option>
+              <option value="pr">📣 ข่าว &amp; สไลด์วิทยากร</option>
+              <option value="media">🎨 ภาพ &amp; กำกับศิลป์</option>
               <option value="general">✨ ทั่วไป</option>
             </select>
           </div>
           <div>
-            <label class="block font-bold text-slate-700 mb-1">เหมาะกับเครื่องมือ AI</label>
+            <label class="block font-bold text-slate-700 mb-1">AI ที่แนะนำ</label>
             <select id="tab11InputTool" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 font-medium text-slate-700 cursor-pointer">
               <option value="Gemini">Gemini</option>
               <option value="ChatGPT">ChatGPT</option>
@@ -231,37 +272,85 @@
               <option value="ทั่วไป">ใช้ได้ทุกตัว</option>
             </select>
           </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">โครงสร้าง (Framework)</label>
+            <select id="tab11InputFramework" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 font-medium text-slate-700 cursor-pointer">
+              <option value="CO-STAR">CO-STAR (ครบทุกมิติ)</option>
+              <option value="RISEN">RISEN (ขั้นตอนชัดเจน)</option>
+              <option value="SPEC">SPEC (งานโค้ด/เทคนิค)</option>
+              <option value="ART-DIR">ART-DIR (กำกับภาพ)</option>
+              <option value="CUSTOM">กำหนดเอง</option>
+            </select>
+          </div>
         </div>
 
+        <!-- โหมดช่วยร่างโครงสร้างอัตโนมัติ (Structured Architect Helper) -->
+        <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-bold text-indigo-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-cubes text-indigo-600"></i> เครื่องมือประกอบโครงสร้างผู้เชี่ยวชาญ
+            </span>
+            <button type="button" onclick="tab11ToggleBuilderHelper()"
+                    class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-[10px] font-bold transition">
+              <i class="fa-solid fa-wand-sparkles mr-1"></i>เปิด/ซ่อนตัวช่วยแยกช่อง
+            </button>
+          </div>
+
+          <div id="tab11BuilderHelperBox" class="hidden space-y-2 pt-1">
+            <input type="text" id="tab11BldRole" placeholder="1. บทบาทผู้เชี่ยวชาญ (Role) เช่น ผู้เชี่ยวชาญด้านหลักสูตรและการวัดผลประถมศึกษา"
+                   class="w-full p-2 bg-white border border-indigo-200 rounded-xl text-[11px] outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="tab11BldGoal" placeholder="2. บริบทและเป้าหมาย (Context & Goal) เช่น ออกแบบงานสำหรับ [ระดับชั้น=ป.5] เรื่อง [หัวข้อ]"
+                   class="w-full p-2 bg-white border border-indigo-200 rounded-xl text-[11px] outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="tab11BldSteps" placeholder="3. ขั้นตอน/เกณฑ์คุณภาพ (Protocol) เช่น วิเคราะห์ผู้เรียน วางโครงสร้าง ตรวจความถูกต้องก่อนส่ง"
+                   class="w-full p-2 bg-white border border-indigo-200 rounded-xl text-[11px] outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="tab11BldFormat" placeholder="4. รูปแบบผลลัพธ์ (Output Format) เช่น ตาราง Markdown + รายการข้อที่นำไปใช้ได้ทันที"
+                   class="w-full p-2 bg-white border border-indigo-200 rounded-xl text-[11px] outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="tab11BldGuard" placeholder="5. ข้อห้าม (Guardrails) เช่น ห้ามตอบกว้างๆ ห้ามใช้คำฟุ่มเฟือย ห้ามสมมติข้อมูลที่ไม่ได้ระบุ"
+                   class="w-full p-2 bg-white border border-indigo-200 rounded-xl text-[11px] outline-none focus:ring-2 focus:ring-indigo-500">
+            <button type="button" onclick="tab11CompileFromBuilder()"
+                    class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] transition">
+              <i class="fa-solid fa-arrow-down mr-1"></i> ประกอบเป็น Master Prompt ลงช่องด้านล่าง
+            </button>
+          </div>
+        </div>
+
+        <!-- เนื้อหา Master Prompt -->
         <div>
-          <div class="flex items-center justify-between mb-1 gap-2 flex-wrap">
-            <label class="font-bold text-slate-700">เนื้อหา Prompt *</label>
+          <div class="flex items-center justify-between mb-1.5 gap-2 flex-wrap">
+            <label class="font-bold text-slate-700">เนื้อหา Master Prompt *</label>
             <div class="flex items-center gap-1 flex-wrap">
-              <span class="text-[10px] text-slate-400">แทรกตัวแปรเร็ว:</span>
-              <button type="button" onclick="tab11InsertPlaceholder('[ระดับชั้น]')" class="px-1.5 py-0.5 rounded bg-violet-50 hover:bg-violet-100 text-violet-700 text-[10px] font-mono border border-violet-200 transition">[ระดับชั้น]</button>
-              <button type="button" onclick="tab11InsertPlaceholder('[หัวข้อ]')" class="px-1.5 py-0.5 rounded bg-violet-50 hover:bg-violet-100 text-violet-700 text-[10px] font-mono border border-violet-200 transition">[หัวข้อ]</button>
-              <button type="button" onclick="tab11InsertPlaceholder('[ตัวชี้วัด]')" class="px-1.5 py-0.5 rounded bg-violet-50 hover:bg-violet-100 text-violet-700 text-[10px] font-mono border border-violet-200 transition">[ตัวชี้วัด]</button>
+              <span class="text-[10px] text-slate-400">แทรกตัวแปรพร้อมค่าเริ่มต้น:</span>
+              <button type="button" onclick="tab11InsertPlaceholder('[ระดับชั้น=ป.4–ป.6]')" class="px-1.5 py-0.5 rounded bg-violet-50 hover:bg-violet-100 text-violet-700 text-[10px] font-mono border border-violet-200 transition">[ระดับชั้น=...]</button>
+              <button type="button" onclick="tab11InsertPlaceholder('[หัวข้อเรื่อง=]')" class="px-1.5 py-0.5 rounded bg-violet-50 hover:bg-violet-100 text-violet-700 text-[10px] font-mono border border-violet-200 transition">[หัวข้อเรื่อง=]</button>
+              <button type="button" onclick="tab11InsertPlaceholder('[กลุ่มเป้าหมาย=นักเรียนประถม]')" class="px-1.5 py-0.5 rounded bg-violet-50 hover:bg-violet-100 text-violet-700 text-[10px] font-mono border border-violet-200 transition">[กลุ่มเป้าหมาย=...]</button>
             </div>
           </div>
-          <textarea id="tab11InputContent" rows="8" oninput="tab11PreviewDetectedVars()"
-                    placeholder="วางหรือพิมพ์ Prompt ที่นี่... ใช้ [ชื่อตัวแปร] สำหรับส่วนที่ต้องการเปลี่ยนบ่อยๆ"
-                    class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white leading-relaxed font-mono text-[11.5px]"></textarea>
-          <div id="tab11DetectedVarsBox" class="hidden mt-1.5 flex items-center gap-1.5 flex-wrap text-[10px]">
-            <span class="text-slate-500 font-semibold">ตรวจพบตัวแปรดัดแปลง:</span>
+          <textarea id="tab11InputContent" rows="10" oninput="tab11RefreshEditorAudit()"
+                    placeholder="### บทบาท (Role)&#10;คุณคือผู้เชี่ยวชาญ...&#10;&#10;### ข้อมูลนำเข้า (Parameters)&#10;- หัวข้อ: [หัวข้อเรื่อง=...]&#10;&#10;### ข้อห้ามและมาตรฐานคุณภาพ (Guardrails)&#10;- ..."
+                    class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white leading-relaxed font-mono text-[11.5px]"></textarea>
+          <div id="tab11DetectedVarsBox" class="hidden mt-2 flex items-center gap-1.5 flex-wrap text-[10px]">
+            <span class="text-slate-500 font-semibold">ตัวแปรที่ตรวจพบ:</span>
             <span id="tab11DetectedVarsList" class="flex items-center gap-1 flex-wrap"></span>
           </div>
         </div>
 
         <div>
           <label class="block font-bold text-slate-700 mb-1">แท็กค้นหา (คั่นด้วยลูกน้ำ ,)</label>
-          <input type="text" id="tab11InputTags" placeholder="เช่น วิทยาการคำนวณ, Active Learning, HTML5, ป.4-ป.6"
+          <input type="text" id="tab11InputTags" placeholder="เช่น วิทยาการคำนวณ, Active Learning, HTML5, ว PA"
                  class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white">
         </div>
 
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">บันทึกช่วยจำ / เคล็ดลับการใช้งาน (ไม่บังคับ)</label>
-          <textarea id="tab11InputNotes" rows="2" placeholder="เช่น แนะนำให้แนบไฟล์ใบงานเดิมไปด้วย หรือใช้โหมด Canvas"
-                    class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white leading-relaxed"></textarea>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">เคล็ดลับการใช้งานระดับโปร (Pro Tip)</label>
+            <textarea id="tab11InputNotes" rows="2" placeholder="เช่น ควรแนบไฟล์ใบงาน/ตัวชี้วัดเดิม หรือสั่งในโหมด Canvas"
+                      class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white leading-relaxed"></textarea>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">สิ่งที่ควรแนบเพิ่มเติม (Optional Input)</label>
+            <textarea id="tab11InputAttachHint" rows="2" placeholder="เช่น แนบภาพกิจกรรม 2–3 รูป หรือไฟล์ PDF หลักสูตร"
+                      class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white leading-relaxed"></textarea>
+          </div>
         </div>
       </div>
 
@@ -269,23 +358,26 @@
       <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2 shrink-0">
         <button type="button" onclick="tab11CloseDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
         <button type="button" onclick="tab11SavePrompt()" class="px-5 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
-          <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก Prompt
+          <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก Master Prompt
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= 6. REMIX & USE STUDIO MODAL (ดัดแปลงตัวแปรก่อนคัดลอก / ทำสำเนาต่อยอด) ================= -->
-  <div id="tab11RemixModal" class="hidden fixed inset-0 z-[90] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="tab11CloseRemixModal()">
-    <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+  <!-- ================= 6. PRO REMIX & LAUNCH WORKBENCH MODAL (2-COLUMN SPLIT) ================= -->
+  <div id="tab11RemixModal" class="hidden fixed inset-0 z-[90] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4" onclick="tab11CloseRemixModal()">
+    <div class="bg-white rounded-3xl w-full max-w-6xl max-h-[93vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
       <!-- Header -->
-      <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center text-sm shrink-0">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
             <i class="fa-solid fa-sliders"></i>
           </div>
           <div class="min-w-0">
-            <h4 id="tab11RemixTitle" class="text-sm sm:text-base font-extrabold text-slate-900 font-display truncate">ดัดแปลงและใช้งาน Prompt</h4>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h4 id="tab11RemixTitle" class="text-sm sm:text-base font-extrabold text-slate-900 font-display truncate">Master Prompt Workbench</h4>
+              <span id="tab11RemixScorePill" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold font-mono">100/100</span>
+            </div>
             <p id="tab11RemixMeta" class="text-[11px] text-slate-500 truncate"></p>
           </div>
         </div>
@@ -294,50 +386,121 @@
         </button>
       </div>
 
-      <!-- Body -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
-        <!-- บันทึกช่วยจำ (ถ้ามี) -->
-        <div id="tab11RemixNoteBox" class="hidden p-3 rounded-2xl bg-amber-50/80 border border-amber-200 text-amber-900 text-[11px] flex items-start gap-2">
-          <i class="fa-regular fa-lightbulb text-amber-500 mt-0.5 shrink-0"></i>
-          <span id="tab11RemixNoteText"></span>
+      <!-- 2-Column Workbench Body -->
+      <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 text-xs custom-scrollbar">
+
+        <!-- Left Column (5 cols): Parameters + Pro Modifiers + Tips -->
+        <div class="lg:col-span-5 p-4 sm:p-5 space-y-4 bg-slate-50/50 overflow-y-auto custom-scrollbar">
+          <!-- Pro Tip & Attach Hint -->
+          <div id="tab11RemixNoteBox" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-[11px] space-y-1.5">
+            <div class="font-bold flex items-center gap-1.5 text-amber-800">
+              <i class="fa-regular fa-lightbulb text-amber-500"></i> เคล็ดลับให้ได้ผลลัพธ์ดีที่สุด
+            </div>
+            <p id="tab11RemixNoteText" class="leading-relaxed"></p>
+            <p id="tab11RemixAttachText" class="hidden text-[10.5px] text-amber-800/90 pt-1 border-t border-amber-200/70"></p>
+          </div>
+
+          <!-- ช่องกรอกตัวแปรอัตโนมัติ (Pre-filled with smart defaults) -->
+          <div id="tab11RemixVarsSection" class="hidden p-4 rounded-2xl bg-white border border-violet-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-violet-950 flex items-center gap-1.5">
+                <i class="fa-solid fa-pen-to-square text-violet-600"></i> ปรับค่าตัวแปร (แก้เฉพาะจุดที่ต้องการ)
+              </span>
+              <button type="button" onclick="tab11ResetRemixVars()" class="text-[10px] font-bold text-violet-600 hover:text-violet-800">คืนค่าเริ่มต้น</button>
+            </div>
+            <div id="tab11RemixVarsGrid" class="space-y-2.5">
+              <!-- Dynamic inputs -->
+            </div>
+          </div>
+
+          <!-- ตัวปรับแต่งระดับโปร (Quick Modifiers ไม่กระทบโครงสร้างหลัก) -->
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+            <div class="font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-sliders text-indigo-600"></i> ตัวปรับแต่งผลลัพธ์ด่วน (Pro Modifiers)
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1">ความละเอียดคำตอบ</label>
+                <select id="tab11ModDepth" onchange="tab11ApplyRemixVars()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-violet-500">
+                  <option value="">ตามต้นฉบับ Master</option>
+                  <option value="concise">กระชับ ตรงประเด็น พร้อมใช้ทันที</option>
+                  <option value="deep">เจาะลึกระดับผู้เชี่ยวชาญ พร้อมเหตุผล</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-1">โทนภาษา</label>
+                <select id="tab11ModTone" onchange="tab11ApplyRemixVars()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-violet-500">
+                  <option value="">ตามต้นฉบับ Master</option>
+                  <option value="official">ทางการ / ภาษาหนังสือราชการ</option>
+                  <option value="friendly">เป็นกันเอง เข้าใจง่าย เหมาะกับเด็ก</option>
+                  <option value="academic">วิชาการเข้มข้น อ้างอิงหลักการ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              <label class="flex items-center gap-2 text-[11px] text-slate-700 cursor-pointer">
+                <input type="checkbox" id="tab11ModAskFirst" onchange="tab11ApplyRemixVars()" class="w-3.5 h-3.5 accent-violet-600 rounded">
+                <span>ให้ AI ถามคำถามเพิ่มเติม 2–3 ข้อก่อนเริ่มงาน หากข้อมูลยังไม่ครบ</span>
+              </label>
+              <label class="flex items-center gap-2 text-[11px] text-slate-700 cursor-pointer">
+                <input type="checkbox" id="tab11ModSelfCheck" onchange="tab11ApplyRemixVars()" class="w-3.5 h-3.5 accent-violet-600 rounded">
+                <span>ให้ AI ตรวจทานความถูกต้องและจุดบกพร่องของคำตอบตัวเองก่อนส่ง</span>
+              </label>
+            </div>
+          </div>
         </div>
 
-        <!-- ช่องกรอกตัวแปรอัตโนมัติ (แสดงเมื่อตรวจพบ [...] หรือ {{...}}) -->
-        <div id="tab11RemixVarsSection" class="hidden p-4 rounded-2xl bg-violet-50/70 border border-violet-200/80 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-violet-900 flex items-center gap-1.5">
-              <i class="fa-solid fa-wand-magic-sparkles text-violet-600"></i> กรอกตัวแปรเพื่อปรับใช้กับงานนี้
-            </span>
-            <button type="button" onclick="tab11ResetRemixVars()" class="text-[10px] font-bold text-violet-600 hover:text-violet-800">ล้างช่องกรอก</button>
+        <!-- Right Column (7 cols): Live Compiled Master Prompt -->
+        <div class="lg:col-span-7 p-4 sm:p-5 flex flex-col gap-2.5 bg-white">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label class="font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-terminal text-violet-600"></i> Master Prompt พร้อมส่งให้ AI (แก้ไขเพิ่มเติมได้อิสระ)
+            </label>
+            <div class="flex items-center gap-2 text-[10px] font-mono text-slate-500">
+              <span id="tab11RemixCharCount" class="px-2 py-0.5 rounded-md bg-slate-100">0 ตัวอักษร</span>
+              <span id="tab11RemixTokenEst" class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 font-bold">~0 tokens</span>
+            </div>
           </div>
-          <div id="tab11RemixVarsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <!-- Dynamic inputs -->
-          </div>
-        </div>
 
-        <!-- พรีวิวผลลัพธ์ Prompt (แก้ไขข้อความตรงนี้ได้ทันที) -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label class="font-bold text-slate-700">ข้อความ Prompt พร้อมใช้งาน (ปรับแก้เพิ่มเติมในกล่องนี้ได้ทันที)</label>
-            <span id="tab11RemixCharCount" class="text-[10px] text-slate-400 font-mono">0 ตัวอักษร</span>
+          <textarea id="tab11RemixPreview" rows="16" oninput="tab11UpdateRemixStats()"
+                    class="flex-1 w-full min-h-[300px] p-4 bg-slate-950 text-slate-100 border border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-violet-500 font-mono text-xs leading-relaxed selection:bg-violet-500/40"></textarea>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap pt-1 text-[11px] text-slate-500">
+            <span>คัดลอกแล้วเปิดใช้งานได้ทันทีบน AI ที่ต้องการ:</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="tab11CopyAndLaunch('https://gemini.google.com/app', 'Gemini')"
+                      class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-sparkles text-[10px]"></i> คัดลอก &amp; เปิด Gemini
+              </button>
+              <button type="button" onclick="tab11CopyAndLaunch('https://chatgpt.com/', 'ChatGPT')"
+                      class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-robot text-[10px]"></i> เปิด ChatGPT
+              </button>
+              <button type="button" onclick="tab11CopyAndLaunch('https://claude.ai/new', 'Claude')"
+                      class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white border border-amber-200 font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-feather-pointed text-[10px]"></i> เปิด Claude
+              </button>
+            </div>
           </div>
-          <textarea id="tab11RemixPreview" rows="10" oninput="tab11UpdateRemixCharCount()"
-                    class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white font-mono text-xs leading-relaxed text-slate-800"></textarea>
         </div>
       </div>
 
       <!-- Footer -->
-      <div class="p-4 border-t border-slate-100 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <button type="button" id="tab11RemixForkBtn" onclick="tab11ForkFromRemix()"
-                class="edit-control hidden px-3.5 py-2.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
-          <i class="fa-solid fa-code-branch"></i> บันทึกเป็น Prompt ใหม่
-        </button>
+      <div class="px-4 sm:px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <button type="button" id="tab11RemixForkBtn" onclick="tab11ForkFromRemix()"
+                  class="edit-control hidden px-3.5 py-2.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-code-branch"></i> บันทึกเป็นฉบับดัดแปลงใหม่
+          </button>
+        </div>
 
         <div class="flex items-center gap-2 ml-auto">
           <button type="button" onclick="tab11CloseRemixModal()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ปิด</button>
           <button type="button" onclick="tab11CopyFromRemix()"
                   class="px-5 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
-            <i class="fa-regular fa-copy"></i> คัดลอก Prompt ที่ปรับแล้ว
+            <i class="fa-regular fa-copy"></i> คัดลอก Master Prompt
           </button>
         </div>
       </div>
@@ -346,95 +509,287 @@
 
 </div>
 
-<!-- ================= JAVASCRIPT: TAB 11 PROMPT VAULT & REMIX ENGINE ================= -->
+<!-- ================= JAVASCRIPT: TAB 11 MASTER PROMPT VAULT & WORKBENCH PRO ENGINE ================= -->
 <script>
 var TAB11_CAT_META = {
-  teaching: { label: "แผนการสอน & ข้อสอบ", icon: "fa-chalkboard-user", badge: "bg-indigo-50 text-indigo-700 border-indigo-200", accent: "bg-indigo-500" },
-  game: { label: "สร้างเกม & เว็บแอป", icon: "fa-gamepad", badge: "bg-pink-50 text-pink-700 border-pink-200", accent: "bg-pink-500" },
-  admin: { label: "งานประเมิน & เอกสาร", icon: "fa-file-signature", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", accent: "bg-emerald-500" },
-  pr: { label: "ข่าว & ประชาสัมพันธ์", icon: "fa-bullhorn", badge: "bg-sky-50 text-sky-700 border-sky-200", accent: "bg-sky-500" },
-  media: { label: "ภาพ & กราฟิก", icon: "fa-image", badge: "bg-purple-50 text-purple-700 border-purple-200", accent: "bg-purple-500" },
+  game: { label: "สร้างเกม & เว็บแอป", icon: "fa-gamepad", badge: "bg-pink-50 text-pink-700 border-pink-200", accent: "bg-gradient-to-r from-pink-500 to-rose-500" },
+  teaching: { label: "แผนสอน & ข้อสอบ", icon: "fa-chalkboard-user", badge: "bg-indigo-50 text-indigo-700 border-indigo-200", accent: "bg-gradient-to-r from-indigo-500 to-blue-500" },
+  admin: { label: "ประเมิน ว 26/PA & ราชการ", icon: "fa-file-signature", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", accent: "bg-gradient-to-r from-emerald-500 to-teal-500" },
+  pr: { label: "ข่าว & สไลด์วิทยากร", icon: "fa-bullhorn", badge: "bg-sky-50 text-sky-700 border-sky-200", accent: "bg-gradient-to-r from-sky-500 to-cyan-500" },
+  media: { label: "ภาพ & กำกับศิลป์", icon: "fa-image", badge: "bg-purple-50 text-purple-700 border-purple-200", accent: "bg-gradient-to-r from-purple-500 to-violet-500" },
   general: { label: "ทั่วไป", icon: "fa-sparkles", badge: "bg-slate-100 text-slate-700 border-slate-200", accent: "bg-slate-500" }
 };
 
-var TAB11_STARTER_PROMPTS = [
+var TAB11_MASTER_PROMPTS = [
   {
-    id: "pm-starter-1",
-    title: "สร้างเกมการเรียนรู้ HTML5 ไฟล์เดียว (Single-File Arcade)",
+    id: "pm-master-game-html5",
+    title: "สถาปนิกสร้างเกมการเรียนรู้ HTML5 ไฟล์เดียว (Production-Grade Arcade)",
+    summary: "ได้เว็บเกมไฟล์เดียวพร้อม UI สวยระดับแอปจริง เสียงสังเคราะห์ Web Audio ระบบด่าน/คะแนน และตรวจบั๊กในตัว",
     category: "game",
     tool: "Gemini",
-    tags: ["HTML5", "เกมการเรียนรู้", "วิทยาการคำนวณ", "Canvas"],
-    notes: "เหมาะสำหรับสร้างเกมลงคลัง Kuan-Niang Arcade โดยไม่ต้องแยกไฟล์ CSS/JS",
-    content: "ช่วยสร้างเว็บเกมการเรียนรู้แบบไฟล์เดียว (Single-file HTML5) สำหรับนักเรียนระดับชั้น [ระดับชั้น] เรื่อง [หัวข้อบทเรียน]\n\nเงื่อนไขสำคัญ:\n1. ใช้ภาษาไทยทั้งหมด ฟอนต์ Prompt / Sarabun ดีไซน์สดใส อ่านง่าย รองรับทั้งคอมพิวเตอร์และแท็บเล็ต\n2. แบ่งการเล่นเป็น [จำนวนด่าน] ด่าน ไล่ระดับความยาก พร้อมระบบคะแนน เสียงเอฟเฟกต์ (Web Audio API) และสรุปผลการเรียนรู้ท้ายเกม\n3. เขียนโค้ด HTML + CSS + JavaScript ให้อยู่ในไฟล์เดียว ทำงานออฟไลน์ได้และไม่มีบั๊ก",
+    framework: "SPEC",
+    tags: ["HTML5", "Single-File", "เกมการเรียนรู้", "วิทยาการคำนวณ", "Canvas"],
+    notes: "แนะนำให้เปิดใช้ในโหมด Canvas หรือสั่งรันโค้ด HTML โดยตรง หากต้องการปรับภาพพื้นหลังหรือตัวละครให้ระบุธีมชัดเจนในตัวแปร",
+    attachHint: "สามารถแนบใบงานหรือรายการคำศัพท์/โจทย์ที่ต้องการให้นำไปใส่ในด่านได้ทันที",
+    content: `### บทบาท (Role)
+คุณคือ Senior Educational Game Architect และ Front-End Engineer ผู้เชี่ยวชาญการสร้างเว็บเกมเพื่อการเรียนรู้ (Gamified Learning) ระดับประถมศึกษาที่ออกแบบทั้งกลไกเกม (Game Loop) และหลักการสอน (Pedagogy) ได้ยอดเยี่ยม
+
+### ข้อมูลภารกิจ (Parameters)
+- ระดับชั้นเป้าหมาย: [ระดับชั้น=ป.4–ป.6]
+- รายวิชา / หัวข้อบทเรียน: [หัวข้อบทเรียน=วิทยาการคำนวณ เรื่อง การแก้ปัญหาด้วยอัลกอริทึม]
+- ธีมและบรรยากาศเกม: [ธีมเกม=นักสำรวจอวกาศไซเบอร์ สีสดใส อ่านง่าย]
+- รูปแบบการเล่น (Core Mechanic): [กลไกการเล่น=จัดลำดับคำสั่ง/เลือกเส้นทางผ่านด่าน พร้อมจับเวลาและระบบหัวใจ]
+- จำนวนด่านและความยาก: [จำนวนด่าน=5 ด่าน ไล่ระดับจากง่ายไปท้าทาย]
+
+### สถาปัตยกรรมและมาตรฐานทางเทคนิค (Technical Protocol)
+1. **Single-File Standalone**: รวม HTML5 + CSS + Vanilla JavaScript ไว้ในไฟล์ \`.html\` เดียวที่ทำงานออฟไลน์ได้สมบูรณ์ (ใช้ Google Fonts \`Prompt\` / \`Sarabun\` และมีฟอนต์สำรอง)
+2. **State Machine ชัดเจน**: แยกหน้าจอ \`Start Screen\` (เลือกชื่อผู้เล่น/อธิบายกติกาสั้นๆ) → \`Gameplay\` (HUD แสดงด่าน คะแนน พลังชีวิต ความคืบหน้า) → \`Instant Feedback\` (อธิบายเหตุผลสั้นๆ เมื่อตอบถูก/ผิด) → \`Victory Summary\` (สรุปคะแนน ดาว และปุ่มเล่นใหม่)
+3. **Interactive Audio & Feel**: สังเคราะห์เสียงเอฟเฟกต์ด้วย Web Audio API (คลิก, ตอบถูก, ตอบผิด, ผ่านด่าน) พร้อมปุ่มปิด-เปิดเสียง และแอนิเมชันลื่นไหล (60fps)
+4. **Responsive & Touch-Friendly**: รองรับทั้งคอมพิวเตอร์ห้องแล็บ (เมาส์/คีย์บอร์ด) และแท็บเล็ต/มือถือ ปุ่มกดใหญ่ไม่ซ้อนทับ
+
+### ข้อห้ามและเกณฑ์ตรวจคุณภาพ (Guardrails)
+- ห้ามใช้ไฟล์รูปหรือเสียงภายนอกที่เสี่ยงลิงก์เสีย ให้วาดกราฟิกด้วย SVG / Canvas / CSS ที่คมชัดแทน
+- ห้ามใช้ \`alert()\`, \`confirm()\` หรือข้อความภาษาอังกฤษปนในหน้าผู้เล่น (ใช้ภาษาไทยที่เด็กประถมเข้าใจง่ายทั้งหมด)
+- ก่อนส่งมอบ ให้ตรวจสอบโค้ดทุกฟังก์ชันว่าไม่มีตัวแปรไม่ได้ประกาศ ไม่มี Event Listener ซ้อนทับเมื่อกดเล่นใหม่ และสามารถเล่นจบครบทุกด่านได้จริง`,
     favorite: true,
     isPrivate: false,
     uses: 0,
     updatedAt: "2026-12-29T12:00:00Z"
   },
   {
-    id: "pm-starter-2",
-    title: "เขียนข่าวประชาสัมพันธ์ / จดหมายข่าวโรงเรียน",
-    category: "pr",
+    id: "pm-master-lesson-plan",
+    title: "ผู้เชี่ยวชาญออกแบบแผนการจัดการเรียนรู้ Active Learning (ระดับ ว PA)",
+    summary: "ได้แผนการสอนครบ K-P-A ขั้นตอน GPAS 5 Steps/5E กิจกรรมแยกผู้เรียน 3 กลุ่ม และตาราง Rubric พร้อมใช้สอนจริง",
+    category: "teaching",
     tool: "Gemini",
-    tags: ["ประชาสัมพันธ์", "จดหมายข่าว", "Facebook โรงเรียน"],
-    notes: "ปรับโทนภาษาให้สุภาพ น่าอ่าน และเหมาะกับโพสต์เพจโรงเรียน",
-    content: "ช่วยเขียนข่าวประชาสัมพันธ์โรงเรียนสำหรับโพสต์เพจ Facebook และทำจดหมายข่าว\n\nข้อมูลกิจกรรม:\n- ชื่อกิจกรรม: [ชื่อกิจกรรม]\n- วันที่จัด: [วันที่จัดกิจกรรม]\n- สถานที่: [สถานที่]\n- กลุ่มเป้าหมาย: [กลุ่มเป้าหมาย]\n- รายละเอียดสำคัญ: [รายละเอียดสำคัญ]\n\nรูปแบบที่ต้องการ:\n- พาดหัวสั้น กระชับ น่าสนใจ พร้อมอีโมจิที่เหมาะสม\n- เนื้อหา 2 ย่อหน้า อ่านง่าย สื่อถึงประโยชน์ที่เกิดกับนักเรียน\n- ปิดท้ายด้วยแฮชแท็กของโรงเรียน 4–5 แท็ก",
+    framework: "CO-STAR",
+    tags: ["แผนการสอน", "Active Learning", "ว PA", "GPAS 5 Steps", "Rubric"],
+    notes: "ระบุรหัสตัวชี้วัดและเวลาเรียนจริงให้ครบ เพื่อให้แบ่งนาทีในขั้นนำ-ขั้นสอน-ขั้นสรุปได้พอดีคาบ",
+    attachHint: "แนบโครงสร้างรายวิชาหรือใบงานเดิม (ถ้ามี) เพื่อให้ออกแบบกิจกรรมต่อยอดได้ตรงบริบทโรงเรียน",
+    content: `### บทบาท (Role)
+คุณคือผู้เชี่ยวชาญด้านหลักสูตรและการออกแบบการจัดการเรียนรู้เชิงรุก (Active Learning) ระดับประถมศึกษา ที่เข้าใจเกณฑ์การประเมิน ว PA และบริบทห้องเรียนโรงเรียนขยายโอกาส/ประถมศึกษาในประเทศไทย
+
+### บริบทและข้อมูลรายวิชา (Context & Parameters)
+- รายวิชาและระดับชั้น: [วิชาและระดับชั้น=วิทยาการคำนวณ ป.5]
+- มาตรฐาน / ตัวชี้วัด: [ตัวชี้วัด=ว 4.2 ป.5/2 ออกแบบและเขียนโปรแกรมที่มีการใช้เหตุผลเชิงตรรกะอย่างง่าย]
+- หัวข้อเรื่อง: [หัวข้อเรื่อง=การแก้ปัญหาด้วยเงื่อนไข ถ้า...แล้ว... (If-Else)]
+- เวลาเรียน: [เวลาเรียน=1 ชั่วโมง (60 นาที)]
+- รูปแบบการสอนที่ต้องการ: [รูปแบบการสอน=GPAS 5 Steps ผสาน Game-Based Learning]
+- บริบทอุปกรณ์ในห้องเรียน: [บริบทห้องเรียน=ห้องคอมพิวเตอร์ 1 เครื่องต่อ 1–2 คน มีอินเทอร์เน็ตและโปรเจกเตอร์]
+
+### โครงสร้างผลลัพธ์ที่ต้องการ (Required Output)
+จัดทำแผนการจัดการเรียนรู้ที่นำไปสอนได้จริง แบ่งหัวข้อชัดเจนดังนี้:
+1. **สาระสำคัญและจุดประสงค์การเรียนรู้เชิงพฤติกรรม** แยกชัดเจน 3 ด้าน: ด้านความรู้ (K), ด้านทักษะกระบวนการ (P), ด้านคุณลักษณะอันพึงประสงค์ (A) ที่วัดผลได้จริง
+2. **กิจกรรมการเรียนรู้แบบระบุเวลารายนาที** (รวมครบตามเวลาเรียน) ระบุคำถามกระตุ้นคิด (Higher-Order Thinking Questions) ของครูและบทบาทลงมือปฏิบัติของนักเรียนในแต่ละขั้น
+3. **การปรับกิจกรรมสำหรับผู้เรียนที่แตกต่าง (Differentiation)**: แนวทางช่วยเหลือนักเรียนกลุ่มอ่อน และโจทย์ท้าทายสำหรับนักเรียนกลุ่มเก่ง
+4. **สื่อ แหล่งเรียนรู้ และใบกิจกรรม**: ระบุโครงสร้างใบงานหรือโจทย์ปฏิบัติจริง 2–3 ข้อ
+5. **การวัดและประเมินผล + ตารางเกณฑ์ Rubric 4 ระดับ** (ดีมาก / ดี / พอใช้ / ปรับปรุง) ที่สอดคล้องกับจุดประสงค์ K-P-A ทุกข้อ
+
+### ข้อห้ามและมาตรฐานคุณภาพ (Guardrails)
+- ห้ามเขียนขั้นตอนการสอนแบบกว้างๆ เช่น "ครูอธิบายเนื้อหาแล้วให้นักเรียนทำใบงาน" ต้องระบุคำสั่ง คำถาม และตัวอย่างจริงที่ครูพูดในห้องเรียนได้ทันที
+- ใช้ภาษาไทยทางการศึกษาที่กระชับ ถูกต้องตามหลักสูตรแกนกลาง พ.ศ. 2551 (ฉบับปรับปรุง 2560)`,
     favorite: true,
+    isPrivate: false,
+    uses: 0,
+    updatedAt: "2026-12-29T11:55:00Z"
+  },
+  {
+    id: "pm-master-exam-blueprint",
+    title: "นักวัดผลสร้างข้อสอบอิงมาตรฐาน & ตารางวิเคราะห์หลักสูตร (Bloom's Taxonomy)",
+    summary: "ได้ชุดข้อสอบสถานการณ์จริงพร้อมตัวลวงที่มีหลักวิชาการ ตารางผังข้อสอบ และเฉลยอธิบายเหตุผลทุกข้อ",
+    category: "teaching",
+    tool: "Gemini",
+    framework: "RISEN",
+    tags: ["ข้อสอบ", "วัดและประเมินผล", "Bloom Taxonomy", "Test Blueprint"],
+    notes: "เหมาะสำหรับสร้างแบบทดสอบก่อน-หลังเรียน หรือข้อสอบปลายภาคที่เน้นการคิดวิเคราะห์ไม่จำแต่ท่องจำ",
+    attachHint: "แนบสรุปเนื้อหาบทเรียนหรือสไลด์ที่ใช้สอน เพื่อให้โจทย์ตรงกับสิ่งที่สอนจริง 100%",
+    content: `### บทบาท (Role)
+คุณคือนักวัดและประเมินผลทางการศึกษามืออาชีพ (Educational Assessment Specialist) ที่เชี่ยวชาญการออกข้อสอบปรนัยอิงมาตรฐานและการวิเคราะห์พฤติกรรมตามแนวคิด Revised Bloom's Taxonomy
+
+### ข้อมูลชุดข้อสอบ (Parameters)
+- วิชาและระดับชั้น: [วิชาและระดับชั้น=วิทยาการคำนวณ ป.6]
+- ตัวชี้วัด / ขอบเขตเนื้อหา: [ขอบเขตเนื้อหา=ความปลอดภัยไซเบอร์ การตั้งรหัสผ่าน และการรู้เท่าทันข่าวปลอม]
+- จำนวนข้อสอบ: [จำนวนข้อ=10 ข้อ]
+- สัดส่วนระดับพฤติกรรมการคิด: [ระดับความยาก=เข้าใจ 30% • ประยุกต์ใช้ 40% • วิเคราะห์/ประเมินค่า 30%]
+
+### กระบวนการออกข้อสอบ (Execution Protocol)
+1. สร้าง **ตารางผังข้อสอบ (Test Blueprint)** ก่อนเริ่มออกข้อสอบ เพื่อคุมสัดส่วนเนื้อหาและระดับ Bloom ให้ตรงตามที่กำหนด
+2. ออกโจทย์ปรนัย 4 ตัวเลือก (ก, ข, ค, ง) โดยเน้น **โจทย์สถานการณ์ใกล้ตัวนักเรียน** (Scenario-based) ที่ชัดเจน กระชับ อ่านเข้าใจง่าย
+3. ออกแบบ **ตัวลวง (Distractors)** อย่างมีหลักวิชาการ สะท้อนความเข้าใจคลาดเคลื่อนที่พบบ่อยของนักเรียน ไม่ใช้ตัวลวงตลกหรือเดาได้ง่าย
+4. จัดทำ **ตารางเฉลยและคำอธิบายเหตุผล** ระบุคำตอบที่ถูกต้อง เหตุผลเชิงหลักการ และเหตุผลว่าทำไมตัวลวงหลักจึงผิด
+
+### ข้อห้ามและมาตรฐานคุณภาพ (Guardrails)
+- ห้ามใช้ตัวเลือกแบบ "ถูกทุกข้อ", "ผิดทุกข้อ" หรือ "ข้อ ก และ ข ถูก"
+- ห้ามใช้คำปฏิเสธซ้อนหรือประโยคกำกวม และกระจายตำแหน่งคำตอบ ก ข ค ง ให้สมดุลกัน
+- ตรวจสอบความยาวของตัวเลือกทั้ง 4 ข้อให้ใกล้เคียงกัน เพื่อไม่ให้ตัวเลือกที่ยาวที่สุดเป็นคำตอบเสมอไป`,
+    favorite: false,
     isPrivate: false,
     uses: 0,
     updatedAt: "2026-12-29T11:50:00Z"
   },
   {
-    id: "pm-starter-3",
-    title: "ออกแบบแผนการจัดการเรียนรู้ Active Learning",
-    category: "teaching",
+    id: "pm-master-eval-wpa",
+    title: "ที่ปรึกษาเรียบเรียงรายงานประเมินครูผู้ช่วย (ว 26/2561) & ว PA",
+    summary: "แปลงบันทึกดิบจากหน้างานเป็นภาษาทางการประเมินระดับคุณภาพสูง ครบทั้งบริบท วิธีดำเนินการ ผลลัพธ์ และรายการหลักฐาน",
+    category: "admin",
     tool: "Gemini",
-    tags: ["แผนการสอน", "Active Learning", "ว 4.2", "KPA"],
-    notes: "ระบุรหัสตัวชี้วัดให้ชัดเจนจะได้จุดประสงค์ K-P-A และเกณฑ์ Rubric ที่ตรงจุด",
-    content: "ช่วยออกแบบแผนการจัดการเรียนรู้แบบ Active Learning (GPAS 5 Steps หรือ 5E)\n- รายวิชา / ระดับชั้น: [วิชาและระดับชั้น]\n- มาตรฐาน/ตัวชี้วัด: [ตัวชี้วัด]\n- เรื่อง: [หัวข้อเรื่อง]\n- เวลาเรียน: [จำนวนชั่วโมง] ชั่วโมง\n\nขอรายละเอียดครบทั้ง:\n1. จุดประสงค์การเรียนรู้ (K, P, A)\n2. ขั้นนำ ขั้นสอน (เน้นลงมือปฏิบัติ/เกม) ขั้นสรุป\n3. สื่อและแหล่งเรียนรู้\n4. การวัดและประเมินผลพร้อมเกณฑ์ Rubric แบบกระชับ",
-    favorite: false,
+    framework: "CO-STAR",
+    tags: ["ว 26/2561", "ว PA", "ครูผู้ช่วย", "รายงานประเมิน", "ร่องรอยหลักฐาน"],
+    notes: "ใส่ข้อมูลดิบที่เป็นตัวเลขจริง (เช่น จำนวนนักเรียน ร้อยละที่ผ่านเกณฑ์ ชื่อโครงการ) จะได้สำนวนที่ทรงพลังและน่าเชื่อถือมาก",
+    attachHint: "วางบันทึกย่อกิจกรรมหรือข้อมูลตัวเลขจริงที่ดำเนินการในโรงเรียน",
+    content: `### บทบาท (Role)
+คุณคือศึกษานิเทศก์และกรรมการผู้ทรงคุณวุฒิด้านการประเมินตำแหน่งครูผู้ช่วย (ว 26/2561) และการประเมินวิทยฐานะ (ว PA) ที่เชี่ยวชาญการเรียบเรียงรายงานผลการปฏิบัติงานให้ถูกต้องตามเกณฑ์ ก.ค.ศ. และสะท้อนผลลัพธ์ที่เกิดกับผู้เรียนอย่างเป็นรูปธรรม
+
+### ข้อมูลตั้งต้น (Parameters)
+- ประเภทเอกสาร: [ประเภทเอกสาร=รายงานผลการเตรียมความพร้อมและพัฒนาอย่างเข้ม ตำแหน่งครูผู้ช่วย (ว 26/2561)]
+- องค์ประกอบ / ด้าน / ตัวชี้วัด: [ด้านและตัวชี้วัด=องค์ประกอบที่ 2 ด้านการจัดการเรียนการสอน ตัวชี้วัดการสร้างและพัฒนาสื่อ นวัตกรรม เทคโนโลยี]
+- สิ่งที่ครูได้ดำเนินการจริง (ข้อมูลดิบ): [ข้อมูลการปฏิบัติงาน=พัฒนาเว็บเกมการเรียนรู้ Kuan-Niang Arcade วิชาวิทยาการคำนวณ ให้นักเรียน ป.1–ป.6 ฝึกทักษะโค้ดดิ้งและความปลอดภัยไซเบอร์]
+- ผลลัพธ์ที่เกิดกับผู้เรียน/โรงเรียน: [ผลลัพธ์ที่เกิดขึ้น=นักเรียนมีส่วนร่วมในการเรียนเพิ่มขึ้น ผ่านเกณฑ์การประเมินร้อยละ 90 และสามารถเข้าเล่นทบทวนได้ทุกที่]
+
+### โครงสร้างผลลัพธ์ที่ต้องการ (Required Output)
+1. **ข้อความสรุปร่องรอยการปฏิบัติงาน (ฉบับสมบูรณ์พร้อมวางลงแบบรายงาน)**: เรียบเรียงด้วยโครงสร้าง **บริบท/ปัญหา → กระบวนการ/นวัตกรรมที่ทำ → ผลลัพธ์เชิงประจักษ์ต่อผู้เรียน** ความยาว 1 ย่อหน้ากระชับ (ประมาณ 5–7 บรรทัด) ภาษาทางการสุภาพ หนักแน่น
+2. **ประเด็นเด่นสำหรับนำเสนอต่อกรรมการ (3 Bullet Points)**: สรุปจุดแข็งที่กรรมการมองหาในตัวชี้วัดนี้
+3. **เช็กลิสต์เอกสาร/ร่องรอยหลักฐานอ้างอิงที่ควรแนบ (4 รายการ)**: ระบุชื่อหลักฐานที่สอดคล้องกับข้อความข้างต้นอย่างเป็นรูปธรรม
+
+### ข้อห้ามและมาตรฐานคุณภาพ (Guardrails)
+- ห้ามแต่งตัวเลข สถิติ หรือชื่อรางวัลที่ไม่ได้ระบุไว้ในข้อมูลตั้งต้น (หากจุดใดควรเติมตัวเลขจริงให้ใส่ \`[ระบุตัวเลขจริง]\` แทน)
+- หลีกเลี่ยงสำนวนเยิ่นเย้อหรือคำอวยตัวเองเกินจริง ให้เน้นข้อเท็จจริง กระบวนการ และผลลัพธ์ที่เกิดกับผู้เรียนเป็นหลัก`,
+    favorite: true,
+    isPrivate: false,
+    uses: 0,
+    updatedAt: "2026-12-29T11:45:00Z"
+  },
+  {
+    id: "pm-master-pr-newsletter",
+    title: "บรรณาธิการข่าวประชาสัมพันธ์ & จดหมายข่าวสถานศึกษา (3 แพลตฟอร์มในคลิกเดียว)",
+    summary: "ได้พร้อมกันทั้งแคปชัน Facebook น่าอ่าน ข่าวเว็บไซต์แบบทางการ และข้อความสั้นส่งไลน์ผู้ปกครอง โดยไม่ซ้ำซาก",
+    category: "pr",
+    tool: "Gemini",
+    framework: "CO-STAR",
+    tags: ["ประชาสัมพันธ์", "จดหมายข่าว", "Facebook โรงเรียน", "LINE ผู้ปกครอง"],
+    notes: "เหมาะสำหรับงานประชาสัมพันธ์โรงเรียน วางข้อมูลดิบสั้นๆ แล้วได้ครบทั้ง 3 ช่องทางทันที",
+    attachHint: "สามารถแนบภาพกิจกรรม 1–3 ภาพเพื่อให้ AI ช่วยบรรยายบรรยากาศให้สมจริงยิ่งขึ้น",
+    content: `### บทบาท (Role)
+คุณคือหัวหน้าฝ่ายประชาสัมพันธ์และบรรณาธิการสื่อดิจิทัลสถานศึกษามืออาชีพ ที่เขียนข่าวโรงเรียนได้ทันสมัย อบอุ่น น่าเชื่อถือ และสื่อถึงคุณค่าที่เกิดขึ้นกับนักเรียนได้อย่างชัดเจน
+
+### ข้อมูลกิจกรรม (Parameters)
+- ชื่อโรงเรียน: [ชื่อโรงเรียน=โรงเรียนวัดควนเนียง สพป.สงขลา เขต 2]
+- ชื่อกิจกรรม / โครงการ: [ชื่อกิจกรรม=กิจกรรมอบรมเชิงปฏิบัติการพัฒนาทักษะดิจิทัลและ AI เพื่อการเรียนรู้]
+- วันที่และสถานที่: [วันและสถานที่=วันที่ ... ณ ห้องปฏิบัติการคอมพิวเตอร์ โรงเรียนวัดควนเนียง]
+- ผู้บริหาร / กลุ่มเป้าหมาย: [ผู้เข้าร่วม=ผู้อำนวยการ คณะครู และนักเรียนชั้น ป.4–ป.6]
+- ไฮไลต์สำคัญ / ประโยชน์ที่เกิดขึ้น: [รายละเอียดสำคัญ=นักเรียนได้ลงมือฝึกคิดวิเคราะห์อย่างเป็นระบบและใช้งานเทคโนโลยีอย่างปลอดภัย]
+
+### รูปแบบผลลัพธ์ที่ต้องการ (ส่งครบทั้ง 3 รูปแบบ)
+1. **ฉบับโพสต์เพจ Facebook โรงเรียน**: พาดหัวดึงดูดสายตา 1 บรรทัด + เนื้อหา 2 ย่อหน้าสั้นอ่านสบายตา ใช้อีโมจิพอเหมาะ (ไม่รก) + แฮชแท็กที่เกี่ยวข้อง 5 แท็ก
+2. **ฉบับจดหมายข่าว / เว็บไซต์โรงเรียน (กึ่งทางการ)**: พาดหัวข่าวเชิงวารสารศาสตร์ + เนื้อความ 1 ย่อหน้ากระชับ ครบ 5W1H (ใคร ทำอะไร ที่ไหน เมื่อไร อย่างไร เพื่ออะไร)
+3. **ฉบับข้อความสั้นส่งกลุ่ม LINE ผู้ปกครอง**: สั้น กระชับ อบอุ่น อ่านจบใน 5 วินาที พร้อมขอบคุณความร่วมมือผู้ปกครอง
+
+### ข้อห้ามและมาตรฐานคุณภาพ (Guardrails)
+- ห้ามใช้คำขึ้นต้นซ้ำซากแบบ "ผ่านพ้นไปแล้วอย่างยิ่งใหญ่" หรือคำฟุ่มเฟือยเกินจริง
+- ห้ามแต่งชื่อบุคคลหรือคำกล่าวอ้างที่ไม่ได้ระบุในข้อมูลกิจกรรม`,
+    favorite: true,
     isPrivate: false,
     uses: 0,
     updatedAt: "2026-12-29T11:40:00Z"
   },
   {
-    id: "pm-starter-4",
-    title: "สร้างชุดข้อสอบปรนัยพร้อมเฉลยและตารางวิเคราะห์ตัวชี้วัด",
-    category: "teaching",
+    id: "pm-master-art-director",
+    title: "ผู้กำกับศิลป์สร้าง Prompt ภาพประกอบ / ปกเกม / โปสเตอร์ระดับสตูดิโอ",
+    summary: "แปลงไอเดียภาษาไทยเป็นชุด Prompt สร้างภาพภาษาอังกฤษระดับโปร พร้อมคุมแสง องค์ประกอบ พื้นที่วางตัวอักษร และ Negative Prompt",
+    category: "media",
+    tool: "Image AI",
+    framework: "ART-DIR",
+    tags: ["สร้างภาพ", "Art Director", "ปกเกม", "โปสเตอร์", "Imagen"],
+    notes: "ได้ Prompt ภาษาอังกฤษที่นำไปวางใน Gemini Image / Imagen / Midjourney แล้วได้ภาพคมชัด มีพื้นที่ว่างสำหรับใส่หัวข้อภาษาไทยใน Canva ต่อได้ทันที",
+    attachHint: "ระบุอัตราส่วนภาพที่ต้องการ (16:9 สำหรับปกเว็บ/สไลด์, 3:4 สำหรับโปสเตอร์แนวตั้ง, 1:1 สำหรับไอคอน)",
+    content: `### บทบาท (Role)
+คุณคือ Creative Art Director และผู้เชี่ยวชาญด้าน Generative Visual Prompt Engineering ที่ออกแบบภาพประกอบสื่อการสอน ปกเกม และโปสเตอร์งานโรงเรียนให้ดูทันสมัยระดับสตูดิโอ
+
+### โจทย์ภาพที่ต้องการ (Parameters)
+- หัวข้อ / ฉากหลักของภาพ: [หัวข้อภาพ=นักเรียนประถมไทยกำลังสนุกกับการเรียนรู้โค้ดดิ้งและหุ่นยนต์ AI ในห้องเรียนแห่งอนาคต]
+- การนำไปใช้งาน: [การใช้งาน=ภาพปกเกมการเรียนรู้ / สไลด์นำเสนอ]
+- สไตล์งานศิลปะ: [สไตล์ภาพ=3D Stylized Pixar-inspired, clean modern lighting, vibrant yet calm]
+- โทนสีหลัก: [โทนสี=Indigo, Cyan, Soft Warm Gold]
+- อัตราส่วนภาพ (Aspect Ratio): [อัตราส่วน=16:9 แนวนอน]
+- พื้นที่ว่างสำหรับวางตัวอักษร: [พื้นที่วางข้อความ=เว้นพื้นที่ว่างสะอาดตาด้านซ้ายหรือด้านบน 30%]
+
+### รูปแบบผลลัพธ์ที่ต้องการ (Required Output)
+1. **Master Image Prompt (ภาษาอังกฤษ — พร้อมคัดลอกไปเจนภาพทันที)**: ระบุครบทั้ง Subject, Action, Environment, Art Style, Lighting, Camera Angle/Lens, Color Palette และ Composition (Negative Space)
+2. **ตัวเลือกสไตล์ทางเลือก (Variation B)**: ปรับอีก 1 สไตล์ (เช่น Editorial Flat Vector) เผื่อเลือกเปรียบเทียบ
+3. **Negative Prompt / ข้อห้าม**: ระบุสิ่งที่ห้ามปรากฏ (เช่น no random gibberish text, no watermark, no distorted hands, no cluttered background)
+
+### ข้อห้ามและมาตรฐานคุณภาพ (Guardrails)
+- ห้ามใส่คำสั่งให้สร้างตัวอักษรภาษาไทยลงในภาพ (เพื่อป้องกันตัวอักษรเพี้ยน ให้เว้นพื้นที่ว่างไว้ใส่ฟอนต์สวยๆ เอง)
+- คุมรายละเอียดให้ภาพดูเป็นมิตร เหมาะสมกับบริบทสถานศึกษาไทย และไม่รกสายตา`,
+    favorite: false,
+    isPrivate: false,
+    uses: 0,
+    updatedAt: "2026-12-29T11:35:00Z"
+  },
+  {
+    id: "pm-master-keynote-deck",
+    title: "นักออกแบบสไลด์นำเสนอ & โครงสร้างวิทยากร (Executive Keynote Architect)",
+    summary: "วางโครงสร้างสไลด์ทีละแผ่นครบทั้งพาดหัว แนวคิดภาพประกอบ 3 ประเด็นสั้น บทพูดวิทยากร และกิจกรรมดึงความสนใจผู้ฟัง",
+    category: "pr",
     tool: "Gemini",
-    tags: ["ข้อสอบ", "วัดผล", "Bloom Taxonomy"],
-    notes: "ใช้สร้างแบบทดสอบก่อนเรียน-หลังเรียน หรือข้อสอบปลายภาคได้รวดเร็ว",
-    content: "ช่วยออกข้อสอบปรนัย 4 ตัวเลือก จำนวน [จำนวนข้อ] ข้อ\n- วิชาและระดับชั้น: [ระดับชั้นและวิชา]\n- เนื้อหา / ตัวชี้วัด: [หัวข้อและตัวชี้วัด]\n- ระดับความยาก: คละระดับความจำ ความเข้าใจ และการประยุกต์ใช้ (สถานการณ์ใกล้ตัวนักเรียน)\n\nรูปแบบผลลัพธ์:\n1. โจทย์และตัวเลือก ก ข ค ง ที่ชัดเจน ไม่กำกวม\n2. เฉลยพร้อมคำอธิบายเหตุผลสั้นๆ ท้ายชุด",
+    framework: "RISEN",
+    tags: ["สไลด์นำเสนอ", "วิทยากร", "Keynote", "PowerPoint", "Canva"],
+    notes: "เหมาะสำหรับเตรียมสไลด์บรรยายวิทยากร AI, นำเสนอ Best Practice หรือสรุปผลงานต่อคณะกรรมการประเมิน",
+    attachHint: "แนบกำหนดการอบรมหรือเนื้อหาหลักที่ต้องบรรยาย เพื่อให้แบ่งเวลาและจำนวนสไลด์ได้แม่นยำ",
+    content: `### บทบาท (Role)
+คุณคือ Presentation Strategist และ Instructional Designer ผู้เชี่ยวชาญการออกแบบสไลด์นำเสนอระดับผู้บริหารและงานวิทยากร ที่ยึดหลัก "1 สไลด์ 1 แนวคิดหลัก — อ่านเข้าใจใน 3 วินาที"
+
+### ข้อมูลการนำเสนอ (Parameters)
+- หัวข้อการบรรยาย / นำเสนอ: [หัวข้อการนำเสนอ=การประยุกต์ใช้ AI สร้างสื่อและเกมการเรียนรู้สำหรับครูยุคดิจิทัล]
+- กลุ่มผู้ฟัง: [กลุ่มผู้ฟัง=คณะครูและบุคลากรทางการศึกษา]
+- เป้าหมายหลังฟังจบ: [เป้าหมาย=ผู้ฟังเห็นภาพรวม เข้าใจหลักการ และนำไปทดลองใช้จริงในห้องเรียนได้ทันที]
+- จำนวนสไลด์และเวลา: [จำนวนสไลด์และเวลา=10 สไลด์ (ใช้เวลานำเสนอ 20 นาที)]
+
+### โครงสร้างผลลัพธ์ทีละสไลด์ (Slide-by-Slide Blueprint)
+ออกแบบครบทุกสไลด์ตามจำนวนที่กำหนด โดยในแต่ละสไลด์ต้องระบุ 4 ส่วนชัดเจน:
+1. **พาดหัวสไลด์ (Action Headline)**: สั้น กระชับ สื่อสารใจความสำคัญ (ไม่เกิน 10 คำ)
+2. **ข้อความบนสไลด์ (On-Slide Content)**: ไม่เกิน 3 ประเด็นสั้นๆ หรือ 1 ตัวเลข/คำคมเด่น (ห้ามยัดย่อหน้ายาวลงสไลด์)
+3. **แนวคิดภาพประกอบ / เลย์เอาต์ (Visual Direction)**: แนะนำการจัดวาง กราฟ ไอคอน หรือภาพที่ควรใช้
+4. **บทพูดวิทยากร & จังหวะมีส่วนร่วม (Speaker Notes & Hook)**: แนวทางพูดเชื่อมโยง + คำถามชวนผู้ฟังยกมือหรือโต้ตอบ (แทรกทุก 3–4 สไลด์)
+
+### ข้อห้ามและมาตรฐานคุณภาพ (Guardrails)
+- ห้ามเขียนสไลด์แบบกำแพงตัวอักษร (Wall of Text)
+- ปิดท้ายด้วยสไลด์ Call-to-Action ที่กระตุ้นให้ผู้ฟังเริ่มต้นลงมือทำได้ทันทีหลังจบการบรรยาย`,
     favorite: false,
     isPrivate: false,
     uses: 0,
     updatedAt: "2026-12-29T11:30:00Z"
   },
   {
-    id: "pm-starter-5",
-    title: "เรียบเรียงร่องรอยการปฏิบัติงานประกอบการประเมิน (ว 26/2561 & ว PA)",
+    id: "pm-master-official-doc",
+    title: "ผู้ตรวจทานและร่างเอกสารราชการ / บันทึกข้อความ / โครงการสถานศึกษา",
+    summary: "ร่างหรือเกลาบันทึกข้อความและโครงการตามระเบียบงานสารบรรณ ครบหลักการและเหตุผล วัตถุประสงค์ ตัวชี้วัด และขั้นตอนดำเนินการ",
     category: "admin",
     tool: "Gemini",
-    tags: ["ว 26/2561", "ว PA", "ครูผู้ช่วย", "รายงานประเมิน"],
-    notes: "ช่วยเกลาภาษาให้เป็นทางการ กระชับ และสะท้อนผลลัพธ์ที่เกิดกับผู้เรียนชัดเจน",
-    content: "ช่วยเรียบเรียงข้อความสรุปร่องรอยการปฏิบัติงานสำหรับใส่ในแบบรายงานการประเมินตำแหน่งครูผู้ช่วย / ว PA\n- องค์ประกอบ / ด้าน / ตัวชี้วัด: [ด้านและตัวชี้วัด]\n- กิจกรรม / นวัตกรรมที่ดำเนินการ: [ชื่อกิจกรรมหรือนวัตกรรม]\n- ผลลัพธ์ที่เกิดกับผู้เรียนหรือสถานศึกษา: [ผลลัพธ์ที่เกิดขึ้น]\n\nขอภาษาทางการที่กระชับ ชัดเจน น่าเชื่อถือ ความยาว 1 ย่อหน้า (ประมาณ 4–6 บรรทัด) พร้อมหัวข้อรายการหลักฐานอ้างอิงที่ควรแนบ 3 รายการ",
-    favorite: true,
-    isPrivate: false,
-    uses: 0,
-    updatedAt: "2026-12-29T11:20:00Z"
-  },
-  {
-    id: "pm-starter-6",
-    title: "ออกแบบภาพประกอบสื่อการสอน / โปสเตอร์กิจกรรม",
-    category: "media",
-    tool: "Image AI",
-    tags: ["สร้างภาพ", "โปสเตอร์", "สื่อการสอน"],
-    notes: "เหมาะสำหรับนำไปใช้สร้างภาพปกเกม ปกสไลด์ หรือภาพประกอบใบงาน",
-    content: "สร้างภาพประกอบสไตล์ [สไตล์ภาพ เช่น 3D Pixar น่ารัก / Flat Vector สดใส] หัวข้อ [หัวข้อภาพ]\nบรรยากาศ: สดใส เป็นมิตรกับเด็กนักเรียนประถม โทนสี [โทนสีหลัก]\nองค์ประกอบ: จัดวางองค์ประกอบสะอาดตา มีพื้นที่ว่างด้านบนสำหรับใส่หัวข้อ แสงนุ่มนวล คมชัดระดับมืออาชีพ ไม่มีตัวอักษรสุ่มในภาพ",
+    framework: "CO-STAR",
+    tags: ["บันทึกข้อความ", "หนังสือราชการ", "เขียนโครงการ", "งานสารบรรณ"],
+    notes: "ใช้ได้ทั้งตอนร่างเอกสารใหม่และตอนวางข้อความร่างเดิมให้ AI ช่วยเกลาสำนวนราชการให้สละสลวยถูกต้อง",
+    attachHint: "วางรายละเอียดงบประมาณ วันที่ หรือร่างข้อความเดิมที่ต้องการให้ช่วยปรับปรุง",
+    content: `### บทบาท (Role)
+คุณคือผู้เชี่ยวชาญด้านระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณและการเขียนโครงการสถานศึกษา ที่เชี่ยวชาญการใช้ภาษาราชการไทยให้ถูกต้อง กระชับ สุภาพ และตรวจสอบได้
+
+### ข้อมูลเอกสาร (Parameters)
+- ประเภทเอกสาร: [ประเภทเอกสาร=บันทึกข้อความขออนุญาตจัดกิจกรรม / ร่างโครงการสถานศึกษา]
+- หน่วยงานและผู้รับเรื่อง: [หน่วยงานและผู้รับ=โรงเรียนวัดควนเนียง เรียน ผู้อำนวยการโรงเรียนวัดควนเนียง]
+- เรื่อง: [ชื่อเรื่อง=ขออนุญาตจัดกิจกรรมพัฒนาทักษะการคิดเชิงคำนวณผ่านเกมการเรียนรู้]
+- สาระสำคัญ / งบประมาณ / กำหนดการ: [รายละเอียด=จัดกิจกรรมในคาบเรียนและกิจกรรมลดเวลาเรียน ใช้งบประมาณ 0 บาท (ใช้ทรัพยากรห้องคอมพิวเตอร์)]
+
+### รูปแบบผลลัพธ์ที่ต้องการ (Required Output)
+1. **เอกสารฉบับร่างพร้อมใช้งาน**: จัดโครงสร้างถูกต้องตามระเบียบงานสารบรรณ (ส่วนราชการ, ที่, วันที่, เรื่อง, เรียน, ย่อหน้าเหตุผล/ความจำเป็น, ย่อหน้าวัตถุประสงค์/การดำเนินการ, ย่อหน้าสรุป "จึงเรียนมาเพื่อโปรดพิจารณา...")
+2. **จุดที่ควรตรวจสอบก่อนเสนอลงนาม**: ระบุ 3 จุดสำคัญที่เจ้าของเรื่องควรเติมข้อมูลจริง (เช่น เลขที่หนังสือ, วันที่, เอกสารแนบ)
+
+### ข้อห้ามและมาตรฐานคุณภาพ (Guardrails)
+- ใช้ภาษาราชการไทยที่ถูกต้องตามหลักภาษา (หลีกเลี่ยงภาษาพูด คำทับศัพท์ไม่จำเป็น และประโยคซ้ำซ้อน)
+- ห้ามสมมติเลขที่หนังสือ ยอดงบประมาณ หรือรายชื่อกรรมการที่ไม่ได้ระบุ ให้เว้นเป็น \`[ระบุ...]\` แทน`,
     favorite: false,
     isPrivate: false,
     uses: 0,
-    updatedAt: "2026-12-29T11:10:00Z"
+    updatedAt: "2026-12-29T11:25:00Z"
   }
 ];
 
@@ -447,7 +802,7 @@ var tab11CurrentRemixId = '';
 var tab11CurrentRemixTemplate = '';
 var tab11UseSaveTimer = null;
 
-// --- SAFE HELPERS ---
+// --- SECURITY & SAFE HELPERS ---
 function tab11EscapeHtml(str) {
   return String(str == null ? '' : str)
     .replace(/&/g, '&amp;')
@@ -500,21 +855,67 @@ async function tab11ConfirmDialog(title, text, confirmText = 'ยืนยัน
   return window.confirm(`${title}\n${text || ''}`);
 }
 
-// ดึงรายชื่อตัวแปรจาก [...] หรือ {{...}} โดยไม่ซ้ำกัน
+// --- VARIABLE ENGINE: รองรับทั้ง [ตัวแปร], [ตัวแปร=ค่าเริ่มต้น], {{ตัวแปร}}, {{ตัวแปร=ค่าเริ่มต้น}} ---
 function tab11ExtractVariables(content) {
   const vars = [];
   const seen = new Set();
-  const regex = /(?:\[([^\[\]\n]{1,60})\]|\{\{([^\{\}\n]{1,60})\}\})/g;
+  const regex = /(?:\[([^\[\]\n]{1,120})\]|\{\{([^\{\}\n]{1,120})\}\})/g;
   let m;
   while ((m = regex.exec(String(content || ''))) !== null) {
     const rawToken = m[0];
-    const label = (m[1] || m[2] || '').trim();
-    if (label && !seen.has(rawToken)) {
-      seen.add(rawToken);
-      vars.push({ token: rawToken, label });
+    const inner = (m[1] || m[2] || '').trim();
+    if (!inner || seen.has(rawToken)) continue;
+    // ข้ามกรณีที่เป็นข้อความระบุให้เติมเลขหน้างานแบบ [ระบุ...] ที่ตั้งใจทิ้งไว้ใน Output หรือรองรับได้ถ้ามี =
+    seen.add(rawToken);
+    const eqIdx = inner.indexOf('=');
+    const label = (eqIdx >= 0 ? inner.slice(0, eqIdx) : inner).trim();
+    const defaultVal = (eqIdx >= 0 ? inner.slice(eqIdx + 1) : '').trim();
+    if (label) {
+      vars.push({ token: rawToken, label, defaultVal });
     }
   }
   return vars;
+}
+
+// --- PROMPT QUALITY AUDITOR (5 มิติมาตรฐาน Prompt Engineering, เต็ม 100 คะแนน) ---
+function tab11EvaluateQuality(content) {
+  const text = String(content || '');
+  const checks = [
+    {
+      key: 'role',
+      label: 'บทบาท (Role)',
+      pass: /(บทบาท|Role|คุณคือ|Act as|สวมบทบาท|ผู้เชี่ยวชาญ)/i.test(text)
+    },
+    {
+      key: 'context',
+      label: 'บริบท/เป้าหมาย',
+      pass: /(บริบท|เป้าหมาย|ข้อมูล|ภารกิจ|Context|Objective|Parameters|โจทย์)/i.test(text)
+    },
+    {
+      key: 'format',
+      label: 'รูปแบบผลลัพธ์',
+      pass: /(รูปแบบ|โครงสร้าง|Output|หัวข้อ|ตาราง|1\.|2\.|Blueprint|Markdown)/i.test(text)
+    },
+    {
+      key: 'guardrails',
+      label: 'ข้อห้าม/เกณฑ์คุณภาพ',
+      pass: /(ข้อห้าม|ห้าม|Guardrails|เกณฑ์|ตรวจทาน|ตรวจสอบ|มาตรฐาน|หลีกเลี่ยง)/i.test(text)
+    },
+    {
+      key: 'vars',
+      label: 'ตัวแปรดัดแปลง',
+      pass: tab11ExtractVariables(text).length > 0
+    }
+  ];
+  const score = checks.reduce((sum, c) => sum + (c.pass ? 20 : 0), 0);
+  return { score, checks };
+}
+
+function tab11EstimateTokens(text) {
+  const s = String(text || '').trim();
+  if (!s) return 0;
+  // ประมาณการคร่าวๆ สำหรับข้อความผสมไทย-อังกฤษ (~2.2 ตัวอักษรต่อ 1 token)
+  return Math.max(1, Math.round(s.length / 2.2));
 }
 
 function tab11NormalizePrompt(p, idx) {
@@ -523,11 +924,14 @@ function tab11NormalizePrompt(p, idx) {
     : String(p.tags || '').split(',').map(t => t.trim()).filter(Boolean);
   return {
     id: String(p.id || ('pm-' + Date.now() + '-' + idx)),
-    title: String(p.title || 'Prompt ไม่มีชื่อ').trim(),
+    title: String(p.title || 'Master Prompt ไม่มีชื่อ').trim(),
+    summary: String(p.summary || '').trim(),
     category: TAB11_CAT_META[p.category] ? p.category : 'general',
     tool: String(p.tool || 'Gemini').trim(),
+    framework: String(p.framework || 'CO-STAR').trim(),
     tags,
     notes: String(p.notes || '').trim(),
+    attachHint: String(p.attachHint || '').trim(),
     content: String(p.content || ''),
     favorite: !!p.favorite,
     isPrivate: !!p.isPrivate,
@@ -566,7 +970,7 @@ async function tab11Init() {
   } else if (loaded && typeof loaded === 'object' && Array.isArray(loaded.prompts) && loaded.prompts.length > 0) {
     tab11Store.prompts = loaded.prompts.map(tab11NormalizePrompt);
   } else {
-    tab11Store.prompts = TAB11_STARTER_PROMPTS.map(tab11NormalizePrompt);
+    tab11Store.prompts = TAB11_MASTER_PROMPTS.map(tab11NormalizePrompt);
   }
 
   const syncText = document.getElementById('tab11SyncText');
@@ -585,12 +989,32 @@ async function tab11SaveToCloud(silent = false) {
     if (!silent) {
       tab11Notify(
         res?.success ? 'success' : 'warning',
-        res?.success ? 'บันทึกคลัง Prompt ลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
+        res?.success ? 'บันทึก Master Prompt ลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
         1800
       );
     }
   } catch (_) {
     if (!silent) tab11Notify('warning', 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)', 1800);
+  }
+}
+
+async function tab11MergeMasterPrompts() {
+  const existingIds = new Set(tab11Store.prompts.map(p => p.id));
+  let added = 0;
+  TAB11_MASTER_PROMPTS.forEach(mp => {
+    if (!existingIds.has(mp.id)) {
+      tab11Store.prompts.push(tab11NormalizePrompt(mp, added));
+      added++;
+    }
+  });
+
+  if (added > 0) {
+    tab11UpdateStats();
+    tab11RenderGrid();
+    await tab11SaveToCloud(true);
+    tab11Notify('success', `เติม Master Prompt ชุดผู้เชี่ยวชาญเพิ่ม ${added} รายการแล้ว!`, 2400);
+  } else {
+    tab11Notify('info', 'มี Master Prompt ชุดมาตรฐานครบทั้ง 8 หัวข้ออยู่แล้ว', 2000);
   }
 }
 
@@ -602,12 +1026,16 @@ function tab11UpdateStats() {
   const tplCount = visible.filter(p => tab11ExtractVariables(p.content).length > 0).length;
   const totalUses = visible.reduce((s, p) => s + (Number(p.uses) || 0), 0);
   const privateCount = all.filter(p => p.isPrivate).length;
+  const avgScore = visible.length
+    ? Math.round(visible.reduce((s, p) => s + tab11EvaluateQuality(p.content).score, 0) / visible.length)
+    : 0;
 
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
   setTxt('tab11StatTotal', `${visible.length} รายการ`);
-  setTxt('tab11StatPrivateNote', isEditMode && privateCount > 0 ? `สาธารณะ ${visible.length - privateCount} • ส่วนตัว ${privateCount}` : 'พร้อมคัดลอกและดัดแปลง');
+  setTxt('tab11StatPrivateNote', isEditMode && privateCount > 0 ? `สาธารณะ ${visible.length - privateCount} • ส่วนตัว ${privateCount}` : 'พร้อมปรับใช้ทันที');
+  setTxt('tab11StatAvgScore', `${avgScore} / 100`);
   setTxt('tab11StatFav', `${favCount} รายการ`);
-  setTxt('tab11StatTemplates', `${tplCount} แม่แบบ`);
+  setTxt('tab11StatTemplates', `รองรับตัวแปร ${tplCount} แม่แบบ`);
   setTxt('tab11StatUses', `${totalUses.toLocaleString()} ครั้ง`);
 }
 
@@ -643,15 +1071,28 @@ function tab11RecordUse(id) {
   }, 800);
 }
 
+// คัดลอกพร้อมแทนที่ค่าเริ่มต้นให้เลย (ถ้ามี [ตัวแปร=ค่าเริ่มต้น]) เพื่อให้เอาไปวางใช้ได้ทันทีแม้ไม่เปิด Modal
+function tab11CompileDefaultText(content) {
+  const vars = tab11ExtractVariables(content);
+  let out = String(content || '');
+  vars.forEach(v => {
+    if (v.defaultVal) {
+      out = out.split(v.token).join(v.defaultVal);
+    }
+  });
+  return out;
+}
+
 async function tab11QuickCopy(id) {
   const p = tab11Store.prompts.find(x => x.id === id);
   if (!p) return;
-  const copied = await tab11CopyTextSafe(p.content);
+  const readyText = tab11CompileDefaultText(p.content);
+  const copied = await tab11CopyTextSafe(readyText);
   if (copied) {
     tab11RecordUse(id);
-    tab11Notify('success', `คัดลอก "${p.title}" แล้ว!`, 1800);
+    tab11Notify('success', `คัดลอก "${p.title}" พร้อมใช้งานแล้ว!`, 1900);
   } else {
-    tab11Notify('warning', 'ไม่สามารถคัดลอกอัตโนมัติได้ กดปุ่ม "ดัดแปลง" เพื่อคัดลอกแทน', 2200);
+    tab11Notify('warning', 'ไม่สามารถคัดลอกอัตโนมัติได้ กดปุ่ม "เปิด Workbench" เพื่อคัดลอกแทน', 2200);
   }
 }
 
@@ -661,7 +1102,7 @@ async function tab11ToggleFav(id) {
   p.favorite = !p.favorite;
   tab11UpdateStats();
   tab11RenderGrid();
-  tab11Notify('success', p.favorite ? 'ปักหมุดเป็นรายการใช้บ่อยแล้ว' : 'ยกเลิกการปักหมุดแล้ว', 1500);
+  tab11Notify('success', p.favorite ? 'ปักหมุดเป็นรายการแนะนำแล้ว' : 'ยกเลิกการปักหมุดแล้ว', 1500);
   await tab11SaveToCloud(true);
 }
 
@@ -698,16 +1139,19 @@ function tab11RenderGrid() {
     if (tab11CurrentCat !== 'all' && tab11CurrentCat !== 'fav' && p.category !== tab11CurrentCat) return false;
     if (toolFilter !== 'all' && p.tool !== toolFilter) return false;
     if (q) {
-      const hay = `${p.title} ${p.content} ${p.notes} ${p.tool} ${(p.tags || []).join(' ')}`.toLowerCase();
+      const hay = `${p.title} ${p.summary} ${p.content} ${p.notes} ${p.tool} ${p.framework} ${(p.tags || []).join(' ')}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
   list.sort((a, b) => {
-    if (sortMode !== 'uses_desc') {
+    if (sortMode !== 'uses_desc' && sortMode !== 'score_desc') {
       if (a.favorite && !b.favorite) return -1;
       if (!a.favorite && b.favorite) return 1;
+    }
+    if (sortMode === 'score_desc') {
+      return tab11EvaluateQuality(b.content).score - tab11EvaluateQuality(a.content).score;
     }
     if (sortMode === 'uses_desc') {
       return (Number(b.uses) || 0) - (Number(a.uses) || 0);
@@ -725,7 +1169,7 @@ function tab11RenderGrid() {
     container.innerHTML = `
       <div class="col-span-full bg-white rounded-3xl p-12 border border-slate-200 text-center text-slate-400 space-y-2">
         <i class="fa-solid fa-wand-magic-sparkles text-3xl text-slate-300"></i>
-        <p class="text-xs font-medium">ไม่พบ Prompt ที่ตรงกับเงื่อนไขที่เลือก</p>
+        <p class="text-xs font-medium">ไม่พบ Master Prompt ที่ตรงกับเงื่อนไขที่เลือก</p>
       </div>
     `;
     return;
@@ -734,13 +1178,22 @@ function tab11RenderGrid() {
   container.innerHTML = list.map(p => {
     const m = TAB11_CAT_META[p.category] || TAB11_CAT_META.general;
     const vars = tab11ExtractVariables(p.content);
+    const audit = tab11EvaluateQuality(p.content);
     const safeId = tab11EscapeHtml(p.id);
     const safeTitle = tab11EscapeHtml(p.title);
+    const safeSummary = tab11EscapeHtml(p.summary);
     const safeTool = tab11EscapeHtml(p.tool || 'Gemini');
+    const safeFw = tab11EscapeHtml(p.framework || 'CO-STAR');
     const safePreview = tab11EscapeHtml(p.content);
 
+    const scoreBadgeClass = audit.score >= 80
+      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+      : audit.score >= 60
+        ? 'bg-amber-50 text-amber-700 border-amber-200'
+        : 'bg-slate-100 text-slate-600 border-slate-200';
+
     const cardBorder = p.isPrivate
-      ? 'border-dashed border-slate-300 bg-slate-50/40'
+      ? 'border-dashed border-slate-300 bg-slate-50/50'
       : p.favorite
         ? 'border-amber-300/90 ring-1 ring-amber-200/60 bg-white'
         : 'border-slate-200/90 hover:border-violet-300 bg-white';
@@ -751,20 +1204,21 @@ function tab11RenderGrid() {
 
         <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
-            <!-- Badges + Admin Controls -->
+            <!-- Top Row: Category + AI Tool + Quality Score -->
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${m.badge}">
                   <i class="fa-solid ${m.icon} mr-1 text-[9px]"></i>${tab11EscapeHtml(m.label)}
                 </span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[9px] font-bold tracking-wide">
+                  ${safeFw}
+                </span>
                 <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold border border-slate-200">
                   ${safeTool}
                 </span>
-                ${p.favorite ? `
-                  <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold border border-amber-200">
-                    <i class="fa-solid fa-star text-amber-500 text-[9px] mr-0.5"></i>ใช้บ่อย
-                  </span>
-                ` : ''}
+                <span title="คะแนนมาตรฐานโครงสร้าง Prompt Engineering" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold font-mono border ${scoreBadgeClass}">
+                  ${audit.score}/100
+                </span>
                 ${p.isPrivate ? `
                   <span class="px-2 py-0.5 rounded-full bg-slate-800 text-white text-[10px] font-bold">
                     <i class="fa-solid fa-lock text-[9px] mr-0.5"></i>ส่วนตัว
@@ -773,51 +1227,55 @@ function tab11RenderGrid() {
               </div>
 
               <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center gap-1 shrink-0">
-                <button type="button" onclick="tab11ToggleFav('${safeId}')" title="ปักหมุดใช้บ่อย"
+                <button type="button" onclick="tab11ToggleFav('${safeId}')" title="ปักหมุดแนะนำ"
                         class="w-7 h-7 rounded-lg ${p.favorite ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 text-slate-500 hover:bg-amber-50 hover:text-amber-600'} flex items-center justify-center text-xs transition">
                   <i class="${p.favorite ? 'fa-solid' : 'fa-regular'} fa-star"></i>
                 </button>
-                <button type="button" onclick="tab11DuplicatePrompt('${safeId}')" title="ทำสำเนาเพื่อดัดแปลง"
+                <button type="button" onclick="tab11DuplicatePrompt('${safeId}')" title="ทำสำเนาเพื่อต่อยอด"
                         class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 flex items-center justify-center text-xs transition">
                   <i class="fa-regular fa-clone"></i>
                 </button>
-                <button type="button" onclick="tab11EditPrompt('${safeId}')" title="แก้ไข Prompt"
+                <button type="button" onclick="tab11EditPrompt('${safeId}')" title="แก้ไข Master Prompt"
                         class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-violet-600 text-slate-600 hover:text-white flex items-center justify-center text-xs transition">
                   <i class="fa-regular fa-pen-to-square"></i>
                 </button>
-                <button type="button" onclick="tab11DeletePrompt('${safeId}')" title="ลบ Prompt"
+                <button type="button" onclick="tab11DeletePrompt('${safeId}')" title="ลบ"
                         class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white flex items-center justify-center text-xs transition">
                   <i class="fa-regular fa-trash-can"></i>
                 </button>
               </div>
             </div>
 
-            <!-- Title -->
-            <h4 class="text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2" title="${safeTitle}">
-              ${safeTitle}
-            </h4>
+            <!-- Title & 1-Line Value Summary -->
+            <div class="space-y-1">
+              <h4 class="text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2 flex items-start gap-1.5" title="${safeTitle}">
+                ${p.favorite ? '<i class="fa-solid fa-star text-amber-400 text-xs mt-1 shrink-0"></i>' : ''}
+                <span>${safeTitle}</span>
+              </h4>
+              ${safeSummary ? `<p class="text-[11px] text-slate-500 leading-snug line-clamp-2">${safeSummary}</p>` : ''}
+            </div>
 
-            <!-- Prompt Preview Box -->
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] font-mono text-slate-700 leading-relaxed whitespace-pre-line line-clamp-4 min-h-[5.4rem]">
+            <!-- Code-Style Prompt Preview -->
+            <div class="p-3 rounded-2xl bg-slate-900 text-slate-200 border border-slate-800 text-[10.5px] font-mono leading-relaxed whitespace-pre-line line-clamp-4 min-h-[5.2rem]">
               ${safePreview}
             </div>
 
-            <!-- Variable Pills & Tags -->
+            <!-- Variable Count + Tags + Uses -->
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-1 flex-wrap">
                 ${vars.length > 0 ? `
                   <span class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200 text-[10px] font-bold">
-                    <i class="fa-solid fa-sliders text-[9px] mr-1"></i>${vars.length} ตัวแปรดัดแปลง
+                    <i class="fa-solid fa-sliders text-[9px] mr-1"></i>${vars.length} ตัวแปรปรับใช้
                   </span>
                 ` : ''}
-                ${(p.tags || []).slice(0, 3).map(t => {
+                ${(p.tags || []).slice(0, 2).map(t => {
                   const st = tab11EscapeHtml(t);
                   return `<button type="button" onclick="tab11FilterByTag('${st}')" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-violet-50 text-slate-500 hover:text-violet-700 text-[10px] transition">#${st}</button>`;
                 }).join('')}
               </div>
 
               <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 shrink-0">
-                <i class="fa-regular fa-copy mr-1 text-[9px]"></i><span id="tab11UseCount-${safeId}">${Number(p.uses) || 0} ครั้ง</span>
+                <i class="fa-solid fa-rocket mr-1 text-[9px]"></i><span id="tab11UseCount-${safeId}">${Number(p.uses) || 0} ครั้ง</span>
               </span>
             </div>
           </div>
@@ -826,10 +1284,10 @@ function tab11RenderGrid() {
           <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
             <button type="button" onclick="tab11OpenRemixModal('${safeId}')"
                     class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5 active:scale-95">
-              <i class="fa-solid fa-sliders text-[11px]"></i> ${vars.length > 0 ? 'ดัดแปลง & คัดลอก' : 'เปิดดู & ดัดแปลง'}
+              <i class="fa-solid fa-sliders text-[11px]"></i> เปิด Workbench ปรับใช้
             </button>
 
-            <button type="button" onclick="tab11QuickCopy('${safeId}')" title="คัดลอกต้นฉบับทันที"
+            <button type="button" onclick="tab11QuickCopy('${safeId}')" title="คัดลอกพร้อมค่าเริ่มต้นทันที"
                     class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0 active:scale-95">
               <i class="fa-regular fa-copy"></i> คัดลอก
             </button>
@@ -840,7 +1298,27 @@ function tab11RenderGrid() {
   }).join('');
 }
 
-// --- DRAWER: ADD / EDIT PROMPT ---
+// --- DRAWER: MASTER PROMPT ARCHITECT ---
+function tab11ToggleBuilderHelper() {
+  const box = document.getElementById('tab11BuilderHelperBox');
+  if (box) box.classList.toggle('hidden');
+}
+
+function tab11CompileFromBuilder() {
+  const role = document.getElementById('tab11BldRole')?.value.trim() || 'ผู้เชี่ยวชาญเฉพาะทางระดับมืออาชีพ';
+  const goal = document.getElementById('tab11BldGoal')?.value.trim() || 'จัดทำผลงานสำหรับ [ระดับชั้น=ป.4–ป.6] เรื่อง [หัวข้อเรื่อง=]';
+  const steps = document.getElementById('tab11BldSteps')?.value.trim() || '1. วิเคราะห์ความต้องการและบริบท\n2. วางโครงสร้างและลงรายละเอียดอย่างเป็นระบบ\n3. ตรวจสอบความถูกต้องก่อนส่งมอบ';
+  const format = document.getElementById('tab11BldFormat')?.value.trim() || 'จัดหัวข้อชัดเจน อ่านง่าย นำไปใช้งานได้ทันที';
+  const guard = document.getElementById('tab11BldGuard')?.value.trim() || 'ห้ามตอบกว้างๆ ห้ามใช้คำฟุ่มเฟือย และห้ามสมมติข้อมูลที่ไม่ได้ระบุ';
+
+  const compiled = `### บทบาท (Role)\nคุณคือ${role}\n\n### บริบทและข้อมูลนำเข้า (Context & Parameters)\n${goal}\n\n### กระบวนการทำงาน (Execution Protocol)\n${steps}\n\n### รูปแบบผลลัพธ์ที่ต้องการ (Output Format)\n${format}\n\n### ข้อห้ามและมาตรฐานคุณภาพ (Guardrails)\n- ${guard}`;
+
+  document.getElementById('tab11InputContent').value = compiled;
+  document.getElementById('tab11BuilderHelperBox').classList.add('hidden');
+  tab11RefreshEditorAudit();
+  tab11Notify('success', 'ประกอบโครงสร้าง Master Prompt เรียบร้อยแล้ว!', 1700);
+}
+
 function tab11InsertPlaceholder(token) {
   const ta = document.getElementById('tab11InputContent');
   if (!ta) return;
@@ -850,36 +1328,56 @@ function tab11InsertPlaceholder(token) {
   ta.focus();
   const pos = start + token.length;
   ta.setSelectionRange?.(pos, pos);
-  tab11PreviewDetectedVars();
+  tab11RefreshEditorAudit();
 }
 
-function tab11PreviewDetectedVars() {
+function tab11RefreshEditorAudit() {
   const content = document.getElementById('tab11InputContent')?.value || '';
+  const audit = tab11EvaluateQuality(content);
   const vars = tab11ExtractVariables(content);
+
+  const badge = document.getElementById('tab11QualityBadge');
+  const bar = document.getElementById('tab11QualityBar');
+  const checksEl = document.getElementById('tab11QualityChecks');
+
+  if (badge) badge.innerText = `${audit.score} / 100`;
+  if (bar) bar.style.width = `${audit.score}%`;
+  if (checksEl) {
+    checksEl.innerHTML = audit.checks.map(c => `
+      <span class="px-2 py-0.5 rounded-full border ${c.pass ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' : 'bg-slate-800 text-slate-400 border-slate-700'}">
+        <i class="fa-solid ${c.pass ? 'fa-check' : 'fa-circle-dot'} mr-1 text-[8px]"></i>${tab11EscapeHtml(c.label)}
+      </span>
+    `).join('');
+  }
+
   const box = document.getElementById('tab11DetectedVarsBox');
   const list = document.getElementById('tab11DetectedVarsList');
-  if (!box || !list) return;
-
-  if (vars.length > 0) {
-    list.innerHTML = vars.map(v => `<span class="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 font-mono">${tab11EscapeHtml(v.label)}</span>`).join('');
-    box.classList.remove('hidden');
-  } else {
-    box.classList.add('hidden');
+  if (box && list) {
+    if (vars.length > 0) {
+      list.innerHTML = vars.map(v => `<span class="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 font-mono">${tab11EscapeHtml(v.label)}${v.defaultVal ? ' ✓' : ''}</span>`).join('');
+      box.classList.remove('hidden');
+    } else {
+      box.classList.add('hidden');
+    }
   }
 }
 
 function tab11OpenDrawer() {
   document.getElementById('tab11EditId').value = '';
-  document.getElementById('tab11DrawerHeading').innerText = 'เพิ่ม Prompt ใหม่';
+  document.getElementById('tab11DrawerHeading').innerText = 'สร้าง Master Prompt ใหม่';
   document.getElementById('tab11InputFav').checked = false;
   document.getElementById('tab11InputPrivate').checked = false;
   document.getElementById('tab11InputTitle').value = '';
+  document.getElementById('tab11InputSummary').value = '';
   document.getElementById('tab11InputCategory').value = 'teaching';
   document.getElementById('tab11InputTool').value = 'Gemini';
+  document.getElementById('tab11InputFramework').value = 'CO-STAR';
   document.getElementById('tab11InputContent').value = '';
   document.getElementById('tab11InputTags').value = '';
   document.getElementById('tab11InputNotes').value = '';
-  tab11PreviewDetectedVars();
+  document.getElementById('tab11InputAttachHint').value = '';
+  document.getElementById('tab11BuilderHelperBox').classList.add('hidden');
+  tab11RefreshEditorAudit();
   document.getElementById('tab11DrawerBackdrop').classList.remove('hidden');
 }
 
@@ -887,16 +1385,20 @@ function tab11EditPrompt(id) {
   const p = tab11Store.prompts.find(x => x.id === id);
   if (!p) return;
   document.getElementById('tab11EditId').value = p.id;
-  document.getElementById('tab11DrawerHeading').innerText = 'แก้ไข Prompt';
+  document.getElementById('tab11DrawerHeading').innerText = 'แก้ไข Master Prompt';
   document.getElementById('tab11InputFav').checked = !!p.favorite;
   document.getElementById('tab11InputPrivate').checked = !!p.isPrivate;
   document.getElementById('tab11InputTitle').value = p.title || '';
+  document.getElementById('tab11InputSummary').value = p.summary || '';
   document.getElementById('tab11InputCategory').value = p.category || 'general';
   document.getElementById('tab11InputTool').value = p.tool || 'Gemini';
+  document.getElementById('tab11InputFramework').value = p.framework || 'CO-STAR';
   document.getElementById('tab11InputContent').value = p.content || '';
   document.getElementById('tab11InputTags').value = (p.tags || []).join(', ');
   document.getElementById('tab11InputNotes').value = p.notes || '';
-  tab11PreviewDetectedVars();
+  document.getElementById('tab11InputAttachHint').value = p.attachHint || '';
+  document.getElementById('tab11BuilderHelperBox').classList.add('hidden');
+  tab11RefreshEditorAudit();
   document.getElementById('tab11DrawerBackdrop').classList.remove('hidden');
 }
 
@@ -908,7 +1410,7 @@ function tab11CloseDrawer() {
 async function tab11SavePrompt() {
   const title = document.getElementById('tab11InputTitle').value.trim();
   const content = document.getElementById('tab11InputContent').value.trim();
-  if (!title) { if (typeof Swal !== 'undefined') Swal.fire('กรุณาระบุชื่อ Prompt', '', 'warning'); return; }
+  if (!title) { if (typeof Swal !== 'undefined') Swal.fire('กรุณาระบุชื่อ Master Prompt', '', 'warning'); return; }
   if (!content) { if (typeof Swal !== 'undefined') Swal.fire('กรุณาระบุเนื้อหา Prompt', '', 'warning'); return; }
 
   const tags = document.getElementById('tab11InputTags').value
@@ -916,11 +1418,14 @@ async function tab11SavePrompt() {
 
   const payload = {
     title,
+    summary: document.getElementById('tab11InputSummary').value.trim(),
     category: document.getElementById('tab11InputCategory').value,
     tool: document.getElementById('tab11InputTool').value,
+    framework: document.getElementById('tab11InputFramework').value,
     content,
     tags,
     notes: document.getElementById('tab11InputNotes').value.trim(),
+    attachHint: document.getElementById('tab11InputAttachHint').value.trim(),
     favorite: document.getElementById('tab11InputFav').checked,
     isPrivate: document.getElementById('tab11InputPrivate').checked,
     updatedAt: new Date().toISOString()
@@ -949,7 +1454,7 @@ async function tab11SavePrompt() {
 async function tab11DeletePrompt(id) {
   const p = tab11Store.prompts.find(x => x.id === id);
   if (!p) return;
-  const ok = await tab11ConfirmDialog('ยืนยันการลบ Prompt', `ต้องการลบ "${p.title}" ออกจากคลังใช่หรือไม่?`, 'ลบรายการนี้');
+  const ok = await tab11ConfirmDialog('ยืนยันการลบ Master Prompt', `ต้องการลบ "${p.title}" ออกจากคลังใช่หรือไม่?`, 'ลบรายการนี้');
   if (!ok) return;
 
   tab11Store.prompts = tab11Store.prompts.filter(x => x.id !== id);
@@ -958,7 +1463,7 @@ async function tab11DeletePrompt(id) {
   await tab11SaveToCloud();
 }
 
-// --- REMIX & VARIABLE FILLER MODAL ---
+// --- PRO REMIX & LAUNCH WORKBENCH ---
 function tab11OpenRemixModal(id) {
   const p = tab11Store.prompts.find(x => x.id === id);
   if (!p) return;
@@ -967,17 +1472,36 @@ function tab11OpenRemixModal(id) {
   tab11CurrentRemixTemplate = p.content;
 
   const m = TAB11_CAT_META[p.category] || TAB11_CAT_META.general;
+  const audit = tab11EvaluateQuality(p.content);
+
   document.getElementById('tab11RemixTitle').innerText = p.title;
-  document.getElementById('tab11RemixMeta').innerText = `${m.label} • ${p.tool || 'Gemini'}`;
+  document.getElementById('tab11RemixMeta').innerText = `${m.label} • Framework: ${p.framework || 'CO-STAR'} • แนะนำ: ${p.tool || 'Gemini'}`;
+  document.getElementById('tab11RemixScorePill').innerText = `${audit.score}/100`;
 
   const noteBox = document.getElementById('tab11RemixNoteBox');
-  if (p.notes) {
-    document.getElementById('tab11RemixNoteText').innerText = p.notes;
+  const noteTxt = document.getElementById('tab11RemixNoteText');
+  const attachTxt = document.getElementById('tab11RemixAttachText');
+  if (p.notes || p.attachHint) {
+    noteTxt.innerText = p.notes || '';
+    noteTxt.classList.toggle('hidden', !p.notes);
+    if (p.attachHint) {
+      attachTxt.innerText = `สิ่งที่แนะนำให้แนบเพิ่ม: ${p.attachHint}`;
+      attachTxt.classList.remove('hidden');
+    } else {
+      attachTxt.classList.add('hidden');
+    }
     noteBox.classList.remove('hidden');
   } else {
     noteBox.classList.add('hidden');
   }
 
+  // Reset modifiers
+  document.getElementById('tab11ModDepth').value = '';
+  document.getElementById('tab11ModTone').value = '';
+  document.getElementById('tab11ModAskFirst').checked = false;
+  document.getElementById('tab11ModSelfCheck').checked = false;
+
+  // Build variable inputs pre-filled with smart defaults
   const vars = tab11ExtractVariables(p.content);
   const varsSection = document.getElementById('tab11RemixVarsSection');
   const varsGrid = document.getElementById('tab11RemixVarsGrid');
@@ -985,10 +1509,11 @@ function tab11OpenRemixModal(id) {
   if (vars.length > 0) {
     varsGrid.innerHTML = vars.map((v, idx) => `
       <div>
-        <label class="block text-[10px] font-bold text-violet-900 mb-1">${tab11EscapeHtml(v.label)}</label>
-        <input type="text" data-token-idx="${idx}" oninput="tab11ApplyRemixVars()"
-               placeholder="กรอก${tab11EscapeHtml(v.label)}..."
-               class="tab11-remix-var-input w-full p-2 bg-white border border-violet-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 text-xs">
+        <label class="block text-[10.5px] font-bold text-violet-950 mb-1">${tab11EscapeHtml(v.label)}</label>
+        <input type="text" data-token-idx="${idx}" data-default="${tab11EscapeHtml(v.defaultVal)}"
+               value="${tab11EscapeHtml(v.defaultVal)}" oninput="tab11ApplyRemixVars()"
+               placeholder="ระบุ${tab11EscapeHtml(v.label)}..."
+               class="tab11-remix-var-input w-full p-2 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white text-xs text-slate-800">
       </div>
     `).join('');
     varsSection.classList.remove('hidden');
@@ -1003,8 +1528,7 @@ function tab11OpenRemixModal(id) {
     forkBtn.classList.toggle('hidden', !isEditMode);
   }
 
-  document.getElementById('tab11RemixPreview').value = p.content;
-  tab11UpdateRemixCharCount();
+  tab11ApplyRemixVars();
   document.getElementById('tab11RemixModal').classList.remove('hidden');
 }
 
@@ -1014,24 +1538,51 @@ function tab11ApplyRemixVars() {
   document.querySelectorAll('.tab11-remix-var-input').forEach(inp => {
     const idx = Number(inp.getAttribute('data-token-idx'));
     const val = inp.value.trim();
-    if (vars[idx] && val) {
-      output = output.split(vars[idx].token).join(val);
+    if (vars[idx]) {
+      output = output.split(vars[idx].token).join(val || `[${vars[idx].label}]`);
     }
   });
+
+  // Append Pro Modifiers cleanly if selected
+  const extras = [];
+  const depth = document.getElementById('tab11ModDepth')?.value || '';
+  const tone = document.getElementById('tab11ModTone')?.value || '';
+  const askFirst = document.getElementById('tab11ModAskFirst')?.checked;
+  const selfCheck = document.getElementById('tab11ModSelfCheck')?.checked;
+
+  if (depth === 'concise') extras.push('- ระดับความละเอียด: สรุปกระชับ ตรงประเด็น ตัดน้ำออกทั้งหมด ให้พร้อมนำไปใช้งานทันที');
+  if (depth === 'deep') extras.push('- ระดับความละเอียด: เจาะลึกระดับผู้เชี่ยวชาญ อธิบายเหตุผลเบื้องหลังและตัวอย่างเชิงปฏิบัติให้ครบถ้วน');
+  if (tone === 'official') extras.push('- โทนภาษา: ใช้ภาษาหนังสือราชการไทยที่สุภาพ ทางการ และเป็นมาตรฐาน');
+  if (tone === 'friendly') extras.push('- โทนภาษา: ใช้ภาษาที่เป็นกันเอง สดใส เข้าใจง่าย เหมาะสำหรับนักเรียนและผู้ปกครอง');
+  if (tone === 'academic') extras.push('- โทนภาษา: ใช้ภาษาวิชาการที่เข้มข้น มีโครงสร้างเหตุผลและเกณฑ์อ้างอิงชัดเจน');
+  if (askFirst) extras.push('- การตรวจสอบข้อมูลก่อนเริ่ม: หากยังมีข้อมูลสำคัญไม่ครบ ให้ถามคำถามสั้นๆ 2–3 ข้อก่อนเริ่มลงมือสร้างคำตอบ');
+  if (selfCheck) extras.push('- การตรวจทานตนเอง: ตรวจสอบความถูกต้อง ความสมบูรณ์ และจุดบกพร่องของคำตอบทุกส่วนก่อนส่งผลลัพธ์สุดท้าย');
+
+  if (extras.length > 0) {
+    output += `\n\n### คำสั่งปรับแต่งเพิ่มเติม (Execution Modifiers)\n${extras.join('\n')}`;
+  }
+
   document.getElementById('tab11RemixPreview').value = output;
-  tab11UpdateRemixCharCount();
+  tab11UpdateRemixStats();
 }
 
 function tab11ResetRemixVars() {
-  document.querySelectorAll('.tab11-remix-var-input').forEach(inp => { inp.value = ''; });
-  document.getElementById('tab11RemixPreview').value = tab11CurrentRemixTemplate;
-  tab11UpdateRemixCharCount();
+  document.querySelectorAll('.tab11-remix-var-input').forEach(inp => {
+    inp.value = inp.getAttribute('data-default') || '';
+  });
+  document.getElementById('tab11ModDepth').value = '';
+  document.getElementById('tab11ModTone').value = '';
+  document.getElementById('tab11ModAskFirst').checked = false;
+  document.getElementById('tab11ModSelfCheck').checked = false;
+  tab11ApplyRemixVars();
 }
 
-function tab11UpdateRemixCharCount() {
+function tab11UpdateRemixStats() {
   const val = document.getElementById('tab11RemixPreview')?.value || '';
-  const el = document.getElementById('tab11RemixCharCount');
-  if (el) el.innerText = `${val.length.toLocaleString()} ตัวอักษร`;
+  const charEl = document.getElementById('tab11RemixCharCount');
+  const tokEl = document.getElementById('tab11RemixTokenEst');
+  if (charEl) charEl.innerText = `${val.length.toLocaleString()} ตัวอักษร`;
+  if (tokEl) tokEl.innerText = `~${tab11EstimateTokens(val).toLocaleString()} tokens`;
 }
 
 function tab11CloseRemixModal() {
@@ -1045,10 +1596,23 @@ async function tab11CopyFromRemix() {
   const copied = await tab11CopyTextSafe(text);
   if (copied) {
     tab11RecordUse(tab11CurrentRemixId);
-    tab11Notify('success', 'คัดลอก Prompt ที่ดัดแปลงแล้ว!', 1900);
+    tab11Notify('success', 'คัดลอก Master Prompt พร้อมใช้งานแล้ว!', 1900);
   } else {
     tab11Notify('warning', 'ไม่สามารถคัดลอกอัตโนมัติได้ กรุณากด Ctrl+C ในกล่องข้อความ', 2200);
   }
+}
+
+async function tab11CopyAndLaunch(aiUrl, aiName) {
+  const text = document.getElementById('tab11RemixPreview')?.value || '';
+  if (!text.trim()) return;
+  const copied = await tab11CopyTextSafe(text);
+  tab11RecordUse(tab11CurrentRemixId);
+  tab11Notify(
+    copied ? 'success' : 'info',
+    copied ? `คัดลอกแล้ว! กำลังเปิด ${aiName} ให้กดวาง (Ctrl+V) ได้เลย` : `กำลังเปิด ${aiName}...`,
+    2500
+  );
+  window.open(aiUrl, '_blank', 'noopener,noreferrer');
 }
 
 async function tab11ForkFromRemix() {
@@ -1059,7 +1623,7 @@ async function tab11ForkFromRemix() {
   const clone = {
     ...orig,
     id: 'pm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-    title: `${orig.title} (ดัดแปลง)`,
+    title: `${orig.title} (ฉบับดัดแปลง)`,
     content: newContent,
     uses: 0,
     updatedAt: new Date().toISOString()
@@ -1079,12 +1643,12 @@ function tab11ExportJson() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `dpas-prompt-vault-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `dpas-master-prompts-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  tab11Notify('success', 'ดาวน์โหลดไฟล์สำรองคลัง Prompt แล้ว', 1800);
+  tab11Notify('success', 'ดาวน์โหลดไฟล์สำรอง Master Prompt แล้ว', 1800);
 }
 
 async function tab11ImportJson(input) {
@@ -1110,7 +1674,7 @@ async function tab11ImportJson(input) {
     tab11UpdateStats();
     tab11RenderGrid();
     await tab11SaveToCloud(true);
-    tab11Notify('success', `นำเข้า Prompt เพิ่มเติม ${added} รายการเรียบร้อยแล้ว`, 2200);
+    tab11Notify('success', `นำเข้า Master Prompt เพิ่มเติม ${added} รายการเรียบร้อยแล้ว`, 2200);
   } catch (err) {
     if (typeof Swal !== 'undefined') Swal.fire('นำเข้าไม่สำเร็จ', err?.message || 'รูปแบบไฟล์ JSON ไม่ถูกต้อง', 'error');
   } finally {
