@@ -314,6 +314,12 @@
           <i class="nav-icon fa-solid fa-gamepad w-4 text-center text-slate-400 text-sm shrink-0"></i>
           <span class="sidebar-text truncate">เกมการเรียนรู้</span>
         </button>
+
+        <button type="button" data-tab="tab-prompt-vault" onclick="switchTab('tab-prompt-vault', this)" title="คลัง Prompt อัจฉริยะ"
+                class="nav-tab-btn tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 flex items-center gap-2.5">
+          <i class="nav-icon fa-solid fa-wand-magic-sparkles w-4 text-center text-slate-400 text-sm shrink-0"></i>
+          <span class="sidebar-text truncate">คลัง Prompt อัจฉริยะ</span>
+        </button>
       </div>
     </nav>
 
@@ -438,6 +444,7 @@
       <div id="tab-awards" class="tab-pane space-y-6" data-src="./tabs/Tab7_Awards.html"></div>
       <div id="tab-dissemination" class="tab-pane space-y-6" data-src="./tabs/Tab8_Dissemination.html"></div>
       <div id="tab-arcade" class="tab-pane space-y-6" data-src="./tabs/Tab9_Game.html"></div>
+      <div id="tab-prompt-vault" class="tab-pane space-y-6" data-src="./tabs/Tab11_PromptVault.html"></div>
     </main>
 
     <!-- Footer -->
@@ -1222,6 +1229,10 @@
       if (typeof toggleContentEditableFields === "function") {
         toggleContentEditableFields(isEdit);
       }
+      if (typeof window.tab9UpdateStats === "function") window.tab9UpdateStats();
+      if (typeof window.tab9RenderGrid === "function") window.tab9RenderGrid();
+      if (typeof window.tab11UpdateStats === "function") window.tab11UpdateStats();
+      if (typeof window.tab11RenderGrid === "function") window.tab11RenderGrid();
     }
 
     function syncPATabState(isEnabled) {
@@ -1252,6 +1263,9 @@
         if (typeof window.saveTab10EvalData === "function") {
           tasks.push(Promise.resolve(window.saveTab10EvalData()));
         }
+        if (typeof window.tab11SaveToCloud === "function") {
+          tasks.push(Promise.resolve(window.tab11SaveToCloud(true)));
+        }
 
         await Promise.all(tasks);
         Swal.close();
@@ -1277,7 +1291,8 @@
       { title: "พัฒนาตนเอง อบรม ID PLAN SAR & PLC", desc: "ชั่วโมงอบรมสะสม เกียรติบัตร กิจกรรม PLC 48 ชม.", tab: "tab-development", icon: "fa-book-bookmark", keywords: "อบรม เกียรติบัตร ชั่วโมง ID PLAN SAR PLC" },
       { title: "รางวัลเกียรติยศ & ภารกิจวิทยากร AI", desc: "Best Practice หนังสั้นเมล็ดพันธุ์ วิทยากร สสวท. เหรียญทอง", tab: "tab-awards", icon: "fa-trophy", keywords: "รางวัล วิทยากร AI Best Practice เมล็ดพันธุ์ เหรียญทอง" },
       { title: "การเผยแพร่ผลงาน & วารสารโรงเรียน", desc: "Interactive Web Apps เพจ Facebook วารสาร E-Newsletter", tab: "tab-dissemination", icon: "fa-share-nodes", keywords: "เผยแพร่ วารสาร Facebook Web App สื่อ" },
-      { title: "คลังเกมการเรียนรู้ (16 ภารกิจ)", desc: "Kuan-Niang Arcade เกมไซเบอร์ โค้ดดิ้ง AI คณิตศาสตร์", tab: "tab-arcade", icon: "fa-gamepad", keywords: "เกม Arcade Coding Cyber AI" }
+      { title: "คลังเกมการเรียนรู้ (16 ภารกิจ)", desc: "Kuan-Niang Arcade เกมไซเบอร์ โค้ดดิ้ง AI คณิตศาสตร์", tab: "tab-arcade", icon: "fa-gamepad", keywords: "เกม Arcade Coding Cyber AI" },
+      { title: "คลัง Prompt อัจฉริยะ (Prompt Vault)", desc: "จัดเก็บ ดัดแปลงตัวแปร และคัดลอกแม่แบบ Prompt AI สำหรับงานสอนและงานประเมิน", tab: "tab-prompt-vault", icon: "fa-wand-magic-sparkles", keywords: "Prompt AI Gemini ChatGPT Claude แม่แบบ ดัดแปลง แผนการสอน เกม ข่าวประชาสัมพันธ์" }
     ];
 
     function openGlobalSearchModal() {
@@ -1489,7 +1504,7 @@
     const ALL_BACKUP_KEYS = [
       "profile", "tab1_scores", "tab1_philosophy", "tab2_teaching", "tab3_evaluation",
       "tab4_wpa", "tab5_activities", "tab6_development", "tab7_awards",
-      "tab8_dissemination", "tab10_assistant_eval", "committee_feedback"
+      "tab8_dissemination", "tab9_games", "tab10_assistant_eval", "tab11_prompts", "committee_feedback"
     ];
 
     async function exportAllBackupJSON() {
