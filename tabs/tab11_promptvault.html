@@ -1,0 +1,1134 @@
+<!-- ================= TAB 11: คลัง PROMPT อัจฉริยะ (PROMPT VAULT & REMIX STUDIO) ================= -->
+<div id="tab11-prompt-vault" class="space-y-5 font-sans">
+
+  <!-- 1. HEADER & TOOLBAR -->
+  <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
+    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 font-display flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-violet-600"></i> คลัง Prompt อัจฉริยะ (Prompt Vault)
+          </h3>
+          <span id="tab11SyncBadge"
+                class="text-[10px] bg-violet-50 text-violet-700 font-bold px-2.5 py-0.5 rounded-full border border-violet-200 inline-flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+            <span id="tab11SyncText">พร้อมใช้งาน</span>
+          </span>
+        </div>
+        <p class="text-xs text-slate-500 mt-0.5">
+          จัดเก็บแม่แบบ Prompt แยกหมวดหมู่ รองรับตัวแปร <code class="px-1.5 py-0.5 rounded bg-slate-100 text-violet-700 font-mono text-[10px]">[คำที่ต้องการเปลี่ยน]</code> เพื่อกรอกดัดแปลงและคัดลอกใช้งานได้ทันที
+        </p>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 shrink-0">
+        <!-- ค้นหา -->
+        <div class="relative flex-1 sm:w-52">
+          <input type="text" id="tab11SearchInput" oninput="tab11RenderGrid()" placeholder="ค้นหาชื่อ, แท็ก, เนื้อหา Prompt..."
+                 class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-[11px]"></i>
+        </div>
+
+        <!-- สำรอง / นำเข้า JSON (โหมดแก้ไข) -->
+        <button type="button" onclick="tab11ExportJson()" title="ส่งออกคลัง Prompt เป็นไฟล์ JSON"
+                class="edit-control hidden px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold transition border border-slate-200 flex items-center gap-1.5">
+          <i class="fa-solid fa-download text-[11px]"></i><span class="hidden sm:inline">สำรอง JSON</span>
+        </button>
+
+        <label title="นำเข้าไฟล์ JSON เข้าคลัง Prompt"
+               class="edit-control hidden px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold transition border border-slate-200 flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-upload text-[11px]"></i><span class="hidden sm:inline">นำเข้า JSON</span>
+          <input type="file" id="tab11ImportFile" accept=".json,application/json" class="hidden" onchange="tab11ImportJson(this)">
+        </label>
+
+        <!-- เพิ่ม Prompt ใหม่ (โหมดแก้ไข) -->
+        <button type="button" onclick="tab11OpenDrawer()"
+                class="edit-control hidden px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold shadow-md shadow-violet-500/20 transition flex items-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-circle-plus text-sm"></i> เพิ่ม Prompt ใหม่
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. KPI STRIP -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100 text-xs">
+      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[70px]">
+        <div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center text-base shrink-0 border border-violet-100">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="min-w-0 leading-tight space-y-0.5">
+          <div class="text-[10px] text-slate-400 font-medium">จำนวน Prompt ทั้งหมด</div>
+          <div id="tab11StatTotal" class="font-extrabold text-slate-900 text-sm font-display">0 รายการ</div>
+          <div id="tab11StatPrivateNote" class="text-[10px] text-slate-500 truncate">พร้อมใช้งานทันที</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[70px]">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center text-base shrink-0 border border-amber-100">
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="min-w-0 leading-tight space-y-0.5">
+          <div class="text-[10px] text-slate-400 font-medium">ปักหมุดใช้บ่อย</div>
+          <div id="tab11StatFav" class="font-extrabold text-slate-900 text-sm font-display">0 รายการ</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[70px]">
+        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base shrink-0 border border-indigo-100">
+          <i class="fa-solid fa-sliders"></i>
+        </div>
+        <div class="min-w-0 leading-tight space-y-0.5">
+          <div class="text-[10px] text-slate-400 font-medium">รองรับตัวแปรดัดแปลง</div>
+          <div id="tab11StatTemplates" class="font-extrabold text-slate-900 text-sm font-display">0 แม่แบบ</div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50/80 rounded-2xl px-3.5 py-3 border border-slate-100 flex items-center gap-3 min-h-[70px]">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base shrink-0 border border-emerald-100">
+          <i class="fa-regular fa-copy"></i>
+        </div>
+        <div class="min-w-0 leading-tight space-y-0.5">
+          <div class="text-[10px] text-slate-400 font-medium">ยอดคัดลอกใช้งานสะสม</div>
+          <div id="tab11StatUses" class="font-extrabold text-slate-900 text-sm font-display">0 ครั้ง</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. CATEGORY FILTER PILLS + TOOL FILTER + SORT -->
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs font-semibold max-w-full">
+      <button type="button" onclick="tab11FilterCat('all')" id="tab11CatBtn-all"
+              class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-sm transition shrink-0">
+        ทั้งหมด
+      </button>
+      <button type="button" onclick="tab11FilterCat('fav')" id="tab11CatBtn-fav"
+              class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-amber-50 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-star text-amber-500 mr-1"></i> ใช้บ่อย
+      </button>
+      <button type="button" onclick="tab11FilterCat('teaching')" id="tab11CatBtn-teaching"
+              class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-chalkboard-user text-indigo-500 mr-1"></i> แผนการสอน & ข้อสอบ
+      </button>
+      <button type="button" onclick="tab11FilterCat('game')" id="tab11CatBtn-game"
+              class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-gamepad text-pink-500 mr-1"></i> สร้างเกม & เว็บแอป
+      </button>
+      <button type="button" onclick="tab11FilterCat('admin')" id="tab11CatBtn-admin"
+              class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-file-signature text-emerald-500 mr-1"></i> งานประเมิน & เอกสาร
+      </button>
+      <button type="button" onclick="tab11FilterCat('pr')" id="tab11CatBtn-pr"
+              class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-bullhorn text-sky-500 mr-1"></i> ข่าว & ประชาสัมพันธ์
+      </button>
+      <button type="button" onclick="tab11FilterCat('media')" id="tab11CatBtn-media"
+              class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-image text-purple-500 mr-1"></i> ภาพ & กราฟิก
+      </button>
+      <button type="button" onclick="tab11FilterCat('general')" id="tab11CatBtn-general"
+              class="tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+        <i class="fa-solid fa-sparkles text-slate-500 mr-1"></i> ทั่วไป
+      </button>
+    </div>
+
+    <div class="flex items-center flex-wrap gap-2 shrink-0">
+      <select id="tab11ToolFilter" onchange="tab11RenderGrid()" title="กรองตามเครื่องมือ AI"
+              class="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer">
+        <option value="all">AI ทุกค่าย</option>
+        <option value="Gemini">Gemini</option>
+        <option value="ChatGPT">ChatGPT</option>
+        <option value="Claude">Claude</option>
+        <option value="Image AI">สร้างภาพ (Image AI)</option>
+        <option value="ทั่วไป">ใช้ได้ทุกตัว</option>
+      </select>
+
+      <select id="tab11SortSelect" onchange="tab11RenderGrid()" title="เรียงลำดับ Prompt"
+              class="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-[11px] font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer">
+        <option value="updated_desc">อัปเดตล่าสุด</option>
+        <option value="uses_desc">คัดลอกใช้บ่อยสุด</option>
+        <option value="title_asc">เรียงตามชื่อ (ก–ฮ)</option>
+      </select>
+
+      <span id="tab11VisibleCount" class="text-[11px] text-slate-400 font-medium shrink-0">แสดง 0 รายการ</span>
+    </div>
+  </div>
+
+  <!-- 4. PROMPT CARDS GRID -->
+  <div id="tab11PromptsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch text-xs">
+    <!-- Rendered dynamically -->
+  </div>
+
+  <!-- ================= 5. SLIDE-OVER DRAWER: เพิ่ม / แก้ไข PROMPT ================= -->
+  <div id="tab11DrawerBackdrop" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex justify-end" onclick="tab11CloseDrawer()">
+    <div class="bg-white w-full max-w-xl h-full shadow-2xl border-l border-slate-200 flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Header -->
+      <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center text-sm shrink-0 border border-violet-100">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div class="min-w-0">
+            <h4 id="tab11DrawerHeading" class="text-sm font-bold text-slate-900 font-display truncate">เพิ่ม Prompt ใหม่</h4>
+            <p class="text-[10px] text-slate-500">ใส่วงเล็บเหลี่ยม เช่น [ระดับชั้น] หรือ [หัวข้อ] เพื่อให้กรอกดัดแปลงได้อัตโนมัติ</p>
+          </div>
+        </div>
+        <button type="button" onclick="tab11CloseDrawer()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-sm shrink-0 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
+        <input type="hidden" id="tab11EditId" value="">
+
+        <!-- สวิตช์ปักหมุด & เก็บส่วนตัว -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-amber-50/70 border border-amber-200 cursor-pointer">
+            <div class="min-w-0">
+              <div class="font-bold text-amber-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-star text-amber-500"></i> ปักหมุดใช้บ่อย
+              </div>
+              <div class="text-[10px] text-amber-700">แสดงด้านบนสุดของคลัง</div>
+            </div>
+            <input type="checkbox" id="tab11InputFav" class="w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
+          </label>
+
+          <label class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-lock text-slate-500"></i> เก็บส่วนตัว (เฉพาะผู้ดูแล)
+              </div>
+              <div class="text-[10px] text-slate-500">ซ่อนจากผู้เยี่ยมชมทั่วไป</div>
+            </div>
+            <input type="checkbox" id="tab11InputPrivate" class="w-4 h-4 accent-slate-700 rounded cursor-pointer shrink-0">
+          </label>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">ชื่อ Prompt *</label>
+          <input type="text" id="tab11InputTitle" placeholder="เช่น สร้างเกมการเรียนรู้ HTML5 ไฟล์เดียวสำหรับ ป.4–ป.6"
+                 class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white font-semibold">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">หมวดหมู่ *</label>
+            <select id="tab11InputCategory" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 font-medium text-slate-700 cursor-pointer">
+              <option value="teaching">📚 แผนการสอน & ข้อสอบ</option>
+              <option value="game">🎮 สร้างเกม & เว็บแอป</option>
+              <option value="admin">📝 งานประเมิน & เอกสาร</option>
+              <option value="pr">📣 ข่าว & ประชาสัมพันธ์</option>
+              <option value="media">🎨 ภาพ & กราฟิก</option>
+              <option value="general">✨ ทั่วไป</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">เหมาะกับเครื่องมือ AI</label>
+            <select id="tab11InputTool" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 font-medium text-slate-700 cursor-pointer">
+              <option value="Gemini">Gemini</option>
+              <option value="ChatGPT">ChatGPT</option>
+              <option value="Claude">Claude</option>
+              <option value="Image AI">สร้างภาพ (Image AI)</option>
+              <option value="ทั่วไป">ใช้ได้ทุกตัว</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1 gap-2 flex-wrap">
+            <label class="font-bold text-slate-700">เนื้อหา Prompt *</label>
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="text-[10px] text-slate-400">แทรกตัวแปรเร็ว:</span>
+              <button type="button" onclick="tab11InsertPlaceholder('[ระดับชั้น]')" class="px-1.5 py-0.5 rounded bg-violet-50 hover:bg-violet-100 text-violet-700 text-[10px] font-mono border border-violet-200 transition">[ระดับชั้น]</button>
+              <button type="button" onclick="tab11InsertPlaceholder('[หัวข้อ]')" class="px-1.5 py-0.5 rounded bg-violet-50 hover:bg-violet-100 text-violet-700 text-[10px] font-mono border border-violet-200 transition">[หัวข้อ]</button>
+              <button type="button" onclick="tab11InsertPlaceholder('[ตัวชี้วัด]')" class="px-1.5 py-0.5 rounded bg-violet-50 hover:bg-violet-100 text-violet-700 text-[10px] font-mono border border-violet-200 transition">[ตัวชี้วัด]</button>
+            </div>
+          </div>
+          <textarea id="tab11InputContent" rows="8" oninput="tab11PreviewDetectedVars()"
+                    placeholder="วางหรือพิมพ์ Prompt ที่นี่... ใช้ [ชื่อตัวแปร] สำหรับส่วนที่ต้องการเปลี่ยนบ่อยๆ"
+                    class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white leading-relaxed font-mono text-[11.5px]"></textarea>
+          <div id="tab11DetectedVarsBox" class="hidden mt-1.5 flex items-center gap-1.5 flex-wrap text-[10px]">
+            <span class="text-slate-500 font-semibold">ตรวจพบตัวแปรดัดแปลง:</span>
+            <span id="tab11DetectedVarsList" class="flex items-center gap-1 flex-wrap"></span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">แท็กค้นหา (คั่นด้วยลูกน้ำ ,)</label>
+          <input type="text" id="tab11InputTags" placeholder="เช่น วิทยาการคำนวณ, Active Learning, HTML5, ป.4-ป.6"
+                 class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">บันทึกช่วยจำ / เคล็ดลับการใช้งาน (ไม่บังคับ)</label>
+          <textarea id="tab11InputNotes" rows="2" placeholder="เช่น แนะนำให้แนบไฟล์ใบงานเดิมไปด้วย หรือใช้โหมด Canvas"
+                    class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white leading-relaxed"></textarea>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2 shrink-0">
+        <button type="button" onclick="tab11CloseDrawer()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ยกเลิก</button>
+        <button type="button" onclick="tab11SavePrompt()" class="px-5 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-cloud-arrow-up"></i> บันทึก Prompt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 6. REMIX & USE STUDIO MODAL (ดัดแปลงตัวแปรก่อนคัดลอก / ทำสำเนาต่อยอด) ================= -->
+  <div id="tab11RemixModal" class="hidden fixed inset-0 z-[90] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="tab11CloseRemixModal()">
+    <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <!-- Header -->
+      <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center text-sm shrink-0">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div class="min-w-0">
+            <h4 id="tab11RemixTitle" class="text-sm sm:text-base font-extrabold text-slate-900 font-display truncate">ดัดแปลงและใช้งาน Prompt</h4>
+            <p id="tab11RemixMeta" class="text-[11px] text-slate-500 truncate"></p>
+          </div>
+        </div>
+        <button type="button" onclick="tab11CloseRemixModal()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center text-sm shrink-0 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs custom-scrollbar">
+        <!-- บันทึกช่วยจำ (ถ้ามี) -->
+        <div id="tab11RemixNoteBox" class="hidden p-3 rounded-2xl bg-amber-50/80 border border-amber-200 text-amber-900 text-[11px] flex items-start gap-2">
+          <i class="fa-regular fa-lightbulb text-amber-500 mt-0.5 shrink-0"></i>
+          <span id="tab11RemixNoteText"></span>
+        </div>
+
+        <!-- ช่องกรอกตัวแปรอัตโนมัติ (แสดงเมื่อตรวจพบ [...] หรือ {{...}}) -->
+        <div id="tab11RemixVarsSection" class="hidden p-4 rounded-2xl bg-violet-50/70 border border-violet-200/80 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-violet-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-violet-600"></i> กรอกตัวแปรเพื่อปรับใช้กับงานนี้
+            </span>
+            <button type="button" onclick="tab11ResetRemixVars()" class="text-[10px] font-bold text-violet-600 hover:text-violet-800">ล้างช่องกรอก</button>
+          </div>
+          <div id="tab11RemixVarsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Dynamic inputs -->
+          </div>
+        </div>
+
+        <!-- พรีวิวผลลัพธ์ Prompt (แก้ไขข้อความตรงนี้ได้ทันที) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-slate-700">ข้อความ Prompt พร้อมใช้งาน (ปรับแก้เพิ่มเติมในกล่องนี้ได้ทันที)</label>
+            <span id="tab11RemixCharCount" class="text-[10px] text-slate-400 font-mono">0 ตัวอักษร</span>
+          </div>
+          <textarea id="tab11RemixPreview" rows="10" oninput="tab11UpdateRemixCharCount()"
+                    class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white font-mono text-xs leading-relaxed text-slate-800"></textarea>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <button type="button" id="tab11RemixForkBtn" onclick="tab11ForkFromRemix()"
+                class="edit-control hidden px-3.5 py-2.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-code-branch"></i> บันทึกเป็น Prompt ใหม่
+        </button>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="tab11CloseRemixModal()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-semibold transition">ปิด</button>
+          <button type="button" onclick="tab11CopyFromRemix()"
+                  class="px-5 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 active:scale-95">
+            <i class="fa-regular fa-copy"></i> คัดลอก Prompt ที่ปรับแล้ว
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= JAVASCRIPT: TAB 11 PROMPT VAULT & REMIX ENGINE ================= -->
+<script>
+var TAB11_CAT_META = {
+  teaching: { label: "แผนการสอน & ข้อสอบ", icon: "fa-chalkboard-user", badge: "bg-indigo-50 text-indigo-700 border-indigo-200", accent: "bg-indigo-500" },
+  game: { label: "สร้างเกม & เว็บแอป", icon: "fa-gamepad", badge: "bg-pink-50 text-pink-700 border-pink-200", accent: "bg-pink-500" },
+  admin: { label: "งานประเมิน & เอกสาร", icon: "fa-file-signature", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", accent: "bg-emerald-500" },
+  pr: { label: "ข่าว & ประชาสัมพันธ์", icon: "fa-bullhorn", badge: "bg-sky-50 text-sky-700 border-sky-200", accent: "bg-sky-500" },
+  media: { label: "ภาพ & กราฟิก", icon: "fa-image", badge: "bg-purple-50 text-purple-700 border-purple-200", accent: "bg-purple-500" },
+  general: { label: "ทั่วไป", icon: "fa-sparkles", badge: "bg-slate-100 text-slate-700 border-slate-200", accent: "bg-slate-500" }
+};
+
+var TAB11_STARTER_PROMPTS = [
+  {
+    id: "pm-starter-1",
+    title: "สร้างเกมการเรียนรู้ HTML5 ไฟล์เดียว (Single-File Arcade)",
+    category: "game",
+    tool: "Gemini",
+    tags: ["HTML5", "เกมการเรียนรู้", "วิทยาการคำนวณ", "Canvas"],
+    notes: "เหมาะสำหรับสร้างเกมลงคลัง Kuan-Niang Arcade โดยไม่ต้องแยกไฟล์ CSS/JS",
+    content: "ช่วยสร้างเว็บเกมการเรียนรู้แบบไฟล์เดียว (Single-file HTML5) สำหรับนักเรียนระดับชั้น [ระดับชั้น] เรื่อง [หัวข้อบทเรียน]\n\nเงื่อนไขสำคัญ:\n1. ใช้ภาษาไทยทั้งหมด ฟอนต์ Prompt / Sarabun ดีไซน์สดใส อ่านง่าย รองรับทั้งคอมพิวเตอร์และแท็บเล็ต\n2. แบ่งการเล่นเป็น [จำนวนด่าน] ด่าน ไล่ระดับความยาก พร้อมระบบคะแนน เสียงเอฟเฟกต์ (Web Audio API) และสรุปผลการเรียนรู้ท้ายเกม\n3. เขียนโค้ด HTML + CSS + JavaScript ให้อยู่ในไฟล์เดียว ทำงานออฟไลน์ได้และไม่มีบั๊ก",
+    favorite: true,
+    isPrivate: false,
+    uses: 0,
+    updatedAt: "2026-12-29T12:00:00Z"
+  },
+  {
+    id: "pm-starter-2",
+    title: "เขียนข่าวประชาสัมพันธ์ / จดหมายข่าวโรงเรียน",
+    category: "pr",
+    tool: "Gemini",
+    tags: ["ประชาสัมพันธ์", "จดหมายข่าว", "Facebook โรงเรียน"],
+    notes: "ปรับโทนภาษาให้สุภาพ น่าอ่าน และเหมาะกับโพสต์เพจโรงเรียน",
+    content: "ช่วยเขียนข่าวประชาสัมพันธ์โรงเรียนสำหรับโพสต์เพจ Facebook และทำจดหมายข่าว\n\nข้อมูลกิจกรรม:\n- ชื่อกิจกรรม: [ชื่อกิจกรรม]\n- วันที่จัด: [วันที่จัดกิจกรรม]\n- สถานที่: [สถานที่]\n- กลุ่มเป้าหมาย: [กลุ่มเป้าหมาย]\n- รายละเอียดสำคัญ: [รายละเอียดสำคัญ]\n\nรูปแบบที่ต้องการ:\n- พาดหัวสั้น กระชับ น่าสนใจ พร้อมอีโมจิที่เหมาะสม\n- เนื้อหา 2 ย่อหน้า อ่านง่าย สื่อถึงประโยชน์ที่เกิดกับนักเรียน\n- ปิดท้ายด้วยแฮชแท็กของโรงเรียน 4–5 แท็ก",
+    favorite: true,
+    isPrivate: false,
+    uses: 0,
+    updatedAt: "2026-12-29T11:50:00Z"
+  },
+  {
+    id: "pm-starter-3",
+    title: "ออกแบบแผนการจัดการเรียนรู้ Active Learning",
+    category: "teaching",
+    tool: "Gemini",
+    tags: ["แผนการสอน", "Active Learning", "ว 4.2", "KPA"],
+    notes: "ระบุรหัสตัวชี้วัดให้ชัดเจนจะได้จุดประสงค์ K-P-A และเกณฑ์ Rubric ที่ตรงจุด",
+    content: "ช่วยออกแบบแผนการจัดการเรียนรู้แบบ Active Learning (GPAS 5 Steps หรือ 5E)\n- รายวิชา / ระดับชั้น: [วิชาและระดับชั้น]\n- มาตรฐาน/ตัวชี้วัด: [ตัวชี้วัด]\n- เรื่อง: [หัวข้อเรื่อง]\n- เวลาเรียน: [จำนวนชั่วโมง] ชั่วโมง\n\nขอรายละเอียดครบทั้ง:\n1. จุดประสงค์การเรียนรู้ (K, P, A)\n2. ขั้นนำ ขั้นสอน (เน้นลงมือปฏิบัติ/เกม) ขั้นสรุป\n3. สื่อและแหล่งเรียนรู้\n4. การวัดและประเมินผลพร้อมเกณฑ์ Rubric แบบกระชับ",
+    favorite: false,
+    isPrivate: false,
+    uses: 0,
+    updatedAt: "2026-12-29T11:40:00Z"
+  },
+  {
+    id: "pm-starter-4",
+    title: "สร้างชุดข้อสอบปรนัยพร้อมเฉลยและตารางวิเคราะห์ตัวชี้วัด",
+    category: "teaching",
+    tool: "Gemini",
+    tags: ["ข้อสอบ", "วัดผล", "Bloom Taxonomy"],
+    notes: "ใช้สร้างแบบทดสอบก่อนเรียน-หลังเรียน หรือข้อสอบปลายภาคได้รวดเร็ว",
+    content: "ช่วยออกข้อสอบปรนัย 4 ตัวเลือก จำนวน [จำนวนข้อ] ข้อ\n- วิชาและระดับชั้น: [ระดับชั้นและวิชา]\n- เนื้อหา / ตัวชี้วัด: [หัวข้อและตัวชี้วัด]\n- ระดับความยาก: คละระดับความจำ ความเข้าใจ และการประยุกต์ใช้ (สถานการณ์ใกล้ตัวนักเรียน)\n\nรูปแบบผลลัพธ์:\n1. โจทย์และตัวเลือก ก ข ค ง ที่ชัดเจน ไม่กำกวม\n2. เฉลยพร้อมคำอธิบายเหตุผลสั้นๆ ท้ายชุด",
+    favorite: false,
+    isPrivate: false,
+    uses: 0,
+    updatedAt: "2026-12-29T11:30:00Z"
+  },
+  {
+    id: "pm-starter-5",
+    title: "เรียบเรียงร่องรอยการปฏิบัติงานประกอบการประเมิน (ว 26/2561 & ว PA)",
+    category: "admin",
+    tool: "Gemini",
+    tags: ["ว 26/2561", "ว PA", "ครูผู้ช่วย", "รายงานประเมิน"],
+    notes: "ช่วยเกลาภาษาให้เป็นทางการ กระชับ และสะท้อนผลลัพธ์ที่เกิดกับผู้เรียนชัดเจน",
+    content: "ช่วยเรียบเรียงข้อความสรุปร่องรอยการปฏิบัติงานสำหรับใส่ในแบบรายงานการประเมินตำแหน่งครูผู้ช่วย / ว PA\n- องค์ประกอบ / ด้าน / ตัวชี้วัด: [ด้านและตัวชี้วัด]\n- กิจกรรม / นวัตกรรมที่ดำเนินการ: [ชื่อกิจกรรมหรือนวัตกรรม]\n- ผลลัพธ์ที่เกิดกับผู้เรียนหรือสถานศึกษา: [ผลลัพธ์ที่เกิดขึ้น]\n\nขอภาษาทางการที่กระชับ ชัดเจน น่าเชื่อถือ ความยาว 1 ย่อหน้า (ประมาณ 4–6 บรรทัด) พร้อมหัวข้อรายการหลักฐานอ้างอิงที่ควรแนบ 3 รายการ",
+    favorite: true,
+    isPrivate: false,
+    uses: 0,
+    updatedAt: "2026-12-29T11:20:00Z"
+  },
+  {
+    id: "pm-starter-6",
+    title: "ออกแบบภาพประกอบสื่อการสอน / โปสเตอร์กิจกรรม",
+    category: "media",
+    tool: "Image AI",
+    tags: ["สร้างภาพ", "โปสเตอร์", "สื่อการสอน"],
+    notes: "เหมาะสำหรับนำไปใช้สร้างภาพปกเกม ปกสไลด์ หรือภาพประกอบใบงาน",
+    content: "สร้างภาพประกอบสไตล์ [สไตล์ภาพ เช่น 3D Pixar น่ารัก / Flat Vector สดใส] หัวข้อ [หัวข้อภาพ]\nบรรยากาศ: สดใส เป็นมิตรกับเด็กนักเรียนประถม โทนสี [โทนสีหลัก]\nองค์ประกอบ: จัดวางองค์ประกอบสะอาดตา มีพื้นที่ว่างด้านบนสำหรับใส่หัวข้อ แสงนุ่มนวล คมชัดระดับมืออาชีพ ไม่มีตัวอักษรสุ่มในภาพ",
+    favorite: false,
+    isPrivate: false,
+    uses: 0,
+    updatedAt: "2026-12-29T11:10:00Z"
+  }
+];
+
+var tab11Store = {
+  prompts: []
+};
+
+var tab11CurrentCat = 'all';
+var tab11CurrentRemixId = '';
+var tab11CurrentRemixTemplate = '';
+var tab11UseSaveTimer = null;
+
+// --- SAFE HELPERS ---
+function tab11EscapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function tab11Notify(icon, title, timer = 1900) {
+  if (typeof Swal !== 'undefined') {
+    Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer });
+  }
+}
+
+async function tab11CopyTextSafe(text) {
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    }
+  } catch (_) {}
+  if (!copied) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      copied = document.execCommand('copy');
+      ta.remove();
+    } catch (_) {}
+  }
+  return copied;
+}
+
+async function tab11ConfirmDialog(title, text, confirmText = 'ยืนยัน') {
+  if (typeof Swal !== 'undefined') {
+    const res = await Swal.fire({
+      title, text, icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: confirmText,
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#e11d48'
+    });
+    return !!res.isConfirmed;
+  }
+  return window.confirm(`${title}\n${text || ''}`);
+}
+
+// ดึงรายชื่อตัวแปรจาก [...] หรือ {{...}} โดยไม่ซ้ำกัน
+function tab11ExtractVariables(content) {
+  const vars = [];
+  const seen = new Set();
+  const regex = /(?:\[([^\[\]\n]{1,60})\]|\{\{([^\{\}\n]{1,60})\}\})/g;
+  let m;
+  while ((m = regex.exec(String(content || ''))) !== null) {
+    const rawToken = m[0];
+    const label = (m[1] || m[2] || '').trim();
+    if (label && !seen.has(rawToken)) {
+      seen.add(rawToken);
+      vars.push({ token: rawToken, label });
+    }
+  }
+  return vars;
+}
+
+function tab11NormalizePrompt(p, idx) {
+  const tags = Array.isArray(p.tags)
+    ? p.tags.map(t => String(t).trim()).filter(Boolean)
+    : String(p.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+  return {
+    id: String(p.id || ('pm-' + Date.now() + '-' + idx)),
+    title: String(p.title || 'Prompt ไม่มีชื่อ').trim(),
+    category: TAB11_CAT_META[p.category] ? p.category : 'general',
+    tool: String(p.tool || 'Gemini').trim(),
+    tags,
+    notes: String(p.notes || '').trim(),
+    content: String(p.content || ''),
+    favorite: !!p.favorite,
+    isPrivate: !!p.isPrivate,
+    uses: Number(p.uses) || 0,
+    updatedAt: p.updatedAt || new Date().toISOString()
+  };
+}
+
+function tab11MountModalsToBody() {
+  const modalIds = ['tab11DrawerBackdrop', 'tab11RemixModal'];
+  const root = document.getElementById('tab11-prompt-vault');
+  modalIds.forEach(id => {
+    document.querySelectorAll('body > #' + id).forEach(oldEl => oldEl.remove());
+    const el = root ? root.querySelector('#' + id) : document.getElementById(id);
+    if (el && el.parentElement !== document.body) {
+      document.body.appendChild(el);
+    }
+  });
+}
+
+async function tab11Init() {
+  tab11MountModalsToBody();
+  tab11BindGlobalListeners();
+
+  let loaded = null;
+  if (window.DPAS) {
+    try {
+      loaded = await window.DPAS.loadDoc('tab11_prompts', null);
+    } catch (_) {
+      loaded = null;
+    }
+  }
+
+  if (Array.isArray(loaded) && loaded.length > 0) {
+    tab11Store.prompts = loaded.map(tab11NormalizePrompt);
+  } else if (loaded && typeof loaded === 'object' && Array.isArray(loaded.prompts) && loaded.prompts.length > 0) {
+    tab11Store.prompts = loaded.prompts.map(tab11NormalizePrompt);
+  } else {
+    tab11Store.prompts = TAB11_STARTER_PROMPTS.map(tab11NormalizePrompt);
+  }
+
+  const syncText = document.getElementById('tab11SyncText');
+  if (syncText) syncText.innerText = `เชื่อมต่อ Cloud (${tab11Store.prompts.length} รายการ)`;
+
+  tab11UpdateStats();
+  tab11RenderGrid();
+}
+
+async function tab11SaveToCloud(silent = false) {
+  if (!window.DPAS) return;
+  try {
+    const res = await window.DPAS.saveDoc('tab11_prompts', tab11Store);
+    const syncText = document.getElementById('tab11SyncText');
+    if (syncText) syncText.innerText = `บันทึกล่าสุด (${tab11Store.prompts.length} รายการ)`;
+    if (!silent) {
+      tab11Notify(
+        res?.success ? 'success' : 'warning',
+        res?.success ? 'บันทึกคลัง Prompt ลง Firebase แล้ว!' : 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)',
+        1800
+      );
+    }
+  } catch (_) {
+    if (!silent) tab11Notify('warning', 'บันทึกในเครื่องแล้ว (Firebase ขัดข้อง)', 1800);
+  }
+}
+
+function tab11UpdateStats() {
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
+  const all = tab11Store.prompts || [];
+  const visible = isEditMode ? all : all.filter(p => !p.isPrivate);
+  const favCount = visible.filter(p => p.favorite).length;
+  const tplCount = visible.filter(p => tab11ExtractVariables(p.content).length > 0).length;
+  const totalUses = visible.reduce((s, p) => s + (Number(p.uses) || 0), 0);
+  const privateCount = all.filter(p => p.isPrivate).length;
+
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+  setTxt('tab11StatTotal', `${visible.length} รายการ`);
+  setTxt('tab11StatPrivateNote', isEditMode && privateCount > 0 ? `สาธารณะ ${visible.length - privateCount} • ส่วนตัว ${privateCount}` : 'พร้อมคัดลอกและดัดแปลง');
+  setTxt('tab11StatFav', `${favCount} รายการ`);
+  setTxt('tab11StatTemplates', `${tplCount} แม่แบบ`);
+  setTxt('tab11StatUses', `${totalUses.toLocaleString()} ครั้ง`);
+}
+
+function tab11FilterCat(cat) {
+  tab11CurrentCat = cat;
+  document.querySelectorAll('.tab11-cat-btn').forEach(b => {
+    b.className = "tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0";
+  });
+  const active = document.getElementById(`tab11CatBtn-${cat}`);
+  if (active) active.className = "tab11-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-sm transition shrink-0";
+  tab11RenderGrid();
+}
+
+function tab11FilterByTag(tagText) {
+  const input = document.getElementById('tab11SearchInput');
+  if (!input) return;
+  input.value = tagText;
+  tab11RenderGrid();
+}
+
+function tab11RecordUse(id) {
+  const p = tab11Store.prompts.find(x => x.id === id);
+  if (!p) return;
+  p.uses = (Number(p.uses) || 0) + 1;
+  tab11UpdateStats();
+  const el = document.getElementById(`tab11UseCount-${id}`);
+  if (el) el.innerText = `${p.uses} ครั้ง`;
+
+  if (tab11UseSaveTimer) clearTimeout(tab11UseSaveTimer);
+  tab11UseSaveTimer = setTimeout(() => {
+    tab11UseSaveTimer = null;
+    tab11SaveToCloud(true);
+  }, 800);
+}
+
+async function tab11QuickCopy(id) {
+  const p = tab11Store.prompts.find(x => x.id === id);
+  if (!p) return;
+  const copied = await tab11CopyTextSafe(p.content);
+  if (copied) {
+    tab11RecordUse(id);
+    tab11Notify('success', `คัดลอก "${p.title}" แล้ว!`, 1800);
+  } else {
+    tab11Notify('warning', 'ไม่สามารถคัดลอกอัตโนมัติได้ กดปุ่ม "ดัดแปลง" เพื่อคัดลอกแทน', 2200);
+  }
+}
+
+async function tab11ToggleFav(id) {
+  const p = tab11Store.prompts.find(x => x.id === id);
+  if (!p) return;
+  p.favorite = !p.favorite;
+  tab11UpdateStats();
+  tab11RenderGrid();
+  tab11Notify('success', p.favorite ? 'ปักหมุดเป็นรายการใช้บ่อยแล้ว' : 'ยกเลิกการปักหมุดแล้ว', 1500);
+  await tab11SaveToCloud(true);
+}
+
+async function tab11DuplicatePrompt(id) {
+  const p = tab11Store.prompts.find(x => x.id === id);
+  if (!p) return;
+  const clone = {
+    ...p,
+    id: 'pm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+    title: `${p.title} (ฉบับดัดแปลง)`,
+    uses: 0,
+    updatedAt: new Date().toISOString()
+  };
+  tab11Store.prompts.unshift(clone);
+  tab11UpdateStats();
+  tab11RenderGrid();
+  await tab11SaveToCloud(true);
+  tab11EditPrompt(clone.id);
+}
+
+function tab11RenderGrid() {
+  const container = document.getElementById('tab11PromptsGrid');
+  if (!container) return;
+
+  const isEditMode = !!(window.AppState && window.AppState.isEditMode);
+  const q = (document.getElementById('tab11SearchInput')?.value || '').toLowerCase().trim();
+  const toolFilter = document.getElementById('tab11ToolFilter')?.value || 'all';
+  const sortMode = document.getElementById('tab11SortSelect')?.value || 'updated_desc';
+
+  const pool = isEditMode ? tab11Store.prompts : tab11Store.prompts.filter(p => !p.isPrivate);
+
+  let list = pool.filter(p => {
+    if (tab11CurrentCat === 'fav' && !p.favorite) return false;
+    if (tab11CurrentCat !== 'all' && tab11CurrentCat !== 'fav' && p.category !== tab11CurrentCat) return false;
+    if (toolFilter !== 'all' && p.tool !== toolFilter) return false;
+    if (q) {
+      const hay = `${p.title} ${p.content} ${p.notes} ${p.tool} ${(p.tags || []).join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortMode !== 'uses_desc') {
+      if (a.favorite && !b.favorite) return -1;
+      if (!a.favorite && b.favorite) return 1;
+    }
+    if (sortMode === 'uses_desc') {
+      return (Number(b.uses) || 0) - (Number(a.uses) || 0);
+    }
+    if (sortMode === 'title_asc') {
+      return a.title.localeCompare(b.title, 'th');
+    }
+    return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
+  });
+
+  const countEl = document.getElementById('tab11VisibleCount');
+  if (countEl) countEl.innerText = `แสดง ${list.length} จาก ${pool.length} รายการ`;
+
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="col-span-full bg-white rounded-3xl p-12 border border-slate-200 text-center text-slate-400 space-y-2">
+        <i class="fa-solid fa-wand-magic-sparkles text-3xl text-slate-300"></i>
+        <p class="text-xs font-medium">ไม่พบ Prompt ที่ตรงกับเงื่อนไขที่เลือก</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = list.map(p => {
+    const m = TAB11_CAT_META[p.category] || TAB11_CAT_META.general;
+    const vars = tab11ExtractVariables(p.content);
+    const safeId = tab11EscapeHtml(p.id);
+    const safeTitle = tab11EscapeHtml(p.title);
+    const safeTool = tab11EscapeHtml(p.tool || 'Gemini');
+    const safePreview = tab11EscapeHtml(p.content);
+
+    const cardBorder = p.isPrivate
+      ? 'border-dashed border-slate-300 bg-slate-50/40'
+      : p.favorite
+        ? 'border-amber-300/90 ring-1 ring-amber-200/60 bg-white'
+        : 'border-slate-200/90 hover:border-violet-300 bg-white';
+
+    return `
+      <article class="rounded-3xl border ${cardBorder} shadow-sm hover:shadow-md transition overflow-hidden flex flex-col h-full">
+        <div class="h-1.5 w-full ${m.accent}"></div>
+
+        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <!-- Badges + Admin Controls -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${m.badge}">
+                  <i class="fa-solid ${m.icon} mr-1 text-[9px]"></i>${tab11EscapeHtml(m.label)}
+                </span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold border border-slate-200">
+                  ${safeTool}
+                </span>
+                ${p.favorite ? `
+                  <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold border border-amber-200">
+                    <i class="fa-solid fa-star text-amber-500 text-[9px] mr-0.5"></i>ใช้บ่อย
+                  </span>
+                ` : ''}
+                ${p.isPrivate ? `
+                  <span class="px-2 py-0.5 rounded-full bg-slate-800 text-white text-[10px] font-bold">
+                    <i class="fa-solid fa-lock text-[9px] mr-0.5"></i>ส่วนตัว
+                  </span>
+                ` : ''}
+              </div>
+
+              <div class="edit-control ${isEditMode ? '' : 'hidden'} flex items-center gap-1 shrink-0">
+                <button type="button" onclick="tab11ToggleFav('${safeId}')" title="ปักหมุดใช้บ่อย"
+                        class="w-7 h-7 rounded-lg ${p.favorite ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 text-slate-500 hover:bg-amber-50 hover:text-amber-600'} flex items-center justify-center text-xs transition">
+                  <i class="${p.favorite ? 'fa-solid' : 'fa-regular'} fa-star"></i>
+                </button>
+                <button type="button" onclick="tab11DuplicatePrompt('${safeId}')" title="ทำสำเนาเพื่อดัดแปลง"
+                        class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 flex items-center justify-center text-xs transition">
+                  <i class="fa-regular fa-clone"></i>
+                </button>
+                <button type="button" onclick="tab11EditPrompt('${safeId}')" title="แก้ไข Prompt"
+                        class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-violet-600 text-slate-600 hover:text-white flex items-center justify-center text-xs transition">
+                  <i class="fa-regular fa-pen-to-square"></i>
+                </button>
+                <button type="button" onclick="tab11DeletePrompt('${safeId}')" title="ลบ Prompt"
+                        class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white flex items-center justify-center text-xs transition">
+                  <i class="fa-regular fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Title -->
+            <h4 class="text-sm font-bold text-slate-900 font-display leading-snug line-clamp-2" title="${safeTitle}">
+              ${safeTitle}
+            </h4>
+
+            <!-- Prompt Preview Box -->
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] font-mono text-slate-700 leading-relaxed whitespace-pre-line line-clamp-4 min-h-[5.4rem]">
+              ${safePreview}
+            </div>
+
+            <!-- Variable Pills & Tags -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1 flex-wrap">
+                ${vars.length > 0 ? `
+                  <span class="px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200 text-[10px] font-bold">
+                    <i class="fa-solid fa-sliders text-[9px] mr-1"></i>${vars.length} ตัวแปรดัดแปลง
+                  </span>
+                ` : ''}
+                ${(p.tags || []).slice(0, 3).map(t => {
+                  const st = tab11EscapeHtml(t);
+                  return `<button type="button" onclick="tab11FilterByTag('${st}')" class="px-1.5 py-0.5 rounded-md bg-slate-100 hover:bg-violet-50 text-slate-500 hover:text-violet-700 text-[10px] transition">#${st}</button>`;
+                }).join('')}
+              </div>
+
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 shrink-0">
+                <i class="fa-regular fa-copy mr-1 text-[9px]"></i><span id="tab11UseCount-${safeId}">${Number(p.uses) || 0} ครั้ง</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Footer Actions -->
+          <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+            <button type="button" onclick="tab11OpenRemixModal('${safeId}')"
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5 active:scale-95">
+              <i class="fa-solid fa-sliders text-[11px]"></i> ${vars.length > 0 ? 'ดัดแปลง & คัดลอก' : 'เปิดดู & ดัดแปลง'}
+            </button>
+
+            <button type="button" onclick="tab11QuickCopy('${safeId}')" title="คัดลอกต้นฉบับทันที"
+                    class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0 active:scale-95">
+              <i class="fa-regular fa-copy"></i> คัดลอก
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+// --- DRAWER: ADD / EDIT PROMPT ---
+function tab11InsertPlaceholder(token) {
+  const ta = document.getElementById('tab11InputContent');
+  if (!ta) return;
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? ta.value.length;
+  ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+  ta.focus();
+  const pos = start + token.length;
+  ta.setSelectionRange?.(pos, pos);
+  tab11PreviewDetectedVars();
+}
+
+function tab11PreviewDetectedVars() {
+  const content = document.getElementById('tab11InputContent')?.value || '';
+  const vars = tab11ExtractVariables(content);
+  const box = document.getElementById('tab11DetectedVarsBox');
+  const list = document.getElementById('tab11DetectedVarsList');
+  if (!box || !list) return;
+
+  if (vars.length > 0) {
+    list.innerHTML = vars.map(v => `<span class="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 font-mono">${tab11EscapeHtml(v.label)}</span>`).join('');
+    box.classList.remove('hidden');
+  } else {
+    box.classList.add('hidden');
+  }
+}
+
+function tab11OpenDrawer() {
+  document.getElementById('tab11EditId').value = '';
+  document.getElementById('tab11DrawerHeading').innerText = 'เพิ่ม Prompt ใหม่';
+  document.getElementById('tab11InputFav').checked = false;
+  document.getElementById('tab11InputPrivate').checked = false;
+  document.getElementById('tab11InputTitle').value = '';
+  document.getElementById('tab11InputCategory').value = 'teaching';
+  document.getElementById('tab11InputTool').value = 'Gemini';
+  document.getElementById('tab11InputContent').value = '';
+  document.getElementById('tab11InputTags').value = '';
+  document.getElementById('tab11InputNotes').value = '';
+  tab11PreviewDetectedVars();
+  document.getElementById('tab11DrawerBackdrop').classList.remove('hidden');
+}
+
+function tab11EditPrompt(id) {
+  const p = tab11Store.prompts.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('tab11EditId').value = p.id;
+  document.getElementById('tab11DrawerHeading').innerText = 'แก้ไข Prompt';
+  document.getElementById('tab11InputFav').checked = !!p.favorite;
+  document.getElementById('tab11InputPrivate').checked = !!p.isPrivate;
+  document.getElementById('tab11InputTitle').value = p.title || '';
+  document.getElementById('tab11InputCategory').value = p.category || 'general';
+  document.getElementById('tab11InputTool').value = p.tool || 'Gemini';
+  document.getElementById('tab11InputContent').value = p.content || '';
+  document.getElementById('tab11InputTags').value = (p.tags || []).join(', ');
+  document.getElementById('tab11InputNotes').value = p.notes || '';
+  tab11PreviewDetectedVars();
+  document.getElementById('tab11DrawerBackdrop').classList.remove('hidden');
+}
+
+function tab11CloseDrawer() {
+  const el = document.getElementById('tab11DrawerBackdrop');
+  if (el) el.classList.add('hidden');
+}
+
+async function tab11SavePrompt() {
+  const title = document.getElementById('tab11InputTitle').value.trim();
+  const content = document.getElementById('tab11InputContent').value.trim();
+  if (!title) { if (typeof Swal !== 'undefined') Swal.fire('กรุณาระบุชื่อ Prompt', '', 'warning'); return; }
+  if (!content) { if (typeof Swal !== 'undefined') Swal.fire('กรุณาระบุเนื้อหา Prompt', '', 'warning'); return; }
+
+  const tags = document.getElementById('tab11InputTags').value
+    .split(',').map(s => s.trim()).filter(Boolean);
+
+  const payload = {
+    title,
+    category: document.getElementById('tab11InputCategory').value,
+    tool: document.getElementById('tab11InputTool').value,
+    content,
+    tags,
+    notes: document.getElementById('tab11InputNotes').value.trim(),
+    favorite: document.getElementById('tab11InputFav').checked,
+    isPrivate: document.getElementById('tab11InputPrivate').checked,
+    updatedAt: new Date().toISOString()
+  };
+
+  const editId = document.getElementById('tab11EditId').value;
+  if (editId) {
+    const idx = tab11Store.prompts.findIndex(x => x.id === editId);
+    if (idx >= 0) {
+      tab11Store.prompts[idx] = { ...tab11Store.prompts[idx], ...payload };
+    }
+  } else {
+    tab11Store.prompts.unshift({
+      id: 'pm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+      ...payload,
+      uses: 0
+    });
+  }
+
+  tab11CloseDrawer();
+  tab11UpdateStats();
+  tab11RenderGrid();
+  await tab11SaveToCloud();
+}
+
+async function tab11DeletePrompt(id) {
+  const p = tab11Store.prompts.find(x => x.id === id);
+  if (!p) return;
+  const ok = await tab11ConfirmDialog('ยืนยันการลบ Prompt', `ต้องการลบ "${p.title}" ออกจากคลังใช่หรือไม่?`, 'ลบรายการนี้');
+  if (!ok) return;
+
+  tab11Store.prompts = tab11Store.prompts.filter(x => x.id !== id);
+  tab11UpdateStats();
+  tab11RenderGrid();
+  await tab11SaveToCloud();
+}
+
+// --- REMIX & VARIABLE FILLER MODAL ---
+function tab11OpenRemixModal(id) {
+  const p = tab11Store.prompts.find(x => x.id === id);
+  if (!p) return;
+
+  tab11CurrentRemixId = p.id;
+  tab11CurrentRemixTemplate = p.content;
+
+  const m = TAB11_CAT_META[p.category] || TAB11_CAT_META.general;
+  document.getElementById('tab11RemixTitle').innerText = p.title;
+  document.getElementById('tab11RemixMeta').innerText = `${m.label} • ${p.tool || 'Gemini'}`;
+
+  const noteBox = document.getElementById('tab11RemixNoteBox');
+  if (p.notes) {
+    document.getElementById('tab11RemixNoteText').innerText = p.notes;
+    noteBox.classList.remove('hidden');
+  } else {
+    noteBox.classList.add('hidden');
+  }
+
+  const vars = tab11ExtractVariables(p.content);
+  const varsSection = document.getElementById('tab11RemixVarsSection');
+  const varsGrid = document.getElementById('tab11RemixVarsGrid');
+
+  if (vars.length > 0) {
+    varsGrid.innerHTML = vars.map((v, idx) => `
+      <div>
+        <label class="block text-[10px] font-bold text-violet-900 mb-1">${tab11EscapeHtml(v.label)}</label>
+        <input type="text" data-token-idx="${idx}" oninput="tab11ApplyRemixVars()"
+               placeholder="กรอก${tab11EscapeHtml(v.label)}..."
+               class="tab11-remix-var-input w-full p-2 bg-white border border-violet-200 rounded-xl outline-none focus:ring-2 focus:ring-violet-500 text-xs">
+      </div>
+    `).join('');
+    varsSection.classList.remove('hidden');
+  } else {
+    varsGrid.innerHTML = '';
+    varsSection.classList.add('hidden');
+  }
+
+  const forkBtn = document.getElementById('tab11RemixForkBtn');
+  if (forkBtn) {
+    const isEditMode = !!(window.AppState && window.AppState.isEditMode);
+    forkBtn.classList.toggle('hidden', !isEditMode);
+  }
+
+  document.getElementById('tab11RemixPreview').value = p.content;
+  tab11UpdateRemixCharCount();
+  document.getElementById('tab11RemixModal').classList.remove('hidden');
+}
+
+function tab11ApplyRemixVars() {
+  const vars = tab11ExtractVariables(tab11CurrentRemixTemplate);
+  let output = tab11CurrentRemixTemplate;
+  document.querySelectorAll('.tab11-remix-var-input').forEach(inp => {
+    const idx = Number(inp.getAttribute('data-token-idx'));
+    const val = inp.value.trim();
+    if (vars[idx] && val) {
+      output = output.split(vars[idx].token).join(val);
+    }
+  });
+  document.getElementById('tab11RemixPreview').value = output;
+  tab11UpdateRemixCharCount();
+}
+
+function tab11ResetRemixVars() {
+  document.querySelectorAll('.tab11-remix-var-input').forEach(inp => { inp.value = ''; });
+  document.getElementById('tab11RemixPreview').value = tab11CurrentRemixTemplate;
+  tab11UpdateRemixCharCount();
+}
+
+function tab11UpdateRemixCharCount() {
+  const val = document.getElementById('tab11RemixPreview')?.value || '';
+  const el = document.getElementById('tab11RemixCharCount');
+  if (el) el.innerText = `${val.length.toLocaleString()} ตัวอักษร`;
+}
+
+function tab11CloseRemixModal() {
+  const el = document.getElementById('tab11RemixModal');
+  if (el) el.classList.add('hidden');
+}
+
+async function tab11CopyFromRemix() {
+  const text = document.getElementById('tab11RemixPreview')?.value || '';
+  if (!text.trim()) return;
+  const copied = await tab11CopyTextSafe(text);
+  if (copied) {
+    tab11RecordUse(tab11CurrentRemixId);
+    tab11Notify('success', 'คัดลอก Prompt ที่ดัดแปลงแล้ว!', 1900);
+  } else {
+    tab11Notify('warning', 'ไม่สามารถคัดลอกอัตโนมัติได้ กรุณากด Ctrl+C ในกล่องข้อความ', 2200);
+  }
+}
+
+async function tab11ForkFromRemix() {
+  const orig = tab11Store.prompts.find(x => x.id === tab11CurrentRemixId);
+  const newContent = (document.getElementById('tab11RemixPreview')?.value || '').trim();
+  if (!orig || !newContent) return;
+
+  const clone = {
+    ...orig,
+    id: 'pm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+    title: `${orig.title} (ดัดแปลง)`,
+    content: newContent,
+    uses: 0,
+    updatedAt: new Date().toISOString()
+  };
+
+  tab11Store.prompts.unshift(clone);
+  tab11CloseRemixModal();
+  tab11UpdateStats();
+  tab11RenderGrid();
+  await tab11SaveToCloud(true);
+  tab11EditPrompt(clone.id);
+}
+
+// --- EXPORT / IMPORT JSON ---
+function tab11ExportJson() {
+  const blob = new Blob([JSON.stringify(tab11Store, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `dpas-prompt-vault-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  tab11Notify('success', 'ดาวน์โหลดไฟล์สำรองคลัง Prompt แล้ว', 1800);
+}
+
+async function tab11ImportJson(input) {
+  const file = input?.files?.[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.prompts) ? parsed.prompts : null);
+    if (!arr || !arr.length) throw new Error('ไม่พบรายการ Prompt ในไฟล์ JSON');
+
+    const normalized = arr.map(tab11NormalizePrompt);
+    const existingIds = new Set(tab11Store.prompts.map(p => p.id));
+    let added = 0;
+    normalized.forEach(p => {
+      if (!existingIds.has(p.id)) {
+        tab11Store.prompts.push(p);
+        existingIds.add(p.id);
+        added++;
+      }
+    });
+
+    tab11UpdateStats();
+    tab11RenderGrid();
+    await tab11SaveToCloud(true);
+    tab11Notify('success', `นำเข้า Prompt เพิ่มเติม ${added} รายการเรียบร้อยแล้ว`, 2200);
+  } catch (err) {
+    if (typeof Swal !== 'undefined') Swal.fire('นำเข้าไม่สำเร็จ', err?.message || 'รูปแบบไฟล์ JSON ไม่ถูกต้อง', 'error');
+  } finally {
+    input.value = '';
+  }
+}
+
+function tab11BindGlobalListeners() {
+  if (window.__tab11GlobalListenersBound) return;
+  window.__tab11GlobalListenersBound = true;
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      tab11CloseDrawer();
+      tab11CloseRemixModal();
+    }
+  });
+}
+
+tab11Init();
+</script>
